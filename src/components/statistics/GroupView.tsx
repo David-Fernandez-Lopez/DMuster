@@ -8,7 +8,6 @@ import type { StatisticsDirectory } from "@/lib/statistics/statisticsService";
 import EmptyState from "./EmptyState";
 import FameCard, { type FameRowView } from "./FameCard";
 import {
-  decimal,
   durationLabel,
   joinNames,
   monthLabel,
@@ -72,6 +71,62 @@ function toRows(rows: RankRow[], spec: FameSpec, t: TFunction, locale: string): 
 }
 
 /**
+ * Fame cards hidden on the web and reserved for the yearly wrap: the busiest
+ * month (already visible in "Partidas por mes"), the share of sessions attended
+ * (an unfair comparison between people in 2 and in 9 campaigns) and each
+ * person's best month. Not rendered anywhere yet; kept so the wrap reuses the
+ * same wording and formatting.
+ *
+ * @param {object} ctx - Names and translation helpers of the view.
+ * @param {TFunction} ctx.t - Translation function.
+ * @param {string} ctx.locale - BCP 47 locale.
+ * @param {(id: string) => string} ctx.userName - Display name of a user.
+ * @returns {FameSpec[]} The specs, keyed like `GroupStats["fame"]`.
+ */
+export function hiddenFameSpecs({
+  t,
+  locale,
+  userName,
+}: {
+  t: TFunction;
+  locale: string;
+  userName: (id: string) => string;
+}): FameSpec[] {
+  const initial = (id: string) => userName(id)[0] ?? "?";
+  const sessions = (count: number) => t("statistics.units.session", { count });
+  const specs: FameSpec[] = [
+    // Hidden on the web; reserved for the yearly wrap
+    {
+      id: "month",
+      name: (key) => monthLabel(key, locale),
+      value: sessions,
+      badge: (key) => ({ kind: "chip", text: monthShort(key, locale) }),
+    },
+    // Hidden on the web; reserved for the yearly wrap
+    {
+      id: "attendancePct",
+      name: userName,
+      value: (value) => t("statistics.percent", { value }),
+      detail: (meta) =>
+        meta
+          ? t("statistics.hidden.fame.ofTotal", { attended: meta.attended, of: meta.of })
+          : undefined,
+      badge: (key) => ({ kind: "round", text: initial(key) }),
+      note: t("statistics.hidden.fame.pctNote"),
+    },
+    // Hidden on the web; reserved for the yearly wrap
+    {
+      id: "recordMonth",
+      name: userName,
+      value: sessions,
+      detail: (meta) => (meta ? monthLabel(String(meta.month), locale) : undefined),
+      badge: (key) => ({ kind: "round", text: initial(key) }),
+    },
+  ];
+  return specs;
+}
+
+/**
  * The group tab: key-figures sentence, hall of fame and rhythm. Shows the
  * empty state for a period without sessions and a note when there are few.
  *
@@ -115,12 +170,6 @@ export default function GroupView({
       }),
     },
     {
-      id: "month",
-      name: (key) => monthLabel(key, locale),
-      value: sessions,
-      badge: (key) => ({ kind: "chip", text: monthShort(key, locale) }),
-    },
-    {
       id: "dm",
       name: userName,
       value: (count) => t("statistics.units.directed", { count }),
@@ -133,26 +182,10 @@ export default function GroupView({
       badge: (key) => ({ kind: "round", text: initial(key) }),
     },
     {
-      id: "attendancePct",
-      name: userName,
-      value: percent,
-      detail: (meta) =>
-        meta ? t("statistics.fame.ofTotal", { attended: meta.attended, of: meta.of }) : undefined,
-      badge: (key) => ({ kind: "round", text: initial(key) }),
-      note: t("statistics.fame.pctNote"),
-    },
-    {
       id: "pair",
       name: (key) => key.split("|").map(userName).join(" & "),
       value: sessions,
       badge: (key) => ({ kind: "round", text: key.split("|").map(initial).join("") }),
-    },
-    {
-      id: "recordMonth",
-      name: userName,
-      value: sessions,
-      detail: (meta) => (meta ? monthLabel(String(meta.month), locale) : undefined),
-      badge: (key) => ({ kind: "round", text: initial(key) }),
     },
     {
       id: "streak",
@@ -162,14 +195,33 @@ export default function GroupView({
     },
   ];
 
+  /** One hall-of-fame card from its spec; `featured` makes it a whole-row card. */
+  const fameCard = (spec: FameSpec, featured: boolean) => {
+    const rows = stats.fame[spec.id];
+    const first = rows[0];
+    const tied = (first?.items.length ?? 0) > 1;
+    const sole = first?.items[0];
+    return (
+      <FameCard
+        key={spec.id}
+        title={t(`statistics.fame.${spec.id}`)}
+        badge={
+          !first || tied || !sole
+            ? { kind: "round", text: "=" }
+            : spec.badge(sole.key, sole.meta, first.value)
+        }
+        rows={toRows(rows, spec, t, locale)}
+        note={spec.note}
+        tieLabel={t("statistics.tie")}
+        ordinal={(position) => ordinal(position, locale)}
+        featured={featured}
+      />
+    );
+  };
+
   const { rhythm } = stats;
   const dayMax = Math.max(1, ...rhythm.dayTypes.map((day) => day.n));
   const gapMax = Math.max(1, ...stats.gaps.map((gap) => gap.days));
-  const leadColors = [
-    "var(--color-brand)",
-    "color-mix(in oklch, var(--color-brand) 55%, var(--color-bg-elevated))",
-    "var(--color-brand-soft)",
-  ];
   const schedule = rhythm.schedule;
 
   return (
@@ -197,29 +249,13 @@ export default function GroupView({
 
       <section>
         <SectionTitle>{t("statistics.group.fameTitle")}</SectionTitle>
-        <CardGrid>
-          {specs.map((spec) => {
-            const rows = stats.fame[spec.id];
-            const first = rows[0];
-            const tied = (first?.items.length ?? 0) > 1;
-            const sole = first?.items[0];
-            return (
-              <FameCard
-                key={spec.id}
-                title={t(`statistics.fame.${spec.id}`)}
-                badge={
-                  !first || tied || !sole
-                    ? { kind: "round", text: "=" }
-                    : spec.badge(sole.key, sole.meta, first.value)
-                }
-                rows={toRows(rows, spec, t, locale)}
-                note={spec.note}
-                tieLabel={t("statistics.tie")}
-                ordinal={(position) => ordinal(position, locale)}
-              />
-            );
-          })}
-        </CardGrid>
+        {/* The most played campaign takes the whole row; the other four sit two by two. */}
+        <div className="flex flex-col gap-[10px]">
+          {fameCard(specs[0], true)}
+          <div className="grid gap-[10px] sm:grid-cols-2 [&>*]:min-w-0">
+            {specs.slice(1).map((spec) => fameCard(spec, false))}
+          </div>
+        </div>
       </section>
 
       <section>
@@ -328,74 +364,35 @@ export default function GroupView({
             </div>
           </StatCard>
 
-          <div className="flex flex-col gap-[10px]">
-            {stats.forgotten ? (
-              <StatCard>
-                <div className="mb-2">
-                  <CardLabel>{t("statistics.rhythm.forgottenTitle")}</CardLabel>
-                </div>
-                <div className="flex items-center gap-[10px]">
-                  <CampaignChip
-                    size="md"
-                    tag={directory.campaigns[stats.forgotten.campaignId]?.tag ?? ""}
-                    colorSlot={directory.campaigns[stats.forgotten.campaignId]?.colorSlot ?? 0}
-                  />
-                  <span className="flex-1 text-[15px] font-bold">
-                    {campaignName(stats.forgotten.campaignId)}
-                  </span>
-                  <span className="text-[22px] font-extrabold">
-                    {stats.forgotten.days}
-                    <span className="text-xs font-semibold text-ink-muted">
-                      {" "}
-                      {t("statistics.units.dayWord", { count: stats.forgotten.days })}
-                    </span>
-                  </span>
-                </div>
-                <div className="mt-1.5 text-[13px] text-ink-muted">
-                  {t("statistics.rhythm.forgottenText", {
-                    date: shortDay(stats.forgotten.lastDate, locale),
-                  })}
-                </div>
-              </StatCard>
-            ) : null}
-
+          {stats.forgotten ? (
             <StatCard>
               <div className="mb-2">
-                <CardLabel>{t("statistics.rhythm.leadTitle")}</CardLabel>
+                <CardLabel>{t("statistics.rhythm.forgottenTitle")}</CardLabel>
               </div>
-              <p className="text-sm leading-[1.6]">
-                <RichText
-                  text={t("statistics.rhythm.lead", {
-                    avg: decimal(rhythm.leadAvgDays ?? 0, locale),
-                    late: rhythm.leadBuckets[0].pct,
-                  })}
+              <div className="flex items-center gap-[10px]">
+                <CampaignChip
+                  size="md"
+                  tag={directory.campaigns[stats.forgotten.campaignId]?.tag ?? ""}
+                  colorSlot={directory.campaigns[stats.forgotten.campaignId]?.colorSlot ?? 0}
                 />
-              </p>
-              <div aria-hidden="true" className="mt-[10px] flex h-2 gap-0.5 overflow-hidden rounded-full">
-                {rhythm.leadBuckets.map((bucket, index) => (
-                  <div
-                    key={bucket.id}
-                    style={{ width: `${bucket.pct}%`, background: leadColors[index] }}
-                  />
-                ))}
-              </div>
-              <div className="mt-1.5 flex flex-wrap gap-3">
-                {rhythm.leadBuckets.map((bucket, index) => (
-                  <span
-                    key={bucket.id}
-                    className="flex items-center gap-1 text-[11px] font-semibold text-ink-muted"
-                  >
-                    <span
-                      aria-hidden="true"
-                      style={{ background: leadColors[index] }}
-                      className="h-2 w-2 rounded-full"
-                    />
-                    {t(`statistics.rhythm.leadBuckets.${bucket.id}`)} · {percent(bucket.pct)}
+                <span className="flex-1 text-[15px] font-bold">
+                  {campaignName(stats.forgotten.campaignId)}
+                </span>
+                <span className="text-[22px] font-extrabold">
+                  {stats.forgotten.days}
+                  <span className="text-xs font-semibold text-ink-muted">
+                    {" "}
+                    {t("statistics.units.dayWord", { count: stats.forgotten.days })}
                   </span>
-                ))}
+                </span>
+              </div>
+              <div className="mt-1.5 text-[13px] text-ink-muted">
+                {t("statistics.rhythm.forgottenText", {
+                  date: shortDay(stats.forgotten.lastDate, locale),
+                })}
               </div>
             </StatCard>
-          </div>
+          ) : null}
         </CardGrid>
       </section>
     </div>

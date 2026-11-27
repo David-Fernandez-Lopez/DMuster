@@ -529,15 +529,10 @@
     },
     "fame": {
       "campaign": "Campaña más jugada",
-      "month": "Mes más jugado",
       "dm": "Máster con más partidas",
       "attendanceTotal": "Más partidas, en total",
-      "attendancePct": "Más partidas, en % de sus campañas",
       "pair": "Pareja que más coincide",
-      "recordMonth": "Récord en un mes",
-      "streak": "Racha más larga",
-      "pctNote": "Compara a quien está en 2 campañas con quien está en 9.",
-      "ofTotal": "{{attended}} de {{of}}"
+      "streak": "Racha más larga"
     },
     "rhythm": {
       "perMonth": "Partidas por mes",
@@ -567,13 +562,6 @@
       "gapDays": "{{count}} d",
       "forgottenTitle": "Campaña olvidada",
       "forgottenText": "Duerme desde el {{date}}. ¿Le toca ya?",
-      "leadTitle": "Antelación al confirmar",
-      "lead": "Las partidas se confirman con <b>{{avg}} días</b> de antelación de media; {{late}} % a dos días o menos.",
-      "leadBuckets": {
-        "LE2": "≤ 2 días",
-        "D3_7": "3–7 días",
-        "GT7": "más de 7"
-      },
       "dayTypesInline": {
         "FRI": "viernes",
         "SAT": "sábado",
@@ -634,8 +622,6 @@
       "dm": "máster",
       "leadDays": "avisa ≈{{count}} d antes",
       "noLead": "sin respuestas aún",
-      "noDays_one": "{{count}} día con No",
-      "noDays_other": "{{count}} días con No",
       "approx": "≈ aproximado: se calcula con la última respuesta guardada de cada día."
     },
     "me": {
@@ -659,6 +645,28 @@
       "reliabilityText": "Has respondido el <b>{{rate}} %</b> de los días elegibles, con <approx>≈ {{lead}} días</approx> de antelación, y has bloqueado <b>{{no}}</b> con un No.",
       "reliabilityNoLead": "Has respondido el <b>{{rate}} %</b> de los días elegibles y has bloqueado <b>{{no}}</b> con un No.",
       "approxShort": "≈ aproximado"
+    },
+    "hidden": {
+      "fame": {
+        "month": "Mes más jugado",
+        "attendancePct": "Más partidas, en % de sus campañas",
+        "recordMonth": "Récord en un mes",
+        "pctNote": "Compara a quien está en 2 campañas con quien está en 9.",
+        "ofTotal": "{{attended}} de {{of}}"
+      },
+      "rhythm": {
+        "leadTitle": "Antelación al confirmar",
+        "lead": "Las partidas se confirman con <b>{{avg}} días</b> de antelación de media; {{late}} % a dos días o menos.",
+        "leadBuckets": {
+          "LE2": "≤ 2 días",
+          "D3_7": "3–7 días",
+          "GT7": "más de 7"
+        }
+      },
+      "campaign": {
+        "noDays_one": "{{count}} día con No",
+        "noDays_other": "{{count}} días con No"
+      }
     }
   },
   "diceEvents": {

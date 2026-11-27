@@ -105,7 +105,7 @@ export type Reliability = {
   pct: AnswerSplit;
   /** Average days between answering and the day, null when nothing was answered. */
   leadDays: number | null;
-  /** Eligible days answered with No. */
+  /** Eligible days answered with No. Hidden on the web (only "Yo" may show it); kept for the yearly wrap. */
   noDays: number;
 };
 
@@ -133,7 +133,9 @@ export type Rhythm = {
     total: number;
     days: { date: string; count: number; eligible: boolean; future: boolean }[];
   }[];
+  /** Hidden in the group tab (the campaign sheet still uses the average); kept for the yearly wrap. */
   leadAvgDays: number | null;
+  /** Hidden on the web; kept for the yearly wrap. */
   leadBuckets: { id: "LE2" | "D3_7" | "GT7"; n: number; pct: number }[];
   /** Average days between sessions, null with fewer than two. */
   gapAvgDays: number | null;
@@ -150,11 +152,14 @@ export type GroupStats = {
   players: number;
   fame: {
     campaign: RankRow[];
+    /** Hidden on the web; kept for the yearly wrap. */
     month: RankRow[];
     dm: RankRow[];
     attendanceTotal: RankRow[];
+    /** Hidden on the web (an unfair comparison); kept for the yearly wrap. */
     attendancePct: RankRow[];
     pair: RankRow[];
+    /** Hidden on the web; kept for the yearly wrap. */
     recordMonth: RankRow[];
     streak: RankRow[];
   };
@@ -192,7 +197,11 @@ export type CampaignStats = {
   playedPct: number;
   canceledPct: number;
   lateCancel: number;
-  causes: { userId: string; n: number }[];
+  /**
+   * Who a cancellation affected. Null when the viewer is not a DM of the campaign:
+   * it points at people, so the service withholds it (see `getCampaignStats`).
+   */
+  causes: { userId: string; n: number }[] | null;
   forced: number;
   forcedPct: number;
   lateJoiners: { userId: string; n: number }[];

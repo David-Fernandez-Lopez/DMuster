@@ -284,7 +284,7 @@ export default function CampaignView({
                     })}
                   </span>
                 </div>
-                {stats.causes.length > 0 ? (
+                {stats.causes && stats.causes.length > 0 ? (
                   <>
                     <div className="mb-1.5 mt-3 text-xs text-ink-muted">
                       {t("statistics.campaign.causesTitle")}
@@ -385,6 +385,8 @@ export default function CampaignView({
                       ) : null}
                     </div>
                     <div className="text-[11px] leading-[1.45] text-ink-muted">
+                      {/* The count of days answered with No is hidden on the web (it invites
+                          comparing friends); reserved for the yearly wrap. */}
                       {reliability.leadDays !== null ? (
                         <span className="border-b border-dotted border-ink-muted">
                           {t("statistics.campaign.leadDays", { count: reliability.leadDays })}
@@ -392,8 +394,6 @@ export default function CampaignView({
                       ) : (
                         t("statistics.campaign.noLead")
                       )}
-                      <br />
-                      {t("statistics.campaign.noDays", { count: reliability.noDays })}
                     </div>
                   </div>
                 );

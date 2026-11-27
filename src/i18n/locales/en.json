@@ -529,15 +529,10 @@
     },
     "fame": {
       "campaign": "Most played campaign",
-      "month": "Most played month",
       "dm": "DM with most sessions",
       "attendanceTotal": "Most sessions, overall",
-      "attendancePct": "Most sessions, as % of their campaigns",
       "pair": "Pair that meets most",
-      "recordMonth": "Record in a month",
-      "streak": "Longest streak",
-      "pctNote": "Compares someone in 2 campaigns with someone in 9.",
-      "ofTotal": "{{attended}} of {{of}}"
+      "streak": "Longest streak"
     },
     "rhythm": {
       "perMonth": "Sessions per month",
@@ -567,13 +562,6 @@
       "gapDays": "{{count}} d",
       "forgottenTitle": "Forgotten campaign",
       "forgottenText": "Asleep since {{date}}. Is it time yet?",
-      "leadTitle": "Notice when confirming",
-      "lead": "Sessions are confirmed <b>{{avg}} days</b> ahead on average; {{late}}% two days or less before.",
-      "leadBuckets": {
-        "LE2": "≤ 2 days",
-        "D3_7": "3–7 days",
-        "GT7": "over 7"
-      },
       "dayTypesInline": {
         "FRI": "Friday",
         "SAT": "Saturday",
@@ -634,8 +622,6 @@
       "dm": "DM",
       "leadDays": "gives ≈{{count}} d notice",
       "noLead": "no answers yet",
-      "noDays_one": "{{count}} day with No",
-      "noDays_other": "{{count}} days with No",
       "approx": "≈ approximate: based on the last saved answer for each day."
     },
     "me": {
@@ -659,6 +645,28 @@
       "reliabilityText": "You answered <b>{{rate}}%</b> of the eligible days, with <approx>≈ {{lead}} days</approx> of notice, and blocked <b>{{no}}</b> with a No.",
       "reliabilityNoLead": "You answered <b>{{rate}}%</b> of the eligible days and blocked <b>{{no}}</b> with a No.",
       "approxShort": "≈ approximate"
+    },
+    "hidden": {
+      "fame": {
+        "month": "Most played month",
+        "attendancePct": "Most sessions, as % of their campaigns",
+        "recordMonth": "Record in a month",
+        "pctNote": "Compares someone in 2 campaigns with someone in 9.",
+        "ofTotal": "{{attended}} of {{of}}"
+      },
+      "rhythm": {
+        "leadTitle": "Notice when confirming",
+        "lead": "Sessions are confirmed <b>{{avg}} days</b> ahead on average; {{late}}% two days or less before.",
+        "leadBuckets": {
+          "LE2": "≤ 2 days",
+          "D3_7": "3–7 days",
+          "GT7": "over 7"
+        }
+      },
+      "campaign": {
+        "noDays_one": "{{count}} day with No",
+        "noDays_other": "{{count}} days with No"
+      }
     }
   },
   "diceEvents": {

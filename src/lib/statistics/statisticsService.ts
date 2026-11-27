@@ -264,7 +264,8 @@ export async function getGroupStats(
 
 /**
  * One campaign's tab. Membership is checked here, so a non-member gets the same
- * `null` as an unknown campaign and the caller answers 404.
+ * `null` as an unknown campaign and the caller answers 404. Only a DM of the
+ * campaign receives `causes`; for anyone else it is `null`.
  *
  * @param {string} campaignId - The campaign.
  * @param {string} userId - The requesting user.
@@ -282,7 +283,16 @@ export async function getCampaignStats(
     return null;
   }
   const stats = campaignStats(campaignId, data.sessions, boundsFor(period, data), data.context);
-  return stats ? { stats, directory: directoryOf(data.context) } : null;
+  if (!stats) {
+    return null;
+  }
+  // The cancellation causes name people: only the campaign's DMs get them, and
+  // everyone else receives null, so the data never reaches their page.
+  const viewerIsDm = campaign.members.some((member) => member.userId === userId && member.isDm);
+  return {
+    stats: viewerIsDm ? stats : { ...stats, causes: null },
+    directory: directoryOf(data.context),
+  };
 }
 
 /**
