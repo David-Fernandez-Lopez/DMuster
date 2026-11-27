@@ -105,7 +105,11 @@ slot maps to an OKLCH colour with light and dark variants in `src/lib/campaignCo
 a palette chosen by an optimiser, not by eye: the smallest distance between any two colours stays well
 above the distinguishable threshold under normal vision **and** under protanopia, deuteranopia and
 tritanopia (one player is colour-blind), and every colour keeps 3:1 contrast against the card background;
-`campaignColor.test.ts` recomputes those guarantees. Slots from 12 up fall back to a generated colour
+`campaignColor.test.ts` recomputes those guarantees. A person with a colour-blind mode set (`protan`,
+`deutan` or `tritan`) gets a twelve-colour table tuned for that vision instead: `globals.css` declares
+`--campaign-0…11` in each type's `[data-color-vision]` block, `campaignColor()` reads the variable
+(falling back to the shared table, which `all` and no mode keep), and `campaignColorVision.test.ts`
+re-checks distances and contrast from the stylesheet. Slots from 12 up fall back to a generated colour
 without that guarantee. A new
 campaign gets the smallest slot no other campaign uses; a DM can change it in "Editar campaña", but
 never to one another campaign holds (`campaigns.errors.colorTaken`; uniqueness is enforced by the
