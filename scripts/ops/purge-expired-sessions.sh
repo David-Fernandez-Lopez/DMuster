@@ -12,8 +12,8 @@
 #    clearing the cookie by hand on their device.
 #
 # Usage:
-#   scripts/ops/purge-expired-sessions.sh          # dry run: counts only
-#   scripts/ops/purge-expired-sessions.sh --apply  # actually deletes
+#   bash scripts/ops/purge-expired-sessions.sh          # dry run: counts only
+#   bash scripts/ops/purge-expired-sessions.sh --apply  # actually deletes
 
 set -euo pipefail
 
