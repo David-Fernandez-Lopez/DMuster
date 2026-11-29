@@ -95,6 +95,9 @@ model User {
   diceEvents        DiceEvent[] @relation("DiceEventPlayer")
   createdDiceEvents DiceEvent[] @relation("DiceEventCreatedBy")
 
+  characters        Character[] @relation("CharacterPlayer")
+  createdCharacters Character[] @relation("CharacterCreatedBy")
+
   @@map("users")
 }
 
@@ -149,6 +152,7 @@ model Campaign {
   invitations       Invitation[]
   arcs              CampaignArc[]
   diceEvents        DiceEvent[]
+  characters        Character[]
   system            RoleSystem?   @relation(fields: [systemId], references: [id], onDelete: Restrict)
 
   @@map("campaigns")
@@ -379,6 +383,10 @@ model DiceEvent {
   time       String?       @db.VarChar(5)
   arcId      String?
   sessionId  String?
+  // The character who rolled it: the player's active character when it was logged,
+  // or one assigned later (`assignPreviousEntries`). Null for DMs, for players with
+  // no character yet and for imported entries until they are assigned.
+  characterId String?
   // Who typed it in (audit; any member may record for any member).
   createdById String
   // Idempotency key for imports (e.g. "excel:<player>:<campaign>:<cell>"); null
@@ -391,12 +399,14 @@ model DiceEvent {
   user      User              @relation("DiceEventPlayer", fields: [userId], references: [id], onDelete: Restrict)
   createdBy User              @relation("DiceEventCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
   arc       CampaignArc?      @relation(fields: [arcId], references: [id], onDelete: SetNull)
+  character Character?        @relation(fields: [characterId], references: [id], onDelete: SetNull)
   session   ConfirmedSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
   skill     SystemSkill       @relation(fields: [skillId], references: [id], onDelete: Restrict)
 
   @@index([campaignId, date])
   @@index([skillId])
   @@index([userId, campaignId])
+  @@index([characterId])
   @@index([arcId])
   @@map("dice_events")
 }
@@ -531,4 +541,37 @@ model VerificationToken {
 
   @@id([identifier, token])
   @@map("verification_tokens")
+}
+
+// A player's character in a campaign (RW-03). At most one ACTIVE per (campaign,
+// user), checked by characterService under the campaign row lock (no DB
+// constraint). Changing character closes the active one as RETIRED or FALLEN,
+// with an optional epitaph, and keeps it as history. DMs never have one.
+model Character {
+  id          String          @id @default(cuid())
+  campaignId  String
+  userId      String
+  name        String          @db.VarChar(60)
+  concept     String?         @db.VarChar(80)
+  status      CharacterStatus @default(ACTIVE)
+  epitaph     String?         @db.VarChar(120)
+  startedAt   DateTime        @default(now())
+  endedAt     DateTime?
+  createdById String
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  campaign   Campaign    @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  user       User        @relation("CharacterPlayer", fields: [userId], references: [id], onDelete: Restrict)
+  createdBy  User        @relation("CharacterCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+  diceEvents DiceEvent[]
+
+  @@index([campaignId, userId, status])
+  @@map("characters")
+}
+
+enum CharacterStatus {
+  ACTIVE
+  RETIRED
+  FALLEN
 }

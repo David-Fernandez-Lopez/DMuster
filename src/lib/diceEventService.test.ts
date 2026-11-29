@@ -6,6 +6,7 @@ import {
   listDiceEvents,
   updateDiceEvent,
 } from "@/lib/diceEventService";
+import { getActiveCharacterId } from "@/lib/characterService";
 import { prisma } from "@/lib/prisma";
 
 jest.mock("@/lib/today", () => ({
@@ -25,6 +26,7 @@ jest.mock("@/generated/prisma/client", () => {
   }
   return { Prisma: { PrismaClientKnownRequestError } };
 });
+jest.mock("@/lib/characterService", () => ({ getActiveCharacterId: jest.fn() }));
 jest.mock("@/lib/prisma", () => ({
   prisma: {
     diceEvent: {
@@ -52,6 +54,8 @@ const db = prisma as unknown as {
   systemSkill: { findFirst: jest.Mock };
 };
 
+const activeCharacter = getActiveCharacterId as jest.Mock;
+
 const createInput = {
   userId: "paola",
   kind: "FUMBLE" as const,
@@ -70,7 +74,8 @@ beforeEach(() => {
   db.systemSkill.findFirst.mockResolvedValue({ active: true, allowsDetail: false });
   db.campaignPlayer.findUnique.mockResolvedValue({ userId: "paola", role: "PLAYER" });
   db.diceEvent.create.mockResolvedValue({ id: "e1" });
-  db.diceEvent.findUnique.mockResolvedValue({ skillId: "sk-perception" });
+  db.diceEvent.findUnique.mockResolvedValue({ skillId: "sk-perception", userId: "paola" });
+  activeCharacter.mockResolvedValue(null);
   db.diceEvent.update.mockResolvedValue({ id: "e1" });
   db.diceEvent.delete.mockResolvedValue({ id: "e1" });
 });
@@ -83,6 +88,7 @@ describe("createDiceEvent", () => {
       data: {
         campaignId: "orden",
         userId: "paola",
+        characterId: null,
         createdById: "david",
         kind: "FUMBLE",
         skillId: "sk-perception",
@@ -94,6 +100,25 @@ describe("createDiceEvent", () => {
       },
       select: { id: true },
     });
+  });
+
+  it("credits the entry to the player's active character", async () => {
+    activeCharacter.mockResolvedValue("c-shallan");
+
+    await createDiceEvent("orden", "david", createInput);
+
+    expect(activeCharacter).toHaveBeenCalledWith(prisma, "orden", "paola");
+    expect(db.diceEvent.create.mock.calls[0][0].data).toMatchObject({ characterId: "c-shallan" });
+  });
+
+  it("still refuses a DM's entry when the campaign hides DMs' rolls", async () => {
+    db.campaignPlayer.findUnique.mockResolvedValue({ userId: "paola", role: "DM" });
+
+    await expect(createDiceEvent("orden", "david", createInput)).resolves.toEqual({
+      ok: false,
+      error: "diceEvents.errors.dmHidden",
+    });
+    expect(db.diceEvent.create).not.toHaveBeenCalled();
   });
 
   it("ignores any date or time the caller smuggles in", async () => {
@@ -455,5 +480,32 @@ describe("listDiceEventContext", () => {
 
     expect(campaign.system).toBeNull();
     expect(campaign.skills).toEqual([]);
+  });
+});
+
+describe("updateDiceEvent and the character", () => {
+  it("keeps the entry's character while the player stays the same", async () => {
+    await updateDiceEvent("e1", "orden", input);
+
+    expect(activeCharacter).not.toHaveBeenCalled();
+    expect(db.diceEvent.update.mock.calls[0][0].data).not.toHaveProperty("characterId");
+  });
+
+  it("moves it to the new player's active character when the player changes", async () => {
+    db.diceEvent.findUnique.mockResolvedValue({ skillId: "sk-perception", userId: "ana" });
+    activeCharacter.mockResolvedValue("c-velo");
+
+    await updateDiceEvent("e1", "orden", input);
+
+    expect(activeCharacter).toHaveBeenCalledWith(prisma, "orden", "paola");
+    expect(db.diceEvent.update.mock.calls[0][0].data).toMatchObject({ userId: "paola", characterId: "c-velo" });
+  });
+
+  it("clears it when the new player has no active character", async () => {
+    db.diceEvent.findUnique.mockResolvedValue({ skillId: "sk-perception", userId: "ana" });
+
+    await updateDiceEvent("e1", "orden", input);
+
+    expect(db.diceEvent.update.mock.calls[0][0].data).toMatchObject({ characterId: null });
   });
 });

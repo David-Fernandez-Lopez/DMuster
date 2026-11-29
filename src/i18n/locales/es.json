@@ -790,5 +790,25 @@
       "validation": "Revisa los campos del formulario.",
       "nameTooLong": "El nombre es demasiado largo."
     }
+  },
+  "characters": {
+    "errors": {
+      "unauthorized": "Debes iniciar sesión.",
+      "forbidden": "Solo el propio jugador o un máster de la campaña puede gestionar sus personajes.",
+      "notFound": "Personaje o campaña no encontrados.",
+      "unknown": "Algo ha ido mal. Inténtalo de nuevo.",
+      "validation": "Revisa los campos del formulario.",
+      "playerRequired": "Elige un jugador.",
+      "playerNotMember": "Ese jugador no está en esta campaña.",
+      "dmNoCharacter": "Los másters no llevan personaje.",
+      "activeExists": "Ese jugador ya tiene un personaje activo en esta campaña.",
+      "noActiveCharacter": "Ese jugador no tiene ningún personaje activo que cambiar.",
+      "endingInvalid": "Elige si se retiró o cayó.",
+      "epitaphOnActive": "Solo un personaje retirado o caído lleva epitafio.",
+      "nameRequired": "Ponle nombre al personaje.",
+      "nameTooLong": "El nombre es demasiado largo.",
+      "conceptTooLong": "El concepto es demasiado largo.",
+      "epitaphTooLong": "El epitafio es demasiado largo."
+    }
   }
 }
