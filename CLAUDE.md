@@ -83,7 +83,12 @@ value or note.
   (`CampaignPlayer.role`), so the same person can be hidden as DM in one campaign and shown as a player in another. While it is off,
   DMs are left out of the table, the list, the filters and the form's player select, and the service refuses to log or edit an entry for
   one (`diceEvents.errors.dmHidden`). Entries that already exist are **kept** and come back if it is turned on. The statistics branch
-  must respect this flag when it aggregates.
+  must respect this flag when it aggregates. The rule lives in one place, `hidesRollsOf` (`src/lib/diceVisibility.ts`),
+  used by the log, its form and the statistics; `buildWhere` is the same rule as a Prisma `where`.
+- **Rolls for statistics and the Crónica** always come from `loadStatRolls` (`src/lib/statistics/rollsService.ts`), which
+  applies `showDmRolls` and an optional period/campaign/imported filter, and a player's are taken with `rollsOfPlayer`
+  (`src/lib/statistics/rolls.ts`): by who rolled them, **never by character**, so rolls credited to a retired or fallen
+  character, or to none, still count as the player's.
 - **Provenance of imported entries.** `DiceEvent.originalText` (the text the Excel wrote) and
   `DiceEvent.note` (the preparer's remark, e.g. "supuesto error por SOCIEDAD") are filled only by the import
   and shown in the entry's dialog, so an entry can be reclassified later without the Excel. Editing in the app
