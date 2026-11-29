@@ -6,7 +6,7 @@
 # prove the dumps are usable.
 #
 # Usage:
-#   scripts/ops/restore-db.sh <dump.sql.gz> [--yes]
+#   bash scripts/ops/restore-db.sh <dump.sql.gz> [--yes]
 #
 # Without --yes it prints what it is about to overwrite and asks to confirm.
 
@@ -17,7 +17,7 @@ DUMP_FILE="${1:-}"
 CONFIRMED="${2:-}"
 
 if [ -z "$DUMP_FILE" ]; then
-  echo "Usage: scripts/ops/restore-db.sh <dump.sql.gz> [--yes]" >&2
+  echo "Usage: bash scripts/ops/restore-db.sh <dump.sql.gz> [--yes]" >&2
   exit 1
 fi
 

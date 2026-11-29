@@ -23,6 +23,10 @@ writes anything until explicitly told to.
 | `disableAccount.ts` | Revokes (or restores) one account's access and ends its sessions |
 | `importDiceEvents.ts` | One-off import of the critical/fumble history from the Excel export, through an explicit name mapping (see below) |
 
+The shell scripts are always run through `bash` (`bash scripts/ops/backup-db.sh`), never as
+`./script`: their execute bit is not kept reliably by every git client (GitHub Desktop on Windows
+drops it), so nothing here depends on it.
+
 ## Order, and what depends on what
 
 Run in this order. Steps 3–5 have a hard prerequisite spelled out below.
@@ -30,7 +34,7 @@ Run in this order. Steps 3–5 have a hard prerequisite spelled out below.
 1. **Back up.** Nothing else should happen before there is a way back.
 
    ```bash
-   scripts/ops/backup-db.sh
+   bash scripts/ops/backup-db.sh
    ```
 
    Do this once with a restore too, against a throwaway database, so the dumps
@@ -62,14 +66,14 @@ Run in this order. Steps 3–5 have a hard prerequisite spelled out below.
 4. **Rotate the secrets.**
 
    ```bash
-   scripts/ops/rotate-secrets.sh
+   bash scripts/ops/rotate-secrets.sh
    ```
 
 5. **Purge the stale sessions.**
 
    ```bash
-   scripts/ops/purge-expired-sessions.sh           # counts
-   scripts/ops/purge-expired-sessions.sh --apply   # delete
+   bash scripts/ops/purge-expired-sessions.sh           # counts
+   bash scripts/ops/purge-expired-sessions.sh --apply   # delete
    ```
 
 ## Taking someone's access away

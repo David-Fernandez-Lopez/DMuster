@@ -16,7 +16,7 @@
 # Files are created 0600 in a 0700 directory.
 #
 # Usage:
-#   scripts/ops/backup-db.sh [output-directory]
+#   bash scripts/ops/backup-db.sh [output-directory]
 #
 # Default output directory: $DMUSTER_BACKUP_DIR, or ~/dmuster-backups.
 
@@ -75,7 +75,7 @@ fi
 
 SIZE="$(du -h "$OUT_FILE" | cut -f1)"
 echo "[BACKUP/DB] Done: $OUT_FILE ($SIZE)"
-echo "[BACKUP/DB] Restore with: scripts/ops/restore-db.sh $OUT_FILE"
+echo "[BACKUP/DB] Restore with: bash scripts/ops/restore-db.sh $OUT_FILE"
 echo "[BACKUP/DB] Treat this file as the credential store it is: it carries every"
 echo "            password hash, every live session token and every calendar-feed"
 echo "            token, all unencrypted."

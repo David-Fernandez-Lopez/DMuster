@@ -20,7 +20,7 @@
 #           again (which is fine, as long as /login is reachable).
 #
 # Usage:
-#   scripts/ops/rotate-secrets.sh
+#   bash scripts/ops/rotate-secrets.sh
 
 set -euo pipefail
 
