@@ -6,6 +6,7 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import FiltersModal from "@/components/calendar/FiltersModal";
+import CharacterFormModal from "@/components/characters/CharacterFormModal";
 import DiceKindIcon from "@/components/dice/DiceKindIcon";
 import SkillCombobox from "@/components/dice/SkillCombobox";
 import type { DiceEventKind } from "@/generated/prisma/enums";
@@ -88,6 +89,7 @@ export default function DiceEventFormModal({
   const [date, setDate] = useState(event?.date ?? "");
   const [time, setTime] = useState(event?.time ?? "");
   const [arcId, setArcId] = useState(event?.arcId ?? campaign?.arcs.at(-1)?.id ?? "");
+  const [addingCharacter, setAddingCharacter] = useState(false);
   const [isPending, setIsPending] = useState(false);
   const [errorKey, setErrorKey] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -176,6 +178,29 @@ export default function DiceEventFormModal({
 
   const title = isEdit ? t("diceEvents.form.editTitle") : t("diceEvents.form.createTitle");
 
+  // A player without a character gets "Add character", if the viewer may create
+  // it (themselves or a DM of the campaign). DMs never have one.
+  const selected = campaign?.members.find((m) => m.userId === userId);
+  const canAddCharacter =
+    !isEdit &&
+    selected?.role === "PLAYER" &&
+    !selected.character &&
+    (selected.userId === viewerId || Boolean(campaign?.viewerIsDm));
+
+  if (addingCharacter && campaign && selected) {
+    return (
+      <CharacterFormModal
+        mode="create"
+        campaignId={campaign.id}
+        campaignName={campaign.name}
+        player={{ userId: selected.userId, name: selected.name }}
+        isOwn={selected.userId === viewerId}
+        unassigned={selected.unassigned}
+        onClose={() => setAddingCharacter(false)}
+      />
+    );
+  }
+
   // No system, nothing to pick from: say how to fix it rather than show a dead form.
   if (campaign && !campaign.system) {
     return (
@@ -254,10 +279,19 @@ export default function DiceEventFormModal({
           >
             {campaign?.members.map((m) => (
               <option key={m.userId} value={m.userId}>
-                {m.name}
+                {m.character ? `${m.character.name} · ${m.name}` : m.name}
               </option>
             ))}
           </select>
+          {canAddCharacter ? (
+            <button
+              type="button"
+              onClick={() => setAddingCharacter(true)}
+              className="min-h-[44px] self-start text-sm font-semibold text-brand hover:underline"
+            >
+              {t("characters.add")}
+            </button>
+          ) : null}
           {fieldError("userId")}
         </div>
 

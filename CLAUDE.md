@@ -117,6 +117,10 @@ A player may have a **character** (`Character`) in each campaign they play, and 
   player or campaign never move. Imported entries stay without a character until someone assigns them.
 - **Permissions:** the player themselves or any DM of the campaign may create, change, edit and assign; any member can
   read; non-members get 404. Leaving a campaign does not close a character.
+- **UI (interim, until the campaign detail tabs of RW-15/16):** a player manages their character from the "Tu personaje"
+  block on each campaign card in `/campaigns`; a DM manages any player's from the players page. Organisation screens show
+  the player first and the character underneath; table screens (the rolls log) the character first, the player underneath,
+  and "PNJ" for a DM (`TableName`). The log form offers "Añadir personaje" when the chosen player has none.
 
 ### Campaign colour
 

@@ -12,12 +12,19 @@ const campaign: DiceEventCampaignContext = {
   tag: "AC",
   colorSlot: 0,
   showDmRolls: true,
+  viewerIsDm: false,
   system: { id: "s", key: "pf2e", name: "Pathfinder 2e" },
   skills: [],
   members: [
-    { userId: "u-zoe", name: "Zoe", role: "PLAYER" },
-    { userId: "u-ana", name: "Ana", role: "PLAYER" },
-    { userId: "u-dm", name: "Sergio", role: "DM" },
+    { userId: "u-zoe", name: "Zoe", role: "PLAYER", character: null, unassigned: { critical: 0, fumble: 0 } },
+    {
+      userId: "u-ana",
+      name: "Ana",
+      role: "PLAYER",
+      character: { id: "c1", name: "Shallan", concept: null },
+      unassigned: { critical: 0, fumble: 0 },
+    },
+    { userId: "u-dm", name: "Sergio", role: "DM", character: null, unassigned: { critical: 0, fumble: 0 } },
   ],
   arcs: [
     { id: "a1", number: 1, name: null },
@@ -57,6 +64,16 @@ describe("buildDiceEventTable", () => {
 
     expect(table.columns.map((c) => c.name)).toEqual(["Sergio", "Ana", "Zoe"]);
     expect(table.columns.find((c) => c.name === "Ana")).toMatchObject({ critical: 0, fumble: 0 });
+  });
+
+  it("names each column's active character, ordering still by player", () => {
+    const table = buildDiceEventTable([], campaign);
+
+    expect(table.columns.map((c) => [c.name, c.characterName])).toEqual([
+      ["Sergio", null],
+      ["Ana", "Shallan"],
+      ["Zoe", null],
+    ]);
   });
 
   it("totals every entry per column and kind", () => {

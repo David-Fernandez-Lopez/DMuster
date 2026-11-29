@@ -792,6 +792,52 @@
     }
   },
   "characters": {
+    "yourCharacter": "Tu personaje",
+    "none": "Sin personaje todavía",
+    "noneOther": "Sin personaje",
+    "add": "Añadir personaje",
+    "edit": "Editar personaje",
+    "change": "Cambiar de personaje",
+    "manage": "Personaje",
+    "manageFor": "Personaje de {{name}}",
+    "npc": "PNJ",
+    "since": "en la mesa desde {{date}}",
+    "previous": "Personajes anteriores ({{count}})",
+    "status": {
+      "RETIRED": "Se retiró",
+      "FALLEN": "Cayó"
+    },
+    "criticals_one": "{{count}} crítico",
+    "criticals_other": "{{count}} críticos",
+    "fumbles_one": "{{count}} pifia",
+    "fumbles_other": "{{count}} pifias",
+    "form": {
+      "createTitle": "Tu personaje",
+      "createTitleFor": "Personaje de {{name}}",
+      "changeTitle": "Nuevo personaje",
+      "editTitle": "Editar personaje",
+      "name": "Nombre",
+      "newName": "Nombre del nuevo personaje",
+      "concept": "Concepto",
+      "optional": "opcional",
+      "conceptHint": "Una línea: clan, clase, oficio… lo que la defina.",
+      "assign_one": "Asignar a {{name}} tu tirada anterior",
+      "assign_other": "Asignar a {{name}} tus {{count}} tiradas anteriores",
+      "assignOther_one": "Asignar a {{name}} la tirada anterior de {{player}}",
+      "assignOther_other": "Asignar a {{name}} las {{count}} tiradas anteriores de {{player}}",
+      "assignHint": "Si no, quedan a tu nombre, sin personaje.",
+      "assignHintOther": "Si no, quedan a nombre de {{player}}, sin personaje.",
+      "unnamed": "tu personaje",
+      "whatBecame": "¿Qué fue de {{name}}?",
+      "ending": "Cómo terminó",
+      "retiredHint": "Dejó la aventura; puede volver.",
+      "fallenHint": "Su historia queda en la crónica.",
+      "epitaph": "Epitafio",
+      "changeNote": "Las tiradas de {{old}} siguen siendo suyas; las nuevas irán a {{new}}.",
+      "notNow": "Ahora no",
+      "save": "Guardar personaje",
+      "saveChange": "Guardar cambio"
+    },
     "errors": {
       "unauthorized": "Debes iniciar sesión.",
       "forbidden": "Solo el propio jugador o un máster de la campaña puede gestionar sus personajes.",
@@ -809,6 +855,9 @@
       "nameTooLong": "El nombre es demasiado largo.",
       "conceptTooLong": "El concepto es demasiado largo.",
       "epitaphTooLong": "El epitafio es demasiado largo."
-    }
+    },
+    "epitaphQuote": "«{{text}}»",
+    "editShort": "Editar",
+    "changeShort": "Cambiar"
   }
 }

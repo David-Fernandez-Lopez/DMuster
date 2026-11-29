@@ -11,6 +11,21 @@ import {
   type CampaignWithRole,
   listCampaignsForUser,
 } from "@/lib/campaignService";
+import {
+  type CharacterRow,
+  countUnassignedEntriesByPlayer,
+  listCharactersOfUser,
+  pairKey,
+  type UnassignedEntryCount,
+} from "@/lib/characterService";
+
+/** What a player's card needs to show their character block. */
+type ViewerCharacters = {
+  viewer: { userId: string; name: string };
+  locale: string;
+  characters: CharacterRow[];
+  unassigned: Map<string, UnassignedEntryCount>;
+};
 
 /**
  * Renders a group's body: the list of campaign cards, or a muted hint when the
@@ -20,6 +35,7 @@ import {
  * @param {string} emptyHint - Translated hint shown when the group is empty.
  * @param {string} viewerId - Id of the signed-in user, forwarded to each card.
  * @param {TFunction} t - Server-side translation function.
+ * @param {ViewerCharacters} characters - The viewer's characters, for the player cards.
  * @returns {JSX.Element} The list or the empty hint.
  */
 function renderGroupBody(
@@ -27,6 +43,7 @@ function renderGroupBody(
   emptyHint: string,
   viewerId: string,
   t: TFunction,
+  characters: ViewerCharacters,
 ) {
   if (campaigns.length === 0) {
     return <p className="text-sm text-ink-muted">{emptyHint}</p>;
@@ -40,6 +57,16 @@ function renderGroupBody(
           campaign={campaign}
           viewerId={viewerId}
           t={t}
+          character={
+            campaign.role === CampaignRole.PLAYER
+              ? {
+                  viewer: characters.viewer,
+                  locale: characters.locale,
+                  characters: characters.characters.filter((c) => c.campaignId === campaign.id),
+                  unassigned: characters.unassigned.get(pairKey(campaign.id, viewerId)) ?? { critical: 0, fumble: 0 },
+                }
+              : null
+          }
         />
       ))}
     </ul>
@@ -61,8 +88,18 @@ export default async function CampaignsPage() {
     redirect("/login");
   }
 
-  const { t } = await getServerTranslation();
-  const campaigns = await listCampaignsForUser(session.user.id);
+  const { t, locale } = await getServerTranslation();
+  const [campaigns, ownCharacters, unassigned] = await Promise.all([
+    listCampaignsForUser(session.user.id),
+    listCharactersOfUser(session.user.id),
+    countUnassignedEntriesByPlayer({ userId: session.user.id }),
+  ]);
+  const characters: ViewerCharacters = {
+    viewer: { userId: session.user.id, name: session.user.name ?? "" },
+    locale,
+    characters: ownCharacters,
+    unassigned,
+  };
 
   const activeCampaigns = campaigns.filter((c) => c.archivedAt === null);
   const archivedCampaigns = campaigns.filter((c) => c.archivedAt !== null);
@@ -104,6 +141,7 @@ export default async function CampaignsPage() {
               t("campaigns.groups.dmEmpty"),
               session.user.id,
               t,
+              characters,
             )}
           </CampaignSection>
           <CampaignSection
@@ -116,6 +154,7 @@ export default async function CampaignsPage() {
               t("campaigns.groups.playerEmpty"),
               session.user.id,
               t,
+              characters,
             )}
           </CampaignSection>
           {archivedCampaigns.length > 0 ? (
@@ -129,6 +168,7 @@ export default async function CampaignsPage() {
                 t("campaigns.groups.archivedEmpty"),
                 session.user.id,
                 t,
+                characters,
               )}
             </CampaignSection>
           ) : null}

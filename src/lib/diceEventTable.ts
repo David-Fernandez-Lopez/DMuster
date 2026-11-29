@@ -6,6 +6,8 @@ import type { DiceEventCampaignContext, DiceEventRow } from "@/lib/diceEventServ
 export type DiceTableColumn = {
   userId: string;
   name: string;
+  /** The player's active character, shown above their name; `null` for DMs and players without one. */
+  characterName: string | null;
   isDm: boolean;
   critical: number;
   fumble: number;
@@ -35,7 +37,7 @@ export type DiceTable = {
  * player and one row per entry, split into a section per arc when the campaign
  * has arcs. Column totals count every entry given (so pass the filtered set
  * whole, not a page). The column order is fixed and never by score: DMs first,
- * then alphabetical. Members with no entry still get a column (a 0 says
+ * then alphabetical by player (never by character, which can change). Members with no entry still get a column (a 0 says
  * something), and so does anyone who has entries but has since left.
  *
  * @param {DiceEventRow[]} rows - The campaign's entries, oldest first.
@@ -49,13 +51,17 @@ export function buildDiceEventTable(
   campaign: DiceEventCampaignContext,
   filters: { userId?: string; kind?: DiceEventKind } = {},
 ): DiceTable {
-  const people = new Map<string, { name: string; isDm: boolean }>();
+  const people = new Map<string, { name: string; characterName: string | null; isDm: boolean }>();
   for (const member of campaign.members) {
-    people.set(member.userId, { name: member.name, isDm: member.role === CampaignRole.DM });
+    people.set(member.userId, {
+      name: member.name,
+      characterName: member.character?.name ?? null,
+      isDm: member.role === CampaignRole.DM,
+    });
   }
   for (const row of rows) {
     if (!people.has(row.userId)) {
-      people.set(row.userId, { name: row.userName, isDm: false });
+      people.set(row.userId, { name: row.userName, characterName: null, isDm: false });
     }
   }
 
@@ -64,6 +70,7 @@ export function buildDiceEventTable(
     .map(([userId, person]) => ({
       userId,
       name: person.name,
+      characterName: person.characterName,
       isDm: person.isDm,
       critical: rows.filter((r) => r.userId === userId && r.kind === "CRITICAL").length,
       fumble: rows.filter((r) => r.userId === userId && r.kind === "FUMBLE").length,

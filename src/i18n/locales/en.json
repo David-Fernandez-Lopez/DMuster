@@ -792,6 +792,52 @@
     }
   },
   "characters": {
+    "yourCharacter": "Your character",
+    "none": "No character yet",
+    "noneOther": "No character",
+    "add": "Add character",
+    "edit": "Edit character",
+    "change": "Change character",
+    "manage": "Character",
+    "manageFor": "{{name}}’s character",
+    "npc": "NPC",
+    "since": "at the table since {{date}}",
+    "previous": "Earlier characters ({{count}})",
+    "status": {
+      "RETIRED": "Retired",
+      "FALLEN": "Fell"
+    },
+    "criticals_one": "{{count}} critical",
+    "criticals_other": "{{count}} criticals",
+    "fumbles_one": "{{count}} fumble",
+    "fumbles_other": "{{count}} fumbles",
+    "form": {
+      "createTitle": "Your character",
+      "createTitleFor": "{{name}}’s character",
+      "changeTitle": "New character",
+      "editTitle": "Edit character",
+      "name": "Name",
+      "newName": "Name of the new character",
+      "concept": "Concept",
+      "optional": "optional",
+      "conceptHint": "One line: clan, class, trade… whatever defines them.",
+      "assign_one": "Give {{name}} your earlier roll",
+      "assign_other": "Give {{name}} your {{count}} earlier rolls",
+      "assignOther_one": "Give {{name}} {{player}}’s earlier roll",
+      "assignOther_other": "Give {{name}} {{player}}’s {{count}} earlier rolls",
+      "assignHint": "Otherwise they stay under your name, with no character.",
+      "assignHintOther": "Otherwise they stay under {{player}}’s name, with no character.",
+      "unnamed": "your character",
+      "whatBecame": "What became of {{name}}?",
+      "ending": "How it ended",
+      "retiredHint": "Left the adventure; may come back.",
+      "fallenHint": "Their story stays in the chronicle.",
+      "epitaph": "Epitaph",
+      "changeNote": "{{old}}’s rolls stay theirs; new ones will go to {{new}}.",
+      "notNow": "Not now",
+      "save": "Save character",
+      "saveChange": "Save change"
+    },
     "errors": {
       "unauthorized": "You must sign in.",
       "forbidden": "Only the player themselves or a DM of the campaign can manage their characters.",
@@ -809,6 +855,9 @@
       "nameTooLong": "The name is too long.",
       "conceptTooLong": "The concept is too long.",
       "epitaphTooLong": "The epitaph is too long."
-    }
+    },
+    "epitaphQuote": "“{{text}}”",
+    "editShort": "Edit",
+    "changeShort": "Change"
   }
 }

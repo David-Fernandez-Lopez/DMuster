@@ -1,6 +1,11 @@
 import { Prisma } from "@/generated/prisma/client";
 import type { CampaignRole, CharacterStatus, DiceEventKind, SkillCategory } from "@/generated/prisma/enums";
-import { getActiveCharacterId } from "@/lib/characterService";
+import {
+  countUnassignedEntriesByPlayer,
+  getActiveCharacterId,
+  pairKey,
+  type UnassignedEntryCount,
+} from "@/lib/characterService";
 import { toIsoDate, toUtcDate } from "@/lib/date";
 import { prisma } from "@/lib/prisma";
 import { nowStamp, todayIso } from "@/lib/today";
@@ -83,7 +88,17 @@ export type DiceEventCampaignContext = {
   colorSlot: number;
   /** Whether the campaign shows the DMs' own entries. When `false`, `members` has no DMs. */
   showDmRolls: boolean;
-  members: { userId: string; name: string; role: CampaignRole }[];
+  /** Whether the viewer is a DM here (may manage any player's character). */
+  viewerIsDm: boolean;
+  members: {
+    userId: string;
+    name: string;
+    role: CampaignRole;
+    /** The member's active character, or `null` (always for DMs). */
+    character: { id: string; name: string; concept: string | null } | null;
+    /** Their entries in this campaign with no character yet. */
+    unassigned: UnassignedEntryCount;
+  }[];
   arcs: { id: string; number: number; name: string | null }[];
   /** The campaign's system, or `null` while a DM has not picked one (nothing can be logged then). */
   system: { id: string; key: string; name: string } | null;
@@ -263,6 +278,10 @@ export async function listDiceEventContext(
         select: { role: true, user: { select: { id: true, name: true } } },
         orderBy: { user: { name: "asc" } },
       },
+      characters: {
+        where: { status: "ACTIVE" },
+        select: { id: true, userId: true, name: true, concept: true },
+      },
       arcs: {
         select: { id: true, number: true, name: true },
         orderBy: { number: "asc" },
@@ -278,20 +297,28 @@ export async function listDiceEventContext(
     },
   });
 
+  const unassigned = await countUnassignedEntriesByPlayer({ campaignId: campaigns.map((c) => c.id) });
+
   return campaigns.map((campaign) => ({
     id: campaign.id,
     name: campaign.name,
     tag: campaign.tag,
     colorSlot: campaign.colorSlot,
     showDmRolls: campaign.showDmRolls,
+    viewerIsDm: campaign.players.some((p) => p.user.id === viewerId && p.role === "DM"),
     // With the option off the DMs are not offered anywhere (table columns, filter, form).
     members: campaign.players
       .filter((player) => campaign.showDmRolls || player.role !== "DM")
-      .map((player) => ({
-        userId: player.user.id,
-        name: player.user.name,
-        role: player.role,
-      })),
+      .map((player) => {
+        const character = campaign.characters.find((c) => c.userId === player.user.id);
+        return {
+          userId: player.user.id,
+          name: player.user.name,
+          role: player.role,
+          character: character ? { id: character.id, name: character.name, concept: character.concept } : null,
+          unassigned: unassigned.get(pairKey(campaign.id, player.user.id)) ?? { critical: 0, fumble: 0 },
+        };
+      }),
     arcs: campaign.arcs,
     system: campaign.system
       ? { id: campaign.system.id, key: campaign.system.key, name: campaign.system.name }

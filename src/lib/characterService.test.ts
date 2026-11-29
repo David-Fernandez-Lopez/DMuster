@@ -1,6 +1,7 @@
 import {
   assignPreviousEntries,
   countUnassignedEntries,
+  countUnassignedEntriesByPlayer,
   createCharacter,
   getActiveCharacterId,
   listCharacters,
@@ -141,6 +142,29 @@ describe("createCharacter", () => {
   });
 });
 
+describe("createCharacter with assignPrevious", () => {
+  it("gives the new character the player's entries without one, in the same transaction", async () => {
+    entries = [
+      { id: "e1", campaignId: "academia", userId: "ana", characterId: null },
+      { id: "e2", campaignId: "academia", userId: "david", characterId: null },
+      { id: "e3", campaignId: "orden", userId: "ana", characterId: null },
+    ];
+
+    await createCharacter("academia", "ana", { userId: "ana", name: "Shallan", assignPrevious: true });
+
+    expect(entries.map((e) => e.characterId)).toEqual(["c1", null, null]);
+    expect(db.$transaction).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves them under the player when not asked", async () => {
+    entries = [{ id: "e1", campaignId: "academia", userId: "ana", characterId: null }];
+
+    await createCharacter("academia", "ana", { userId: "ana", name: "Shallan", assignPrevious: false });
+
+    expect(entries[0].characterId).toBeNull();
+  });
+});
+
 describe("changing character (create with close)", () => {
   it("closes the active one with its ending and epitaph, keeps it as history and creates the new one", async () => {
     await createCharacter("academia", "ana", { userId: "ana", name: "Shallan" });
@@ -254,6 +278,22 @@ describe("reads", () => {
     db.diceEvent.groupBy.mockResolvedValue([{ kind: "FUMBLE", _count: { _all: 3 } }]);
 
     await expect(countUnassignedEntries("academia", "ana")).resolves.toEqual({ critical: 0, fumble: 3 });
+  });
+
+  it("countUnassignedEntriesByPlayer groups the counts per campaign and player", async () => {
+    db.diceEvent.groupBy.mockResolvedValue([
+      { campaignId: "academia", userId: "ana", kind: "CRITICAL", _count: { _all: 26 } },
+      { campaignId: "academia", userId: "ana", kind: "FUMBLE", _count: { _all: 8 } },
+      { campaignId: "orden", userId: "ana", kind: "FUMBLE", _count: { _all: 1 } },
+    ]);
+
+    const counts = await countUnassignedEntriesByPlayer({ userId: "ana" });
+
+    expect(Object.fromEntries(counts)).toEqual({
+      "academia:ana": { critical: 26, fumble: 8 },
+      "orden:ana": { critical: 0, fumble: 1 },
+    });
+    expect(db.diceEvent.groupBy.mock.calls[0][0].where).toEqual({ characterId: null, userId: "ana" });
   });
 
   it("listCharacters flattens rows with ISO dates and entry counts", async () => {
