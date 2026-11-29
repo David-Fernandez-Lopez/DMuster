@@ -17,6 +17,7 @@
     "logout": "Cerrar sesión",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
+    "statistics": "Estadísticas",
     "rolls": "Críticos y pifias"
   },
   "calendar": {
@@ -112,7 +113,9 @@
       "dm": "Como máster",
       "player": "Como jugador",
       "dmEmpty": "No diriges ninguna campaña todavía.",
-      "playerEmpty": "No juegas en ninguna campaña todavía."
+      "playerEmpty": "No juegas en ninguna campaña todavía.",
+      "archived": "Archivadas",
+      "archivedEmpty": "No tienes campañas archivadas."
     },
     "role": {
       "DM": "Máster",
@@ -143,6 +146,10 @@
       "leave": "Salir de la campaña",
       "confirmLeave": "¿Salir de esta campaña? Solo un máster podrá volver a añadirte.",
       "confirmLeaveYes": "Sí, salir",
+      "archive": "Archivar",
+      "confirmArchive": "¿Archivar esta campaña? Dejará de aparecer en el calendario y no admitirá nuevas partidas, pero su historial se conserva.",
+      "confirmArchiveYes": "Sí, archivar",
+      "unarchive": "Desarchivar",
       "rolls": "Críticos y pifias"
     },
     "players": {
@@ -195,11 +202,15 @@
       "forbidden": "Solo un máster de esta campaña puede hacer esto.",
       "notFound": "Campaña no encontrada.",
       "unknown": "Algo ha ido mal. Inténtalo de nuevo.",
+      "hasUpcomingSessions": "Cancela primero las partidas próximas de esta campaña.",
+      "alreadyArchived": "La campaña ya está archivada.",
+      "notArchived": "La campaña no está archivada.",
       "colorTaken": "Ese color ya lo usa otra campaña.",
       "colorInvalid": "Elige un color válido.",
       "systemLocked": "No se puede cambiar el sistema de rol: la campaña ya tiene críticos o pifias anotados.",
       "systemInvalid": "El sistema de rol elegido no existe."
-    }
+    },
+    "archivedBadge": "Archivada"
   },
   "holidays": {
     "title": "Festivos",
@@ -276,8 +287,12 @@
       "requiresYes": "Solo puedes sumarte si has respondido Sí o Sí (Online) ese día.",
       "attendeeConflict": "Ya hay partida ese día con {{campaign}}.",
       "lastAttendee": "La partida no puede quedarse sin jugadores.",
-      "past": "Esa partida ya ha pasado."
-    }
+      "past": "Esa partida ya ha pasado.",
+      "invalidCancelCause": "Esa persona no pertenece a la campaña.",
+      "campaignArchived": "Esta campaña está archivada: desarchívala para confirmar partidas."
+    },
+    "cancelCause": "¿A quién le surgió algo? (opcional)",
+    "cancelCauseNone": "Nadie en concreto / otro motivo"
   },
   "profile": {
     "title": "Perfil",
@@ -464,6 +479,194 @@
       "button": "Restablecer contraseña",
       "expiry": "El enlace caduca en {{minutes}} minutos y solo se puede usar una vez.",
       "ignore": "Si no lo has solicitado tú, ignora este mensaje: tu contraseña no cambiará."
+    }
+  },
+  "statistics": {
+    "title": "Estadísticas",
+    "period": {
+      "label": "Periodo",
+      "all": "Todo",
+      "last12": "Últimos 12 meses"
+    },
+    "tabs": {
+      "label": "Secciones de estadísticas",
+      "group": "Grupo",
+      "campaigns": "Mis campañas",
+      "me": "Yo"
+    },
+    "tie": "empate",
+    "joinMore": "{{names}} y {{count}} más",
+    "units": {
+      "session_one": "{{count}} partida",
+      "session_other": "{{count}} partidas",
+      "directed_one": "{{count}} dirigida",
+      "directed_other": "{{count}} dirigidas",
+      "week_one": "{{count}} semana",
+      "week_other": "{{count}} semanas",
+      "campaign_one": "{{count}} campaña",
+      "campaign_other": "{{count}} campañas",
+      "player_one": "{{count}} jugador",
+      "player_other": "{{count}} jugadores",
+      "day_one": "{{count}} día",
+      "day_other": "{{count}} días",
+      "dayWord_one": "día",
+      "dayWord_other": "días"
+    },
+    "empty": {
+      "title": "Sin partidas en {{period}}",
+      "text": "No hay ninguna partida registrada en este periodo.",
+      "showAll": "Ver todo el historial"
+    },
+    "few_one": "Solo hay {{count}} partida en este periodo. Los rankings ganarán sentido con más historial.",
+    "few_other": "Solo hay {{count}} partidas en este periodo. Los rankings ganarán sentido con más historial.",
+    "group": {
+      "summary_one": "Os habéis reunido <big>{{count}}</big> vez en <b>{{campaigns}}</b>, con <b>{{players}}</b> distintos.",
+      "summary_other": "Os habéis reunido <big>{{count}}</big> veces en <b>{{campaigns}}</b>, con <b>{{players}}</b> distintos.",
+      "hours_one": "Hay <big>{{hours}} h</big> de juego anotadas, en {{timed}} de esa partida.",
+      "hours_other": "Hay <big>{{hours}} h</big> de juego anotadas, en {{timed}} de esas {{count}} partidas.",
+      "fameTitle": "Salón de la fama",
+      "rhythmTitle": "Ritmo"
+    },
+    "fame": {
+      "campaign": "Campaña más jugada",
+      "dm": "Máster con más partidas",
+      "attendanceTotal": "Más partidas, en total",
+      "pair": "Pareja que más coincide",
+      "streak": "Racha más larga"
+    },
+    "rhythm": {
+      "perMonth": "Partidas por mes",
+      "highlightHint": "Toca una campaña para destacarla",
+      "highlighting": "Destacando {{name}}",
+      "chartLabel": "{{month}}: {{count}}",
+      "segmentTitle_one": "{{tag}} · {{name}}: {{count}} partida",
+      "segmentTitle_other": "{{tag}} · {{name}}: {{count}} partidas",
+      "dayTitle": "Día de juego",
+      "dayFavourite": "<b>{{day}}</b> es el día favorito: {{pct}} % de las partidas.",
+      "dayTypes": {
+        "FRI": "Viernes",
+        "SAT": "Sábado",
+        "SUN": "Domingo",
+        "HOLIDAY": "Festivo"
+      },
+      "scheduleTitle": "Horario",
+      "schedule": "Se suele empezar a las <b>{{start}}</b> ({{share}} % de las veces) y la partida dura <b>{{duration}}</b> de media.",
+      "scheduleNone": "Aún no hay partidas con hora anotada.",
+      "afternoon": "Tarde · {{pct}} %",
+      "evening": "Noche · {{pct}} %",
+      "heatTitle": "Días con partida",
+      "heatEligible": "elegible",
+      "heatOne": "1",
+      "heatTwo": "2",
+      "gapsTitle": "Días entre partidas",
+      "gapDays": "{{count}} d",
+      "forgottenTitle": "Campaña olvidada",
+      "forgottenText": "Duerme desde el {{date}}. ¿Le toca ya?",
+      "dayTypesInline": {
+        "FRI": "viernes",
+        "SAT": "sábado",
+        "SUN": "domingo",
+        "HOLIDAY": "festivo"
+      }
+    },
+    "percent": "{{value}} %",
+    "status": {
+      "S": "Sí",
+      "O": "Online",
+      "T": "Tal vez",
+      "N": "No"
+    },
+    "campaign": {
+      "selectLabel": "Campaña",
+      "archivedSuffix": "(archivada)",
+      "noCampaigns": "Todavía no perteneces a ninguna campaña.",
+      "meta_one": "Máster: {{dms}} · {{count}} miembro",
+      "meta_other": "Máster: {{dms}} · {{count}} miembros",
+      "stamp": "Archivada",
+      "archivedNote": "Campaña concluida. Su crónica queda guardada tal y como terminó.",
+      "few_one": "{{count}} partida es poca muestra: tómate los porcentajes con calma.",
+      "few_other": "{{count}} partidas es poca muestra: tómate los porcentajes con calma.",
+      "kpi": {
+        "played_one": "partida",
+        "played_other": "partidas",
+        "hours": "en {{timed}} de {{played}} con hora",
+        "attendance": "asistencia media",
+        "faithful": "más fiel · {{value}}",
+        "last": "última partida",
+        "next": "próxima partida",
+        "archived": "Archivada",
+        "noNext": "Sin fecha"
+      },
+      "every_one": "cada {{count}} día",
+      "every_other": "cada {{count}} días",
+      "scheduleTitle": "Horario y aviso",
+      "cadenceDay": "Se juega <b>{{every}}</b>, sobre todo en <b>{{day}}</b> ({{pct}} %).",
+      "onlyDay": "Se juega sobre todo en <b>{{day}}</b> ({{pct}} %).",
+      "startsAt": "Empieza a las <b>{{start}}</b>, dura <b>{{duration}}</b> y se confirma con {{lead}} días de antelación.",
+      "leadOnly": "Se confirma con {{lead}} días de antelación.",
+      "extrasTitle": "Cancelaciones y extras",
+      "playedCanceled": "Jugadas y canceladas",
+      "playedCount_one": "{{count}} jugada",
+      "playedCount_other": "{{count}} jugadas",
+      "canceledLine_one": "{{count}} cancelada · {{late}} a última hora",
+      "canceledLine_other": "{{count}} canceladas · {{late}} a última hora",
+      "causesTitle": "A quién le surgió algo",
+      "forcedTitle": "Forzadas por el máster",
+      "forcedSome": "El máster forzó {{forced}} de {{played}} ({{pct}} %) aunque no estuvieran todos.",
+      "forcedNone": "El máster nunca tuvo que forzar una partida: siempre estaban todos.",
+      "lateJoinTitle": "Se sumaron a última hora",
+      "nobody": "Nadie todavía.",
+      "reliabilityTitle": "Fiabilidad",
+      "reliabilityBlurb": "Por pura curiosidad: cómo responde cada cual en los días elegibles de la campaña.",
+      "responds": "responde",
+      "dm": "máster",
+      "leadDays": "avisa ≈{{count}} d antes",
+      "noLead": "sin respuestas aún",
+      "approx": "≈ aproximado: se calcula con la última respuesta guardada de cada día."
+    },
+    "me": {
+      "line_one": "{{count}} campaña · {{role}}",
+      "line_other": "{{count}} campañas · {{role}}",
+      "roleBoth": "jugador y máster",
+      "rolePlayer": "jugador",
+      "summary_one": "{{name}}, te has sentado a la mesa <big>{{count}}</big> vez: el {{pct}} % de las partidas de tus campañas.",
+      "summary_other": "{{name}}, te has sentado a la mesa <big>{{count}}</big> veces: el {{pct}} % de las partidas de tus campañas.",
+      "dmSentence": " De ellas, {{count}} tras la pantalla del máster.",
+      "streak": "Tu racha más larga: <b>{{weeks}}</b> seguidas ({{range}}).",
+      "emptyTitle": "No jugaste en {{period}}",
+      "emptyText": "Tus campañas no tuvieron partidas en este periodo.",
+      "emptyAction": "Ver todo mi historial",
+      "byCampaignTitle": "Mis partidas por campaña",
+      "legendPlayer": "Jugador",
+      "legendDm": "Máster",
+      "byCampaignNote": "Número de partidas · % de asistencia en esa campaña",
+      "companionsTitle": "Con quién juego más",
+      "reliabilityTitle": "Mi fiabilidad",
+      "reliabilityText": "Has respondido el <b>{{rate}} %</b> de los días elegibles, con <approx>≈ {{lead}} días</approx> de antelación, y has bloqueado <b>{{no}}</b> con un No.",
+      "reliabilityNoLead": "Has respondido el <b>{{rate}} %</b> de los días elegibles y has bloqueado <b>{{no}}</b> con un No.",
+      "approxShort": "≈ aproximado"
+    },
+    "hidden": {
+      "fame": {
+        "month": "Mes más jugado",
+        "attendancePct": "Más partidas, en % de sus campañas",
+        "recordMonth": "Récord en un mes",
+        "pctNote": "Compara a quien está en 2 campañas con quien está en 9.",
+        "ofTotal": "{{attended}} de {{of}}"
+      },
+      "rhythm": {
+        "leadTitle": "Antelación al confirmar",
+        "lead": "Las partidas se confirman con <b>{{avg}} días</b> de antelación de media; {{late}} % a dos días o menos.",
+        "leadBuckets": {
+          "LE2": "≤ 2 días",
+          "D3_7": "3–7 días",
+          "GT7": "más de 7"
+        }
+      },
+      "campaign": {
+        "noDays_one": "{{count}} día con No",
+        "noDays_other": "{{count}} días con No"
+      }
     }
   },
   "diceEvents": {

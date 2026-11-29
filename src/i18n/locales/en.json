@@ -17,6 +17,7 @@
     "logout": "Log out",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
+    "statistics": "Statistics",
     "rolls": "Crits & fumbles"
   },
   "calendar": {
@@ -112,7 +113,9 @@
       "dm": "As DM",
       "player": "As player",
       "dmEmpty": "You're not running any campaigns yet.",
-      "playerEmpty": "You're not playing in any campaign yet."
+      "playerEmpty": "You're not playing in any campaign yet.",
+      "archived": "Archived",
+      "archivedEmpty": "You have no archived campaigns."
     },
     "role": {
       "DM": "DM",
@@ -143,6 +146,10 @@
       "leave": "Leave campaign",
       "confirmLeave": "Leave this campaign? Only a DM can add you back.",
       "confirmLeaveYes": "Yes, leave",
+      "archive": "Archive",
+      "confirmArchive": "Archive this campaign? It will leave the calendar and take no new sessions, but its history is kept.",
+      "confirmArchiveYes": "Yes, archive",
+      "unarchive": "Unarchive",
       "rolls": "Crits & fumbles"
     },
     "players": {
@@ -195,11 +202,15 @@
       "forbidden": "Only a DM of this campaign can do that.",
       "notFound": "Campaign not found.",
       "unknown": "Something went wrong. Please try again.",
+      "hasUpcomingSessions": "Cancel this campaign's upcoming sessions first.",
+      "alreadyArchived": "The campaign is already archived.",
+      "notArchived": "The campaign is not archived.",
       "colorTaken": "Another campaign already uses that colour.",
       "colorInvalid": "Pick a valid colour.",
       "systemLocked": "The role system cannot be changed: the campaign already has crits or fumbles logged.",
       "systemInvalid": "The chosen role system does not exist."
-    }
+    },
+    "archivedBadge": "Archived"
   },
   "holidays": {
     "title": "Holidays",
@@ -276,8 +287,12 @@
       "requiresYes": "You can only join if you answered Yes or Yes (Online) that day.",
       "attendeeConflict": "Already a session that day with {{campaign}}.",
       "lastAttendee": "A session can't be left with no players.",
-      "past": "That session has already taken place."
-    }
+      "past": "That session has already taken place.",
+      "invalidCancelCause": "That person is not in the campaign.",
+      "campaignArchived": "This campaign is archived: unarchive it to confirm sessions."
+    },
+    "cancelCause": "Whose plans changed? (optional)",
+    "cancelCauseNone": "No one in particular / other reason"
   },
   "profile": {
     "title": "Profile",
@@ -464,6 +479,194 @@
       "button": "Reset password",
       "expiry": "The link expires in {{minutes}} minutes and can only be used once.",
       "ignore": "If you didn't request this, ignore this message: your password won't change."
+    }
+  },
+  "statistics": {
+    "title": "Statistics",
+    "period": {
+      "label": "Period",
+      "all": "All time",
+      "last12": "Last 12 months"
+    },
+    "tabs": {
+      "label": "Statistics sections",
+      "group": "Group",
+      "campaigns": "My campaigns",
+      "me": "Me"
+    },
+    "tie": "tie",
+    "joinMore": "{{names}} and {{count}} more",
+    "units": {
+      "session_one": "{{count}} session",
+      "session_other": "{{count}} sessions",
+      "directed_one": "{{count}} session run",
+      "directed_other": "{{count}} sessions run",
+      "week_one": "{{count}} week",
+      "week_other": "{{count}} weeks",
+      "campaign_one": "{{count}} campaign",
+      "campaign_other": "{{count}} campaigns",
+      "player_one": "{{count}} player",
+      "player_other": "{{count}} players",
+      "day_one": "{{count}} day",
+      "day_other": "{{count}} days",
+      "dayWord_one": "day",
+      "dayWord_other": "days"
+    },
+    "empty": {
+      "title": "No sessions in {{period}}",
+      "text": "No session was recorded in this period.",
+      "showAll": "See the whole history"
+    },
+    "few_one": "There is only {{count}} session in this period. Rankings will mean more with more history.",
+    "few_other": "There are only {{count}} sessions in this period. Rankings will mean more with more history.",
+    "group": {
+      "summary_one": "You have met <big>{{count}}</big> time in <b>{{campaigns}}</b>, with <b>{{players}}</b> involved.",
+      "summary_other": "You have met <big>{{count}}</big> times in <b>{{campaigns}}</b>, with <b>{{players}}</b> involved.",
+      "hours_one": "There are <big>{{hours}} h</big> of play on record, in {{timed}} of that session.",
+      "hours_other": "There are <big>{{hours}} h</big> of play on record, in {{timed}} of those {{count}} sessions.",
+      "fameTitle": "Hall of fame",
+      "rhythmTitle": "Rhythm"
+    },
+    "fame": {
+      "campaign": "Most played campaign",
+      "dm": "DM with most sessions",
+      "attendanceTotal": "Most sessions, overall",
+      "pair": "Pair that meets most",
+      "streak": "Longest streak"
+    },
+    "rhythm": {
+      "perMonth": "Sessions per month",
+      "highlightHint": "Tap a campaign to highlight it",
+      "highlighting": "Highlighting {{name}}",
+      "chartLabel": "{{month}}: {{count}}",
+      "segmentTitle_one": "{{tag}} · {{name}}: {{count}} session",
+      "segmentTitle_other": "{{tag}} · {{name}}: {{count}} sessions",
+      "dayTitle": "Day of play",
+      "dayFavourite": "<b>{{day}}</b> is the favourite day: {{pct}}% of sessions.",
+      "dayTypes": {
+        "FRI": "Friday",
+        "SAT": "Saturday",
+        "SUN": "Sunday",
+        "HOLIDAY": "Holiday"
+      },
+      "scheduleTitle": "Schedule",
+      "schedule": "Sessions usually start at <b>{{start}}</b> ({{share}}% of the time) and last <b>{{duration}}</b> on average.",
+      "scheduleNone": "No session with a time on record yet.",
+      "afternoon": "Afternoon · {{pct}}%",
+      "evening": "Evening · {{pct}}%",
+      "heatTitle": "Days with a session",
+      "heatEligible": "eligible",
+      "heatOne": "1",
+      "heatTwo": "2",
+      "gapsTitle": "Days between sessions",
+      "gapDays": "{{count}} d",
+      "forgottenTitle": "Forgotten campaign",
+      "forgottenText": "Asleep since {{date}}. Is it time yet?",
+      "dayTypesInline": {
+        "FRI": "Friday",
+        "SAT": "Saturday",
+        "SUN": "Sunday",
+        "HOLIDAY": "holidays"
+      }
+    },
+    "percent": "{{value}}%",
+    "status": {
+      "S": "Yes",
+      "O": "Online",
+      "T": "Maybe",
+      "N": "No"
+    },
+    "campaign": {
+      "selectLabel": "Campaign",
+      "archivedSuffix": "(archived)",
+      "noCampaigns": "You don't belong to any campaign yet.",
+      "meta_one": "DM: {{dms}} · {{count}} member",
+      "meta_other": "DM: {{dms}} · {{count}} members",
+      "stamp": "Archived",
+      "archivedNote": "Concluded campaign. Its chronicle is kept exactly as it ended.",
+      "few_one": "{{count}} session is a small sample: take the percentages with a pinch of salt.",
+      "few_other": "{{count}} sessions is a small sample: take the percentages with a pinch of salt.",
+      "kpi": {
+        "played_one": "session",
+        "played_other": "sessions",
+        "hours": "in {{timed}} of {{played}} with a time",
+        "attendance": "average attendance",
+        "faithful": "most loyal · {{value}}",
+        "last": "last session",
+        "next": "next session",
+        "archived": "Archived",
+        "noNext": "No date"
+      },
+      "every_one": "every {{count}} day",
+      "every_other": "every {{count}} days",
+      "scheduleTitle": "Schedule and notice",
+      "cadenceDay": "It plays <b>{{every}}</b>, mostly on <b>{{day}}</b> ({{pct}}%).",
+      "onlyDay": "It plays mostly on <b>{{day}}</b> ({{pct}}%).",
+      "startsAt": "It starts at <b>{{start}}</b>, lasts <b>{{duration}}</b> and is confirmed {{lead}} days ahead.",
+      "leadOnly": "It is confirmed {{lead}} days ahead.",
+      "extrasTitle": "Cancellations and extras",
+      "playedCanceled": "Played and cancelled",
+      "playedCount_one": "{{count}} played",
+      "playedCount_other": "{{count}} played",
+      "canceledLine_one": "{{count}} cancelled · {{late}} at the last minute",
+      "canceledLine_other": "{{count}} cancelled · {{late}} at the last minute",
+      "causesTitle": "Whose plans changed",
+      "forcedTitle": "Forced by the DM",
+      "forcedSome": "The DM forced {{forced}} of {{played}} ({{pct}}%) even though not everyone could come.",
+      "forcedNone": "The DM never had to force a session: everyone was always there.",
+      "lateJoinTitle": "Joined at the last minute",
+      "nobody": "No one yet.",
+      "reliabilityTitle": "Reliability",
+      "reliabilityBlurb": "Out of pure curiosity: how each person answers on the campaign's eligible days.",
+      "responds": "answers",
+      "dm": "DM",
+      "leadDays": "gives ≈{{count}} d notice",
+      "noLead": "no answers yet",
+      "approx": "≈ approximate: based on the last saved answer for each day."
+    },
+    "me": {
+      "line_one": "{{count}} campaign · {{role}}",
+      "line_other": "{{count}} campaigns · {{role}}",
+      "roleBoth": "player and DM",
+      "rolePlayer": "player",
+      "summary_one": "{{name}}, you've sat at the table <big>{{count}}</big> time: {{pct}}% of your campaigns' sessions.",
+      "summary_other": "{{name}}, you've sat at the table <big>{{count}}</big> times: {{pct}}% of your campaigns' sessions.",
+      "dmSentence": " {{count}} of them behind the DM screen.",
+      "streak": "Your longest streak: <b>{{weeks}}</b> in a row ({{range}}).",
+      "emptyTitle": "You didn't play in {{period}}",
+      "emptyText": "Your campaigns had no sessions in this period.",
+      "emptyAction": "See my whole history",
+      "byCampaignTitle": "My sessions by campaign",
+      "legendPlayer": "Player",
+      "legendDm": "DM",
+      "byCampaignNote": "Number of sessions · attendance % in that campaign",
+      "companionsTitle": "Who I play with most",
+      "reliabilityTitle": "My reliability",
+      "reliabilityText": "You answered <b>{{rate}}%</b> of the eligible days, with <approx>≈ {{lead}} days</approx> of notice, and blocked <b>{{no}}</b> with a No.",
+      "reliabilityNoLead": "You answered <b>{{rate}}%</b> of the eligible days and blocked <b>{{no}}</b> with a No.",
+      "approxShort": "≈ approximate"
+    },
+    "hidden": {
+      "fame": {
+        "month": "Most played month",
+        "attendancePct": "Most sessions, as % of their campaigns",
+        "recordMonth": "Record in a month",
+        "pctNote": "Compares someone in 2 campaigns with someone in 9.",
+        "ofTotal": "{{attended}} of {{of}}"
+      },
+      "rhythm": {
+        "leadTitle": "Notice when confirming",
+        "lead": "Sessions are confirmed <b>{{avg}} days</b> ahead on average; {{late}}% two days or less before.",
+        "leadBuckets": {
+          "LE2": "≤ 2 days",
+          "D3_7": "3–7 days",
+          "GT7": "over 7"
+        }
+      },
+      "campaign": {
+        "noDays_one": "{{count}} day with No",
+        "noDays_other": "{{count}} days with No"
+      }
     }
   },
   "diceEvents": {

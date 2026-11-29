@@ -21,7 +21,7 @@ Replaces a manual Google Sheets workflow. Players respond to proposed session da
 | Entity | Key fields |
 |---|---|
 | `User` | id, name, email, password (hashed), locale, availabilityHorizonMonths, timestamps |
-| `Campaign` | id, name, tag (2-letter chip label), description, createdById, minPlayers, requirementsSetAt, colorSlot, systemId?, showDmRolls, timestamps |
+| `Campaign` | id, name, tag (2-letter chip label), description, createdById, minPlayers, requirementsSetAt, archivedAt, colorSlot, systemId?, showDmRolls, timestamps |
 | `CampaignPlayer` | campaignId, userId, role (DM/PLAYER), optional, alwaysOptional *(M:N join table)* |
 | `Holiday` | id, date (unique), createdById, createdAt |
 | `Availability` | id, date, userId, status (YES/NO/MAYBE/ONLINE), timestamps — unique per (date, user) |
@@ -105,7 +105,11 @@ slot maps to an OKLCH colour with light and dark variants in `src/lib/campaignCo
 a palette chosen by an optimiser, not by eye: the smallest distance between any two colours stays well
 above the distinguishable threshold under normal vision **and** under protanopia, deuteranopia and
 tritanopia (one player is colour-blind), and every colour keeps 3:1 contrast against the card background;
-`campaignColor.test.ts` recomputes those guarantees. Slots from 12 up fall back to a generated colour
+`campaignColor.test.ts` recomputes those guarantees. A person with a colour-blind mode set (`protan`,
+`deutan` or `tritan`) gets a twelve-colour table tuned for that vision instead: `globals.css` declares
+`--campaign-0…11` in each type's `[data-color-vision]` block, `campaignColor()` reads the variable
+(falling back to the shared table, which `all` and no mode keep), and `campaignColorVision.test.ts`
+re-checks distances and contrast from the stylesheet. Slots from 12 up fall back to a generated colour
 without that guarantee. A new
 campaign gets the smallest slot no other campaign uses; a DM can change it in "Editar campaña", but
 never to one another campaign holds (`campaigns.errors.colorTaken`; uniqueness is enforced by the
@@ -185,11 +189,20 @@ Rules:
 - **Confirming:** a viable confirmation signs up everyone who can play (`YES`/`ONLINE`, not busy)
   — the whole membership under the default rule. The others may self-join later.
 
+### Archived campaigns and cancellation cause
+
+- A DM can **archive** a concluded campaign (`Campaign.archivedAt`, from "Editar campaña"; it can be
+  unarchived). Archiving is refused while the campaign has active sessions dated today or later. An
+  archived campaign keeps its history for the statistics view, but takes no new sessions and drops
+  out of the calendar's viability; it is listed under "Archivadas" in `/campaigns`.
+- When a DM cancels a session they may name the member whose plans changed
+  (`ConfirmedSession.cancelCauseUserId`, optional, must belong to the campaign). Statistics only.
+
 ## 4. Roles & Permissions
 
 - Roles are **per campaign** (`CampaignPlayer.role`), not global. Any authenticated user can
   create a campaign and thereby becomes its **DM**.
-- **DM** (of a given campaign): manages the campaign itself (edit/delete), its players (including who is always optional) and its next-session requirements. DMs do **not** propose dates
+- **DM** (of a given campaign): manages the campaign itself (edit/delete/archive), its players (including who is always optional) and its next-session requirements. DMs do **not** propose dates
 - A campaign can have **multiple DMs** (several `CampaignPlayer` rows with role `DM`); each of them has full management rights over that campaign
 - Campaign mutation permissions are checked against `CampaignPlayer.role = DM` **in that campaign**, never against `createdById` (audit only)
 - **Player** (of a given campaign): can only set their own availability
@@ -232,6 +245,16 @@ and `/forgot-password` / `/reset-password/*` return 404).
 - **Colour never travels alone**: every state carries an icon (`StatusIcon`: S tick, O screen, T question mark, N cross, B hourglass, unanswered dashed ring) next to its text or tag — calendar indicators, legend, pills, answer buttons, filters, warnings. The viability filter marks the active chips with a tick and the inactive ones with a dashed border
 - **Colour-blind mode**: `/profile` has a "Modo daltónico" select (`User.colorVision`: off, `protan`, `deutan`, `tritan` or `all` = "I don't know"; per person, no cookie). The root layout stamps the value as `data-color-vision` and `globals.css` swaps in a full palette: the S/O/T/N/B tokens of that type (so each can use the part of the colour space that person tells apart) plus, common to every mode, muted ink, borders and the brand tint, a thicker ring for today and an outline on confirmed days. Values come from an optimiser over the Machado simulations; `colorVisionPalette.test.ts` parses the stylesheet and re-checks distances (under normal vision and the tuned one; `all` under the three) and WCAG contrast
 - The calendar shows **every** active confirmed session of the group: the user's own campaigns' in bold with the cell tinted, other campaigns' as muted chips (no tint) plus a read-only "Otras partidas este día" section in the day modal, with name, time and players. A "Filtros" toggle hides the muted chips. Viability is still computed only for the user's own campaigns, and "Próximas partidas" (`/sessions`) lists only their own campaigns' sessions
+- **Estadísticas** (`/statistics`): nav entry with three tabs — **Grupo** (everyone), **Mis campañas**
+  (members only; a non-member gets a 404) and **Yo** — sharing a period selector kept in the URL
+  (`?period=all|last12|<year>`). Metrics are pure functions in `src/lib/statistics/metrics.ts`
+  (view-models carry numbers and keys, never text; wording lives in i18n); `statisticsService.ts` only
+  loads data. A *played* session is an active one dated up to today; hours count only sessions with
+  start time and duration; a day without an answer counts as `T`. Charts that compare campaigns (sessions per
+  month, days between sessions, my sessions by campaign) and campaign chips use each campaign's own colour
+  (`Campaign.colorSlot`), never an index computed from the creation order. A single campaign's sheet (`Mis campañas`) uses that
+  campaign's colour in all its bars; the answer splits (S/O/T/N donuts) keep the state colours. Answer lead time uses
+  `Availability.updatedAt`, so it is shown as approximate (≈). Metrics that point at people or that the yearly wrap will reuse are **hidden on the web, not deleted**: the busiest month, the attendance % ranking, the best month per person, the group's confirmation lead time and each member's "days with No" stay in `metrics.ts` (texts under `statistics.hidden.*`); the cancellation causes are only sent to the campaign's DMs (`getCampaignStats` returns `causes: null` to everyone else). Spec: `design/design_handoff_estadisticas/`
 - **Críticos y pifias**: `/rolls` shows every campaign the user belongs to, with filters by campaign, player, type and arc (kept in the URL); `/campaigns/[id]/rolls` is the same scoped to one campaign, reached from a "Críticos y pifias" button on each campaign card (there is no campaign detail page). A **Tabla | Lista** switch (`?vista=`) picks the view. The **table** (default) mirrors the Excel it replaces, in the statistics handoff's card style: one card per campaign, a column pair Crítico | Pifia per player with the totals up top, one row per entry (chronological), and one block per arc when the campaign has arcs. Column order is fixed, never by score: DMs first, then alphabetical; members with no entries keep a column. It loads the whole filtered log (no paging) so the totals are complete; narrow screens scroll it sideways. Each skill is a button opening a dialog with date, arc and author, plus Edit and Delete. Pressing a player's Crítico or Pifia header opens the log form with that player and kind already chosen (only for current, selectable members). The **list** is the paged, newest-first alternative. A modal form logs an entry (player defaults to the user, arc to the campaign's last; no date or time, they are automatic) or edits one. An empty log uses the handoff's dashed empty-state card. **Colour never travels alone**: each kind has an icon (star for a critical, bolt for a fumble) next to its name; and, following the handoff, the S/O/T/N state colours are **not** used for it (they are reserved for availability answers): a critical is a soft `brand` pill, a fumble a dashed outline pill and a hatched column header. Arcs are managed from "Editar campaña" (DMs)
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 

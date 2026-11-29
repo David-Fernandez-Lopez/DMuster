@@ -15,6 +15,14 @@
  * campaigns, or a slot picked by hand) fall back to a golden-angle formula that
  * never runs out but carries no colour-blindness guarantee.
  *
+ * Colour-blind modes: the table above is the compromise that holds up under all
+ * three visions. A person who has picked their type in the profile gets a table
+ * tuned for it instead, declared in `globals.css` as `--campaign-0 … --campaign-11`
+ * inside the `[data-color-vision]` block of each type (protan, deutan, tritan).
+ * `campaignColor` reads that variable and falls back to the table here, so without a
+ * mode (or with `all`) nothing is declared and the table applies. Those per-type
+ * tables are re-checked by `campaignColorVision.test.ts`.
+ *
  * Colour never travels alone: a tag or a name is always shown next to it.
  */
 
@@ -72,15 +80,18 @@ export function campaignHue(slot: number): number {
 
 /**
  * The CSS colour of a slot, with its light and dark variants (`light-dark()`
- * follows the page's `color-scheme`, like every token in globals.css).
+ * follows the page's `color-scheme`, like every token in globals.css). For the
+ * validated slots it is `var(--campaign-N, <table colour>)`: a colour-blind mode
+ * overrides the variable with a palette tuned for that vision, otherwise the
+ * fallback (the table of this file) applies.
  *
  * @param {number} slot - The slot, a non-negative integer.
- * @returns {string} A CSS `light-dark(oklch(...), oklch(...))` value.
+ * @returns {string} A CSS colour: `var(--campaign-N, light-dark(...))` or `light-dark(...)`.
  */
 export function campaignColor(slot: number): string {
   const entry = PALETTE[slot];
   if (entry) {
-    return `light-dark(${entry.light}, ${entry.dark})`;
+    return `var(--campaign-${slot}, light-dark(${entry.light}, ${entry.dark}))`;
   }
   const hue = campaignHue(slot).toFixed(1);
   const level = slot % LIGHT_LEVELS.length;

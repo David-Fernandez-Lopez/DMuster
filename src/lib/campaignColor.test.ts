@@ -55,12 +55,15 @@ describe("PALETTE quality", () => {
 });
 
 describe("campaignColor / campaignTint", () => {
-  it("builds a light-dark() from the table for slots 0–11", () => {
-    expect(campaignColor(3)).toBe(`light-dark(${PALETTE[3].light}, ${PALETTE[3].dark})`);
+  it("reads a per-vision variable, falling back to the table, for slots 0–11", () => {
+    expect(campaignColor(3)).toBe(
+      `var(--campaign-3, light-dark(${PALETTE[3].light}, ${PALETTE[3].dark}))`,
+    );
   });
 
   it("falls back to a generated colour from slot 12 on", () => {
     expect(campaignColor(12)).toMatch(/^light-dark\(oklch\(.+\), oklch\(.+\)\)$/);
+    expect(campaignColor(12)).not.toContain("var(");
   });
 
   it("differs from slot to slot, fallback included", () => {

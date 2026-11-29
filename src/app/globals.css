@@ -32,6 +32,7 @@
   --color-border: light-dark(#d8cbb8, #39493f);
   --color-brand: light-dark(#7a4a2e, #9cb878);
   --color-brand-soft: light-dark(#e9dece, #2c3e2f);
+  --color-on-brand: light-dark(#f8f3ea, #12201a);
 
   --color-s: light-dark(#3e9a63, #5fbe85);
   --color-s-soft: light-dark(#cde9d5, #233b2c);
@@ -130,6 +131,58 @@
   --color-b-soft: light-dark(#fbe8f8, #2c2135);
 }
 
+/*
+ * Campaign colours per colour-blind type (see src/lib/campaignColor.ts). Each block
+ * declares the twelve validated slots tuned for that vision; `all` and no mode declare
+ * nothing, so `campaignColor()` falls back to the compromise table. Values come from an
+ * optimiser over the Machado simulation of the type, with a floor under normal vision
+ * and 3:1 contrast against the card; campaignColorVision.test.ts re-checks all of it.
+ */
+:root[data-color-vision="protan"] {
+  --campaign-0: light-dark(oklch(0.615 0.19 140), oklch(0.9 0.19 112.9));
+  --campaign-1: light-dark(oklch(0.4 0.19 336), oklch(0.62 0.19 325.9));
+  --campaign-2: light-dark(oklch(0.63 0.19 296.4), oklch(0.631 0.188 133.4));
+  --campaign-3: light-dark(oklch(0.512 0.151 38.2), oklch(0.9 0.19 269.6));
+  --campaign-4: light-dark(oklch(0.542 0.101 287.5), oklch(0.661 0.185 255.6));
+  --campaign-5: light-dark(oklch(0.4 0.178 15), oklch(0.779 0.172 168.4));
+  --campaign-6: light-dark(oklch(0.4 0.186 277.6), oklch(0.62 0.19 5.5));
+  --campaign-7: light-dark(oklch(0.63 0.104 241.8), oklch(0.62 0.16 212.7));
+  --campaign-8: light-dark(oklch(0.598 0.101 171.1), oklch(0.81 0.186 84.6));
+  --campaign-9: light-dark(oklch(0.416 0.097 236.5), oklch(0.9 0.167 161.2));
+  --campaign-10: light-dark(oklch(0.524 0.186 132), oklch(0.792 0.111 279.3));
+  --campaign-11: light-dark(oklch(0.588 0.139 12.6), oklch(0.62 0.181 42));
+}
+
+:root[data-color-vision="deutan"] {
+  --campaign-0: light-dark(oklch(0.63 0.19 61.6), oklch(0.62 0.19 263));
+  --campaign-1: light-dark(oklch(0.4 0.187 266.1), oklch(0.9 0.188 109.5));
+  --campaign-2: light-dark(oklch(0.424 0.137 52.3), oklch(0.62 0.076 26.8));
+  --campaign-3: light-dark(oklch(0.63 0.19 261.4), oklch(0.811 0.19 232.4));
+  --campaign-4: light-dark(oklch(0.63 0.127 324.3), oklch(0.787 0.181 11.1));
+  --campaign-5: light-dark(oklch(0.53 0.14 80), oklch(0.62 0.169 219));
+  --campaign-6: light-dark(oklch(0.514 0.19 264.6), oklch(0.674 0.19 92.5));
+  --campaign-7: light-dark(oklch(0.499 0.124 2), oklch(0.792 0.19 107.1));
+  --campaign-8: light-dark(oklch(0.454 0.19 238.8), oklch(0.9 0.168 281.9));
+  --campaign-9: light-dark(oklch(0.624 0.107 14.3), oklch(0.9 0.064 85.6));
+  --campaign-10: light-dark(oklch(0.4 0.074 353.3), oklch(0.716 0.152 192.1));
+  --campaign-11: light-dark(oklch(0.545 0.183 321.8), oklch(0.713 0.154 257.4));
+}
+
+:root[data-color-vision="tritan"] {
+  --campaign-0: light-dark(oklch(0.63 0.17 244), oklch(0.62 0.19 40.1));
+  --campaign-1: light-dark(oklch(0.4 0.19 29.7), oklch(0.9 0.19 197.8));
+  --campaign-2: light-dark(oklch(0.63 0.19 27.3), oklch(0.62 0.19 141.9));
+  --campaign-3: light-dark(oklch(0.4 0.06 167.7), oklch(0.821 0.129 52.4));
+  --campaign-4: light-dark(oklch(0.622 0.138 101), oklch(0.774 0.129 233));
+  --campaign-5: light-dark(oklch(0.488 0.19 297.7), oklch(0.711 0.167 283.8));
+  --campaign-6: light-dark(oklch(0.4 0.122 325.3), oklch(0.62 0.106 357.7));
+  --campaign-7: light-dark(oklch(0.526 0.13 70.9), oklch(0.797 0.154 117.9));
+  --campaign-8: light-dark(oklch(0.495 0.157 150.5), oklch(0.722 0.178 351.1));
+  --campaign-9: light-dark(oklch(0.626 0.179 334.7), oklch(0.9 0.182 329.8));
+  --campaign-10: light-dark(oklch(0.588 0.183 288.4), oklch(0.9 0.17 129.4));
+  --campaign-11: light-dark(oklch(0.529 0.173 35.1), oklch(0.62 0.114 113.1));
+}
+
 :root[data-theme="light"] {
   color-scheme: light;
 }
@@ -160,6 +213,7 @@
   --color-border: var(--color-border);
   --color-brand: var(--color-brand);
   --color-brand-soft: var(--color-brand-soft);
+  --color-on-brand: var(--color-on-brand);
   --color-s: var(--color-s);
   --color-s-soft: var(--color-s-soft);
   --color-n: var(--color-n);
