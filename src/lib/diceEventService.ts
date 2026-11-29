@@ -7,6 +7,7 @@ import {
   type UnassignedEntryCount,
 } from "@/lib/characterService";
 import { toIsoDate, toUtcDate } from "@/lib/date";
+import { hidesRollsOf } from "@/lib/diceVisibility";
 import { prisma } from "@/lib/prisma";
 import { nowStamp, todayIso } from "@/lib/today";
 import type {
@@ -136,7 +137,8 @@ const ROW_SELECT = {
  * the optional filters, and leaving out the entries of a campaign's DMs when
  * that campaign does not show them (`showDmRolls` off). Those exclusions are
  * (campaign, DM) pairs read first, so counts and pages stay exact; the entries
- * themselves are never deleted, only left out.
+ * themselves are never deleted, only left out. This is `hidesRollsOf`
+ * (diceVisibility.ts) written as a Prisma `where`: keep the two in step.
  *
  * @param {string} viewerId - Id of the signed-in user.
  * @param {DiceEventFilters} filters - Optional campaign/player/kind/arc filters.
@@ -308,7 +310,7 @@ export async function listDiceEventContext(
     viewerIsDm: campaign.players.some((p) => p.user.id === viewerId && p.role === "DM"),
     // With the option off the DMs are not offered anywhere (table columns, filter, form).
     members: campaign.players
-      .filter((player) => campaign.showDmRolls || player.role !== "DM")
+      .filter((player) => !hidesRollsOf(campaign, player.role))
       .map((player) => {
         const character = campaign.characters.find((c) => c.userId === player.user.id);
         return {
@@ -395,7 +397,7 @@ async function checkReferences(
   if (!member) {
     return "diceEvents.errors.playerNotMember";
   }
-  if (!campaign.showDmRolls && member.role === "DM") {
+  if (hidesRollsOf(campaign, member.role)) {
     return "diceEvents.errors.dmHidden";
   }
 
