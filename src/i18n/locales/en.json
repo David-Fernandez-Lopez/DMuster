@@ -790,5 +790,25 @@
       "validation": "Check the form fields.",
       "nameTooLong": "The name is too long."
     }
+  },
+  "characters": {
+    "errors": {
+      "unauthorized": "You must sign in.",
+      "forbidden": "Only the player themselves or a DM of the campaign can manage their characters.",
+      "notFound": "Character or campaign not found.",
+      "unknown": "Something went wrong. Please try again.",
+      "validation": "Check the form fields.",
+      "playerRequired": "Choose a player.",
+      "playerNotMember": "That player is not in this campaign.",
+      "dmNoCharacter": "DMs do not play a character.",
+      "activeExists": "That player already has an active character in this campaign.",
+      "noActiveCharacter": "That player has no active character to change.",
+      "endingInvalid": "Choose whether they retired or fell.",
+      "epitaphOnActive": "Only a retired or fallen character has an epitaph.",
+      "nameRequired": "Give the character a name.",
+      "nameTooLong": "The name is too long.",
+      "conceptTooLong": "The concept is too long.",
+      "epitaphTooLong": "The epitaph is too long."
+    }
   }
 }

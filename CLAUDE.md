@@ -27,7 +27,8 @@ Replaces a manual Google Sheets workflow. Players respond to proposed session da
 | `Holiday` | id, date (unique), createdById, createdAt |
 | `Availability` | id, date, userId, status (YES/NO/MAYBE/ONLINE), timestamps — unique per (date, user) |
 | `CampaignArc` | id, campaignId, number, name? — unique per (campaignId, number) |
-| `DiceEvent` | id, campaignId, userId (who rolled), kind (CRITICAL/FUMBLE), skillId, detail?, date, time?, arcId?, sessionId?, createdById, importKey? |
+| `DiceEvent` | id, campaignId, userId (who rolled), characterId?, kind (CRITICAL/FUMBLE), skillId, detail?, date, time?, arcId?, sessionId?, createdById, importKey? |
+| `Character` | id, campaignId, userId, name, concept?, status (ACTIVE/RETIRED/FALLEN), epitaph?, startedAt, endedAt?, createdById — a player's character in a campaign |
 | `RoleSystem` | id, key, name, active — a tabletop system (Pathfinder 2e, Vampire…) |
 | `SystemSkill` | id, systemId, key, category (SKILL/ATTRIBUTE/CONDITION), nameEs, nameEn, allowsDetail, requiresDetail, sortOrder, active — one closed-list entry of a system |
 
@@ -98,6 +99,24 @@ value or note.
   an explicit mapping, never automatically, so a typo cannot hide there.
 - **Statistics are out of scope here:** rankings, top skills and charts live in the separate
   statistics branch. This feature only provides the log, its CRUD and the import.
+
+### Characters
+
+A player may have a **character** (`Character`) in each campaign they play, and a history of past ones.
+
+- **At most one `ACTIVE` per (campaign, player).** There is no database constraint: `characterService` checks it inside a
+  transaction holding the campaign row lock (`lockRow`), like the other cross-row rules.
+- **Changing character** closes the active one as `RETIRED` ("Se retiró") or `FALLEN` ("Cayó"), with an optional epitaph
+  and `endedAt`, and creates the new one in the same transaction (`POST …/characters` with `close`). Closed characters are
+  kept as history and never reopened. An epitaph only exists on a closed character.
+- **DMs never have a character** (`characters.errors.dmNoCharacter`); their entries go without one ("PNJ" in the UI).
+- **Entries and characters.** Logging an entry credits it to the player's active character (`DiceEvent.characterId`, `SetNull`).
+  Editing an entry keeps its character unless the player changes, in which case it moves to the new player's active
+  character (or none), so an entry never points at someone else's character. `assignPreviousEntries` gives a character its
+  player's entries in that campaign that have **no character yet** (imported ones included); entries of another character,
+  player or campaign never move. Imported entries stay without a character until someone assigns them.
+- **Permissions:** the player themselves or any DM of the campaign may create, change, edit and assign; any member can
+  read; non-members get 404. Leaving a campaign does not close a character.
 
 ### Campaign colour
 
@@ -208,6 +227,7 @@ Rules:
 - Campaign mutation permissions are checked against `CampaignPlayer.role = DM` **in that campaign**, never against `createdById` (audit only)
 - **Player** (of a given campaign): can only set their own availability
 - **Critical/fumble log**: **any member** of a campaign may add, edit and delete any entry of that campaign, for any member (a player's own or someone else's). Non-members get 404. Only the **arcs** are DM-only (create, rename, delete); any member can read them
+- **Characters**: a player manages their own; a DM of the campaign manages anyone's. DMs cannot have one
 - **Holidays**: any user who is DM of **at least one** campaign may add/remove holidays (extra weekday-eligible dates). There is no global admin role; this reuses the existing DM signal
 - A user may be DM of some campaigns and player in others
 - Data model is designed to support multi-group in the future

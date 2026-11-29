@@ -1,5 +1,6 @@
 import { Prisma } from "@/generated/prisma/client";
-import type { CampaignRole, DiceEventKind, SkillCategory } from "@/generated/prisma/enums";
+import type { CampaignRole, CharacterStatus, DiceEventKind, SkillCategory } from "@/generated/prisma/enums";
+import { getActiveCharacterId } from "@/lib/characterService";
 import { toIsoDate, toUtcDate } from "@/lib/date";
 import { prisma } from "@/lib/prisma";
 import { nowStamp, todayIso } from "@/lib/today";
@@ -47,6 +48,8 @@ export type DiceEventRow = {
   campaignColorSlot: number;
   userId: string;
   userName: string;
+  /** The character who rolled it, or `null` (DMs, no character yet, unassigned imports). */
+  character: { id: string; name: string; status: CharacterStatus } | null;
   kind: DiceEventKind;
   skill: DiceEventSkill;
   /** Short free text for entries that allow it (a Lore's "GUILD"), or `null`. */
@@ -108,6 +111,7 @@ const ROW_SELECT = {
   sessionId: true,
   campaign: { select: { name: true, tag: true, colorSlot: true } },
   user: { select: { name: true } },
+  character: { select: { id: true, name: true, status: true } },
   createdBy: { select: { name: true } },
   arc: { select: { id: true, number: true, name: true } },
 } satisfies Prisma.DiceEventSelect;
@@ -163,6 +167,7 @@ function toRow(row: Prisma.DiceEventGetPayload<{ select: typeof ROW_SELECT }>): 
     campaignColorSlot: row.campaign.colorSlot,
     userId: row.userId,
     userName: row.user.name,
+    character: row.character,
     kind: row.kind,
     skill: row.skill,
     detail: row.detail,
@@ -392,8 +397,9 @@ async function checkReferences(
 
 /**
  * Records a critical or fumble, stamped with the current date and time in the
- * app's timezone (nobody types them). Any member of the campaign may record one
- * for any member (the caller has already checked the actor's membership).
+ * app's timezone (nobody types them), and credited to the player's active
+ * character, if they have one. Any member of the campaign may record one for any
+ * member (the caller has already checked the actor's membership).
  *
  * @param {string} campaignId - Campaign the event belongs to.
  * @param {string} actorId - User typing it in (audit).
@@ -412,10 +418,12 @@ export async function createDiceEvent(
     }
 
     const stamp = nowStamp();
+    const characterId = await getActiveCharacterId(prisma, campaignId, input.userId);
     const created = await prisma.diceEvent.create({
       data: {
         campaignId,
         userId: input.userId,
+        characterId,
         kind: input.kind,
         skillId: input.skillId,
         detail: input.detail ?? null,
@@ -436,7 +444,9 @@ export async function createDiceEvent(
 
 /**
  * Replaces an event's editable fields (full replace). The campaign never
- * changes, and the audit `createdById` keeps the original author.
+ * changes, and the audit `createdById` keeps the original author. The character
+ * stays as it was unless the player changes: then it becomes the new player's
+ * active character (or none), so an entry never points at someone else's character.
  *
  * @param {string} eventId - Id of the event.
  * @param {string} campaignId - Campaign the event belongs to (already resolved by the caller).
@@ -451,7 +461,7 @@ export async function updateDiceEvent(
   try {
     const current = await prisma.diceEvent.findUnique({
       where: { id: eventId },
-      select: { skillId: true },
+      select: { skillId: true, userId: true },
     });
     if (!current) {
       return { ok: false, error: "diceEvents.errors.notFound" };
@@ -462,10 +472,16 @@ export async function updateDiceEvent(
       return { ok: false, error: invalid };
     }
 
+    const characterChange =
+      input.userId === current.userId
+        ? {}
+        : { characterId: await getActiveCharacterId(prisma, campaignId, input.userId) };
+
     await prisma.diceEvent.update({
       where: { id: eventId },
       data: {
         userId: input.userId,
+        ...characterChange,
         kind: input.kind,
         skillId: input.skillId,
         detail: input.detail ?? null,
