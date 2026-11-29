@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Sello: DMuster, año I, 2026" style="flex:none;">
+            <defs>
+              <clipPath id="w3nacClip"><circle cx="60" cy="60" r="56"></circle></clipPath>
+              <radialGradient id="w3nacShade" cx="50%" cy="42%" r="58%"><stop offset="55%" stop-color="#000" stop-opacity="0"></stop><stop offset="100%" stop-color="#28140a" stop-opacity=".38"></stop></radialGradient>
+              <radialGradient id="w3nacLight" cx="36%" cy="28%" r="42%"><stop offset="0%" stop-color="#fff0dc" stop-opacity=".28"></stop><stop offset="100%" stop-color="#fff0dc" stop-opacity="0"></stop></radialGradient>
+              <path id="w3nacArc" d="M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"></path>
+            </defs>
+            <circle cx="60" cy="60" r="56" style="fill:#7a4a2e;"></circle>
+            <g clip-path="url(#w3nacClip)">
+              <image href="../manchas/cap-polvo.png" x="-15" y="-15" width="150" height="150" transform="rotate(121 60 60)" preserveAspectRatio="xMidYMid slice"></image>
+              <image href="../manchas/cap-grieta.png" x="-15" y="-15" width="150" height="150" transform="rotate(204 60 60)" preserveAspectRatio="xMidYMid slice"></image>
+            </g>
+            <circle cx="60" cy="60" r="56" style="fill:url(#w3nacLight);"></circle>
+            <circle cx="60" cy="60" r="56" style="fill:url(#w3nacShade);"></circle>
+            <circle cx="60" cy="60" r="49" style="fill:none; stroke:#f8f3ea; stroke-width:.8; opacity:.8;"></circle>
+            <circle cx="60" cy="60" r="33" style="fill:none; stroke:#f8f3ea; stroke-width:.8; opacity:.8;"></circle>
+            <text style="font:700 8.5px 'Cinzel Decorative',serif; fill:#f8f3ea; letter-spacing:2.2px;"><textPath href="#w3nacArc" startOffset="50%" text-anchor="middle">· DMUSTER · ANNO I · MMXXVI ·</textPath></text>
+            <polygon points="60,40 77,50 77,70 60,80 43,70 43,50" style="fill:#f8f3ea;"></polygon>
+            <path d="M60 50 l2.6 7.4 7.4 2.6-7.4 2.6L60 70l-2.6-7.4-7.4-2.6 7.4-2.6z" style="fill:#7a4a2e;"></path>
+          </svg>

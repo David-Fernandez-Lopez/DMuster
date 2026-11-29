@@ -1,0 +1,26 @@
+<svg viewBox="0 0 96 96" width="192" height="192" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Emblema: dado de veinte caras radiante" style="display:block; overflow:visible;">
+  <defs>
+    <clipPath id="emClip"><circle cx="48" cy="48" r="45"></circle></clipPath>
+    <radialGradient id="emShade" cx="50%" cy="42%" r="58%"><stop offset="55%" stop-color="#7a4a2e" stop-opacity="0"></stop><stop offset="100%" stop-color="#5a321c" stop-opacity=".32"></stop></radialGradient>
+    <radialGradient id="emLight" cx="38%" cy="30%" r="45%"><stop offset="0%" stop-color="#fffaf0" stop-opacity=".55"></stop><stop offset="100%" stop-color="#fffaf0" stop-opacity="0"></stop></radialGradient>
+    <filter id="emEmboss" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="0.9" stdDeviation="0" flood-color="#fff8ea" flood-opacity=".85"></feDropShadow><feDropShadow dx="0" dy="-0.5" stdDeviation="0.2" flood-color="#3a2010" flood-opacity=".35"></feDropShadow></filter>
+  </defs>
+  <circle cx="48" cy="48" r="45" style="fill:#e9dece;"></circle>
+  <g clip-path="url(#emClip)">
+    <image href="../manchas/b5.png" x="-12" y="-12" width="120" height="120" transform="rotate(51 48 48)" preserveAspectRatio="xMidYMid slice" style="opacity:.9;"></image>
+    <image href="../manchas/g1.png" x="-8" y="-8" width="112" height="112" transform="rotate(315 48 48)" preserveAspectRatio="xMidYMid slice" style="opacity:.55;"></image>
+    <circle cx="48" cy="48" r="45" style="fill:url(#emLight);"></circle>
+    <circle cx="48" cy="48" r="45" style="fill:url(#emShade);"></circle>
+  </g>
+  <circle cx="48" cy="48" r="45" style="fill:none; stroke:#7a4a2e; stroke-width:1.5;"></circle>
+  <circle cx="48" cy="48" r="42.6" style="fill:none; stroke:#7a4a2e; stroke-width:.5; opacity:.6;"></circle>
+  <circle cx="48" cy="48" r="39" style="fill:none; stroke:#7a4a2e; stroke-width:0.8; stroke-dasharray:1.5 3;"></circle>
+  <path d="M48 1.5 L50.5 6 L48 10.5 L45.5 6Z M48 85.5 L50.5 90 L48 94.5 L45.5 90Z M1.5 48 L6 45.5 L10.5 48 L6 50.5Z M85.5 48 L90 45.5 L94.5 48 L90 50.5Z" style="fill:#7a4a2e;"></path>
+  <g filter="url(#emEmboss)" style="fill:none; stroke:#7a4a2e; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round;">
+    
+      <path d="M48 25 L68 36.5 L68 59.5 L48 71 L28 59.5 L28 36.5Z"></path>
+      <path d="M48 33 L61 56 L35 56Z" style="stroke-width:2;"></path>
+      <path d="M48 25 L48 33 M68 36.5 L61 56 M28 36.5 L35 56 M48 71 L35 56 M48 71 L61 56 M68 59.5 L61 56 M28 59.5 L35 56" style="stroke-width:1.4;"></path>
+      <path d="M48 13v5M74 22l-3.5 3.5M22 22l3.5 3.5M80 48h-5M16 48h5" style="stroke-width:2;"></path>
+    </g>
+</svg>
