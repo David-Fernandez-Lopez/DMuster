@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "src/generated/**",
     // Local design handoffs (gitignored, not app code).
     "design/**",
+    // Rework and Crónica handoffs: reference code and prototypes, not app code.
+    "docs/**",
   ]),
 ]);
 

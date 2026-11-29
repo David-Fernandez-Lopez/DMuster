@@ -80,3 +80,8 @@ mysql_data/
 /test-results/
 /playwright-report/
 /artifacts/
+
+# Rework and Crónica handoffs (tickets, mockups, prototypes): local only
+/docs/
+/README-ASSETS.md
+/README-CRONICA.md
