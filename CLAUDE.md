@@ -13,6 +13,7 @@ Replaces a manual Google Sheets workflow. Players respond to proposed session da
 - **Styles**: Tailwind CSS
 - **i18n**: i18next + react-i18next (ES/EN, one JSON file per language)
 - **Deployment**: Docker (docker-compose)
+- **Tests**: Jest for units (`*.test.ts`); Playwright + axe for end-to-end smoke and accessibility (`e2e/*.spec.ts`), run against a throwaway database seeded by `e2e/seed.ts` (never `prisma/seed.ts`); `npm run shots -- <route>` captures a route in both themes and three colour-blind simulations for PRs (README → Testing)
 
 ## 3. Data Model & Business Logic
 

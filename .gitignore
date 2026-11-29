@@ -74,3 +74,9 @@ mysql_data/
 # Dice event import mapping (holds real names)
 *.mapping.json
 !*.mapping.example.json
+
+# End-to-end suite (Playwright) and screenshots
+/e2e/.auth/
+/test-results/
+/playwright-report/
+/artifacts/
