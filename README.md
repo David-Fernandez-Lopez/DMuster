@@ -102,6 +102,32 @@ the seed import it. Run it again whenever `prisma/schema.prisma` changes.
 > user and invite the rest of the group from `/profile`. The seed refuses to run against a
 > database that already has users or campaigns.
 
+## Testing
+
+```bash
+npm test            # unit tests (Jest)
+npm run test:e2e    # end-to-end smoke and accessibility tests (Playwright + axe)
+npm run shots -- /  # screenshots of a route for a PR
+```
+
+The end-to-end suite and the screenshots run on the host (not in Docker) against a **throwaway
+database**: `scripts/e2e-db.sh` starts its own MySQL container (`dmuster-e2e-db`, on
+`127.0.0.1:33100`), recreates `dmuster_e2e`, migrates it, syncs the catalogues and fills it with
+`e2e/seed.ts` (fake users and campaigns, dates relative to today; it refuses any database that is
+not a local `*_e2e` one). The app runs as `next dev` on port 3100 against it, so the app's own
+database is never touched. `npm run e2e:db:down` removes the container.
+
+- First time: `npx playwright install chromium`. On Linux/WSL it also needs the browser's system
+  libraries: `sudo env "PATH=$PATH" npx playwright install-deps chromium`.
+- `E2E_SKIP_DB=1 npx playwright test` reuses the current e2e database (faster while iterating).
+- The axe test fails on any `serious` or `critical` violation. Violations that already existed
+  when it was added are listed, per theme and route, in `KNOWN_VIOLATIONS` (`e2e/axe.spec.ts`),
+  each with the ticket that fixes it; remove an entry as soon as that ticket lands.
+- `npm run shots -- <route> [--as paola|ana|none]` writes 7 full-page captures to
+  `artifacts/shots/<route>/`: 390 and 1280 px in Bosque (dark) and Pergamino (light), plus 390 px
+  Bosque under protanopia, deuteranopia and tritanopia simulations (Machado 2009, the same
+  matrices as the palette tests). It starts the e2e database and server if they are not running.
+
 ## Environment
 
 Every variable is documented with comments in `.env.example`. Most deployments only need the

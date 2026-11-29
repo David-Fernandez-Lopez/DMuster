@@ -2,7 +2,8 @@
  * Colour maths shared by the palette quality tests: CSS colour → linear sRGB
  * (hex or `oklch()`, reducing chroma until the colour fits the sRGB gamut, as
  * CSS does), colour-blindness simulation (Machado 2009, full severity), OKLab
- * distance and WCAG contrast. Test support only: nothing in the app imports it.
+ * distance and WCAG contrast. Test and tooling support only (the palette tests and
+ * scripts/shots.ts): nothing in the app imports it.
  */
 
 export type Vec3 = [number, number, number];
@@ -11,7 +12,8 @@ export type Vision = "normal" | "protanopia" | "deuteranopia" | "tritanopia";
 /** Every vision a palette is checked under. */
 export const VISIONS: Vision[] = ["normal", "protanopia", "deuteranopia", "tritanopia"];
 
-const MACHADO: Record<Exclude<Vision, "normal">, [Vec3, Vec3, Vec3]> = {
+/** Machado 2009 matrices (full severity), applied to linear sRGB. */
+export const MACHADO: Record<Exclude<Vision, "normal">, [Vec3, Vec3, Vec3]> = {
   protanopia: [
     [0.152286, 1.052583, -0.204868],
     [0.114503, 0.786281, 0.099216],
