@@ -1,6 +1,7 @@
 import type { TFunction } from "i18next";
 
 import CampaignBadge from "@/components/campaigns/CampaignBadge";
+import TableName from "@/components/characters/TableName";
 import DiceEventCell from "@/components/dice/DiceEventCell";
 import DiceKindIcon from "@/components/dice/DiceKindIcon";
 import DiceTableAddButton from "@/components/dice/DiceTableAddButton";
@@ -84,10 +85,12 @@ export default function DiceEventTable({ campaign, rows, filters, viewerId, toda
                     >
                       {column.name.charAt(0)}
                     </span>
-                    <span className="text-[13px] font-bold text-ink">{column.name}</span>
-                    {column.isDm ? (
-                      <span className="text-[11px] font-bold text-brand">· {t("campaigns.role.DM")}</span>
-                    ) : null}
+                    <TableName
+                      characterName={column.characterName}
+                      playerName={column.name}
+                      isDm={column.isDm}
+                      className="text-[13px] font-bold text-ink"
+                    />
                   </span>
                 </th>
               ))}

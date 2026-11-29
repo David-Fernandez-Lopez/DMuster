@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import CampaignBadge from "@/components/campaigns/CampaignBadge";
+import TableName from "@/components/characters/TableName";
 import DiceEventFilters from "@/components/dice/DiceEventFilters";
 import DiceEventItemActions from "@/components/dice/DiceEventItemActions";
 import DiceEventTable from "@/components/dice/DiceEventTable";
@@ -193,7 +194,16 @@ export default async function DiceEventsView({
               </div>
 
               <p className="mt-2 font-bold text-ink">{skillLabel(item.skill, item.detail, locale)}</p>
-              <p className="text-sm text-ink">{item.userName}</p>
+              <p className="text-sm text-ink">
+                <TableName
+                  characterName={item.character?.name ?? null}
+                  playerName={item.userName}
+                  isDm={
+                    context.find((c) => c.id === item.campaignId)?.members.find((m) => m.userId === item.userId)
+                      ?.role === "DM"
+                  }
+                />
+              </p>
 
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
                 {scopedCampaignId ? null : (

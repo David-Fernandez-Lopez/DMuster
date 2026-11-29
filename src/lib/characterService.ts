@@ -35,6 +35,43 @@ export type AssignEntriesResult =
 /** A player's entries in a campaign that have no character yet, by kind. */
 export type UnassignedEntryCount = { critical: number; fumble: number };
 
+/** Columns read for a character row. */
+const CHARACTER_SELECT = {
+  id: true,
+  campaignId: true,
+  userId: true,
+  user: { select: { name: true } },
+  name: true,
+  concept: true,
+  status: true,
+  epitaph: true,
+  startedAt: true,
+  endedAt: true,
+  _count: { select: { diceEvents: true } },
+} satisfies Prisma.CharacterSelect;
+
+/**
+ * Flattens a character as read into the UI row.
+ *
+ * @param {Prisma.CharacterGetPayload<{ select: typeof CHARACTER_SELECT }>} row - The row as read.
+ * @returns {CharacterRow} The UI row.
+ */
+function toCharacterRow(row: Prisma.CharacterGetPayload<{ select: typeof CHARACTER_SELECT }>): CharacterRow {
+  return {
+    id: row.id,
+    campaignId: row.campaignId,
+    userId: row.userId,
+    userName: row.user.name,
+    name: row.name,
+    concept: row.concept,
+    status: row.status,
+    epitaph: row.epitaph,
+    startedAt: row.startedAt.toISOString(),
+    endedAt: row.endedAt?.toISOString() ?? null,
+    eventCount: row._count.diceEvents,
+  };
+}
+
 /** Thrown inside a transaction to roll it back and answer with an i18n key. */
 class CharacterError extends Error {
   constructor(readonly key: string) {
@@ -128,33 +165,9 @@ export async function listCharacters(campaignId: string): Promise<CharacterRow[]
   const rows = await prisma.character.findMany({
     where: { campaignId },
     orderBy: [{ user: { name: "asc" } }, { status: "asc" }, { startedAt: "desc" }],
-    select: {
-      id: true,
-      campaignId: true,
-      userId: true,
-      user: { select: { name: true } },
-      name: true,
-      concept: true,
-      status: true,
-      epitaph: true,
-      startedAt: true,
-      endedAt: true,
-      _count: { select: { diceEvents: true } },
-    },
+    select: CHARACTER_SELECT,
   });
-  return rows.map((row) => ({
-    id: row.id,
-    campaignId: row.campaignId,
-    userId: row.userId,
-    userName: row.user.name,
-    name: row.name,
-    concept: row.concept,
-    status: row.status,
-    epitaph: row.epitaph,
-    startedAt: row.startedAt.toISOString(),
-    endedAt: row.endedAt?.toISOString() ?? null,
-    eventCount: row._count.diceEvents,
-  }));
+  return rows.map(toCharacterRow);
 }
 
 /**
@@ -179,11 +192,76 @@ export async function countUnassignedEntries(
 }
 
 /**
+ * Key of a (campaign, player) pair in the maps this service returns.
+ *
+ * @param {string} campaignId - Id of the campaign.
+ * @param {string} userId - Id of the player.
+ * @returns {string} `campaignId:userId`.
+ */
+export function pairKey(campaignId: string, userId: string): string {
+  return `${campaignId}:${userId}`;
+}
+
+/**
+ * Counts the entries without a character per (campaign, player), split by kind,
+ * in one query: what each player could give a new character. Scope it to a
+ * campaign (players page), a player (their campaign list) or both.
+ *
+ * @param {{ campaignId?: string | string[]; userId?: string }} scope - Which entries to count.
+ * @returns {Promise<Map<string, UnassignedEntryCount>>} Counts by `pairKey`; pairs with none are absent.
+ */
+export async function countUnassignedEntriesByPlayer(scope: {
+  campaignId?: string | string[];
+  userId?: string;
+}): Promise<Map<string, UnassignedEntryCount>> {
+  const groups = await prisma.diceEvent.groupBy({
+    by: ["campaignId", "userId", "kind"],
+    where: {
+      characterId: null,
+      ...(Array.isArray(scope.campaignId)
+        ? { campaignId: { in: scope.campaignId } }
+        : scope.campaignId
+          ? { campaignId: scope.campaignId }
+          : {}),
+      ...(scope.userId ? { userId: scope.userId } : {}),
+    },
+    _count: { _all: true },
+  });
+  const counts = new Map<string, UnassignedEntryCount>();
+  for (const group of groups) {
+    const key = pairKey(group.campaignId, group.userId);
+    const entry = counts.get(key) ?? { critical: 0, fumble: 0 };
+    if (group.kind === "CRITICAL") entry.critical = group._count._all;
+    else entry.fumble = group._count._all;
+    counts.set(key, entry);
+  }
+  return counts;
+}
+
+/**
+ * Lists a user's characters in every campaign, current and past (the "Your
+ * character" block of each campaign card).
+ *
+ * @param {string} userId - Id of the player.
+ * @returns {Promise<CharacterRow[]>} Their characters, active first, then newest first.
+ */
+export async function listCharactersOfUser(userId: string): Promise<CharacterRow[]> {
+  const rows = await prisma.character.findMany({
+    where: { userId },
+    orderBy: [{ status: "asc" }, { startedAt: "desc" }],
+    select: CHARACTER_SELECT,
+  });
+  return rows.map(toCharacterRow);
+}
+
+/**
  * Creates a player's character. The player must be a member and not a DM of
  * the campaign; the actor must be that player or a DM. A player has at most one
  * active character: without `close` an existing active one is an error; with
  * `close` (a change of character) the active one is closed first with that
- * ending, epitaph and end date, and kept as history. All under the campaign lock.
+ * ending, epitaph and end date, and kept as history. With `assignPrevious`, the
+ * player's entries in the campaign that have no character move to the new one in
+ * the same transaction. All under the campaign lock.
  *
  * @param {string} campaignId - Id of the campaign.
  * @param {string} actorId - User making the change (audit and permission).
@@ -223,6 +301,12 @@ export async function createCharacter(
       },
       select: { id: true },
     });
+    if (input.assignPrevious) {
+      await tx.diceEvent.updateMany({
+        where: { campaignId, userId: input.userId, characterId: null },
+        data: { characterId: created.id },
+      });
+    }
     return created.id;
   });
   return result.ok ? { ok: true, characterId: result.value } : result;

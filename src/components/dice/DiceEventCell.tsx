@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import FiltersModal from "@/components/calendar/FiltersModal";
 import DiceEventFormModal from "@/components/dice/DiceEventFormModal";
+import TableName from "@/components/characters/TableName";
 import DiceEventItemActions from "@/components/dice/DiceEventItemActions";
 import DiceKindBadge from "@/components/dice/DiceKindBadge";
 import type { DiceEventRow, DiceEventCampaignContext } from "@/lib/diceEventService";
@@ -66,7 +67,13 @@ export default function DiceEventCell({
             </div>
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               <dt className="text-ink-muted">{t("diceEvents.form.player")}</dt>
-              <dd className="font-semibold text-ink">{entry.userName}</dd>
+              <dd className="font-semibold text-ink">
+                <TableName
+                  characterName={entry.character?.name ?? null}
+                  playerName={entry.userName}
+                  isDm={campaign.members.find((m) => m.userId === entry.userId)?.role === "DM"}
+                />
+              </dd>
               <dt className="text-ink-muted">{t("diceEvents.cell.type")}</dt>
               <dd className="text-ink">{t(`diceEvents.categoryOne.${entry.skill.category}`)}</dd>
               <dt className="text-ink-muted">{t("diceEvents.cell.when")}</dt>

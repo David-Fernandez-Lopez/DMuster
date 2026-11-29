@@ -4,6 +4,9 @@ import Link from "next/link";
 import { CampaignRole } from "@/generated/prisma/enums";
 import type { CampaignWithRole } from "@/lib/campaignService";
 
+import YourCharacter from "@/components/characters/YourCharacter";
+import type { CharacterRow, UnassignedEntryCount } from "@/lib/characterService";
+
 import CampaignBadge from "./CampaignBadge";
 import DeleteCampaignButton from "./DeleteCampaignButton";
 import LeaveCampaignButton from "./LeaveCampaignButton";
@@ -14,6 +17,13 @@ interface CampaignCardProps {
   viewerId: string;
   /** Server-side translation function from `getServerTranslation`. */
   t: TFunction;
+  /** The viewer's characters here, when they play this campaign; `null` for a DM. */
+  character: {
+    viewer: { userId: string; name: string };
+    locale: string;
+    characters: CharacterRow[];
+    unassigned: UnassignedEntryCount;
+  } | null;
 }
 
 /**
@@ -21,7 +31,8 @@ interface CampaignCardProps {
  * dependent controls — edit/delete/players for a DM, and for everyone else the
  * way out. The member's role is conveyed by the enclosing section header, not
  * repeated here. Hiding the DM controls from non-DMs is the visible half of the
- * authorization (the API enforces it too).
+ * authorization (the API enforces it too). A player also sees their character
+ * block (RW-04) while the campaign has no summary tab of its own.
  *
  * A DM gets no leave control here because they already have one: the players
  * screen lists every member, themselves included, with a remove button.
@@ -29,7 +40,7 @@ interface CampaignCardProps {
  * @param {CampaignCardProps} props - The campaign, the viewer, and the server `t`.
  * @returns {JSX.Element} The campaign card.
  */
-export default function CampaignCard({ campaign, viewerId, t }: CampaignCardProps) {
+export default function CampaignCard({ campaign, viewerId, t, character }: CampaignCardProps) {
   const isDm = campaign.role === CampaignRole.DM;
 
   return (
@@ -54,6 +65,18 @@ export default function CampaignCard({ campaign, viewerId, t }: CampaignCardProp
         <p className="mt-2 line-clamp-2 text-sm text-ink-muted">
           {campaign.description}
         </p>
+      ) : null}
+
+      {character && !campaign.archivedAt ? (
+        <YourCharacter
+          campaignId={campaign.id}
+          campaignName={campaign.name}
+          viewer={character.viewer}
+          characters={character.characters}
+          unassigned={character.unassigned}
+          locale={character.locale}
+          t={t}
+        />
       ) : null}
 
       <div className="mt-4 flex flex-wrap items-center gap-2">

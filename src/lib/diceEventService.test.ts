@@ -6,7 +6,7 @@ import {
   listDiceEvents,
   updateDiceEvent,
 } from "@/lib/diceEventService";
-import { getActiveCharacterId } from "@/lib/characterService";
+import { countUnassignedEntriesByPlayer, getActiveCharacterId } from "@/lib/characterService";
 import { prisma } from "@/lib/prisma";
 
 jest.mock("@/lib/today", () => ({
@@ -26,7 +26,11 @@ jest.mock("@/generated/prisma/client", () => {
   }
   return { Prisma: { PrismaClientKnownRequestError } };
 });
-jest.mock("@/lib/characterService", () => ({ getActiveCharacterId: jest.fn() }));
+jest.mock("@/lib/characterService", () => ({
+  getActiveCharacterId: jest.fn(),
+  countUnassignedEntriesByPlayer: jest.fn(),
+  pairKey: (campaignId: string, userId: string) => `${campaignId}:${userId}`,
+}));
 jest.mock("@/lib/prisma", () => ({
   prisma: {
     diceEvent: {
@@ -76,6 +80,7 @@ beforeEach(() => {
   db.diceEvent.create.mockResolvedValue({ id: "e1" });
   db.diceEvent.findUnique.mockResolvedValue({ skillId: "sk-perception", userId: "paola" });
   activeCharacter.mockResolvedValue(null);
+  (countUnassignedEntriesByPlayer as jest.Mock).mockResolvedValue(new Map());
   db.diceEvent.update.mockResolvedValue({ id: "e1" });
   db.diceEvent.delete.mockResolvedValue({ id: "e1" });
 });
@@ -419,6 +424,7 @@ describe("listDiceEventContext", () => {
         tag: "OR",
         colorSlot: 1,
         showDmRolls: true,
+        characters: [],
         players: [{ role: "PLAYER", user: { id: "paola", name: "Paola" } }],
         arcs: [{ id: "a1", number: 1, name: null }],
         system: { id: "pf2e", key: "pathfinder-2e", name: "Pathfinder 2e", skills },
@@ -432,7 +438,10 @@ describe("listDiceEventContext", () => {
         tag: "OR",
         colorSlot: 1,
         showDmRolls: true,
-        members: [{ userId: "paola", name: "Paola", role: "PLAYER" }],
+        viewerIsDm: false,
+        members: [
+          { userId: "paola", name: "Paola", role: "PLAYER", character: null, unassigned: { critical: 0, fumble: 0 } },
+        ],
         arcs: [{ id: "a1", number: 1, name: null }],
         system: { id: "pf2e", key: "pathfinder-2e", name: "Pathfinder 2e" },
         skills,
@@ -448,8 +457,8 @@ describe("listDiceEventContext", () => {
       { role: "PLAYER", user: { id: "paola", name: "Paola" } },
     ];
     db.campaign.findMany.mockResolvedValue([
-      { id: "hidden", name: "H", tag: "HH", colorSlot: 0, showDmRolls: false, players, arcs: [], system: null },
-      { id: "shown", name: "S", tag: "SS", colorSlot: 1, showDmRolls: true, players, arcs: [], system: null },
+      { id: "hidden", name: "H", tag: "HH", colorSlot: 0, showDmRolls: false, characters: [], players, arcs: [], system: null },
+      { id: "shown", name: "S", tag: "SS", colorSlot: 1, showDmRolls: true, characters: [], players, arcs: [], system: null },
     ]);
 
     const [hidden, shown] = await listDiceEventContext("david");
@@ -461,8 +470,8 @@ describe("listDiceEventContext", () => {
 
   it("treats roles per campaign: the same person is hidden as DM in one and shown as a player in the other", async () => {
     db.campaign.findMany.mockResolvedValue([
-      { id: "a", name: "A", tag: "AA", colorSlot: 0, showDmRolls: false, arcs: [], system: null, players: [{ role: "DM", user: { id: "u", name: "U" } }] },
-      { id: "b", name: "B", tag: "BB", colorSlot: 1, showDmRolls: false, arcs: [], system: null, players: [{ role: "PLAYER", user: { id: "u", name: "U" } }] },
+      { id: "a", name: "A", tag: "AA", colorSlot: 0, showDmRolls: false, characters: [], arcs: [], system: null, players: [{ role: "DM", user: { id: "u", name: "U" } }] },
+      { id: "b", name: "B", tag: "BB", colorSlot: 1, showDmRolls: false, characters: [], arcs: [], system: null, players: [{ role: "PLAYER", user: { id: "u", name: "U" } }] },
     ]);
 
     const [a, b] = await listDiceEventContext("david");
@@ -507,5 +516,41 @@ describe("updateDiceEvent and the character", () => {
     await updateDiceEvent("e1", "orden", input);
 
     expect(db.diceEvent.update.mock.calls[0][0].data).toMatchObject({ characterId: null });
+  });
+});
+
+describe("listDiceEventContext and characters", () => {
+  it("gives each member their active character and earlier entries, and says whether the viewer is DM", async () => {
+    db.campaign.findMany.mockResolvedValue([
+      {
+        id: "verkko",
+        name: "Verkko",
+        tag: "VE",
+        colorSlot: 0,
+        showDmRolls: false,
+        arcs: [],
+        system: null,
+        players: [
+          { role: "DM", user: { id: "david", name: "David" } },
+          { role: "PLAYER", user: { id: "ana", name: "Ana" } },
+        ],
+        characters: [{ id: "c1", userId: "ana", name: "Shallan", concept: "Tejedora" }],
+      },
+    ]);
+    (countUnassignedEntriesByPlayer as jest.Mock).mockResolvedValue(new Map([["verkko:ana", { critical: 3, fumble: 1 }]]));
+
+    const [verkko] = await listDiceEventContext("david");
+
+    expect(verkko.viewerIsDm).toBe(true);
+    expect(verkko.members).toEqual([
+      {
+        userId: "ana",
+        name: "Ana",
+        role: "PLAYER",
+        character: { id: "c1", name: "Shallan", concept: "Tejedora" },
+        unassigned: { critical: 3, fumble: 1 },
+      },
+    ]);
+    expect(countUnassignedEntriesByPlayer).toHaveBeenCalledWith({ campaignId: ["verkko"] });
   });
 });

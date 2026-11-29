@@ -1,7 +1,7 @@
 // Seeds the throwaway end-to-end database with a small, believable group:
 // six campaigns, Paola as DM of two of them, Ana as a plain player, answers
 // for the coming weekends, one confirmed session ahead and one played, a
-// holiday and a few critical/fumble entries. Dates are relative to today so
+// holiday, a few critical/fumble entries and some characters (one fallen). Dates are relative to today so
 // the calendar never comes out empty.
 //
 // It is NOT the production bootstrap (prisma/seed.ts) and refuses to run
@@ -227,6 +227,28 @@ async function main(): Promise<void> {
         },
       });
 
+      // Characters in Academia: David's Kaladin fell and Teft took over; Adri
+      // plays Lift. Ana has none yet (the characters spec creates hers).
+      const kaladin = await tx.character.create({
+        data: {
+          campaignId: academia.id,
+          userId: users.david,
+          name: "Kaladin",
+          concept: "Lancero del Puente Cuatro",
+          status: "FALLEN",
+          epitaph: "Protegió a quien no podía protegerse.",
+          startedAt: addDays(now, -120),
+          endedAt: addDays(now, -20),
+          createdById: users.david,
+        },
+      });
+      await tx.character.create({
+        data: { campaignId: academia.id, userId: users.david, name: "Teft", startedAt: addDays(now, -20), createdById: users.david },
+      });
+      await tx.character.create({
+        data: { campaignId: academia.id, userId: users.adri, name: "Lift", concept: "Bailarina del viento", createdById: users.adri },
+      });
+
       // A first arc and a few rolls in Academia, plus one in Vampiro.
       const arc = await tx.campaignArc.create({ data: { campaignId: academia.id, number: 1, name: "El examen" } });
       const skillOf = (systemKey: string, key: string) => {
@@ -246,6 +268,7 @@ async function main(): Promise<void> {
           data: {
             campaignId: academia.id,
             userId: users[person],
+            characterId: person === "david" ? kaladin.id : null,
             kind,
             skillId: skillOf("pathfinder-2e", key),
             date: playedDate,

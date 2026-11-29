@@ -42,6 +42,8 @@ export const characterCreateSchema = z.object({
   userId: z.string().trim().min(1, { error: "characters.errors.playerRequired" }),
   name,
   concept,
+  /** Also give the new character the player's entries in the campaign that have none yet. */
+  assignPrevious: z.boolean().optional(),
   close: z
     .object({
       status: z.enum(["RETIRED", "FALLEN"], { error: "characters.errors.endingInvalid" }),
