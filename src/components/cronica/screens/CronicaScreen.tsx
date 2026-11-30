@@ -73,7 +73,7 @@ export default function CronicaScreen({
     );
   else if (card === "4") body = <MasterScreen screen={masterScreen(player, campaigns, i18n)} />;
   else if (card === "5")
-    body = <YearMapScreen map={heatMap(player, { i18n, year, holidays })} preJoin={preJoinLabel(player, i18n)} i18n={i18n} />;
+    body = <YearMapScreen map={heatMap(player, { i18n, year, holidays })} preJoin={preJoinLabel(player, group, i18n)} i18n={i18n} />;
   else if (card === "8" && player.dice) body = <DiceScreen player={player} i18n={i18n} />;
   else if (card === "10") {
     const screen = archetypeScreen(player, i18n);

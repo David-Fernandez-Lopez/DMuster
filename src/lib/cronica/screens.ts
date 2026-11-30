@@ -292,18 +292,20 @@ export function masterScreen(p: CronicaPlayer, campaigns: CampaignDirectory, i18
 }
 
 /**
- * The year map's note for someone who joined after January: the months they
- * were not there yet ("Ene – may · aún no habías llegado").
+ * The year map's note for someone who arrived mid-year: the months of the
+ * group's year before they joined ("Ene – may · aún no habías llegado").
+ * Nothing for a founder, even when the group's year starts after January.
  *
  * @param {CronicaPlayer} p - The player.
+ * @param {CronicaGroup} group - The group's year (its first month).
  * @param {CronicaI18n} i18n - Translation context.
- * @returns {string | null} The note, or null when the map starts in January.
+ * @returns {string | null} The note, or null without a mid-year arrival.
  */
-export function preJoinLabel(p: CronicaPlayer, i18n: CronicaI18n): string | null {
-  if (p.joinMonth <= 0) return null;
+export function preJoinLabel(p: CronicaPlayer, group: CronicaGroup, i18n: CronicaI18n): string | null {
+  if (p.sinceMonth === null || p.joinMonth <= group.startMonth) return null;
   const { t } = i18n;
   return t("cronica.heatMap.preJoin", {
-    from: t("cronica.monthShort.m0"),
+    from: t(`cronica.monthShort.m${group.startMonth}`),
     to: t(`cronica.monthShortInline.m${p.joinMonth - 1}`),
   });
 }

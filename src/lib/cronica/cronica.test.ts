@@ -186,9 +186,15 @@ describe("screens added in CR-05", () => {
   });
 
   it("names the months before a mid-year arrival, and nothing for a January one", () => {
-    expect(preJoinLabel(SAMPLE_PLAYERS.mitad, es)).toBe("Ene – may · aún no habías llegado");
-    expect(preJoinLabel(SAMPLE_PLAYERS.mitad, en)).toBe("Jan – May · you had not arrived yet");
-    expect(preJoinLabel(SAMPLE_PLAYERS.base, es)).toBeNull();
+    expect(preJoinLabel(SAMPLE_PLAYERS.mitad, SAMPLE_GROUP, es)).toBe("Ene – may · aún no habías llegado");
+    expect(preJoinLabel(SAMPLE_PLAYERS.mitad, SAMPLE_GROUP, en)).toBe("Jan – May · you had not arrived yet");
+    expect(preJoinLabel(SAMPLE_PLAYERS.base, SAMPLE_GROUP, es)).toBeNull();
+    // DMuster's year starts in August: a founder has no note, an October arrival names Aug – Sep.
+    const august = { ...SAMPLE_GROUP, startMonth: 7 };
+    expect(preJoinLabel({ ...SAMPLE_PLAYERS.base, joinMonth: 7, sinceMonth: null }, august, es)).toBeNull();
+    expect(preJoinLabel({ ...SAMPLE_PLAYERS.mitad, joinMonth: 9, sinceMonth: 9 }, august, es)).toBe(
+      "Ago – sep · aún no habías llegado",
+    );
   });
 });
 
