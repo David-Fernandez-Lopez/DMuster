@@ -1039,6 +1039,11 @@
       "d4": "Thursday",
       "d5": "Friday",
       "d6": "Saturday"
+    },
+    "frame": {
+      "title": "Chronicle {{year}}",
+      "position": "· {{pos}} of {{total}}",
+      "progress": "Chronicle progress"
     }
   }
 }

@@ -1039,6 +1039,11 @@
       "d4": "jueves",
       "d5": "viernes",
       "d6": "sábado"
+    },
+    "frame": {
+      "title": "Crónica {{year}}",
+      "position": "· {{pos}} de {{total}}",
+      "progress": "Progreso de la crónica"
     }
   }
 }
