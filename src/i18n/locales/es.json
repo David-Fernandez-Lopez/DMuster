@@ -967,7 +967,12 @@
       "recordLine_other": "fue tu mes: {{count}} partidas.",
       "recordLineTie_one": "fueron tus meses, empatados con {{count}} partida cada uno.",
       "recordLineTie_other": "fueron tus meses, empatados con {{count}} partidas cada uno.",
-      "aria": "Mapa del año, solo días elegibles: {{games}} partidas; mes récord {{months}} con {{count}}."
+      "aria": "Mapa del año, solo días elegibles: {{games}} partidas; mes récord {{months}} con {{count}}.",
+      "preJoin": "{{from}} – {{to}} · aún no habías llegado",
+      "legendNone": "Sin partida",
+      "legendOne": "1",
+      "legendMany": "2 o más",
+      "legendHoliday": "Festivo"
     },
     "dice": {
       "ratio": "{{ratio}} críticos por pifia",
@@ -985,7 +990,8 @@
     "cover": {
       "zero": "Este año la mesa te echó de menos. Aun así, tu crónica tiene una página.",
       "since": "Desde que llegaste en {{month}}, la mesa tiene una historia más que contar.",
-      "default": "Un año de mesa, dados y compañía, contado por su cronista."
+      "default": "Un año de mesa, dados y compañía, contado por su cronista.",
+      "chronicleOf": "LA CRÓNICA DE"
     },
     "archetype": {
       "fiel_female": "La Fiel",
@@ -1044,6 +1050,37 @@
       "title": "Crónica {{year}}",
       "position": "· {{pos}} de {{total}}",
       "progress": "Progreso de la crónica"
+    },
+    "prologue": {
+      "word": "Gracias",
+      "before": "Este pasado agosto nació ",
+      "after": ". Gracias por probarla cuando aún cojeaba, por avisar de cada fallo y por llenarla de partidas.",
+      "thanks": "Gracias por cada tirada.",
+      "signedBy": "El cronista de",
+      "sealAria": "Sello: DMuster, año I, {{year}}",
+      "sealRing": "· DMUSTER · ANNO I · {{roman}} ·"
+    },
+    "master": {
+      "word": "tras la pantalla",
+      "pa": "partidas dirigidas de ",
+      "pc": ". {{hours}} horas tejiendo historias para que otros las vivieran.",
+      "art": "Pantalla de máster con un dado de veinte caras",
+      "aria_one": "{{count}} partida dirigida",
+      "aria_other": "{{count}} partidas dirigidas"
+    },
+    "monthShortInline": {
+      "m0": "ene",
+      "m1": "feb",
+      "m2": "mar",
+      "m3": "abr",
+      "m4": "may",
+      "m5": "jun",
+      "m6": "jul",
+      "m7": "ago",
+      "m8": "sep",
+      "m9": "oct",
+      "m10": "nov",
+      "m11": "dic"
     }
   }
 }

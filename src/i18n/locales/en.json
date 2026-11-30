@@ -967,7 +967,12 @@
       "recordLine_other": "was your month: {{count}} games.",
       "recordLineTie_one": "were your months, tied with {{count}} game each.",
       "recordLineTie_other": "were your months, tied with {{count}} games each.",
-      "aria": "Map of the year, eligible days only: {{games}} games; record month {{months}} with {{count}}."
+      "aria": "Map of the year, eligible days only: {{games}} games; record month {{months}} with {{count}}.",
+      "preJoin": "{{from}} – {{to}} · you had not arrived yet",
+      "legendNone": "No game",
+      "legendOne": "1",
+      "legendMany": "2 or more",
+      "legendHoliday": "Holiday"
     },
     "dice": {
       "ratio": "{{ratio}} criticals per fumble",
@@ -985,7 +990,8 @@
     "cover": {
       "zero": "This year the table missed you. Even so, your chronicle has a page.",
       "since": "Since you joined in {{month}}, the table has one more story to tell.",
-      "default": "A year of table, dice and company, told by its chronicler."
+      "default": "A year of table, dice and company, told by its chronicler.",
+      "chronicleOf": "THE CHRONICLE OF"
     },
     "archetype": {
       "fiel_female": "The Faithful",
@@ -1044,6 +1050,37 @@
       "title": "Chronicle {{year}}",
       "position": "· {{pos}} of {{total}}",
       "progress": "Chronicle progress"
+    },
+    "prologue": {
+      "word": "Thank you",
+      "before": "This past August ",
+      "after": " was born. Thank you for trying it while it still limped, for reporting every bug and for filling it with games.",
+      "thanks": "Thank you for every roll.",
+      "signedBy": "The chronicler of",
+      "sealAria": "Seal: DMuster, year I, {{year}}",
+      "sealRing": "· DMUSTER · ANNO I · {{roman}} ·"
+    },
+    "master": {
+      "word": "behind the screen",
+      "pa": "games run in ",
+      "pc": ". {{hours}} hours weaving stories for others to live.",
+      "art": "A game master screen with a twenty-sided die",
+      "aria_one": "{{count}} game run",
+      "aria_other": "{{count}} games run"
+    },
+    "monthShortInline": {
+      "m0": "Jan",
+      "m1": "Feb",
+      "m2": "Mar",
+      "m3": "Apr",
+      "m4": "May",
+      "m5": "Jun",
+      "m6": "Jul",
+      "m7": "Aug",
+      "m8": "Sep",
+      "m9": "Oct",
+      "m10": "Nov",
+      "m11": "Dec"
     }
   }
 }

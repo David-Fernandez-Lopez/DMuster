@@ -13,7 +13,7 @@ test.use({
 });
 
 test("the illuminated number turns only its texture, never the figure", async ({ page }) => {
-  await page.goto("/cronica/prueba");
+  await page.goto("/cronica/prueba?v=capitulares");
   const sizes = ["1", "2", "3"];
   for (const digits of sizes) {
     const illum = page.getByTestId(`codex-${digits}`).getByRole("img");
@@ -35,7 +35,7 @@ test("the stains of a screen are the same on every load", async ({ page }) => {
       .locator("img")
       .evaluateAll((imgs) => imgs.map((img) => `${img.getAttribute("src")} ${img.getAttribute("style")}`));
 
-  await page.goto("/cronica/prueba");
+  await page.goto("/cronica/prueba?v=capitulares");
   const first = await read();
   await page.reload();
   const second = await read();
@@ -45,7 +45,7 @@ test("the stains of a screen are the same on every load", async ({ page }) => {
 });
 
 test("the codex page has no serious or critical accessibility violations", async ({ page }) => {
-  await page.goto("/cronica/prueba");
+  await page.goto("/cronica/prueba?v=capitulares");
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .exclude("nextjs-portal")

@@ -2,5 +2,16 @@
 // cronica-data.js. Pure: no database (CR-03 builds the `CronicaPlayer`), no components.
 export * from "./types";
 export * from "./visuals";
-export { coverLine, rubricFor, screenList, statScreen, type CampaignBar, type Rubric, type StatScreen } from "./screens";
+export {
+  coverLine,
+  masterScreen,
+  preJoinLabel,
+  rubricFor,
+  screenList,
+  statScreen,
+  type CampaignBar,
+  type MasterScreen,
+  type Rubric,
+  type StatScreen,
+} from "./screens";
 export { archetypeTitle, diceScreen, heatMap, summarySheet, type HeatCell, type HeatMap, type SummaryCell } from "./yearSheets";

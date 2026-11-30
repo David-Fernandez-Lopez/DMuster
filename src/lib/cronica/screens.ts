@@ -258,3 +258,48 @@ export function coverLine(p: CronicaPlayer, i18n: CronicaI18n): string {
   if (p.sinceMonth !== null) return i18n.t("cronica.cover.since", { month: monthName(i18n, p.sinceMonth) });
   return i18n.t("cronica.cover.default");
 }
+
+/** Content of "Tras la pantalla" (DMs only). */
+export type MasterScreen = { count: number; word: string; phrase: [string, string, string]; aria: string; art: string };
+
+/**
+ * "Tras la pantalla": how many games the player ran this year and in which
+ * campaign, with the hours spent "weaving stories for others to live". Shown
+ * only to DMs (`screenList` drops it otherwise).
+ *
+ * @param {CronicaPlayer} p - The player (a DM).
+ * @param {CampaignDirectory} campaigns - Campaign names by tag.
+ * @param {CronicaI18n} i18n - Translation context.
+ * @returns {MasterScreen} The screen.
+ */
+export function masterScreen(p: CronicaPlayer, campaigns: CampaignDirectory, i18n: CronicaI18n): MasterScreen {
+  const { t } = i18n;
+  return {
+    count: p.masterCount,
+    word: t("cronica.master.word"),
+    phrase: [
+      t("cronica.master.pa"),
+      campaignName(campaigns, p.masterTag ?? ""),
+      t("cronica.master.pc", { hours: p.masterHours }),
+    ],
+    aria: t("cronica.master.aria", { count: p.masterCount }),
+    art: t("cronica.master.art"),
+  };
+}
+
+/**
+ * The year map's note for someone who joined after January: the months they
+ * were not there yet ("Ene – may · aún no habías llegado").
+ *
+ * @param {CronicaPlayer} p - The player.
+ * @param {CronicaI18n} i18n - Translation context.
+ * @returns {string | null} The note, or null when the map starts in January.
+ */
+export function preJoinLabel(p: CronicaPlayer, i18n: CronicaI18n): string | null {
+  if (p.joinMonth <= 0) return null;
+  const { t } = i18n;
+  return t("cronica.heatMap.preJoin", {
+    from: t("cronica.monthShort.m0"),
+    to: t(`cronica.monthShortInline.m${p.joinMonth - 1}`),
+  });
+}
