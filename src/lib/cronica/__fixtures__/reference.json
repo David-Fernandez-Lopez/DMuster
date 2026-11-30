@@ -1,0 +1,7617 @@
+{
+  "archetypes": [
+    "fiel",
+    "previsor",
+    "comodin",
+    "trotamundos",
+    "bendecido",
+    "cronista",
+    "conectado"
+  ],
+  "archetypeTitles": {
+    "fiel": {
+      "f": "La Fiel",
+      "m": "El Fiel"
+    },
+    "previsor": {
+      "f": "La Previsora",
+      "m": "El Previsor"
+    },
+    "comodin": {
+      "f": "La Comodín",
+      "m": "El Comodín"
+    },
+    "trotamundos": {
+      "f": "La Trotamundos",
+      "m": "El Trotamundos"
+    },
+    "bendecido": {
+      "f": "Bendecida por los dados",
+      "m": "Bendecido por los dados"
+    },
+    "cronista": {
+      "f": "La Cronista",
+      "m": "El Cronista"
+    },
+    "conectado": {
+      "f": "Conectada desde lejos",
+      "m": "Conectado desde lejos"
+    }
+  },
+  "players": {
+    "base": {
+      "screenList": [
+        "1",
+        "nac",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "screenListNotFirstYear": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "rubrics": {
+        "1": {
+          "chap": "Crónica",
+          "chapName": "Año de MMXXVI",
+          "pos": 1,
+          "total": 13,
+          "folio": "I"
+        },
+        "2": {
+          "chap": "Capítulo I",
+          "chapName": "En la mesa",
+          "pos": 3,
+          "total": 13,
+          "folio": "III"
+        },
+        "3": {
+          "chap": "Capítulo II",
+          "chapName": "Tu campaña del año",
+          "pos": 4,
+          "total": 13,
+          "folio": "IV"
+        },
+        "4": {
+          "chap": "Capítulo III",
+          "chapName": "Tras la pantalla",
+          "pos": 5,
+          "total": 13,
+          "folio": "V"
+        },
+        "5": {
+          "chap": "Capítulo IV",
+          "chapName": "Tu año de un vistazo",
+          "pos": 6,
+          "total": 13,
+          "folio": "VI"
+        },
+        "6": {
+          "chap": "Capítulo V",
+          "chapName": "La racha",
+          "pos": 7,
+          "total": 13,
+          "folio": "VII"
+        },
+        "7": {
+          "chap": "Capítulo VI",
+          "chapName": "Compañía de mesa",
+          "pos": 8,
+          "total": 13,
+          "folio": "VIII"
+        },
+        "8": {
+          "chap": "Capítulo VII",
+          "chapName": "Los dados",
+          "pos": 9,
+          "total": 13,
+          "folio": "IX"
+        },
+        "9": {
+          "chap": "Capítulo VIII",
+          "chapName": "La noche más loca",
+          "pos": 10,
+          "total": 13,
+          "folio": "X"
+        },
+        "10": {
+          "chap": "Capítulo IX",
+          "chapName": "Tu título del año",
+          "pos": 11,
+          "total": 13,
+          "folio": "XI"
+        },
+        "11": {
+          "chap": "Capítulo X",
+          "chapName": "La mesa entera",
+          "pos": 12,
+          "total": 13,
+          "folio": "XII"
+        },
+        "12": {
+          "chap": "Epílogo",
+          "chapName": "Hasta la próxima sesión",
+          "pos": 13,
+          "total": 13,
+          "folio": "XIII"
+        },
+        "nac": {
+          "chap": "Prólogo",
+          "chapName": "El año en que todo empezó",
+          "pos": 2,
+          "total": 13,
+          "folio": "II"
+        },
+        "resumen": {
+          "chap": "Resumen",
+          "chapName": "Tu año en una página",
+          "pos": 13,
+          "total": 13,
+          "folio": "Fin"
+        }
+      },
+      "stats": {
+        "2": {
+          "hero": 41,
+          "word": "veces",
+          "phrase": [
+            "te sentaste a la mesa: ",
+            "152 horas de aventura",
+            ", el 79 % de las partidas de tus campañas."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 100,
+            "flip": -1
+          },
+          "aria": "41 veces"
+        },
+        "3": {
+          "hero": 19,
+          "word": "partidas",
+          "phrase": [
+            "en ",
+            "La Corona Quebrada",
+            ", tu campaña del año."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [
+            {
+              "tag": "CQ",
+              "name": "La Corona Quebrada",
+              "n": 19,
+              "color": "#2c6aa8",
+              "pct": 100,
+              "aria": "La Corona Quebrada (CQ): 19 partidas"
+            },
+            {
+              "tag": "NE",
+              "name": "Noches de Ébano",
+              "n": 14,
+              "color": "#9a3f78",
+              "pct": 73.68421052631578,
+              "aria": "Noches de Ébano (NE): 14 partidas"
+            },
+            {
+              "tag": "PT",
+              "name": "Puentes de Tormenta",
+              "n": 6,
+              "color": "#1d7466",
+              "pct": 31.57894736842105,
+              "aria": "Puentes de Tormenta (PT): 6 partidas"
+            },
+            {
+              "tag": "AB",
+              "name": "El Abismo de Brasas",
+              "n": 2,
+              "color": "#9a500c",
+              "pct": 10.526315789473683,
+              "aria": "El Abismo de Brasas (AB): 2 partidas"
+            }
+          ],
+          "rows": [],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 202,
+            "flip": -1
+          },
+          "aria": "19 partidas"
+        },
+        "6": {
+          "hero": 6,
+          "word": "semanas seguidas",
+          "phrase": [
+            "sin faltar a la mesa, ",
+            "del 6 de marzo al 11 de abril",
+            "."
+          ],
+          "kicker": "",
+          "foot": "Tu segunda racha: 4 semanas, entre septiembre y octubre.",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 147,
+            "flip": 1
+          },
+          "aria": "6 semanas seguidas"
+        },
+        "7": {
+          "hero": 33,
+          "word": "veces",
+          "phrase": [
+            "compartiste mesa con ",
+            "Marcos",
+            ", sobre todo en La Corona Quebrada."
+          ],
+          "kicker": "",
+          "foot": "También a tu lado: Sofía (29) y Dani (24).",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 249,
+            "flip": 1
+          },
+          "aria": "33 veces"
+        },
+        "9": {
+          "hero": "8",
+          "word": "de noviembre",
+          "phrase": [
+            "Tu noche más loca: ",
+            "4 críticos y 3 pifias",
+            " en La Corona Quebrada."
+          ],
+          "kicker": "Un domingo",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 92,
+            "flip": -1
+          },
+          "aria": "8 de noviembre"
+        },
+        "11": {
+          "hero": 72,
+          "word": "reuniones",
+          "phrase": [
+            "de ",
+            "la mesa entera",
+            " en 2026. Esto es lo que contó el grupo."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [
+            {
+              "k": "Campaña más jugada",
+              "v": "La Corona Quebrada · 24"
+            },
+            {
+              "k": "Mes más jugado",
+              "v": "Marzo · 11"
+            },
+            {
+              "k": "Vuestro día",
+              "v": "El sábado · 46 %"
+            },
+            {
+              "k": "Sesión más épica",
+              "v": "7 h, el 11 de abril"
+            }
+          ],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 26,
+            "flip": -1
+          },
+          "aria": "72 reuniones"
+        },
+        "12": {
+          "hero": 9,
+          "word": "sábados",
+          "phrase": [
+            "en que ",
+            "podíais todos",
+            ". ¿Nos vemos en 2027?"
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 127,
+            "flip": -1
+          },
+          "aria": "9 sábados"
+        }
+      },
+      "coverLine": "Un año de mesa, dados y compañía, contado por su cronista.",
+      "nameSize": 52,
+      "summarySheet": [
+        {
+          "label": "Partidas",
+          "value": 41,
+          "lit": true
+        },
+        {
+          "label": "Horas",
+          "value": 152,
+          "lit": true
+        },
+        {
+          "label": "Campañas",
+          "value": 4,
+          "lit": false
+        },
+        {
+          "label": "Semanas seguidas",
+          "value": 6,
+          "lit": false
+        },
+        {
+          "label": "Con Marcos",
+          "value": 33,
+          "lit": false
+        },
+        {
+          "label": "Críticos",
+          "value": 23,
+          "lit": false
+        }
+      ],
+      "heatMap": {
+        "months": [
+          {
+            "label": "Ene",
+            "total": 2,
+            "record": false,
+            "cells": [
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Feb",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Mar",
+            "total": 7,
+            "record": true,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 2,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Abr",
+            "total": 5,
+            "record": false,
+            "cells": [
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "May",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Jun",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Jul",
+            "total": 2,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Ago",
+            "total": 1,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Sep",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Oct",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 2,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Nov",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Dic",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          }
+        ],
+        "preJoin": false,
+        "recordWord": "Marzo",
+        "recordLine": "fue tu mes: 7 partidas.",
+        "aria": "Mapa del año, solo días elegibles: 41 partidas; mes récord Marzo con 7."
+      },
+      "diceScreen": {
+        "crit": 23,
+        "fum": 11,
+        "star": "Atletismo",
+        "nem": "Sigilo",
+        "word": "2,1 críticos por pifia"
+      },
+      "archetype": {
+        "title": "La Fiel",
+        "size": 36
+      }
+    },
+    "empate": {
+      "screenList": [
+        "1",
+        "nac",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "screenListNotFirstYear": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "rubrics": {
+        "1": {
+          "chap": "Crónica",
+          "chapName": "Año de MMXXVI",
+          "pos": 1,
+          "total": 13,
+          "folio": "I"
+        },
+        "2": {
+          "chap": "Capítulo I",
+          "chapName": "En la mesa",
+          "pos": 3,
+          "total": 13,
+          "folio": "III"
+        },
+        "3": {
+          "chap": "Capítulo II",
+          "chapName": "Tu campaña del año",
+          "pos": 4,
+          "total": 13,
+          "folio": "IV"
+        },
+        "4": {
+          "chap": "Capítulo III",
+          "chapName": "Tras la pantalla",
+          "pos": 5,
+          "total": 13,
+          "folio": "V"
+        },
+        "5": {
+          "chap": "Capítulo IV",
+          "chapName": "Tu año de un vistazo",
+          "pos": 6,
+          "total": 13,
+          "folio": "VI"
+        },
+        "6": {
+          "chap": "Capítulo V",
+          "chapName": "La racha",
+          "pos": 7,
+          "total": 13,
+          "folio": "VII"
+        },
+        "7": {
+          "chap": "Capítulo VI",
+          "chapName": "Compañía de mesa",
+          "pos": 8,
+          "total": 13,
+          "folio": "VIII"
+        },
+        "8": {
+          "chap": "Capítulo VII",
+          "chapName": "Los dados",
+          "pos": 9,
+          "total": 13,
+          "folio": "IX"
+        },
+        "9": {
+          "chap": "Capítulo VIII",
+          "chapName": "La noche más loca",
+          "pos": 10,
+          "total": 13,
+          "folio": "X"
+        },
+        "10": {
+          "chap": "Capítulo IX",
+          "chapName": "Tu título del año",
+          "pos": 11,
+          "total": 13,
+          "folio": "XI"
+        },
+        "11": {
+          "chap": "Capítulo X",
+          "chapName": "La mesa entera",
+          "pos": 12,
+          "total": 13,
+          "folio": "XII"
+        },
+        "12": {
+          "chap": "Epílogo",
+          "chapName": "Hasta la próxima sesión",
+          "pos": 13,
+          "total": 13,
+          "folio": "XIII"
+        },
+        "nac": {
+          "chap": "Prólogo",
+          "chapName": "El año en que todo empezó",
+          "pos": 2,
+          "total": 13,
+          "folio": "II"
+        },
+        "resumen": {
+          "chap": "Resumen",
+          "chapName": "Tu año en una página",
+          "pos": 13,
+          "total": 13,
+          "folio": "Fin"
+        }
+      },
+      "stats": {
+        "2": {
+          "hero": 41,
+          "word": "veces",
+          "phrase": [
+            "te sentaste a la mesa: ",
+            "152 horas de aventura",
+            ", el 79 % de las partidas de tus campañas."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 332,
+            "flip": -1
+          },
+          "aria": "41 veces"
+        },
+        "3": {
+          "hero": 16,
+          "word": "partidas cada una",
+          "phrase": [
+            "Empate en lo más alto: ",
+            "La Corona Quebrada y Noches de Ébano",
+            "."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [
+            {
+              "tag": "CQ",
+              "name": "La Corona Quebrada",
+              "n": 16,
+              "color": "#2c6aa8",
+              "pct": 100,
+              "aria": "La Corona Quebrada (CQ): 16 partidas"
+            },
+            {
+              "tag": "NE",
+              "name": "Noches de Ébano",
+              "n": 16,
+              "color": "#9a3f78",
+              "pct": 100,
+              "aria": "Noches de Ébano (NE): 16 partidas"
+            },
+            {
+              "tag": "PT",
+              "name": "Puentes de Tormenta",
+              "n": 7,
+              "color": "#1d7466",
+              "pct": 43.75,
+              "aria": "Puentes de Tormenta (PT): 7 partidas"
+            },
+            {
+              "tag": "AB",
+              "name": "El Abismo de Brasas",
+              "n": 2,
+              "color": "#9a500c",
+              "pct": 12.5,
+              "aria": "El Abismo de Brasas (AB): 2 partidas"
+            }
+          ],
+          "rows": [],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 205,
+            "flip": 1
+          },
+          "aria": "16 partidas cada una"
+        },
+        "6": {
+          "hero": 6,
+          "word": "semanas seguidas",
+          "phrase": [
+            "sin faltar a la mesa, ",
+            "del 6 de marzo al 11 de abril",
+            "."
+          ],
+          "kicker": "",
+          "foot": "Tu segunda racha: 4 semanas, entre septiembre y octubre.",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 181,
+            "flip": 1
+          },
+          "aria": "6 semanas seguidas"
+        },
+        "7": {
+          "hero": 33,
+          "word": "veces",
+          "phrase": [
+            "compartiste mesa con ",
+            "Marcos y Sofía",
+            ", a partes iguales."
+          ],
+          "kicker": "",
+          "foot": "También a tu lado: Dani (24) y Irene (21).",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 53,
+            "flip": -1
+          },
+          "aria": "33 veces"
+        },
+        "9": {
+          "hero": "8",
+          "word": "de noviembre",
+          "phrase": [
+            "Tu noche más loca: ",
+            "4 críticos y 3 pifias",
+            " en La Corona Quebrada."
+          ],
+          "kicker": "Un domingo",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 157,
+            "flip": 1
+          },
+          "aria": "8 de noviembre"
+        },
+        "11": {
+          "hero": 72,
+          "word": "reuniones",
+          "phrase": [
+            "de ",
+            "la mesa entera",
+            " en 2026. Esto es lo que contó el grupo."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [
+            {
+              "k": "Campaña más jugada",
+              "v": "La Corona Quebrada · 24"
+            },
+            {
+              "k": "Mes más jugado",
+              "v": "Marzo · 11"
+            },
+            {
+              "k": "Vuestro día",
+              "v": "El sábado · 46 %"
+            },
+            {
+              "k": "Sesión más épica",
+              "v": "7 h, el 11 de abril"
+            }
+          ],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 49,
+            "flip": -1
+          },
+          "aria": "72 reuniones"
+        },
+        "12": {
+          "hero": 9,
+          "word": "sábados",
+          "phrase": [
+            "en que ",
+            "podíais todos",
+            ". ¿Nos vemos en 2027?"
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 282,
+            "flip": 1
+          },
+          "aria": "9 sábados"
+        }
+      },
+      "coverLine": "Un año de mesa, dados y compañía, contado por su cronista.",
+      "nameSize": 52,
+      "summarySheet": [
+        {
+          "label": "Partidas",
+          "value": 41,
+          "lit": true
+        },
+        {
+          "label": "Horas",
+          "value": 152,
+          "lit": true
+        },
+        {
+          "label": "Campañas",
+          "value": 4,
+          "lit": false
+        },
+        {
+          "label": "Semanas seguidas",
+          "value": 6,
+          "lit": false
+        },
+        {
+          "label": "Con Marcos",
+          "value": 33,
+          "lit": false
+        },
+        {
+          "label": "Críticos",
+          "value": 23,
+          "lit": false
+        }
+      ],
+      "heatMap": {
+        "months": [
+          {
+            "label": "Ene",
+            "total": 2,
+            "record": false,
+            "cells": [
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Feb",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Mar",
+            "total": 6,
+            "record": true,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Abr",
+            "total": 5,
+            "record": false,
+            "cells": [
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "May",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Jun",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Jul",
+            "total": 2,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Ago",
+            "total": 1,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Sep",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Oct",
+            "total": 6,
+            "record": true,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 2,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Nov",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Dic",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          }
+        ],
+        "preJoin": false,
+        "recordWord": "Marzo y octubre",
+        "recordLine": "fueron tus meses, empatados con 6 partidas cada uno.",
+        "aria": "Mapa del año, solo días elegibles: 41 partidas; mes récord Marzo y octubre con 6."
+      },
+      "diceScreen": {
+        "crit": 23,
+        "fum": 11,
+        "star": "Atletismo",
+        "nem": "Sigilo",
+        "word": "2,1 críticos por pifia"
+      },
+      "archetype": {
+        "title": "La Fiel",
+        "size": 36
+      }
+    },
+    "nomaster": {
+      "screenList": [
+        "1",
+        "nac",
+        "2",
+        "3",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "screenListNotFirstYear": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "rubrics": {
+        "1": {
+          "chap": "Crónica",
+          "chapName": "Año de MMXXVI",
+          "pos": 1,
+          "total": 12,
+          "folio": "I"
+        },
+        "2": {
+          "chap": "Capítulo I",
+          "chapName": "En la mesa",
+          "pos": 3,
+          "total": 12,
+          "folio": "III"
+        },
+        "3": {
+          "chap": "Capítulo II",
+          "chapName": "Tu campaña del año",
+          "pos": 4,
+          "total": 12,
+          "folio": "IV"
+        },
+        "5": {
+          "chap": "Capítulo III",
+          "chapName": "Tu año de un vistazo",
+          "pos": 5,
+          "total": 12,
+          "folio": "V"
+        },
+        "6": {
+          "chap": "Capítulo IV",
+          "chapName": "La racha",
+          "pos": 6,
+          "total": 12,
+          "folio": "VI"
+        },
+        "7": {
+          "chap": "Capítulo V",
+          "chapName": "Compañía de mesa",
+          "pos": 7,
+          "total": 12,
+          "folio": "VII"
+        },
+        "8": {
+          "chap": "Capítulo VI",
+          "chapName": "Los dados",
+          "pos": 8,
+          "total": 12,
+          "folio": "VIII"
+        },
+        "9": {
+          "chap": "Capítulo VII",
+          "chapName": "La noche más loca",
+          "pos": 9,
+          "total": 12,
+          "folio": "IX"
+        },
+        "10": {
+          "chap": "Capítulo VIII",
+          "chapName": "Tu título del año",
+          "pos": 10,
+          "total": 12,
+          "folio": "X"
+        },
+        "11": {
+          "chap": "Capítulo IX",
+          "chapName": "La mesa entera",
+          "pos": 11,
+          "total": 12,
+          "folio": "XI"
+        },
+        "12": {
+          "chap": "Epílogo",
+          "chapName": "Hasta la próxima sesión",
+          "pos": 12,
+          "total": 12,
+          "folio": "XII"
+        },
+        "nac": {
+          "chap": "Prólogo",
+          "chapName": "El año en que todo empezó",
+          "pos": 2,
+          "total": 12,
+          "folio": "II"
+        },
+        "resumen": {
+          "chap": "Resumen",
+          "chapName": "Tu año en una página",
+          "pos": 12,
+          "total": 12,
+          "folio": "Fin"
+        }
+      },
+      "stats": {
+        "2": {
+          "hero": 36,
+          "word": "veces",
+          "phrase": [
+            "te sentaste a la mesa: ",
+            "131 horas de aventura",
+            ", el 82 % de las partidas de tus campañas."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 276,
+            "flip": -1
+          },
+          "aria": "36 veces"
+        },
+        "3": {
+          "hero": 19,
+          "word": "partidas",
+          "phrase": [
+            "en ",
+            "La Corona Quebrada",
+            ", tu campaña del año."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [
+            {
+              "tag": "CQ",
+              "name": "La Corona Quebrada",
+              "n": 19,
+              "color": "#2c6aa8",
+              "pct": 100,
+              "aria": "La Corona Quebrada (CQ): 19 partidas"
+            },
+            {
+              "tag": "PT",
+              "name": "Puentes de Tormenta",
+              "n": 9,
+              "color": "#1d7466",
+              "pct": 47.368421052631575,
+              "aria": "Puentes de Tormenta (PT): 9 partidas"
+            },
+            {
+              "tag": "NE",
+              "name": "Noches de Ébano",
+              "n": 8,
+              "color": "#9a3f78",
+              "pct": 42.10526315789473,
+              "aria": "Noches de Ébano (NE): 8 partidas"
+            }
+          ],
+          "rows": [],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 154,
+            "flip": 1
+          },
+          "aria": "19 partidas"
+        },
+        "6": {
+          "hero": 6,
+          "word": "semanas seguidas",
+          "phrase": [
+            "sin faltar a la mesa, ",
+            "del 6 de marzo al 11 de abril",
+            "."
+          ],
+          "kicker": "",
+          "foot": "Tu segunda racha: 4 semanas, entre septiembre y octubre.",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 148,
+            "flip": -1
+          },
+          "aria": "6 semanas seguidas"
+        },
+        "7": {
+          "hero": 33,
+          "word": "veces",
+          "phrase": [
+            "compartiste mesa con ",
+            "Lucía",
+            ", sobre todo en La Corona Quebrada."
+          ],
+          "kicker": "",
+          "foot": "También a tu lado: Sofía (27) y Dani (22).",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 26,
+            "flip": 1
+          },
+          "aria": "33 veces"
+        },
+        "9": {
+          "hero": "8",
+          "word": "de noviembre",
+          "phrase": [
+            "Tu noche más loca: ",
+            "4 críticos y 3 pifias",
+            " en La Corona Quebrada."
+          ],
+          "kicker": "Un domingo",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 142,
+            "flip": 1
+          },
+          "aria": "8 de noviembre"
+        },
+        "11": {
+          "hero": 72,
+          "word": "reuniones",
+          "phrase": [
+            "de ",
+            "la mesa entera",
+            " en 2026. Esto es lo que contó el grupo."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [
+            {
+              "k": "Campaña más jugada",
+              "v": "La Corona Quebrada · 24"
+            },
+            {
+              "k": "Mes más jugado",
+              "v": "Marzo · 11"
+            },
+            {
+              "k": "Vuestro día",
+              "v": "El sábado · 46 %"
+            },
+            {
+              "k": "Sesión más épica",
+              "v": "7 h, el 11 de abril"
+            }
+          ],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 131,
+            "flip": 1
+          },
+          "aria": "72 reuniones"
+        },
+        "12": {
+          "hero": 9,
+          "word": "sábados",
+          "phrase": [
+            "en que ",
+            "podíais todos",
+            ". ¿Nos vemos en 2027?"
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 354,
+            "flip": -1
+          },
+          "aria": "9 sábados"
+        }
+      },
+      "coverLine": "Un año de mesa, dados y compañía, contado por su cronista.",
+      "nameSize": 44,
+      "summarySheet": [
+        {
+          "label": "Partidas",
+          "value": 36,
+          "lit": true
+        },
+        {
+          "label": "Horas",
+          "value": 131,
+          "lit": true
+        },
+        {
+          "label": "Campañas",
+          "value": 3,
+          "lit": false
+        },
+        {
+          "label": "Semanas seguidas",
+          "value": 6,
+          "lit": false
+        },
+        {
+          "label": "Con Lucía",
+          "value": 33,
+          "lit": false
+        },
+        {
+          "label": "Críticos",
+          "value": 15,
+          "lit": false
+        }
+      ],
+      "heatMap": {
+        "months": [
+          {
+            "label": "Ene",
+            "total": 2,
+            "record": false,
+            "cells": [
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Feb",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Mar",
+            "total": 7,
+            "record": true,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 2,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Abr",
+            "total": 5,
+            "record": false,
+            "cells": [
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "May",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Jun",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Jul",
+            "total": 2,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Ago",
+            "total": 1,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Sep",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Oct",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 2,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Nov",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Dic",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          }
+        ],
+        "preJoin": false,
+        "recordWord": "Marzo",
+        "recordLine": "fue tu mes: 7 partidas.",
+        "aria": "Mapa del año, solo días elegibles: 36 partidas; mes récord Marzo con 7."
+      },
+      "diceScreen": {
+        "crit": 15,
+        "fum": 12,
+        "star": "Diplomacia",
+        "nem": "Percepción",
+        "word": "1,3 críticos por pifia"
+      },
+      "archetype": {
+        "title": "El Trotamundos",
+        "size": 30
+      }
+    },
+    "pocas": {
+      "screenList": [
+        "1",
+        "nac",
+        "2",
+        "3",
+        "7",
+        "10",
+        "11",
+        "12"
+      ],
+      "screenListNotFirstYear": [
+        "1",
+        "2",
+        "3",
+        "7",
+        "10",
+        "11",
+        "12"
+      ],
+      "rubrics": {
+        "1": {
+          "chap": "Crónica",
+          "chapName": "Año de MMXXVI",
+          "pos": 1,
+          "total": 8,
+          "folio": "I"
+        },
+        "2": {
+          "chap": "Capítulo I",
+          "chapName": "En la mesa",
+          "pos": 3,
+          "total": 8,
+          "folio": "III"
+        },
+        "3": {
+          "chap": "Capítulo II",
+          "chapName": "Tu campaña del año",
+          "pos": 4,
+          "total": 8,
+          "folio": "IV"
+        },
+        "7": {
+          "chap": "Capítulo III",
+          "chapName": "Compañía de mesa",
+          "pos": 5,
+          "total": 8,
+          "folio": "V"
+        },
+        "10": {
+          "chap": "Capítulo IV",
+          "chapName": "Tu título del año",
+          "pos": 6,
+          "total": 8,
+          "folio": "VI"
+        },
+        "11": {
+          "chap": "Capítulo V",
+          "chapName": "La mesa entera",
+          "pos": 7,
+          "total": 8,
+          "folio": "VII"
+        },
+        "12": {
+          "chap": "Epílogo",
+          "chapName": "Hasta la próxima sesión",
+          "pos": 8,
+          "total": 8,
+          "folio": "VIII"
+        },
+        "nac": {
+          "chap": "Prólogo",
+          "chapName": "El año en que todo empezó",
+          "pos": 2,
+          "total": 8,
+          "folio": "II"
+        },
+        "resumen": {
+          "chap": "Resumen",
+          "chapName": "Tu año en una página",
+          "pos": 8,
+          "total": 8,
+          "folio": "Fin"
+        }
+      },
+      "stats": {
+        "2": {
+          "hero": 3,
+          "word": "partidas",
+          "phrase": [
+            "Este año la vida te tuvo lejos de la mesa… ",
+            "pero aquí van tus momentos",
+            "."
+          ],
+          "kicker": "",
+          "foot": "11 h de aventura en Puentes de Tormenta (PT).",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 276,
+            "flip": -1
+          },
+          "aria": "3 partidas"
+        },
+        "3": {
+          "hero": 3,
+          "word": "partidas",
+          "phrase": [
+            "en ",
+            "Puentes de Tormenta",
+            ", tu campaña del año."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [
+            {
+              "tag": "PT",
+              "name": "Puentes de Tormenta",
+              "n": 3,
+              "color": "#1d7466",
+              "pct": 100,
+              "aria": "Puentes de Tormenta (PT): 3 partidas"
+            }
+          ],
+          "rows": [],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 191,
+            "flip": -1
+          },
+          "aria": "3 partidas"
+        },
+        "6": {
+          "hero": 6,
+          "word": "semanas seguidas",
+          "phrase": [
+            "sin faltar a la mesa, ",
+            "del 6 de marzo al 11 de abril",
+            "."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 294,
+            "flip": -1
+          },
+          "aria": "6 semanas seguidas"
+        },
+        "7": {
+          "hero": 3,
+          "word": "veces",
+          "phrase": [
+            "compartiste mesa con ",
+            "Irene",
+            ", sobre todo en Puentes de Tormenta."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 209,
+            "flip": -1
+          },
+          "aria": "3 veces"
+        },
+        "9": {
+          "hero": "8",
+          "word": "de noviembre",
+          "phrase": [
+            "Tu noche más loca: ",
+            "4 críticos y 3 pifias",
+            " en La Corona Quebrada."
+          ],
+          "kicker": "Un domingo",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 38,
+            "flip": 1
+          },
+          "aria": "8 de noviembre"
+        },
+        "11": {
+          "hero": 72,
+          "word": "reuniones",
+          "phrase": [
+            "de ",
+            "la mesa entera",
+            " en 2026. Esto es lo que contó el grupo."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [
+            {
+              "k": "Campaña más jugada",
+              "v": "La Corona Quebrada · 24"
+            },
+            {
+              "k": "Mes más jugado",
+              "v": "Marzo · 11"
+            },
+            {
+              "k": "Vuestro día",
+              "v": "El sábado · 46 %"
+            },
+            {
+              "k": "Sesión más épica",
+              "v": "7 h, el 11 de abril"
+            }
+          ],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 139,
+            "flip": -1
+          },
+          "aria": "72 reuniones"
+        },
+        "12": {
+          "hero": 9,
+          "word": "sábados",
+          "phrase": [
+            "en que ",
+            "podíais todos",
+            ". ¿Nos vemos en 2027?"
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 54,
+            "flip": -1
+          },
+          "aria": "9 sábados"
+        }
+      },
+      "coverLine": "Un año de mesa, dados y compañía, contado por su cronista.",
+      "nameSize": 52,
+      "summarySheet": [
+        {
+          "label": "Partidas",
+          "value": 3,
+          "lit": false
+        },
+        {
+          "label": "Horas",
+          "value": 11,
+          "lit": true
+        },
+        {
+          "label": "Campañas",
+          "value": 1,
+          "lit": false
+        },
+        {
+          "label": "Semanas seguidas",
+          "value": 6,
+          "lit": false
+        },
+        {
+          "label": "Con Irene",
+          "value": 3,
+          "lit": false
+        },
+        {
+          "label": "En marzo",
+          "value": 7,
+          "lit": true
+        }
+      ],
+      "heatMap": {
+        "months": [
+          {
+            "label": "Ene",
+            "total": 2,
+            "record": false,
+            "cells": [
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Feb",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Mar",
+            "total": 7,
+            "record": true,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 2,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Abr",
+            "total": 5,
+            "record": false,
+            "cells": [
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "May",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Jun",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Jul",
+            "total": 2,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Ago",
+            "total": 1,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Sep",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Oct",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 2,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Nov",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Dic",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          }
+        ],
+        "preJoin": false,
+        "recordWord": "Marzo",
+        "recordLine": "fue tu mes: 7 partidas.",
+        "aria": "Mapa del año, solo días elegibles: 3 partidas; mes récord Marzo con 7."
+      },
+      "diceScreen": null,
+      "archetype": {
+        "title": "La Comodín",
+        "size": 36
+      }
+    },
+    "mitad": {
+      "screenList": [
+        "1",
+        "nac",
+        "2",
+        "3",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "screenListNotFirstYear": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "rubrics": {
+        "1": {
+          "chap": "Crónica",
+          "chapName": "Año de MMXXVI",
+          "pos": 1,
+          "total": 12,
+          "folio": "I"
+        },
+        "2": {
+          "chap": "Capítulo I",
+          "chapName": "En la mesa",
+          "pos": 3,
+          "total": 12,
+          "folio": "III"
+        },
+        "3": {
+          "chap": "Capítulo II",
+          "chapName": "Tu campaña del año",
+          "pos": 4,
+          "total": 12,
+          "folio": "IV"
+        },
+        "5": {
+          "chap": "Capítulo III",
+          "chapName": "Tu año de un vistazo",
+          "pos": 5,
+          "total": 12,
+          "folio": "V"
+        },
+        "6": {
+          "chap": "Capítulo IV",
+          "chapName": "La racha",
+          "pos": 6,
+          "total": 12,
+          "folio": "VI"
+        },
+        "7": {
+          "chap": "Capítulo V",
+          "chapName": "Compañía de mesa",
+          "pos": 7,
+          "total": 12,
+          "folio": "VII"
+        },
+        "8": {
+          "chap": "Capítulo VI",
+          "chapName": "Los dados",
+          "pos": 8,
+          "total": 12,
+          "folio": "VIII"
+        },
+        "9": {
+          "chap": "Capítulo VII",
+          "chapName": "La noche más loca",
+          "pos": 9,
+          "total": 12,
+          "folio": "IX"
+        },
+        "10": {
+          "chap": "Capítulo VIII",
+          "chapName": "Tu título del año",
+          "pos": 10,
+          "total": 12,
+          "folio": "X"
+        },
+        "11": {
+          "chap": "Capítulo IX",
+          "chapName": "La mesa entera",
+          "pos": 11,
+          "total": 12,
+          "folio": "XI"
+        },
+        "12": {
+          "chap": "Epílogo",
+          "chapName": "Hasta la próxima sesión",
+          "pos": 12,
+          "total": 12,
+          "folio": "XII"
+        },
+        "nac": {
+          "chap": "Prólogo",
+          "chapName": "El año en que todo empezó",
+          "pos": 2,
+          "total": 12,
+          "folio": "II"
+        },
+        "resumen": {
+          "chap": "Resumen",
+          "chapName": "Tu año en una página",
+          "pos": 12,
+          "total": 12,
+          "folio": "Fin"
+        }
+      },
+      "stats": {
+        "2": {
+          "hero": 18,
+          "word": "veces",
+          "phrase": [
+            "te sentaste a la mesa: ",
+            "63 horas de aventura",
+            ", el 86 % de las partidas desde tu llegada."
+          ],
+          "kicker": "Desde que llegaste en junio",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 355,
+            "flip": -1
+          },
+          "aria": "18 veces"
+        },
+        "3": {
+          "hero": 10,
+          "word": "partidas",
+          "phrase": [
+            "en ",
+            "La Corona Quebrada",
+            ", tu campaña del año."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [
+            {
+              "tag": "CQ",
+              "name": "La Corona Quebrada",
+              "n": 10,
+              "color": "#2c6aa8",
+              "pct": 100,
+              "aria": "La Corona Quebrada (CQ): 10 partidas"
+            },
+            {
+              "tag": "PT",
+              "name": "Puentes de Tormenta",
+              "n": 8,
+              "color": "#1d7466",
+              "pct": 80,
+              "aria": "Puentes de Tormenta (PT): 8 partidas"
+            }
+          ],
+          "rows": [],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 270,
+            "flip": -1
+          },
+          "aria": "10 partidas"
+        },
+        "6": {
+          "hero": 4,
+          "word": "semanas seguidas",
+          "phrase": [
+            "sin faltar a la mesa, ",
+            "del 12 de septiembre al 3 de octubre",
+            "."
+          ],
+          "kicker": "",
+          "foot": "Y en noviembre, otras 3 semanas seguidas.",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 13,
+            "flip": 1
+          },
+          "aria": "4 semanas seguidas"
+        },
+        "7": {
+          "hero": 15,
+          "word": "veces",
+          "phrase": [
+            "compartiste mesa con ",
+            "Dani",
+            ", sobre todo en La Corona Quebrada."
+          ],
+          "kicker": "",
+          "foot": "También a tu lado: Irene (12) y Lucía (11).",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 288,
+            "flip": -1
+          },
+          "aria": "15 veces"
+        },
+        "9": {
+          "hero": "12",
+          "word": "de octubre",
+          "phrase": [
+            "Tu noche más loca: ",
+            "3 críticos y 2 pifias",
+            " en La Corona Quebrada."
+          ],
+          "kicker": "Un lunes festivo",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 117,
+            "flip": 1
+          },
+          "aria": "12 de octubre"
+        },
+        "11": {
+          "hero": 72,
+          "word": "reuniones",
+          "phrase": [
+            "de ",
+            "la mesa entera",
+            " en 2026. Esto es lo que contó el grupo."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [
+            {
+              "k": "Campaña más jugada",
+              "v": "La Corona Quebrada · 24"
+            },
+            {
+              "k": "Mes más jugado",
+              "v": "Marzo · 11"
+            },
+            {
+              "k": "Vuestro día",
+              "v": "El sábado · 46 %"
+            },
+            {
+              "k": "Sesión más épica",
+              "v": "7 h, el 11 de abril"
+            }
+          ],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 218,
+            "flip": 1
+          },
+          "aria": "72 reuniones"
+        },
+        "12": {
+          "hero": 9,
+          "word": "sábados",
+          "phrase": [
+            "en que ",
+            "podíais todos",
+            ". ¿Nos vemos en 2027?"
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 133,
+            "flip": -1
+          },
+          "aria": "9 sábados"
+        }
+      },
+      "coverLine": "Desde que llegaste en junio, la mesa tiene una historia más que contar.",
+      "nameSize": 52,
+      "summarySheet": [
+        {
+          "label": "Partidas",
+          "value": 18,
+          "lit": true
+        },
+        {
+          "label": "Horas",
+          "value": 63,
+          "lit": true
+        },
+        {
+          "label": "Campañas",
+          "value": 2,
+          "lit": false
+        },
+        {
+          "label": "Semanas seguidas",
+          "value": 4,
+          "lit": false
+        },
+        {
+          "label": "Con Dani",
+          "value": 15,
+          "lit": false
+        },
+        {
+          "label": "Críticos",
+          "value": 9,
+          "lit": false
+        }
+      ],
+      "heatMap": {
+        "months": [
+          {
+            "label": "Jun",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Jul",
+            "total": 2,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Ago",
+            "total": 1,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Sep",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Oct",
+            "total": 4,
+            "record": true,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 2,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Nov",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Dic",
+            "total": 2,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          }
+        ],
+        "preJoin": true,
+        "recordWord": "Octubre",
+        "recordLine": "fue tu mes: 4 partidas.",
+        "aria": "Mapa del año, solo días elegibles: 18 partidas; mes récord Octubre con 4."
+      },
+      "diceScreen": {
+        "crit": 9,
+        "fum": 4,
+        "star": "Intimidar",
+        "nem": "Medicina",
+        "word": "2,3 críticos por pifia"
+      },
+      "archetype": {
+        "title": "El Fiel",
+        "size": 36
+      }
+    },
+    "sindados": {
+      "screenList": [
+        "1",
+        "nac",
+        "2",
+        "3",
+        "5",
+        "6",
+        "7",
+        "10",
+        "11",
+        "12"
+      ],
+      "screenListNotFirstYear": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "6",
+        "7",
+        "10",
+        "11",
+        "12"
+      ],
+      "rubrics": {
+        "1": {
+          "chap": "Crónica",
+          "chapName": "Año de MMXXVI",
+          "pos": 1,
+          "total": 10,
+          "folio": "I"
+        },
+        "2": {
+          "chap": "Capítulo I",
+          "chapName": "En la mesa",
+          "pos": 3,
+          "total": 10,
+          "folio": "III"
+        },
+        "3": {
+          "chap": "Capítulo II",
+          "chapName": "Tu campaña del año",
+          "pos": 4,
+          "total": 10,
+          "folio": "IV"
+        },
+        "5": {
+          "chap": "Capítulo III",
+          "chapName": "Tu año de un vistazo",
+          "pos": 5,
+          "total": 10,
+          "folio": "V"
+        },
+        "6": {
+          "chap": "Capítulo IV",
+          "chapName": "La racha",
+          "pos": 6,
+          "total": 10,
+          "folio": "VI"
+        },
+        "7": {
+          "chap": "Capítulo V",
+          "chapName": "Compañía de mesa",
+          "pos": 7,
+          "total": 10,
+          "folio": "VII"
+        },
+        "10": {
+          "chap": "Capítulo VI",
+          "chapName": "Tu título del año",
+          "pos": 8,
+          "total": 10,
+          "folio": "VIII"
+        },
+        "11": {
+          "chap": "Capítulo VII",
+          "chapName": "La mesa entera",
+          "pos": 9,
+          "total": 10,
+          "folio": "IX"
+        },
+        "12": {
+          "chap": "Epílogo",
+          "chapName": "Hasta la próxima sesión",
+          "pos": 10,
+          "total": 10,
+          "folio": "X"
+        },
+        "nac": {
+          "chap": "Prólogo",
+          "chapName": "El año en que todo empezó",
+          "pos": 2,
+          "total": 10,
+          "folio": "II"
+        },
+        "resumen": {
+          "chap": "Resumen",
+          "chapName": "Tu año en una página",
+          "pos": 10,
+          "total": 10,
+          "folio": "Fin"
+        }
+      },
+      "stats": {
+        "2": {
+          "hero": 30,
+          "word": "veces",
+          "phrase": [
+            "te sentaste a la mesa: ",
+            "108 horas de aventura",
+            ", el 75 % de las partidas de tus campañas."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 253,
+            "flip": 1
+          },
+          "aria": "30 veces"
+        },
+        "3": {
+          "hero": 15,
+          "word": "partidas",
+          "phrase": [
+            "en ",
+            "Puentes de Tormenta",
+            ", tu campaña del año."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [
+            {
+              "tag": "PT",
+              "name": "Puentes de Tormenta",
+              "n": 15,
+              "color": "#1d7466",
+              "pct": 100,
+              "aria": "Puentes de Tormenta (PT): 15 partidas"
+            },
+            {
+              "tag": "CQ",
+              "name": "La Corona Quebrada",
+              "n": 12,
+              "color": "#2c6aa8",
+              "pct": 80,
+              "aria": "La Corona Quebrada (CQ): 12 partidas"
+            },
+            {
+              "tag": "AB",
+              "name": "El Abismo de Brasas",
+              "n": 3,
+              "color": "#9a500c",
+              "pct": 20,
+              "aria": "El Abismo de Brasas (AB): 3 partidas"
+            }
+          ],
+          "rows": [],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 131,
+            "flip": -1
+          },
+          "aria": "15 partidas"
+        },
+        "6": {
+          "hero": 6,
+          "word": "semanas seguidas",
+          "phrase": [
+            "sin faltar a la mesa, ",
+            "del 6 de marzo al 11 de abril",
+            "."
+          ],
+          "kicker": "",
+          "foot": "Tu segunda racha: 4 semanas, entre septiembre y octubre.",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 126,
+            "flip": 1
+          },
+          "aria": "6 semanas seguidas"
+        },
+        "7": {
+          "hero": 21,
+          "word": "veces",
+          "phrase": [
+            "compartiste mesa con ",
+            "Bea",
+            ", sobre todo en Puentes de Tormenta."
+          ],
+          "kicker": "",
+          "foot": "También a tu lado: Lucía (19) y Marcos (17).",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 4,
+            "flip": -1
+          },
+          "aria": "21 veces"
+        },
+        "9": {
+          "hero": "8",
+          "word": "de noviembre",
+          "phrase": [
+            "Tu noche más loca: ",
+            "4 críticos y 3 pifias",
+            " en La Corona Quebrada."
+          ],
+          "kicker": "Un domingo",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 120,
+            "flip": -1
+          },
+          "aria": "8 de noviembre"
+        },
+        "11": {
+          "hero": 72,
+          "word": "reuniones",
+          "phrase": [
+            "de ",
+            "la mesa entera",
+            " en 2026. Esto es lo que contó el grupo."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [
+            {
+              "k": "Campaña más jugada",
+              "v": "La Corona Quebrada · 24"
+            },
+            {
+              "k": "Mes más jugado",
+              "v": "Marzo · 11"
+            },
+            {
+              "k": "Vuestro día",
+              "v": "El sábado · 46 %"
+            },
+            {
+              "k": "Sesión más épica",
+              "v": "7 h, el 11 de abril"
+            }
+          ],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 137,
+            "flip": -1
+          },
+          "aria": "72 reuniones"
+        },
+        "12": {
+          "hero": 9,
+          "word": "sábados",
+          "phrase": [
+            "en que ",
+            "podíais todos",
+            ". ¿Nos vemos en 2027?"
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 1,
+            "flip": 1
+          },
+          "aria": "9 sábados"
+        }
+      },
+      "coverLine": "Un año de mesa, dados y compañía, contado por su cronista.",
+      "nameSize": 52,
+      "summarySheet": [
+        {
+          "label": "Partidas",
+          "value": 30,
+          "lit": true
+        },
+        {
+          "label": "Horas",
+          "value": 108,
+          "lit": true
+        },
+        {
+          "label": "Campañas",
+          "value": 3,
+          "lit": false
+        },
+        {
+          "label": "Semanas seguidas",
+          "value": 6,
+          "lit": false
+        },
+        {
+          "label": "Con Bea",
+          "value": 21,
+          "lit": false
+        },
+        {
+          "label": "En marzo",
+          "value": 7,
+          "lit": false
+        }
+      ],
+      "heatMap": {
+        "months": [
+          {
+            "label": "Ene",
+            "total": 2,
+            "record": false,
+            "cells": [
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Feb",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Mar",
+            "total": 7,
+            "record": true,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 2,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Abr",
+            "total": 5,
+            "record": false,
+            "cells": [
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "May",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Jun",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Jul",
+            "total": 2,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              null
+            ]
+          },
+          {
+            "label": "Ago",
+            "total": 1,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Sep",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Oct",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 2,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null
+            ]
+          },
+          {
+            "label": "Nov",
+            "total": 4,
+            "record": false,
+            "cells": [
+              null,
+              null,
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          },
+          {
+            "label": "Dic",
+            "total": 3,
+            "record": false,
+            "cells": [
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": true
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              {
+                "n": 1,
+                "round": false
+              },
+              null,
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              },
+              {
+                "n": 0,
+                "round": false
+              }
+            ]
+          }
+        ],
+        "preJoin": false,
+        "recordWord": "Marzo",
+        "recordLine": "fue tu mes: 7 partidas.",
+        "aria": "Mapa del año, solo días elegibles: 30 partidas; mes récord Marzo con 7."
+      },
+      "diceScreen": null,
+      "archetype": {
+        "title": "La Previsora",
+        "size": 30
+      }
+    },
+    "cero": {
+      "screenList": [
+        "1",
+        "nac",
+        "12"
+      ],
+      "screenListNotFirstYear": [
+        "1",
+        "12"
+      ],
+      "rubrics": {
+        "1": {
+          "chap": "Crónica",
+          "chapName": "Año de MMXXVI",
+          "pos": 1,
+          "total": 3,
+          "folio": "I"
+        },
+        "12": {
+          "chap": "Epílogo",
+          "chapName": "Hasta la próxima sesión",
+          "pos": 3,
+          "total": 3,
+          "folio": "III"
+        },
+        "nac": {
+          "chap": "Prólogo",
+          "chapName": "El año en que todo empezó",
+          "pos": 2,
+          "total": 3,
+          "folio": "II"
+        },
+        "resumen": {
+          "chap": "Resumen",
+          "chapName": "Tu año en una página",
+          "pos": 3,
+          "total": 3,
+          "folio": "Fin"
+        }
+      },
+      "stats": {
+        "2": {
+          "hero": 0,
+          "word": "partidas",
+          "phrase": [
+            "Este año la vida te tuvo lejos de la mesa… ",
+            "pero aquí van tus momentos",
+            "."
+          ],
+          "kicker": "",
+          "foot": "152 h de aventura en La Corona Quebrada (CQ).",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 175,
+            "flip": 1
+          },
+          "aria": "0 partidas"
+        },
+        "6": {
+          "hero": 6,
+          "word": "semanas seguidas",
+          "phrase": [
+            "sin faltar a la mesa, ",
+            "del 6 de marzo al 11 de abril",
+            "."
+          ],
+          "kicker": "",
+          "foot": "Tu segunda racha: 4 semanas, entre septiembre y octubre.",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 222,
+            "flip": 1
+          },
+          "aria": "6 semanas seguidas"
+        },
+        "7": {
+          "hero": 33,
+          "word": "veces",
+          "phrase": [
+            "compartiste mesa con ",
+            "Marcos",
+            ", sobre todo en La Corona Quebrada."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 324,
+            "flip": -1
+          },
+          "aria": "33 veces"
+        },
+        "9": {
+          "hero": "8",
+          "word": "de noviembre",
+          "phrase": [
+            "Tu noche más loca: ",
+            "4 críticos y 3 pifias",
+            " en La Corona Quebrada."
+          ],
+          "kicker": "Un domingo",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 167,
+            "flip": -1
+          },
+          "aria": "8 de noviembre"
+        },
+        "11": {
+          "hero": 72,
+          "word": "reuniones",
+          "phrase": [
+            "de ",
+            "la mesa entera",
+            " en 2026. Esto es lo que contó el grupo."
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [
+            {
+              "k": "Campaña más jugada",
+              "v": "La Corona Quebrada · 24"
+            },
+            {
+              "k": "Mes más jugado",
+              "v": "Marzo · 11"
+            },
+            {
+              "k": "Vuestro día",
+              "v": "El sábado · 46 %"
+            },
+            {
+              "k": "Sesión más épica",
+              "v": "7 h, el 11 de abril"
+            }
+          ],
+          "small": true,
+          "illum": {
+            "height": 120,
+            "minWidth": 120,
+            "paddingX": 19,
+            "fontSize": 89
+          },
+          "texture": {
+            "rot": 101,
+            "flip": -1
+          },
+          "aria": "72 reuniones"
+        },
+        "12": {
+          "hero": 9,
+          "word": "sábados",
+          "phrase": [
+            "en que ",
+            "podíais todos",
+            ". ¿Nos vemos en 2027?"
+          ],
+          "kicker": "",
+          "foot": "",
+          "bars": [],
+          "rows": [],
+          "small": false,
+          "illum": {
+            "height": 164,
+            "minWidth": 164,
+            "paddingX": 26,
+            "fontSize": 121
+          },
+          "texture": {
+            "rot": 202,
+            "flip": -1
+          },
+          "aria": "9 sábados"
+        }
+      },
+      "coverLine": "Este año la mesa te echó de menos. Aun así, tu crónica tiene una página.",
+      "nameSize": 52,
+      "summarySheet": null,
+      "heatMap": null,
+      "diceScreen": null,
+      "archetype": {
+        "title": "La Fiel",
+        "size": 36
+      }
+    }
+  },
+  "textures": {
+    "1|": {
+      "rot": 274,
+      "flip": -1
+    },
+    "1|base": {
+      "rot": 358,
+      "flip": -1
+    },
+    "1|mitad": {
+      "rot": 80,
+      "flip": 1
+    },
+    "1|u-123": {
+      "rot": 107,
+      "flip": -1
+    },
+    "nac|": {
+      "rot": 137,
+      "flip": 1
+    },
+    "nac|base": {
+      "rot": 192,
+      "flip": -1
+    },
+    "nac|mitad": {
+      "rot": 319,
+      "flip": 1
+    },
+    "nac|u-123": {
+      "rot": 345,
+      "flip": 1
+    },
+    "2|": {
+      "rot": 288,
+      "flip": -1
+    },
+    "2|base": {
+      "rot": 100,
+      "flip": -1
+    },
+    "2|mitad": {
+      "rot": 355,
+      "flip": -1
+    },
+    "2|u-123": {
+      "rot": 21,
+      "flip": -1
+    },
+    "3|": {
+      "rot": 303,
+      "flip": 1
+    },
+    "3|base": {
+      "rot": 202,
+      "flip": -1
+    },
+    "3|mitad": {
+      "rot": 270,
+      "flip": -1
+    },
+    "3|u-123": {
+      "rot": 296,
+      "flip": 1
+    },
+    "4|": {
+      "rot": 317,
+      "flip": 1
+    },
+    "4|base": {
+      "rot": 303,
+      "flip": 1
+    },
+    "4|mitad": {
+      "rot": 184,
+      "flip": 1
+    },
+    "4|u-123": {
+      "rot": 210,
+      "flip": 1
+    },
+    "5|": {
+      "rot": 331,
+      "flip": 1
+    },
+    "5|base": {
+      "rot": 45,
+      "flip": 1
+    },
+    "5|mitad": {
+      "rot": 99,
+      "flip": 1
+    },
+    "5|u-123": {
+      "rot": 125,
+      "flip": 1
+    },
+    "6|": {
+      "rot": 346,
+      "flip": -1
+    },
+    "6|base": {
+      "rot": 147,
+      "flip": 1
+    },
+    "6|mitad": {
+      "rot": 13,
+      "flip": 1
+    },
+    "6|u-123": {
+      "rot": 40,
+      "flip": -1
+    },
+    "7|": {
+      "rot": 0,
+      "flip": -1
+    },
+    "7|base": {
+      "rot": 249,
+      "flip": 1
+    },
+    "7|mitad": {
+      "rot": 288,
+      "flip": -1
+    },
+    "7|u-123": {
+      "rot": 314,
+      "flip": -1
+    },
+    "8|": {
+      "rot": 14,
+      "flip": -1
+    },
+    "8|base": {
+      "rot": 350,
+      "flip": 1
+    },
+    "8|mitad": {
+      "rot": 202,
+      "flip": -1
+    },
+    "8|u-123": {
+      "rot": 229,
+      "flip": 1
+    },
+    "9|": {
+      "rot": 29,
+      "flip": 1
+    },
+    "9|base": {
+      "rot": 92,
+      "flip": -1
+    },
+    "9|mitad": {
+      "rot": 117,
+      "flip": 1
+    },
+    "9|u-123": {
+      "rot": 143,
+      "flip": 1
+    },
+    "10|": {
+      "rot": 58,
+      "flip": -1
+    },
+    "10|base": {
+      "rot": 284,
+      "flip": 1
+    },
+    "10|mitad": {
+      "rot": 303,
+      "flip": 1
+    },
+    "10|u-123": {
+      "rot": 330,
+      "flip": 1
+    },
+    "11|": {
+      "rot": 72,
+      "flip": -1
+    },
+    "11|base": {
+      "rot": 26,
+      "flip": -1
+    },
+    "11|mitad": {
+      "rot": 218,
+      "flip": 1
+    },
+    "11|u-123": {
+      "rot": 244,
+      "flip": -1
+    },
+    "12|": {
+      "rot": 86,
+      "flip": -1
+    },
+    "12|base": {
+      "rot": 127,
+      "flip": -1
+    },
+    "12|mitad": {
+      "rot": 133,
+      "flip": -1
+    },
+    "12|u-123": {
+      "rot": 159,
+      "flip": -1
+    },
+    "resumen|": {
+      "rot": 148,
+      "flip": 1
+    },
+    "resumen|base": {
+      "rot": 48,
+      "flip": -1
+    },
+    "resumen|mitad": {
+      "rot": 301,
+      "flip": 1
+    },
+    "resumen|u-123": {
+      "rot": 342,
+      "flip": -1
+    }
+  },
+  "stains": {
+    "1": [
+      {
+        "src": "assets/manchas/b2.png",
+        "left": -20.516666666666666,
+        "top": -13.826097393689986,
+        "width": 97.68645404663923,
+        "rot": 39,
+        "opacity": 0.83
+      },
+      {
+        "src": "assets/manchas/b4.png",
+        "left": 75.48868312757202,
+        "top": 76.35498113854595,
+        "width": 48.027006172839506,
+        "rot": 100,
+        "opacity": 0.82
+      },
+      {
+        "src": "assets/manchas/g1.png",
+        "left": -12,
+        "top": -8,
+        "width": 63.829080932784635,
+        "rot": 238,
+        "opacity": 0.71
+      }
+    ],
+    "2": [
+      {
+        "src": "assets/manchas/h3.png",
+        "left": 57.20353223593964,
+        "top": 27.743895747599453,
+        "width": 99.07852366255145,
+        "rot": 229,
+        "opacity": 0.81
+      },
+      {
+        "src": "assets/manchas/b3.png",
+        "left": -2.691315157750342,
+        "top": 68.19092935528121,
+        "width": 48.30486111111111,
+        "rot": 306,
+        "opacity": 0.85
+      },
+      {
+        "src": "assets/manchas/g2.png",
+        "left": 62,
+        "top": -10,
+        "width": 61.8198816872428,
+        "rot": 300,
+        "opacity": 0.89
+      }
+    ],
+    "3": [
+      {
+        "src": "assets/manchas/h1.png",
+        "left": -31.076268861454047,
+        "top": 25.31388888888889,
+        "width": 78.47059327846365,
+        "rot": 60,
+        "opacity": 0.98
+      },
+      {
+        "src": "assets/manchas/b2.png",
+        "left": 79.12868655692729,
+        "top": -5.973122427983538,
+        "width": 48.58271604938272,
+        "rot": 153,
+        "opacity": 0.88
+      }
+    ],
+    "4": [
+      {
+        "src": "assets/manchas/b5.png",
+        "left": 52.64393004115226,
+        "top": 64.88388203017833,
+        "width": 79.86266289437586,
+        "rot": 250,
+        "opacity": 0.95
+      },
+      {
+        "src": "assets/manchas/b1.png",
+        "left": -1.0513117283950617,
+        "top": -6.137174211248285,
+        "width": 48.86057098765432,
+        "rot": 359,
+        "opacity": 0.62
+      },
+      {
+        "src": "assets/manchas/g2.png",
+        "left": -12,
+        "top": -8,
+        "width": 57.801483196159126,
+        "rot": 66,
+        "opacity": 0.93
+      }
+    ],
+    "5": [
+      {
+        "src": "assets/manchas/b3.png",
+        "left": -23.635871056241427,
+        "top": 60.453875171467764,
+        "width": 81.25473251028806,
+        "rot": 80,
+        "opacity": 0.92
+      },
+      {
+        "src": "assets/manchas/b5.png",
+        "left": 82.76868998628258,
+        "top": 41.69877400548697,
+        "width": 49.13842592592593,
+        "rot": 206,
+        "opacity": 0.65
+      },
+      {
+        "src": "assets/manchas/g1.png",
+        "left": 62,
+        "top": -10,
+        "width": 55.79228395061728,
+        "rot": 128,
+        "opacity": 0.81
+      }
+    ],
+    "6": [
+      {
+        "src": "assets/manchas/b2.png",
+        "left": 52.084327846364886,
+        "top": -19.9761316872428,
+        "width": 82.64680212620027,
+        "rot": 271,
+        "opacity": 0.9
+      },
+      {
+        "src": "assets/manchas/b4.png",
+        "left": -7.4113082990397805,
+        "top": 35.53472222222222,
+        "width": 49.41628086419753,
+        "rot": 53,
+        "opacity": 0.68
+      }
+    ],
+    "7": [
+      {
+        "src": "assets/manchas/h3.png",
+        "left": -26.195473251028808,
+        "top": -16.40613854595336,
+        "width": 84.03887174211248,
+        "rot": 101,
+        "opacity": 0.87
+      },
+      {
+        "src": "assets/manchas/b3.png",
+        "left": 74.40869341563786,
+        "top": 81.37067043895748,
+        "width": 49.694135802469134,
+        "rot": 259,
+        "opacity": 0.72
+      },
+      {
+        "src": "assets/manchas/g1.png",
+        "left": 60,
+        "top": 78,
+        "width": 51.77388545953361,
+        "rot": 254,
+        "opacity": 0.86
+      }
+    ],
+    "8": [
+      {
+        "src": "assets/manchas/h1.png",
+        "left": 59.524725651577505,
+        "top": 25.163854595336076,
+        "width": 85.4309413580247,
+        "rot": 292,
+        "opacity": 0.84
+      },
+      {
+        "src": "assets/manchas/b2.png",
+        "left": -3.7713048696844993,
+        "top": 73.20661865569272,
+        "width": 49.971990740740736,
+        "rot": 106,
+        "opacity": 0.75
+      },
+      {
+        "src": "assets/manchas/g2.png",
+        "left": -12,
+        "top": -8,
+        "width": 63.764686213991766,
+        "rot": 316,
+        "opacity": 0.73
+      }
+    ],
+    "9": [
+      {
+        "src": "assets/manchas/b5.png",
+        "left": -28.755075445816185,
+        "top": 22.733847736625513,
+        "width": 86.8230109739369,
+        "rot": 122,
+        "opacity": 0.81
+      },
+      {
+        "src": "assets/manchas/b1.png",
+        "left": 78.04869684499315,
+        "top": -10.957433127572017,
+        "width": 50.249845679012346,
+        "rot": 312,
+        "opacity": 0.78
+      },
+      {
+        "src": "assets/manchas/g2.png",
+        "left": -14,
+        "top": 80,
+        "width": 61.75548696844993,
+        "rot": 19,
+        "opacity": 0.91
+      }
+    ],
+    "10": [
+      {
+        "src": "assets/manchas/h1.png",
+        "left": -32.75987654320988,
+        "top": 22.078840877914953,
+        "width": 97.2213305898491,
+        "rot": 168,
+        "opacity": 0.89
+      },
+      {
+        "src": "assets/manchas/b1.png",
+        "left": 74.46244855967078,
+        "top": -6.652734910836762,
+        "width": 46.646450617283946,
+        "rot": 329,
+        "opacity": 0.79
+      }
+    ],
+    "11": [
+      {
+        "src": "assets/manchas/b4.png",
+        "left": 50.960322359396436,
+        "top": 69.64883401920439,
+        "width": 98.61340020576131,
+        "rot": 358,
+        "opacity": 0.87
+      },
+      {
+        "src": "assets/manchas/b5.png",
+        "left": -5.717549725651578,
+        "top": -6.816786694101509,
+        "width": 46.924305555555556,
+        "rot": 175,
+        "opacity": 0.82
+      },
+      {
+        "src": "assets/manchas/g2.png",
+        "left": -12,
+        "top": -8,
+        "width": 59.96833847736626,
+        "rot": 269,
+        "opacity": 0.74
+      }
+    ],
+    "12": [
+      {
+        "src": "assets/manchas/b3.png",
+        "left": -25.319478737997258,
+        "top": 65.21882716049383,
+        "width": 78.00546982167353,
+        "rot": 189,
+        "opacity": 0.84
+      },
+      {
+        "src": "assets/manchas/b4.png",
+        "left": 78.10245198902606,
+        "top": 41.019161522633745,
+        "width": 47.20216049382716,
+        "rot": 22,
+        "opacity": 0.85
+      },
+      {
+        "src": "assets/manchas/g1.png",
+        "left": 62,
+        "top": -10,
+        "width": 57.959139231824416,
+        "rot": 332,
+        "opacity": 0.92
+      }
+    ],
+    "nac": [
+      {
+        "src": "assets/manchas/b1.png",
+        "left": -23.80723593964335,
+        "top": -11.410905349794238,
+        "width": 96.86475480109739,
+        "rot": 257,
+        "opacity": 0.98
+      },
+      {
+        "src": "assets/manchas/b1.png",
+        "left": 70.37238511659808,
+        "top": 79.66718106995884,
+        "width": 42.215817901234566,
+        "rot": 183,
+        "opacity": 0.86
+      }
+    ],
+    "resumen": [
+      {
+        "src": "assets/manchas/h1.png",
+        "left": 56.30034293552812,
+        "top": 27.180212620027433,
+        "width": 91.3324074074074,
+        "rot": 284,
+        "opacity": 0.99
+      },
+      {
+        "src": "assets/manchas/b1.png",
+        "left": -7.66289437585734,
+        "top": 77.53262174211248,
+        "width": 43.05046296296297,
+        "rot": 283,
+        "opacity": 0.87
+      }
+    ]
+  },
+  "illum": {
+    "1|false": {
+      "height": 164,
+      "minWidth": 164,
+      "paddingX": 26,
+      "fontSize": 121
+    },
+    "1|true": {
+      "height": 120,
+      "minWidth": 120,
+      "paddingX": 19,
+      "fontSize": 89
+    },
+    "7|false": {
+      "height": 164,
+      "minWidth": 164,
+      "paddingX": 26,
+      "fontSize": 121
+    },
+    "7|true": {
+      "height": 120,
+      "minWidth": 120,
+      "paddingX": 19,
+      "fontSize": 89
+    },
+    "41|false": {
+      "height": 164,
+      "minWidth": 164,
+      "paddingX": 26,
+      "fontSize": 121
+    },
+    "41|true": {
+      "height": 120,
+      "minWidth": 120,
+      "paddingX": 19,
+      "fontSize": 89
+    },
+    "152|false": {
+      "height": 164,
+      "minWidth": 164,
+      "paddingX": 26,
+      "fontSize": 95
+    },
+    "152|true": {
+      "height": 120,
+      "minWidth": 120,
+      "paddingX": 19,
+      "fontSize": 70
+    },
+    "1000|false": {
+      "height": 164,
+      "minWidth": 164,
+      "paddingX": 26,
+      "fontSize": 95
+    },
+    "1000|true": {
+      "height": 120,
+      "minWidth": 120,
+      "paddingX": 19,
+      "fontSize": 70
+    }
+  },
+  "sizes": {
+    "names": {
+      "Bea": 52,
+      "Lucía": 52,
+      "Marcos": 44,
+      "Valentina": 36,
+      "Maximiliano": 36
+    },
+    "arch": {
+      "La Fiel": 36,
+      "El Fiel": 36,
+      "La Previsora": 30,
+      "El Previsor": 30,
+      "La Comodín": 36,
+      "El Comodín": 36,
+      "La Trotamundos": 30,
+      "El Trotamundos": 30,
+      "Bendecida por los dados": 24,
+      "Bendecido por los dados": 24,
+      "La Cronista": 30,
+      "El Cronista": 30,
+      "Conectada desde lejos": 24,
+      "Conectado desde lejos": 24
+    }
+  }
+}
