@@ -159,7 +159,11 @@ export function statScreen(
     word = t("cronica.stat.company.word", { count: p.mateN });
     pa = t("cronica.stat.company.pa");
     if (p.mates.length > 1) {
-      pb = joinList(i18n, p.mates);
+      // Two names in full; with more, "A, B y N más" (handoff README, «Empates»).
+      pb =
+        p.mates.length > 2
+          ? joinList(i18n, [...p.mates.slice(0, 2), t("cronica.stat.company.more", { count: p.mates.length - 2 })])
+          : joinList(i18n, p.mates);
       pc = t("cronica.stat.company.pcTie");
     } else {
       pb = p.mates[0];

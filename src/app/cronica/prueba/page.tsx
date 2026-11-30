@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 
 import CronicaFrame from "@/components/cronica/CronicaFrame";
 import CronicaPage from "@/components/cronica/CronicaPage";
+import { DmMark } from "@/components/cronica/CronicaText";
+import styles from "@/components/cronica/cronica.module.css";
 import CronicaScreen from "@/components/cronica/screens/CronicaScreen";
 import FigureScreen from "@/components/cronica/screens/FigureScreen";
 import { getServerTranslation } from "@/i18n/server";
@@ -13,14 +15,12 @@ import {
   SAMPLE_PLAYERS,
 } from "@/lib/cronica/__fixtures__/samplePlayers";
 
-/** Screens built so far (CR-05); the rest arrive with CR-06. */
-const BUILT: Card[] = ["1", "nac", "2", "3", "4", "5"];
-
 /**
  * Development-only test page of the chronicle, to compare each screen with the
  * prototype's captures in docs/cronica/capturas/:
  * - `?v=<variant>` (base, empate, nomaster, pocas, mitad, sindados, cero): every
- *   built screen of that sample player, each in its 405 × 720 frame;
+ *   screen of that sample player, each in its 405 × 720 frame, and the summary
+ *   with the exported image's footer;
  * - `?v=capitulares`: chapter I with the capital at 1, 2 and 3 digits (CR-04).
  * Answers 404 in production: the chronicle does not exist there before CR-09.
  *
@@ -70,14 +70,25 @@ export default async function CronicaTestPage({ searchParams }: { searchParams: 
   const player = SAMPLE_PLAYERS[v];
   if (!player) notFound();
   const list = screenList(player);
+  const cards: Card[] = player.games > 0 ? [...list, "resumen"] : list;
 
   return (
     <main className="flex flex-wrap items-start justify-center gap-6 p-6">
-      {list
-        .filter((card) => BUILT.includes(card))
-        .map((card) => (
+      {cards.map((card) => (
           <section key={card} data-testid={`card-${card}`}>
-            <CronicaFrame {...frame(list.indexOf(card) + 1, list.length)}>
+            <CronicaFrame
+              {...frame(card === "resumen" ? list.length : list.indexOf(card) + 1, list.length)}
+              footer={
+                card === "resumen" ? (
+                  <>
+                    <DmMark className={styles.imageMark} />
+                    <span className={styles.imageName}>
+                      {t("cronica.frame.imageFooter", { name: player.name, year: SAMPLE_GROUP.year })}
+                    </span>
+                  </>
+                ) : undefined
+              }
+            >
               <CronicaScreen
                 card={card}
                 list={list}

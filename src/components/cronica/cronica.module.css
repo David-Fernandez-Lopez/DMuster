@@ -550,3 +550,139 @@
 .swatchRound {
   border-radius: 50%;
 }
+
+/* CR-06 · "Los dados". */
+.diceRow {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  justify-content: center;
+}
+.diceCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.fumbleBox {
+  width: 124px;
+  height: 124px;
+  margin: 7px;
+  border: 2px dashed var(--brand);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 64px/1 var(--cinzel);
+  color: var(--brand);
+  background: var(--glass);
+  font-variant-numeric: lining-nums;
+}
+
+/* CR-06 · "Tu título del año". */
+.byMerit {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink-muted);
+  margin-top: -6px;
+}
+.alts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.altRow {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+.altName {
+  font: 700 13px/1.2 var(--manrope);
+  color: var(--ink);
+}
+
+/* CR-06 · Epilogue buttons slot (filled by the viewer, CR-07). */
+.epilogueActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 300px;
+  margin-top: 6px;
+  position: relative;
+  z-index: 3;
+}
+
+/* CR-06 · Summary sheet. */
+.summaryHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.summaryName {
+  font-family: var(--cinzel);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--brand);
+}
+.summaryTitle {
+  font: 400 19px/1.1 var(--almendra);
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+.summaryGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+  margin-top: 6px;
+}
+.summaryCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 86px;
+  margin: 5px;
+}
+.summaryPlain {
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+}
+.summaryLit {
+  box-shadow: 0 0 0 1.5px var(--brand), 0 0 0 4px var(--paper), 0 0 0 5.5px var(--brand);
+}
+.summaryValue {
+  font-family: var(--cinzel);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--brand);
+}
+.summaryValueLit {
+  color: var(--on-brand);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+}
+.summaryLabel {
+  font: 700 10px/1.2 var(--manrope);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.summaryLabelLit {
+  color: var(--on-brand);
+}
+/* Image footer (CR-08 uses it; the test page shows it on the summary). */
+.imageMark {
+  font-size: 17px;
+  color: var(--leaf);
+  letter-spacing: 0.02em;
+}
+.imageName {
+  font: 700 13.5px/1 var(--manrope);
+  color: var(--mist);
+}

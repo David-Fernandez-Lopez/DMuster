@@ -930,7 +930,8 @@
         "pcTie": ", in equal measure.",
         "pc": ", above all in {{name}}.",
         "foot": "Also by your side: {{list}}.",
-        "other": "{{name}} ({{count}})"
+        "other": "{{name}} ({{count}})",
+        "more": "{{count}} more"
       },
       "night": {
         "word": "of {{month}}",
@@ -976,7 +977,15 @@
     },
     "dice": {
       "ratio": "{{ratio}} criticals per fumble",
-      "fumblesWon": "The fumbles won"
+      "fumblesWon": "The fumbles won",
+      "labelCrit": "Criticals",
+      "labelFum": "Fumbles",
+      "starBefore": "Your star, ",
+      "starAfter": ". Your nemesis, {{nem}}, with love.",
+      "ariaCrit_one": "{{count}} critical",
+      "ariaCrit_other": "{{count}} criticals",
+      "ariaFum_one": "{{count}} fumble",
+      "ariaFum_other": "{{count}} fumbles"
     },
     "summary": {
       "games": "Games",
@@ -985,7 +994,8 @@
       "streak": "Weeks in a row",
       "with": "With {{name}}",
       "criticals": "Criticals",
-      "inMonth": "In {{month}}"
+      "inMonth": "In {{month}}",
+      "note": "Your two highest figures, illuminated"
     },
     "cover": {
       "zero": "This year the table missed you. Even so, your chronicle has a page.",
@@ -1049,7 +1059,8 @@
     "frame": {
       "title": "Chronicle {{year}}",
       "position": "· {{pos}} of {{total}}",
-      "progress": "Chronicle progress"
+      "progress": "Chronicle progress",
+      "imageFooter": "{{name}} · {{year}}"
     },
     "prologue": {
       "word": "Thank you",
@@ -1081,6 +1092,23 @@
       "m9": "Oct",
       "m10": "Nov",
       "m11": "Dec"
+    },
+    "archetypeScreen": {
+      "byMerit": "on your own merits",
+      "alsoABit": "And a little bit of"
+    },
+    "emblem": {
+      "fiel": "Emblem: a lit lantern",
+      "previsor": "Emblem: an hourglass",
+      "comodin": "Emblem: a card with a star",
+      "trotamundos": "Emblem: a compass rose",
+      "bendecido": "Emblem: a radiant twenty-sided die",
+      "cronista": "Emblem: a scribe’s quill",
+      "conectado": "Emblem: a signal tower"
+    },
+    "epilogue": {
+      "zeroWord": "We will wait for you in {{year}}",
+      "zeroPhrase": "This year we did not meet at the table, but your seat is still there, with your name on it."
     }
   }
 }

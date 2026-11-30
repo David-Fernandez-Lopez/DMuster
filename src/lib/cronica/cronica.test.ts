@@ -17,6 +17,10 @@ import {
   illumSize,
   masterScreen,
   nameSize,
+  archetypeScreen,
+  diceLines,
+  epilogueScreen,
+  summaryCells,
   preJoinLabel,
   rubricFor,
   screenList,
@@ -178,5 +182,64 @@ describe("screens added in CR-05", () => {
     expect(preJoinLabel(SAMPLE_PLAYERS.mitad, es)).toBe("Ene – may · aún no habías llegado");
     expect(preJoinLabel(SAMPLE_PLAYERS.mitad, en)).toBe("Jan – May · you had not arrived yet");
     expect(preJoinLabel(SAMPLE_PLAYERS.base, es)).toBeNull();
+  });
+});
+
+describe("screens added in CR-06", () => {
+  it("«Los dados» reads as in the spec", () => {
+    const lines = diceLines(SAMPLE_PLAYERS.base, es);
+
+    expect(lines.phrase.join("")).toBe("Tu estrella, Atletismo. Tu némesis, Sigilo, con cariño.");
+    expect(lines.phrase[1]).toBe("Atletismo");
+    expect([lines.critAria, lines.fumAria]).toEqual(["23 críticos", "11 pifias"]);
+  });
+
+  it("names three or more companions as «A, B y N más»", () => {
+    const p = { ...SAMPLE_PLAYERS.empate, mates: ["Marcos", "Sofía", "Dani", "Irene"] };
+
+    const screen = statScreen("7", p, { group: SAMPLE_GROUP, campaigns: SAMPLE_CAMPAIGNS, i18n: es });
+
+    expect(screen.phrase[1]).toBe("Marcos, Sofía y 2 más");
+    expect(screen.phrase[2]).toBe(", a partes iguales.");
+  });
+
+  it("«Tu título del año» with its gender, size and secondary archetypes", () => {
+    const lucia = archetypeScreen(SAMPLE_PLAYERS.base, es)!;
+    expect(lucia).toMatchObject({ title: "La Fiel", size: 36, byMerit: "por méritos propios", alsoABit: "Y también un poco" });
+    expect(lucia.alt.map((a) => a.title)).toEqual(["La Cronista", "La Previsora"]);
+    expect(lucia.emblemLabel).toBe("Emblema: farol encendido");
+
+    expect(archetypeScreen(SAMPLE_PLAYERS.nomaster, es)!.title).toBe("El Trotamundos");
+    expect(archetypeScreen({ ...SAMPLE_PLAYERS.base, arch: null }, es)).toBeNull();
+  });
+
+  it("the epilogue for no games, and the free Saturdays otherwise", () => {
+    expect(epilogueScreen(SAMPLE_PLAYERS.cero, SAMPLE_GROUP, SAMPLE_CAMPAIGNS, es)).toEqual({
+      zero: true,
+      word: "Te esperamos en 2027",
+      phrase: "Este año no coincidimos en la mesa, pero tu silla sigue ahí, con tu nombre.",
+    });
+    const base = epilogueScreen(SAMPLE_PLAYERS.base, SAMPLE_GROUP, SAMPLE_CAMPAIGNS, es);
+    expect(base.zero ? null : base.stat.phrase.join("")).toBe("en que podíais todos. ¿Nos vemos en 2027?");
+  });
+
+  it("summary squares light the two highest figures and turn each texture", () => {
+    const cells = summaryCells(SAMPLE_PLAYERS.base, es);
+    const base = textureFor("resumen", "base").rot;
+
+    expect(cells.filter((c) => c.lit).map((c) => c.value)).toEqual([41, 152]);
+    expect(cells.map((c) => c.rot)).toEqual([0, 1, 2, 3, 4, 5].map((i) => (base + i * 67) % 360));
+    expect(cells.find((c) => c.value === 152)?.fontSize).toBe(34);
+    expect(summaryCells(SAMPLE_PLAYERS.sindados, es).at(-1)?.label).toBe("En marzo");
+  });
+
+  it("has every CR-06 text in English too", () => {
+    const texts = JSON.stringify([
+      diceLines(SAMPLE_PLAYERS.base, en),
+      archetypeScreen(SAMPLE_PLAYERS.base, en),
+      epilogueScreen(SAMPLE_PLAYERS.cero, SAMPLE_GROUP, SAMPLE_CAMPAIGNS, en),
+      summaryCells(SAMPLE_PLAYERS.base, en),
+    ]);
+    expect(texts).not.toMatch(/cronica\./);
   });
 });
