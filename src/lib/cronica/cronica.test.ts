@@ -15,7 +15,9 @@ import {
   diceScreen,
   heatMap,
   illumSize,
+  masterScreen,
   nameSize,
+  preJoinLabel,
   rubricFor,
   screenList,
   stainsFor,
@@ -157,4 +159,24 @@ it("never touches the database", () => {
   for (const file of sources) {
     expect(readFileSync(path.join(dir, file), "utf8")).not.toMatch(/@\/lib\/prisma|@\/generated\/prisma/);
   }
+});
+
+describe("screens added in CR-05", () => {
+  it("«Tras la pantalla» reads as in the spec", () => {
+    const screen = masterScreen(SAMPLE_PLAYERS.base, SAMPLE_CAMPAIGNS, es);
+
+    expect(screen.count).toBe(14);
+    expect(screen.word).toBe("tras la pantalla");
+    expect(screen.phrase.join("")).toBe(
+      "partidas dirigidas de Noches de Ébano. 49 horas tejiendo historias para que otros las vivieran.",
+    );
+    expect(screen.phrase[1]).toBe("Noches de Ébano");
+    expect(JSON.stringify(masterScreen(SAMPLE_PLAYERS.base, SAMPLE_CAMPAIGNS, en))).not.toMatch(/cronica\./);
+  });
+
+  it("names the months before a mid-year arrival, and nothing for a January one", () => {
+    expect(preJoinLabel(SAMPLE_PLAYERS.mitad, es)).toBe("Ene – may · aún no habías llegado");
+    expect(preJoinLabel(SAMPLE_PLAYERS.mitad, en)).toBe("Jan – May · you had not arrived yet");
+    expect(preJoinLabel(SAMPLE_PLAYERS.base, es)).toBeNull();
+  });
 });

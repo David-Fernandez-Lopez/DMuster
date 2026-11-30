@@ -1,7 +1,8 @@
 /* Crónica 2026 · V3 "Códice iluminado". Port of docs/cronica/handoff-v3/cronica-v3.css, kept
    as close to the original as possible. Differences:
-   - fonts come from next/font: --font-cinzel-decorative, --font-almendra-display (src/app/cronica/fonts.ts)
-     and the app's --font-manrope, so there are no @font-face rules here;
+   - fonts come from next/font (src/app/cronica/fonts.ts): --font-cinzel-decorative,
+     --font-almendra-display and --font-manrope-cronica (the prototype's static Manrope, not the
+     app's variable one), so there are no @font-face rules here;
    - images are served from /cronica/ (public/cronica/); the Vecteezy textures (pergamino, manchas)
      are local only until their licence (P3) is settled, and without them the page falls back to its
      base colour;
@@ -25,7 +26,7 @@
   --glass: rgba(122, 74, 46, 0.05);
   --cinzel: var(--font-cinzel-decorative), serif;
   --almendra: var(--font-almendra-display), serif;
-  --manrope: var(--font-manrope), system-ui, sans-serif;
+  --manrope: var(--font-manrope-cronica), system-ui, sans-serif;
   width: 405px;
   height: 720px;
   display: flex;
@@ -392,4 +393,160 @@
   .ink {
     animation: none;
   }
+}
+
+/* CR-05 · Cover and prologue (inline styles of prototype/Wrap3 Body.dc.html). */
+.coverOf {
+  font: 700 12px/1 var(--cinzel);
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+.coverName {
+  margin: 0;
+  font-family: var(--cinzel);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--brand);
+}
+.coverYear {
+  font: 700 15px/1 var(--cinzel);
+  letter-spacing: 0.2em;
+  color: var(--brand);
+}
+.thanks {
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--brand);
+  margin-top: 4px;
+}
+.signature {
+  color: var(--brand);
+  font-size: 1.15em;
+  letter-spacing: 0.02em;
+}
+
+/* CR-05 · "Tras la pantalla". */
+.masterCount {
+  font: 700 96px/0.9 var(--cinzel);
+  color: var(--brand);
+  font-variant-numeric: lining-nums;
+}
+
+/* CR-05 · Campaign bars of "Tu campaña del año". */
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 300px;
+  margin-top: 2px;
+}
+.barName {
+  font: 600 13px/1.2 var(--manrope);
+  color: var(--ink);
+  flex: 1;
+  text-align: left;
+}
+.barCount {
+  font: 700 15px/1 var(--cinzel);
+  color: var(--brand);
+  font-variant-numeric: lining-nums;
+}
+.barTrack {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* CR-05 · Group rows (used from CR-06's "La mesa entera"). */
+.groupRows {
+  width: 100%;
+  max-width: 310px;
+}
+.groupRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+.groupValue {
+  font: 700 14px/1.2 var(--manrope);
+  color: var(--ink);
+  text-align: right;
+}
+
+/* CR-05 · Year map and legend. */
+.months {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 12px;
+  width: 100%;
+  margin-top: 4px;
+}
+.monthHead {
+  justify-content: space-between;
+  font: 700 11px/1 var(--cinzel);
+  font-variant-numeric: lining-nums;
+  color: var(--ink-muted);
+}
+.monthRecord {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cells {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: 4px;
+}
+.cell {
+  aspect-ratio: 1.35;
+  border-radius: 2px;
+}
+.cellNone {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+.cellOne {
+  background: var(--brand-mid);
+}
+.cellMany {
+  background: radial-gradient(circle, var(--on-brand) 0 18%, var(--brand) 26%);
+}
+.cellHoliday {
+  border-radius: 50%;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+.swatchMany {
+  background: radial-gradient(circle, var(--on-brand) 0 1.6px, var(--brand) 2.2px);
+}
+/* After .swatch so its radius wins in the legend. */
+.swatchRound {
+  border-radius: 50%;
 }
