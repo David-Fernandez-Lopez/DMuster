@@ -365,6 +365,7 @@ export function buildCronicaYear(input: CronicaYearInput): CronicaYear | null {
     },
     epicSession: { hours: epic ? Math.round((epic.durationMinutes ?? 0) / 60) : 0, date: epic?.date ?? start },
     allFreeSaturdays,
+    startMonth,
   };
 
   return { player, group, campaigns, holidays: [...context.holidays].filter((d) => d.startsWith(String(year))).sort() };

@@ -1122,6 +1122,13 @@
       "unauthorized": "You must sign in.",
       "notFound": "Your chronicle is not available yet.",
       "unknown": "Something went wrong. Please try again."
+    },
+    "viewer": {
+      "prev": "Previous screen",
+      "next": "Next screen",
+      "close": "Close the chronicle",
+      "nextLabel": "Next",
+      "closeLabel": "Close"
     }
   }
 }

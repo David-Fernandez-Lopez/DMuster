@@ -1122,6 +1122,13 @@
       "unauthorized": "Debes iniciar sesión.",
       "notFound": "Tu crónica aún no está disponible.",
       "unknown": "Algo ha ido mal. Inténtalo de nuevo."
+    },
+    "viewer": {
+      "prev": "Pantalla anterior",
+      "next": "Pantalla siguiente",
+      "close": "Cerrar la crónica",
+      "nextLabel": "Siguiente",
+      "closeLabel": "Cerrar"
     }
   }
 }

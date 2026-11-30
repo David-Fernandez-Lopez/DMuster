@@ -84,4 +84,6 @@ export type CronicaGroup = {
   topWeekday: { weekday: number; pct: number };
   epicSession: { hours: number; date: string };
   allFreeSaturdays: number;
+  /** First month (0–11) of the group's year: the month of its first game (August 2026 for DMuster). */
+  startMonth: number;
 };

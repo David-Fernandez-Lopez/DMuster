@@ -258,6 +258,7 @@ describe("buildCronicaYear · the group", () => {
       topWeekday: { weekday: 5, pct: 50 },
       epicSession: { hours: 5, date: "2026-10-12" },
       allFreeSaturdays: 1,
+      startMonth: 7,
     });
   });
 

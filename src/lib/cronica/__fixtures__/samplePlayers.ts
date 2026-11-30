@@ -32,6 +32,7 @@ export const SAMPLE_GROUP: CronicaGroup = {
   topWeekday: { weekday: 6, pct: 46 },
   epicSession: { hours: 7, date: "2026-04-11" },
   allFreeSaturdays: 9,
+  startMonth: 0,
 };
 
 const baseDates: Record<string, number> = {
