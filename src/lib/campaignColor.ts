@@ -102,6 +102,22 @@ export function campaignColor(slot: number): string {
 }
 
 /**
+ * The light-theme tone of a slot's colour as a plain CSS colour (no
+ * `light-dark()`, no colour-blind override). For surfaces with their own fixed
+ * palette, such as the Crónica's parchment, which follows neither the theme
+ * nor the colour-blind modes.
+ *
+ * @param {number} slot - The slot, a non-negative integer.
+ * @returns {string} An `oklch()` colour.
+ */
+export function campaignLightColor(slot: number): string {
+  const entry = PALETTE[slot];
+  if (entry) return entry.light;
+  const hue = campaignHue(slot).toFixed(1);
+  return `oklch(${LIGHT_LEVELS[slot % LIGHT_LEVELS.length]} ${LIGHT_CHROMA} ${hue})`;
+}
+
+/**
  * A soft background tint of a slot's colour, for tag pills.
  *
  * @param {number} slot - The slot, a non-negative integer.

@@ -10,9 +10,6 @@ export type ArchetypeKey = (typeof ARCHETYPES)[number];
  */
 export type Card = "1" | "nac" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11" | "12" | "resumen";
 
-/** Grammatical gender used for the archetype title ("La Fiel" / "El Fiel"). */
-export type Gender = "f" | "m";
-
 /** Name and light-tone colour of each campaign, by its two-letter tag. */
 export type CampaignDirectory = Record<string, { name: string; color: string }>;
 
@@ -30,7 +27,6 @@ export type CronicaPlayer = {
   id: string;
   name: string;
   initial: string;
-  gender: Gender;
   /** Ran a campaign this year (shows "Tras la pantalla"). */
   master: boolean;
   masterTag: string | null;

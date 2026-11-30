@@ -14,7 +14,7 @@ import styles from "../cronica.module.css";
  */
 export default function SummaryScreen({ player, i18n }: { player: CronicaPlayer; i18n: CronicaI18n }) {
   const { t } = i18n;
-  const title = player.arch ? archetypeTitle(player.arch, player.gender, i18n) : null;
+  const title = player.arch ? archetypeTitle(player.arch, i18n) : null;
   return (
     <>
       <div className={styles.summaryHead}>

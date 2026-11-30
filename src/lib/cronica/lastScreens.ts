@@ -37,7 +37,7 @@ export type ArchetypeScreen = {
 };
 
 /**
- * "Tu título del año" (`10`): the archetype in the player's gender, sized by
+ * "Tu título del año" (`10`): the archetype (neutral title), sized by
  * its length, "por méritos propios", why (already written, P2) and the
  * secondary archetypes. Null without an archetype.
  *
@@ -48,7 +48,7 @@ export type ArchetypeScreen = {
 export function archetypeScreen(p: CronicaPlayer, i18n: CronicaI18n): ArchetypeScreen | null {
   if (!p.arch) return null;
   const { t } = i18n;
-  const title = archetypeTitle(p.arch, p.gender, i18n);
+  const title = archetypeTitle(p.arch, i18n);
   return {
     kind: p.arch,
     title,
@@ -59,7 +59,7 @@ export function archetypeScreen(p: CronicaPlayer, i18n: CronicaI18n): ArchetypeS
     alsoABit: t("cronica.archetypeScreen.alsoABit"),
     alt: p.alt.map((kind) => ({
       kind,
-      title: archetypeTitle(kind, p.gender, i18n),
+      title: archetypeTitle(kind, i18n),
       emblemLabel: t(`cronica.emblem.${kind}`),
     })),
   };
