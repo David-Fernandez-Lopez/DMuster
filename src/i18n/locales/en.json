@@ -859,5 +859,186 @@
     "epitaphQuote": "“{{text}}”",
     "editShort": "Edit",
     "changeShort": "Change"
+  },
+  "cronica": {
+    "chapters": {
+      "2": "At the table",
+      "3": "Your campaign of the year",
+      "4": "Behind the screen",
+      "5": "Your year at a glance",
+      "6": "The streak",
+      "7": "Table company",
+      "8": "The dice",
+      "9": "The wildest night",
+      "10": "Your title of the year",
+      "11": "The whole table"
+    },
+    "rubric": {
+      "cover": "Chronicle",
+      "coverName": "Year {{roman}}",
+      "prologue": "Prologue",
+      "prologueName": "The year it all began",
+      "epilogue": "Epilogue",
+      "epilogueName": "Until the next session",
+      "summary": "Summary",
+      "summaryName": "Your year on one page",
+      "chapter": "Chapter {{roman}}",
+      "end": "The End"
+    },
+    "date": {
+      "dayMonth": "{{month}} {{day}}"
+    },
+    "stat": {
+      "ariaHero": "{{hero}} {{word}}",
+      "games": {
+        "word_one": "game",
+        "word_other": "games",
+        "fewPa": "This year life kept you away from the table… ",
+        "fewPb": "but here are your moments",
+        "fewPc": ".",
+        "fewFoot": "{{hours}} h of adventure in {{name}} ({{tag}}).",
+        "times_one": "time",
+        "times_other": "times",
+        "pa": "you sat at the table: ",
+        "pb": "{{hours}} hours of adventure",
+        "pc": ", {{pct}} % of your campaigns’ games.",
+        "pcSince": ", {{pct}} % of the games since you joined.",
+        "kickerSince": "Since you joined in {{month}}"
+      },
+      "campaign": {
+        "word_one": "game",
+        "word_other": "games",
+        "wordTie": "games each",
+        "pa": "in ",
+        "pc": ", your campaign of the year.",
+        "tiePa": "A tie at the top: ",
+        "tiePc": ".",
+        "barAria_one": "{{name}} ({{tag}}): {{count}} game",
+        "barAria_other": "{{name}} ({{tag}}): {{count}} games"
+      },
+      "streak": {
+        "word_one": "week in a row",
+        "word_other": "weeks in a row",
+        "pa": "without missing the table, ",
+        "range": "from {{from}} to {{to}}",
+        "pc": "."
+      },
+      "company": {
+        "word_one": "time",
+        "word_other": "times",
+        "pa": "you shared the table with ",
+        "pcTie": ", in equal measure.",
+        "pc": ", above all in {{name}}.",
+        "foot": "Also by your side: {{list}}.",
+        "other": "{{name}} ({{count}})"
+      },
+      "night": {
+        "word": "of {{month}}",
+        "kicker": "A {{weekday}}",
+        "kickerHoliday": "A holiday {{weekday}}",
+        "pa": "Your wildest night: ",
+        "pb": "{{crit}} criticals and {{fum}} fumbles",
+        "pc": " in {{name}}."
+      },
+      "group": {
+        "word_one": "gathering",
+        "word_other": "gatherings",
+        "pa": "of ",
+        "pb": "the whole table",
+        "pc": " in {{year}}. This is what the group told.",
+        "topCampaign": "Most played campaign",
+        "topMonth": "Most played month",
+        "topWeekday": "Your day",
+        "epicSession": "Most epic session",
+        "countValue": "{{label}} · {{count}}",
+        "weekdayValue": "{{weekday}} · {{pct}} %",
+        "epicValue": "{{hours}} h, on {{date}}"
+      },
+      "saturdays": {
+        "word_one": "Saturday",
+        "word_other": "Saturdays",
+        "pa": "when ",
+        "pb": "you could all make it",
+        "pc": ". See you in {{next}}?"
+      }
+    },
+    "heatMap": {
+      "recordLine_one": "was your month: {{count}} game.",
+      "recordLine_other": "was your month: {{count}} games.",
+      "recordLineTie_one": "were your months, tied with {{count}} game each.",
+      "recordLineTie_other": "were your months, tied with {{count}} games each.",
+      "aria": "Map of the year, eligible days only: {{games}} games; record month {{months}} with {{count}}."
+    },
+    "dice": {
+      "ratio": "{{ratio}} criticals per fumble",
+      "fumblesWon": "The fumbles won"
+    },
+    "summary": {
+      "games": "Games",
+      "hours": "Hours",
+      "campaigns": "Campaigns",
+      "streak": "Weeks in a row",
+      "with": "With {{name}}",
+      "criticals": "Criticals",
+      "inMonth": "In {{month}}"
+    },
+    "cover": {
+      "zero": "This year the table missed you. Even so, your chronicle has a page.",
+      "since": "Since you joined in {{month}}, the table has one more story to tell.",
+      "default": "A year of table, dice and company, told by its chronicler."
+    },
+    "archetype": {
+      "fiel_female": "The Faithful",
+      "fiel_male": "The Faithful",
+      "previsor_female": "The Planner",
+      "previsor_male": "The Planner",
+      "comodin_female": "The Wildcard",
+      "comodin_male": "The Wildcard",
+      "trotamundos_female": "The Globetrotter",
+      "trotamundos_male": "The Globetrotter",
+      "bendecido_female": "Blessed by the dice",
+      "bendecido_male": "Blessed by the dice",
+      "cronista_female": "The Chronicler",
+      "cronista_male": "The Chronicler",
+      "conectado_female": "Connected from afar",
+      "conectado_male": "Connected from afar"
+    },
+    "month": {
+      "m0": "January",
+      "m1": "February",
+      "m2": "March",
+      "m3": "April",
+      "m4": "May",
+      "m5": "June",
+      "m6": "July",
+      "m7": "August",
+      "m8": "September",
+      "m9": "October",
+      "m10": "November",
+      "m11": "December"
+    },
+    "monthShort": {
+      "m0": "Jan",
+      "m1": "Feb",
+      "m2": "Mar",
+      "m3": "Apr",
+      "m4": "May",
+      "m5": "Jun",
+      "m6": "Jul",
+      "m7": "Aug",
+      "m8": "Sep",
+      "m9": "Oct",
+      "m10": "Nov",
+      "m11": "Dec"
+    },
+    "weekday": {
+      "d0": "Sunday",
+      "d1": "Monday",
+      "d2": "Tuesday",
+      "d3": "Wednesday",
+      "d4": "Thursday",
+      "d5": "Friday",
+      "d6": "Saturday"
+    }
   }
 }

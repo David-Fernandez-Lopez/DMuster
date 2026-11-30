@@ -859,5 +859,186 @@
     "epitaphQuote": "«{{text}}»",
     "editShort": "Editar",
     "changeShort": "Cambiar"
+  },
+  "cronica": {
+    "chapters": {
+      "2": "En la mesa",
+      "3": "Tu campaña del año",
+      "4": "Tras la pantalla",
+      "5": "Tu año de un vistazo",
+      "6": "La racha",
+      "7": "Compañía de mesa",
+      "8": "Los dados",
+      "9": "La noche más loca",
+      "10": "Tu título del año",
+      "11": "La mesa entera"
+    },
+    "rubric": {
+      "cover": "Crónica",
+      "coverName": "Año de {{roman}}",
+      "prologue": "Prólogo",
+      "prologueName": "El año en que todo empezó",
+      "epilogue": "Epílogo",
+      "epilogueName": "Hasta la próxima sesión",
+      "summary": "Resumen",
+      "summaryName": "Tu año en una página",
+      "chapter": "Capítulo {{roman}}",
+      "end": "Fin"
+    },
+    "date": {
+      "dayMonth": "{{day}} de {{month}}"
+    },
+    "stat": {
+      "ariaHero": "{{hero}} {{word}}",
+      "games": {
+        "word_one": "partida",
+        "word_other": "partidas",
+        "fewPa": "Este año la vida te tuvo lejos de la mesa… ",
+        "fewPb": "pero aquí van tus momentos",
+        "fewPc": ".",
+        "fewFoot": "{{hours}} h de aventura en {{name}} ({{tag}}).",
+        "times_one": "vez",
+        "times_other": "veces",
+        "pa": "te sentaste a la mesa: ",
+        "pb": "{{hours}} horas de aventura",
+        "pc": ", el {{pct}} % de las partidas de tus campañas.",
+        "pcSince": ", el {{pct}} % de las partidas desde tu llegada.",
+        "kickerSince": "Desde que llegaste en {{month}}"
+      },
+      "campaign": {
+        "word_one": "partida",
+        "word_other": "partidas",
+        "wordTie": "partidas cada una",
+        "pa": "en ",
+        "pc": ", tu campaña del año.",
+        "tiePa": "Empate en lo más alto: ",
+        "tiePc": ".",
+        "barAria_one": "{{name}} ({{tag}}): {{count}} partida",
+        "barAria_other": "{{name}} ({{tag}}): {{count}} partidas"
+      },
+      "streak": {
+        "word_one": "semana seguida",
+        "word_other": "semanas seguidas",
+        "pa": "sin faltar a la mesa, ",
+        "range": "del {{from}} al {{to}}",
+        "pc": "."
+      },
+      "company": {
+        "word_one": "vez",
+        "word_other": "veces",
+        "pa": "compartiste mesa con ",
+        "pcTie": ", a partes iguales.",
+        "pc": ", sobre todo en {{name}}.",
+        "foot": "También a tu lado: {{list}}.",
+        "other": "{{name}} ({{count}})"
+      },
+      "night": {
+        "word": "de {{month}}",
+        "kicker": "Un {{weekday}}",
+        "kickerHoliday": "Un {{weekday}} festivo",
+        "pa": "Tu noche más loca: ",
+        "pb": "{{crit}} críticos y {{fum}} pifias",
+        "pc": " en {{name}}."
+      },
+      "group": {
+        "word_one": "reunión",
+        "word_other": "reuniones",
+        "pa": "de ",
+        "pb": "la mesa entera",
+        "pc": " en {{year}}. Esto es lo que contó el grupo.",
+        "topCampaign": "Campaña más jugada",
+        "topMonth": "Mes más jugado",
+        "topWeekday": "Vuestro día",
+        "epicSession": "Sesión más épica",
+        "countValue": "{{label}} · {{count}}",
+        "weekdayValue": "El {{weekday}} · {{pct}} %",
+        "epicValue": "{{hours}} h, el {{date}}"
+      },
+      "saturdays": {
+        "word_one": "sábado",
+        "word_other": "sábados",
+        "pa": "en que ",
+        "pb": "podíais todos",
+        "pc": ". ¿Nos vemos en {{next}}?"
+      }
+    },
+    "heatMap": {
+      "recordLine_one": "fue tu mes: {{count}} partida.",
+      "recordLine_other": "fue tu mes: {{count}} partidas.",
+      "recordLineTie_one": "fueron tus meses, empatados con {{count}} partida cada uno.",
+      "recordLineTie_other": "fueron tus meses, empatados con {{count}} partidas cada uno.",
+      "aria": "Mapa del año, solo días elegibles: {{games}} partidas; mes récord {{months}} con {{count}}."
+    },
+    "dice": {
+      "ratio": "{{ratio}} críticos por pifia",
+      "fumblesWon": "Ganaron las pifias"
+    },
+    "summary": {
+      "games": "Partidas",
+      "hours": "Horas",
+      "campaigns": "Campañas",
+      "streak": "Semanas seguidas",
+      "with": "Con {{name}}",
+      "criticals": "Críticos",
+      "inMonth": "En {{month}}"
+    },
+    "cover": {
+      "zero": "Este año la mesa te echó de menos. Aun así, tu crónica tiene una página.",
+      "since": "Desde que llegaste en {{month}}, la mesa tiene una historia más que contar.",
+      "default": "Un año de mesa, dados y compañía, contado por su cronista."
+    },
+    "archetype": {
+      "fiel_female": "La Fiel",
+      "fiel_male": "El Fiel",
+      "previsor_female": "La Previsora",
+      "previsor_male": "El Previsor",
+      "comodin_female": "La Comodín",
+      "comodin_male": "El Comodín",
+      "trotamundos_female": "La Trotamundos",
+      "trotamundos_male": "El Trotamundos",
+      "bendecido_female": "Bendecida por los dados",
+      "bendecido_male": "Bendecido por los dados",
+      "cronista_female": "La Cronista",
+      "cronista_male": "El Cronista",
+      "conectado_female": "Conectada desde lejos",
+      "conectado_male": "Conectado desde lejos"
+    },
+    "month": {
+      "m0": "enero",
+      "m1": "febrero",
+      "m2": "marzo",
+      "m3": "abril",
+      "m4": "mayo",
+      "m5": "junio",
+      "m6": "julio",
+      "m7": "agosto",
+      "m8": "septiembre",
+      "m9": "octubre",
+      "m10": "noviembre",
+      "m11": "diciembre"
+    },
+    "monthShort": {
+      "m0": "Ene",
+      "m1": "Feb",
+      "m2": "Mar",
+      "m3": "Abr",
+      "m4": "May",
+      "m5": "Jun",
+      "m6": "Jul",
+      "m7": "Ago",
+      "m8": "Sep",
+      "m9": "Oct",
+      "m10": "Nov",
+      "m11": "Dic"
+    },
+    "weekday": {
+      "d0": "domingo",
+      "d1": "lunes",
+      "d2": "martes",
+      "d3": "miércoles",
+      "d4": "jueves",
+      "d5": "viernes",
+      "d6": "sábado"
+    }
   }
 }
