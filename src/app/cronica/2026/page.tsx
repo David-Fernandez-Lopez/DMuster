@@ -1,33 +1,15 @@
 import { notFound, redirect } from "next/navigation";
 
 import CronicaViewer from "@/components/cronica/CronicaViewerClient";
+import EpilogueActions from "@/components/cronica/EpilogueActions";
 import CronicaScreen from "@/components/cronica/screens/CronicaScreen";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
-import { screenList, type CronicaI18n } from "@/lib/cronica";
-import { buildYear } from "@/lib/cronica/cronicaService";
+import type { CronicaI18n } from "@/lib/cronica";
 import { isCronicaOpen } from "@/lib/cronica/opening";
-import type { CronicaYear } from "@/lib/cronica/year";
-
-const YEAR = 2026;
+import { CRONICA_YEAR, cronicaCards, cronicaOwner, demoVariant, loadCronicaForRequest } from "@/lib/cronica/request";
 
 type PageProps = { searchParams: Promise<{ p?: string; demo?: string }> };
-
-/**
- * Loads the handoff's sample players for `?demo=<variant>` (development only),
- * so the 13 screens of the prototype's Lucía can be walked and compared with
- * the captures. The fixtures stay out of the production bundle's code path.
- *
- * @param {string} variant - Sample player key.
- * @returns {Promise<CronicaYear | null>} The sample chronicle, or null.
- */
-async function demoYear(variant: string): Promise<CronicaYear | null> {
-  const { SAMPLE_CAMPAIGNS, SAMPLE_GROUP, SAMPLE_HOLIDAYS, SAMPLE_PLAYERS } = await import(
-    "@/lib/cronica/__fixtures__/samplePlayers"
-  );
-  const player = SAMPLE_PLAYERS[variant];
-  return player ? { player, group: SAMPLE_GROUP, campaigns: SAMPLE_CAMPAIGNS, holidays: SAMPLE_HOLIDAYS } : null;
-}
 
 /**
  * The Crónica 2026 viewer: the signed-in player's chronicle, one screen at a
@@ -44,17 +26,15 @@ export default async function CronicaPage({ searchParams }: PageProps) {
   const session = await auth();
   if (!session?.user) redirect("/login");
 
-  const { p, demo } = await searchParams;
+  const { p, demo: rawDemo } = await searchParams;
+  const demo = demoVariant(rawDemo);
   const { t, locale } = await getServerTranslation();
   const i18n: CronicaI18n = { t, locale };
 
-  const year =
-    demo && process.env.NODE_ENV !== "production"
-      ? await demoYear(demo)
-      : await buildYear(session.user.id, YEAR, { t, locale });
+  const year = await loadCronicaForRequest(session.user.id, demo, { t, locale });
   if (!year) notFound();
 
-  const cards = screenList(year.player);
+  const { cards, hasSummary } = cronicaCards(year);
   const pages = Object.fromEntries(
     cards.map((card) => [
       card,
@@ -67,6 +47,7 @@ export default async function CronicaPage({ searchParams }: PageProps) {
         campaigns={year.campaigns}
         holidays={year.holidays}
         i18n={i18n}
+        epilogueActions={<EpilogueActions />}
       />,
     ]),
   );
@@ -76,9 +57,11 @@ export default async function CronicaPage({ searchParams }: PageProps) {
     <CronicaViewer
       cards={cards}
       pages={pages}
-      year={YEAR}
+      year={CRONICA_YEAR}
       initialPos={Number.isInteger(pos) && pos > 0 ? pos : null}
-      storageKey={`dmuster.cronica.${YEAR}.${demo ? `demo-${demo}` : session.user.id}`}
+      storageKey={`dmuster.cronica.${CRONICA_YEAR}.${cronicaOwner(session.user.id, demo)}`}
+      hasSummary={hasSummary}
+      demo={demo}
     />
   );
 }

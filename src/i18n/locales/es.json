@@ -1129,6 +1129,16 @@
       "close": "Cerrar la crónica",
       "nextLabel": "Siguiente",
       "closeLabel": "Cerrar"
+    },
+    "share": {
+      "share": "Compartir",
+      "mine": "Compartir mi crónica",
+      "viewSummary": "Ver resumen",
+      "preparing": "Preparando imagen…",
+      "failed": "No se pudo preparar la imagen. Inténtalo de nuevo.",
+      "title": "Mi crónica de {{year}}",
+      "summaryTitle": "Resumen de tu crónica {{year}}",
+      "summaryAlt": "Resumen de tu crónica {{year}}: tus cifras del año en una página"
     }
   }
 }

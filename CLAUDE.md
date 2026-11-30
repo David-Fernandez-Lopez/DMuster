@@ -296,6 +296,12 @@ and `/forgot-password` / `/reset-password/*` return 404).
   Nothing that points at someone reaches it (No answers, cancellation causes, forced sessions). Its own fonts,
   palette and CSS Module live under `src/app/cronica/` and `src/components/cronica/`; it follows neither the app
   theme nor the colour-blind modes. `isCronicaOpen()` keeps it closed in production until CR-09.
+  **Shared images** (1080 × 1920): `GET /api/cronica/2026/imagen?p=N|resumen` has headless Chromium
+  (`playwright-core`, installed in the Docker runner image) photograph `/cronica/2026/imagen`, the same page
+  without the viewer's controls, at 405 × 720 × 8/3. The renderer (`imageRenderer.ts`) reaches the app through
+  `CRONICA_RENDER_ORIGIN` (default loopback), never the request's Host, and forwards only the session cookie;
+  images are cached on disk per user, screen, language and a hash of the year's data. Never Satori: it cannot draw
+  the textures and stains.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

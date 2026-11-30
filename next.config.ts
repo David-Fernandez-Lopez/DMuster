@@ -40,6 +40,13 @@ const nextConfig: NextConfig = {
   // Has no effect on `next dev`.
   output: "standalone",
 
+  // The Crónica's image renderer (CR-08) drives headless Chromium through
+  // playwright-core, which loads parts of itself dynamically: ship all of it in
+  // the standalone bundle (the Dockerfile also installs the browser with it).
+  outputFileTracingIncludes: {
+    "/api/cronica/2026/imagen": ["./node_modules/playwright-core/**/*"],
+  },
+
   // Removes `X-Powered-By: Next.js`, which only tells a visitor what to look up.
   poweredByHeader: false,
 

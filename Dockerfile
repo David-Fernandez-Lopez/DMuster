@@ -107,6 +107,15 @@ COPY --from=builder --chown=node:node /app/public ./public
 COPY --from=builder --chown=node:node /app/.next/standalone ./
 COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 
+# Headless Chromium for the Crónica's shared images (CR-08): the app photographs
+# its own export page with playwright-core. Installed with the playwright-core
+# copy in the bundle, so the browser always matches the library's version; the
+# headless shell only (no full browser), plus the system libraries it needs.
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium \
+    && rm -rf /var/lib/apt/lists/* \
+    && chmod -R a+rX /ms-playwright
+
 USER node
 
 EXPOSE 3000
