@@ -1129,6 +1129,16 @@
       "close": "Close the chronicle",
       "nextLabel": "Next",
       "closeLabel": "Close"
+    },
+    "share": {
+      "share": "Share",
+      "mine": "Share my chronicle",
+      "viewSummary": "See summary",
+      "preparing": "Preparing image…",
+      "failed": "The image could not be prepared. Please try again.",
+      "title": "My {{year}} chronicle",
+      "summaryTitle": "Summary of your {{year}} chronicle",
+      "summaryAlt": "Summary of your {{year}} chronicle: your year's figures on one page"
     }
   }
 }

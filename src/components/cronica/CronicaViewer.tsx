@@ -1,10 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import CronicaFrame from "./CronicaFrame";
+import { CronicaShareContext, type CronicaShareApi } from "./CronicaShareContext";
+import SummaryDialog from "./SummaryDialog";
+import { imageUrl, useShareImage } from "./useShareImage";
 import styles from "./cronica.module.css";
 
 interface CronicaViewerProps {
@@ -17,6 +20,10 @@ interface CronicaViewerProps {
   initialPos: number | null;
   /** Key of the "last screen seen" memory (P5, per user and year). */
   storageKey: string;
+  /** The player has a summary image (games > 0). */
+  hasSummary: boolean;
+  /** Sample variant of `?demo=` (development only), passed on to the images. */
+  demo: string | null;
 }
 
 const CANVAS_W = 405;
@@ -41,12 +48,21 @@ function fitScale(): number {
  * 70 % forward), ← → and Escape, a close button, "Siguiente" / "Cerrar" in the
  * footer, no auto-advance. Each change remounts the page so its entrance motion
  * replays (none with reduced motion). The position lives in `?p=N` and in
- * localStorage (P5). Sharing arrives with CR-08.
+ * localStorage (P5). "Compartir" shares the current screen as an image; the
+ * epilogue's buttons share or show the summary (CR-08).
  *
  * @param {CronicaViewerProps} props
  * @returns {JSX.Element}
  */
-export default function CronicaViewer({ cards, pages, year, initialPos, storageKey }: CronicaViewerProps) {
+export default function CronicaViewer({
+  cards,
+  pages,
+  year,
+  initialPos,
+  storageKey,
+  hasSummary,
+  demo,
+}: CronicaViewerProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const total = cards.length;
@@ -55,6 +71,12 @@ export default function CronicaViewer({ cards, pages, year, initialPos, storageK
   // Without ?p=, resume the last screen seen (P5).
   const [pos, setPos] = useState(() => clamp(initialPos ?? (Number(window.localStorage.getItem(storageKey)) || 1)));
   const [scale, setScale] = useState(fitScale);
+  const [summaryOpen, setSummaryOpen] = useState(false);
+  const summaryOpener = useRef<HTMLElement | null>(null);
+  const { share, prefetch, busy, failed } = useShareImage({
+    demo,
+    title: t("cronica.share.title", { year }),
+  });
 
   // Keep ?p= and the memory in step with the screen shown.
   useEffect(() => {
@@ -81,49 +103,133 @@ export default function CronicaViewer({ cards, pages, year, initialPos, storageK
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      // The summary dialog handles its own keys (Escape closes it, not the chronicle).
+      if (summaryOpen) return;
       if (event.key === "ArrowRight") forward();
       else if (event.key === "ArrowLeft") back();
       else if (event.key === "Escape") close();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [forward, back, close]);
+  }, [forward, back, close, summaryOpen]);
 
   const card = cards[pos - 1];
   const isLast = pos === total;
+  // Without a summary, "Compartir mi crónica" shares the epilogue itself (the last screen).
+  const mine = hasSummary ? "resumen" : total;
+
+  // On the epilogue, prepare the summary image so its buttons answer at once.
+  useEffect(() => {
+    if (isLast) prefetch(mine);
+  }, [isLast, mine, prefetch]);
+
+  const shareApi = useMemo<CronicaShareApi>(
+    () => ({
+      shareMine: () => void share(mine),
+      busy: busy !== null,
+      hasSummary,
+      openSummary: (opener) => {
+        summaryOpener.current = opener;
+        setSummaryOpen(true);
+      },
+    }),
+    [share, mine, busy, hasSummary],
+  );
+  const closeSummary = useCallback(() => {
+    setSummaryOpen(false);
+    summaryOpener.current?.focus();
+  }, []);
 
   return (
-    <div className={styles.stage}>
-      <div style={{ width: CANVAS_W * scale, height: CANVAS_H * scale }}>
-        <div className={styles.canvas} style={{ transform: `scale(${scale})` }} data-testid="cronica-viewer" data-card={card}>
-          <CronicaFrame
-            pos={pos}
-            total={total}
-            title={t("cronica.frame.title", { year })}
-            positionLabel={t("cronica.frame.position", { pos, total })}
-            progressLabel={t("cronica.frame.progress")}
-            headerAction={
-              <button type="button" className={styles.vb} aria-label={t("cronica.viewer.close")} onClick={close}>
-                <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
-                  <path d="M3 3l10 10M13 3L3 13" style={{ stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" }} />
-                </svg>
-              </button>
-            }
-            footer={
-              <>
-                <span />
-                <button type="button" className={styles.nextLink} onClick={isLast ? close : forward}>
-                  {isLast ? t("cronica.viewer.closeLabel") : `${t("cronica.viewer.nextLabel")} →`}
-                </button>
-              </>
-            }
+    <CronicaShareContext.Provider value={shareApi}>
+      <div className={styles.stage}>
+        <div style={{ width: CANVAS_W * scale, height: CANVAS_H * scale }}>
+          <div
+            className={styles.canvas}
+            style={{ transform: `scale(${scale})` }}
+            data-testid="cronica-viewer"
+            data-card={card}
           >
-            <Fragment key={card}>{pages[card]}</Fragment>
-          </CronicaFrame>
-          <button type="button" className={styles.tap} style={{ left: 0, width: "30%" }} aria-label={t("cronica.viewer.prev")} onClick={back} />
-          <button type="button" className={styles.tap} style={{ right: 0, width: "70%" }} aria-label={t("cronica.viewer.next")} onClick={forward} />
+            <CronicaFrame
+              pos={pos}
+              total={total}
+              title={t("cronica.frame.title", { year })}
+              positionLabel={t("cronica.frame.position", { pos, total })}
+              progressLabel={t("cronica.frame.progress")}
+              headerAction={
+                <button type="button" className={styles.vb} aria-label={t("cronica.viewer.close")} onClick={close}>
+                  <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+                    <path
+                      d="M3 3l10 10M13 3L3 13"
+                      style={{
+                        stroke: "currentColor",
+                        strokeWidth: 1.8,
+                        strokeLinecap: "round",
+                      }}
+                    />
+                  </svg>
+                </button>
+              }
+              footer={
+                <>
+                  <button
+                    type="button"
+                    className={`${styles.vb} ${styles.shareButton}`}
+                    aria-busy={busy === pos}
+                    disabled={busy !== null}
+                    onClick={() => void share(pos)}
+                  >
+                    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                      <path
+                        d="M8 10V2M5 5l3-3 3 3M3 9v4h10V9"
+                        style={{
+                          fill: "none",
+                          stroke: "currentColor",
+                          strokeWidth: 1.6,
+                          strokeLinecap: "round",
+                          strokeLinejoin: "round",
+                        }}
+                      />
+                    </svg>
+                    {t("cronica.share.share")}
+                  </button>
+                  <button type="button" className={styles.nextLink} onClick={isLast ? close : forward}>
+                    {isLast ? t("cronica.viewer.closeLabel") : `${t("cronica.viewer.nextLabel")} →`}
+                  </button>
+                </>
+              }
+            >
+              <Fragment key={card}>{pages[card]}</Fragment>
+            </CronicaFrame>
+            <button
+              type="button"
+              className={styles.tap}
+              style={{ left: 0, width: "30%" }}
+              aria-label={t("cronica.viewer.prev")}
+              onClick={back}
+            />
+            <button
+              type="button"
+              className={styles.tap}
+              style={{ right: 0, width: "70%" }}
+              aria-label={t("cronica.viewer.next")}
+              onClick={forward}
+            />
+            <span role="status" className={styles.shareStatus}>
+              {busy !== null ? t("cronica.share.preparing") : failed ? t("cronica.share.failed") : ""}
+            </span>
+          </div>
         </div>
+        {summaryOpen ? (
+          <SummaryDialog
+            src={imageUrl("resumen", demo)}
+            year={year}
+            busy={busy !== null}
+            onShare={() => void share("resumen")}
+            onClose={closeSummary}
+          />
+        ) : null}
       </div>
-    </div>
+    </CronicaShareContext.Provider>
   );
 }

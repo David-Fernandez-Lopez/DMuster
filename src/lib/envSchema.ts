@@ -106,6 +106,19 @@ export const envSchema = z
     SMTP_PASSWORD: z.preprocess(emptyToUndefined, z.string().min(1).optional()),
     // Sender shown to the recipient, e.g. `DMuster <no-reply@example.com>`.
     SMTP_FROM: z.preprocess(emptyToUndefined, z.string().min(3).optional()),
+    // Where the Crónica's image renderer (headless Chromium, in this same
+    // process's container) reaches the app to photograph a screen. Internal on
+    // purpose: never derived from the request's Host header, which a client
+    // controls. Unset = http://127.0.0.1:$PORT (3000).
+    CRONICA_RENDER_ORIGIN: z.preprocess(
+      emptyToUndefined,
+      z
+        .url()
+        .refine((value) => value.startsWith("http://") || value.startsWith("https://"), {
+          error: "CRONICA_RENDER_ORIGIN must start with http:// or https://",
+        })
+        .optional(),
+    ),
   })
   .superRefine((value, ctx) => {
     if (Boolean(value.SMTP_HOST) !== Boolean(value.SMTP_FROM)) {

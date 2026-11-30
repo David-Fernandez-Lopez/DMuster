@@ -34,6 +34,8 @@ export const E2E_SERVER_ENV: Record<string, string> = {
   AUTH_SECRET: "e2e-only-secret-not-used-anywhere-else-0123456789",
   APP_TIMEZONE: "Europe/Madrid",
   DEFAULT_LOCALE: "es",
+  // The Crónica's image renderer photographs the dev server itself.
+  CRONICA_RENDER_ORIGIN: `http://127.0.0.1:${E2E_PORT}`,
   // Mail stays off: no SMTP in the suite.
   SMTP_HOST: "",
   SMTP_FROM: "",
