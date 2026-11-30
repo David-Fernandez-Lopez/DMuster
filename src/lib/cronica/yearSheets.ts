@@ -1,5 +1,5 @@
 import { capitalize, joinList, monthName } from "./format";
-import type { ArchetypeKey, CronicaI18n, CronicaPlayer, Gender } from "./types";
+import type { ArchetypeKey, CronicaI18n, CronicaPlayer } from "./types";
 
 /** One cell of the year map: null = empty slot; `round` = a weekday holiday. */
 export type HeatCell = { n: number; round: boolean } | null;
@@ -130,13 +130,13 @@ export function summarySheet(p: CronicaPlayer, i18n: CronicaI18n): SummaryCell[]
 }
 
 /**
- * Title of an archetype in the player's grammatical gender ("La Fiel" / "El Fiel").
+ * Title of an archetype ("Fiel a la mesa"). Titles are gender-neutral: DMuster
+ * stores no one's gender and never guesses it from a name.
  *
  * @param {ArchetypeKey} key - The archetype.
- * @param {Gender} gender - "f" or "m".
  * @param {CronicaI18n} i18n - Translation context.
  * @returns {string} The title.
  */
-export function archetypeTitle(key: ArchetypeKey, gender: Gender, i18n: CronicaI18n): string {
-  return i18n.t(`cronica.archetype.${key}`, { context: gender === "f" ? "female" : "male" });
+export function archetypeTitle(key: ArchetypeKey, i18n: CronicaI18n): string {
+  return i18n.t(`cronica.archetype.${key}`);
 }

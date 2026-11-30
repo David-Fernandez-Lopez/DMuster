@@ -18,6 +18,9 @@ import {
 import { hashPassword } from "../src/lib/passwordHash";
 import { E2E_DATABASE_URL, E2E_PASSWORD } from "./env";
 
+/** When the e2e group joined its campaigns: the month DMuster began. */
+const SINCE_AUGUST = new Date("2026-08-01T10:00:00Z");
+
 /** Members of the e2e group, keyed by a short handle. */
 const PEOPLE = {
   paola: "Paola",
@@ -169,8 +172,9 @@ async function main(): Promise<void> {
             createdById: users[spec.dms[0]],
             players: {
               create: [
-                ...spec.dms.map((p) => ({ userId: users[p], role: CampaignRole.DM })),
-                ...spec.players.map((p) => ({ userId: users[p], role: CampaignRole.PLAYER })),
+                // Members since DMuster began (August), like the real group.
+                ...spec.dms.map((p) => ({ userId: users[p], role: CampaignRole.DM, createdAt: SINCE_AUGUST })),
+                ...spec.players.map((p) => ({ userId: users[p], role: CampaignRole.PLAYER, createdAt: SINCE_AUGUST })),
               ],
             },
           },
@@ -248,6 +252,40 @@ async function main(): Promise<void> {
       await tx.character.create({
         data: { campaignId: academia.id, userId: users.adri, name: "Lift", concept: "Bailarina del viento", createdById: users.adri },
       });
+
+      // An autumn of play for the Crónica (CR-03): Academia every other Friday
+      // from August and Vampiro every other Saturday from September, up to two
+      // weeks ago, with everyone's "Sí" answered a week ahead.
+      const autumnEnd = addDays(now, -14);
+      const autumn: { campaign: { id: string; spec: CampaignSpec }; date: Date }[] = [];
+      for (let d = new Date("2026-08-07T00:00:00Z"); d < autumnEnd; d = addDays(d, 14)) {
+        autumn.push({ campaign: academia, date: d });
+      }
+      for (let d = new Date("2026-09-05T00:00:00Z"); d < autumnEnd; d = addDays(d, 14)) {
+        autumn.push({ campaign: campaigns.vampiro, date: d });
+      }
+      for (const { campaign, date } of autumn) {
+        if (date.getTime() === playedDate.getTime() && campaign === academia) continue;
+        const members = [...campaign.spec.dms, ...campaign.spec.players];
+        await tx.confirmedSession.create({
+          data: {
+            campaignId: campaign.id,
+            date,
+            activeDate: date,
+            startTime: "17:00",
+            durationMinutes: 240,
+            confirmedById: users[campaign.spec.dms[0]],
+            attendees: { create: members.map((p) => ({ userId: users[p] })) },
+          },
+        });
+        for (const p of members) {
+          await tx.availability.upsert({
+            where: { date_userId: { date, userId: users[p] } },
+            update: {},
+            create: { date, userId: users[p], status: "YES", createdAt: addDays(date, -7), updatedAt: addDays(date, -7) },
+          });
+        }
+      }
 
       // A first arc and a few rolls in Academia, plus one in Vampiro.
       const arc = await tx.campaignArc.create({ data: { campaignId: academia.id, number: 1, name: "El examen" } });

@@ -106,8 +106,10 @@ describe.each(variants)("variant %s matches cronica-data.js", (key) => {
     expect(p.games > 0 ? heatMap(p, { i18n: es, holidays: SAMPLE_HOLIDAYS }) : null).toEqual(ref.heatMap);
     expect(p.dice ? diceScreen(p, es) : null).toEqual(ref.diceScreen);
     expect(p.games > 0 ? summarySheet(p, es) : null).toEqual(ref.summarySheet);
-    const title = p.arch ? archetypeTitle(p.arch, p.gender, es) : null;
-    expect(title ? { title, size: archSize(title) } : null).toEqual(ref.archetype);
+    // Titles are neutral in DMuster (no stored gender), unlike the prototype's
+    // "La Fiel"/"El Fiel": only the presence of an archetype is compared here.
+    const title = p.arch ? archetypeTitle(p.arch, es) : null;
+    expect(title === null).toBe(ref.archetype === null);
   });
 
   it("has every text in English too (no key left untranslated)", () => {
@@ -127,13 +129,17 @@ describe.each(variants)("variant %s matches cronica-data.js", (key) => {
 });
 
 describe("shared visuals match cronica-data.js", () => {
-  it("archetype titles in both genders", () => {
+  it("archetypes in the prototype's order, with neutral titles", () => {
     expect([...ARCHETYPES]).toEqual(reference.archetypes);
-    for (const keyName of ARCHETYPES) {
-      expect({ f: archetypeTitle(keyName, "f", es), m: archetypeTitle(keyName, "m", es) }).toEqual(
-        reference.archetypeTitles[keyName],
-      );
-    }
+    expect(ARCHETYPES.map((key) => archetypeTitle(key, es))).toEqual([
+      "Fiel a la mesa",
+      "Alma previsora",
+      "Comodín de la mesa",
+      "Trotamundos",
+      "Bendición de los dados",
+      "Cronista de la mesa",
+      "Señal desde lejos",
+    ]);
   });
 
   it("textures, illuminated numbers and sizes", () => {
@@ -157,9 +163,10 @@ describe("shared visuals match cronica-data.js", () => {
   });
 });
 
-it("never touches the database", () => {
+it("never touches the database outside its service", () => {
   const dir = __dirname;
-  const sources = readdirSync(dir).filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts"));
+  // cronicaService.ts is the one loader (CR-03); every other module stays pure.
+  const sources = readdirSync(dir).filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts") && f !== "cronicaService.ts");
   for (const file of sources) {
     expect(readFileSync(path.join(dir, file), "utf8")).not.toMatch(/@\/lib\/prisma|@\/generated\/prisma/);
   }
@@ -203,13 +210,13 @@ describe("screens added in CR-06", () => {
     expect(screen.phrase[2]).toBe(", a partes iguales.");
   });
 
-  it("«Tu título del año» with its gender, size and secondary archetypes", () => {
+  it("«Tu título del año» with its neutral title, size and secondary archetypes", () => {
     const lucia = archetypeScreen(SAMPLE_PLAYERS.base, es)!;
-    expect(lucia).toMatchObject({ title: "La Fiel", size: 36, byMerit: "por méritos propios", alsoABit: "Y también un poco" });
-    expect(lucia.alt.map((a) => a.title)).toEqual(["La Cronista", "La Previsora"]);
+    expect(lucia).toMatchObject({ title: "Fiel a la mesa", size: 30, byMerit: "por méritos propios", alsoABit: "Y también un poco" });
+    expect(lucia.alt.map((a) => a.title)).toEqual(["Cronista de la mesa", "Alma previsora"]);
     expect(lucia.emblemLabel).toBe("Emblema: farol encendido");
 
-    expect(archetypeScreen(SAMPLE_PLAYERS.nomaster, es)!.title).toBe("El Trotamundos");
+    expect(archetypeScreen(SAMPLE_PLAYERS.nomaster, es)!.title).toBe("Trotamundos");
     expect(archetypeScreen({ ...SAMPLE_PLAYERS.base, arch: null }, es)).toBeNull();
   });
 

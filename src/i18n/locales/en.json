@@ -1004,20 +1004,13 @@
       "chronicleOf": "THE CHRONICLE OF"
     },
     "archetype": {
-      "fiel_female": "The Faithful",
-      "fiel_male": "The Faithful",
-      "previsor_female": "The Planner",
-      "previsor_male": "The Planner",
-      "comodin_female": "The Wildcard",
-      "comodin_male": "The Wildcard",
-      "trotamundos_female": "The Globetrotter",
-      "trotamundos_male": "The Globetrotter",
-      "bendecido_female": "Blessed by the dice",
-      "bendecido_male": "Blessed by the dice",
-      "cronista_female": "The Chronicler",
-      "cronista_male": "The Chronicler",
-      "conectado_female": "Connected from afar",
-      "conectado_male": "Connected from afar"
+      "fiel": "Faithful to the table",
+      "previsor": "Forward planner",
+      "comodin": "The table’s wildcard",
+      "trotamundos": "Globetrotter",
+      "bendecido": "Blessed by the dice",
+      "cronista": "Chronicler of the table",
+      "conectado": "Signal from afar"
     },
     "month": {
       "m0": "January",
@@ -1109,6 +1102,26 @@
     "epilogue": {
       "zeroWord": "We will wait for you in {{year}}",
       "zeroPhrase": "This year we did not meet at the table, but your seat is still there, with your name on it."
+    },
+    "archWhy": {
+      "fiel": "You were at {{games}} of your campaigns’ {{of}} games. Whenever the table was set, there you were.",
+      "previsor_one": "You marked your days {{count}} day ahead. Thanks to you, games could be planned.",
+      "previsor_other": "You marked your days {{count}} days ahead. Thanks to you, games could be planned.",
+      "comodin_one": "You joined {{count}} time when the table needed it most. It was a gift.",
+      "comodin_other": "You joined {{count}} times when the table needed it most. Each one was a gift.",
+      "trotamundos": "{{count}} campaigns, {{count}} different worlds, and you packed for all of them. No map can stop you.",
+      "bendecido": "{{ratio}} criticals for every fumble: the dice are fond of you.",
+      "cronista_one": "You logged {{count}} roll, yours or someone else’s. Without you, this chronicle would have blank pages.",
+      "cronista_other": "You logged {{count}} rolls, yours and everyone else’s. Without you, this chronicle would have many blank pages.",
+      "conectado_one": "You played {{count}} game from afar. Distance never kept you from the table.",
+      "conectado_other": "You played {{count}} games from afar. Distance never kept you from the table."
+    },
+    "streakNote": "Your second streak: {{count}} weeks, between {{from}} and {{to}}.",
+    "streakNoteSameMonth": "Your second streak: {{count}} weeks, in {{month}}.",
+    "errors": {
+      "unauthorized": "You must sign in.",
+      "notFound": "Your chronicle is not available yet.",
+      "unknown": "Something went wrong. Please try again."
     }
   }
 }

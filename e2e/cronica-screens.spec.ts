@@ -83,7 +83,7 @@ test("dice: criticals in a capital, fumbles in a dashed square, both named", asy
 test("the archetype is told by its emblem shape and its name", async ({ page }) => {
   await open(page, "base");
   const title = page.getByTestId("card-10");
-  await expect(title.getByRole("heading", { name: "La Fiel" })).toBeVisible();
+  await expect(title.getByRole("heading", { name: "Fiel a la mesa" })).toBeVisible();
   await expect(title.getByRole("img", { name: "Emblema: farol encendido" })).toBeVisible();
   await expect(title.getByRole("img", { name: "Emblema: pluma de escribano" })).toBeVisible();
 });

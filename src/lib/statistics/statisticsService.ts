@@ -35,7 +35,7 @@ const LATE_JOIN_DAYS = 2;
 const INITIAL_ATTENDEE_WINDOW_MS = 60_000;
 
 /** Everything loaded once per request and shared by the three views. */
-type StatisticsData = {
+export type StatisticsData = {
   sessions: StatSession[];
   context: StatContext;
   /** Earliest session date, or null when nothing was ever confirmed. */
@@ -69,7 +69,7 @@ export type MyCampaign = {
  *
  * @returns {Promise<StatisticsData>} Sessions, context and the first data date.
  */
-async function loadStatisticsData(): Promise<StatisticsData> {
+export async function loadStatisticsData(): Promise<StatisticsData> {
   const timeZone = env.APP_TIMEZONE;
   const [holidayList, campaigns, sessions] = await Promise.all([
     listHolidays(),

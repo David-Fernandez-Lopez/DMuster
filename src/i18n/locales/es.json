@@ -1004,20 +1004,13 @@
       "chronicleOf": "LA CRÓNICA DE"
     },
     "archetype": {
-      "fiel_female": "La Fiel",
-      "fiel_male": "El Fiel",
-      "previsor_female": "La Previsora",
-      "previsor_male": "El Previsor",
-      "comodin_female": "La Comodín",
-      "comodin_male": "El Comodín",
-      "trotamundos_female": "La Trotamundos",
-      "trotamundos_male": "El Trotamundos",
-      "bendecido_female": "Bendecida por los dados",
-      "bendecido_male": "Bendecido por los dados",
-      "cronista_female": "La Cronista",
-      "cronista_male": "El Cronista",
-      "conectado_female": "Conectada desde lejos",
-      "conectado_male": "Conectado desde lejos"
+      "fiel": "Fiel a la mesa",
+      "previsor": "Alma previsora",
+      "comodin": "Comodín de la mesa",
+      "trotamundos": "Trotamundos",
+      "bendecido": "Bendición de los dados",
+      "cronista": "Cronista de la mesa",
+      "conectado": "Señal desde lejos"
     },
     "month": {
       "m0": "enero",
@@ -1109,6 +1102,26 @@
     "epilogue": {
       "zeroWord": "Te esperamos en {{year}}",
       "zeroPhrase": "Este año no coincidimos en la mesa, pero tu silla sigue ahí, con tu nombre."
+    },
+    "archWhy": {
+      "fiel": "Estuviste en {{games}} de las {{of}} partidas de tus campañas. Cuando la mesa se ponía, ahí estabas.",
+      "previsor_one": "Marcabas tus días con {{count}} día de antelación. Gracias a ti, las partidas se podían planear.",
+      "previsor_other": "Marcabas tus días con {{count}} días de antelación. Gracias a ti, las partidas se podían planear.",
+      "comodin_one": "Te sumaste {{count}} vez cuando la mesa más lo necesitaba. Fue un regalo.",
+      "comodin_other": "Te sumaste {{count}} veces cuando la mesa más lo necesitaba. Cada una fue un regalo.",
+      "trotamundos": "{{count}} campañas, {{count}} mundos distintos, y en todos te tocó equipaje. Ningún mapa se te resiste.",
+      "bendecido": "{{ratio}} críticos por cada pifia: los dados te tienen cariño.",
+      "cronista_one": "Anotaste {{count}} tirada, tuya o ajena. Sin ti, esta crónica tendría páginas en blanco.",
+      "cronista_other": "Anotaste {{count}} tiradas, tuyas y ajenas. Sin ti, esta crónica tendría muchas páginas en blanco.",
+      "conectado_one": "Jugaste {{count}} partida desde lejos. La distancia nunca te dejó fuera de la mesa.",
+      "conectado_other": "Jugaste {{count}} partidas desde lejos. La distancia nunca te dejó fuera de la mesa."
+    },
+    "streakNote": "Tu segunda racha: {{count}} semanas, entre {{from}} y {{to}}.",
+    "streakNoteSameMonth": "Tu segunda racha: {{count}} semanas, en {{month}}.",
+    "errors": {
+      "unauthorized": "Debes iniciar sesión.",
+      "notFound": "Tu crónica aún no está disponible.",
+      "unknown": "Algo ha ido mal. Inténtalo de nuevo."
     }
   }
 }
