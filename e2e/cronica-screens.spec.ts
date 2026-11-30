@@ -71,7 +71,44 @@ test("each variant shows the screens it should", async ({ page }) => {
   await expect(page.getByTestId("card-4")).toContainText("partidas dirigidas de Noches de Ébano");
 });
 
-for (const variant of ["base", "mitad"]) {
+test("dice: criticals in a capital, fumbles in a dashed square, both named", async ({ page }) => {
+  await open(page, "base");
+  const dice = page.getByTestId("card-8");
+  await expect(dice.getByRole("img", { name: "23 críticos" })).toBeVisible();
+  const fumble = dice.getByRole("img", { name: "11 pifias" });
+  expect(await fumble.evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe("dashed");
+  await expect(dice).toContainText("Tu estrella, Atletismo. Tu némesis, Sigilo, con cariño.");
+});
+
+test("the archetype is told by its emblem shape and its name", async ({ page }) => {
+  await open(page, "base");
+  const title = page.getByTestId("card-10");
+  await expect(title.getByRole("heading", { name: "La Fiel" })).toBeVisible();
+  await expect(title.getByRole("img", { name: "Emblema: farol encendido" })).toBeVisible();
+  await expect(title.getByRole("img", { name: "Emblema: pluma de escribano" })).toBeVisible();
+});
+
+test("the summary lights exactly its two highest figures", async ({ page }) => {
+  await open(page, "base");
+  const lit = page.getByTestId("card-resumen").locator('[data-lit="true"]');
+  await expect(lit).toHaveCount(2);
+  await expect(lit.nth(0)).toContainText("41");
+  await expect(lit.nth(1)).toContainText("152");
+
+  await open(page, "sindados");
+  await expect(page.getByTestId("card-8")).toHaveCount(0);
+  await expect(page.getByTestId("card-9")).toHaveCount(0);
+  await expect(page.getByTestId("card-resumen")).toContainText("En marzo");
+});
+
+test("someone with no games gets cover, prologue and the gentle epilogue", async ({ page }) => {
+  await page.goto("/cronica/prueba?v=cero");
+  await expect(page.locator("[data-testid^=card-]")).toHaveCount(3);
+  await expect(page.getByTestId("card-12")).toContainText("Te esperamos en 2027");
+  await expect(page.getByTestId("card-resumen")).toHaveCount(0);
+});
+
+for (const variant of ["base", "mitad", "sindados", "cero"]) {
   test(`the ${variant} screens have no serious or critical accessibility violations`, async ({ page }) => {
     await open(page, variant);
     const results = await new AxeBuilder({ page })

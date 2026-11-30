@@ -930,7 +930,8 @@
         "pcTie": ", a partes iguales.",
         "pc": ", sobre todo en {{name}}.",
         "foot": "También a tu lado: {{list}}.",
-        "other": "{{name}} ({{count}})"
+        "other": "{{name}} ({{count}})",
+        "more": "{{count}} más"
       },
       "night": {
         "word": "de {{month}}",
@@ -976,7 +977,15 @@
     },
     "dice": {
       "ratio": "{{ratio}} críticos por pifia",
-      "fumblesWon": "Ganaron las pifias"
+      "fumblesWon": "Ganaron las pifias",
+      "labelCrit": "Críticos",
+      "labelFum": "Pifias",
+      "starBefore": "Tu estrella, ",
+      "starAfter": ". Tu némesis, {{nem}}, con cariño.",
+      "ariaCrit_one": "{{count}} crítico",
+      "ariaCrit_other": "{{count}} críticos",
+      "ariaFum_one": "{{count}} pifia",
+      "ariaFum_other": "{{count}} pifias"
     },
     "summary": {
       "games": "Partidas",
@@ -985,7 +994,8 @@
       "streak": "Semanas seguidas",
       "with": "Con {{name}}",
       "criticals": "Críticos",
-      "inMonth": "En {{month}}"
+      "inMonth": "En {{month}}",
+      "note": "Las dos cifras más altas, iluminadas"
     },
     "cover": {
       "zero": "Este año la mesa te echó de menos. Aun así, tu crónica tiene una página.",
@@ -1049,7 +1059,8 @@
     "frame": {
       "title": "Crónica {{year}}",
       "position": "· {{pos}} de {{total}}",
-      "progress": "Progreso de la crónica"
+      "progress": "Progreso de la crónica",
+      "imageFooter": "{{name}} · {{year}}"
     },
     "prologue": {
       "word": "Gracias",
@@ -1081,6 +1092,23 @@
       "m9": "oct",
       "m10": "nov",
       "m11": "dic"
+    },
+    "archetypeScreen": {
+      "byMerit": "por méritos propios",
+      "alsoABit": "Y también un poco"
+    },
+    "emblem": {
+      "fiel": "Emblema: farol encendido",
+      "previsor": "Emblema: reloj de arena",
+      "comodin": "Emblema: naipe con estrella",
+      "trotamundos": "Emblema: rosa de los vientos",
+      "bendecido": "Emblema: dado de veinte caras radiante",
+      "cronista": "Emblema: pluma de escribano",
+      "conectado": "Emblema: torre de señales"
+    },
+    "epilogue": {
+      "zeroWord": "Te esperamos en {{year}}",
+      "zeroPhrase": "Este año no coincidimos en la mesa, pero tu silla sigue ahí, con tu nombre."
     }
   }
 }

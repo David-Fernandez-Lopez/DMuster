@@ -15,3 +15,12 @@ export {
   type StatScreen,
 } from "./screens";
 export { archetypeTitle, diceScreen, heatMap, summarySheet, type HeatCell, type HeatMap, type SummaryCell } from "./yearSheets";
+export {
+  archetypeScreen,
+  diceLines,
+  epilogueScreen,
+  summaryCells,
+  type ArchetypeScreen,
+  type EpilogueScreen,
+  type SummaryDrawCell,
+} from "./lastScreens";
