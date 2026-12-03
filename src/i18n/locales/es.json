@@ -1139,6 +1139,14 @@
       "title": "Mi crónica de {{year}}",
       "summaryTitle": "Resumen de tu crónica {{year}}",
       "summaryAlt": "Resumen de tu crónica {{year}}: tus cifras del año en una página"
+    },
+    "entry": {
+      "region": "Crónica 2026",
+      "title": "Tu crónica del año ya está escrita",
+      "open": "Abrir mi crónica",
+      "dismiss": "Ocultar el aviso de la crónica",
+      "dismissFailed": "No se pudo ocultar el aviso. Inténtalo de nuevo.",
+      "link": "Crónica 2026"
     }
   }
 }

@@ -165,8 +165,10 @@ describe("shared visuals match cronica-data.js", () => {
 
 it("never touches the database outside its service", () => {
   const dir = __dirname;
-  // cronicaService.ts is the one loader (CR-03); every other module stays pure.
-  const sources = readdirSync(dir).filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts") && f !== "cronicaService.ts");
+  // The loaders: cronicaService.ts (the year, CR-03) and entryService.ts (the entry
+  // banner, CR-09); every other module stays pure.
+  const loaders = ["cronicaService.ts", "entryService.ts"];
+  const sources = readdirSync(dir).filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts") && !loaders.includes(f));
   for (const file of sources) {
     expect(readFileSync(path.join(dir, file), "utf8")).not.toMatch(/@\/lib\/prisma|@\/generated\/prisma/);
   }

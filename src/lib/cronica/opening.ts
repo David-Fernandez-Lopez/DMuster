@@ -1,10 +1,34 @@
+import { env } from "@/lib/env";
+
+import { cronicaPhase, type CronicaPhase } from "./phase";
+
 /**
- * Whether the Crónica 2026 can be served. Until CR-09 sets the real opening
- * date (28-12-2026 through `CRONICA_2026_OPENS_AT`), production keeps it closed
- * so nothing leaks before the day; development and the e2e suite keep it open.
+ * The phase right now, with the configured dates (`CRONICA_2026_OPENS_AT`,
+ * `CRONICA_2026_CLOSES_AT`).
  *
+ * @param {Date} [now] - The moment (defaults to the current one).
+ * @returns {CronicaPhase} The phase.
+ */
+export function currentCronicaPhase(now: Date = new Date()): CronicaPhase {
+  return cronicaPhase(now, env.CRONICA_2026_OPENS_AT, env.CRONICA_2026_CLOSES_AT);
+}
+
+/**
+ * Whether the Crónica 2026 can be served: from the opening on, with no end.
+ *
+ * @param {Date} [now] - The moment (defaults to the current one).
  * @returns {boolean} True when the chronicle's routes and API may answer.
  */
-export function isCronicaOpen(): boolean {
-  return process.env.NODE_ENV !== "production";
+export function isCronicaOpen(now: Date = new Date()): boolean {
+  return currentCronicaPhase(now) !== "closed";
+}
+
+/**
+ * Whether it is the entry period: the home banner and the /statistics link show.
+ *
+ * @param {Date} [now] - The moment (defaults to the current one).
+ * @returns {boolean} True during the entry period.
+ */
+export function isCronicaEntryTime(now: Date = new Date()): boolean {
+  return currentCronicaPhase(now) === "entry";
 }

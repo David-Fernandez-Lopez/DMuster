@@ -295,7 +295,13 @@ and `/forgot-password` / `/reset-password/*` return 404).
   never guessed from names); archetypes are scored per metric normalised within the group (`archetypes.ts`).
   Nothing that points at someone reaches it (No answers, cancellation causes, forced sessions). Its own fonts,
   palette and CSS Module live under `src/app/cronica/` and `src/components/cronica/`; it follows neither the app
-  theme nor the colour-blind modes. `isCronicaOpen()` keeps it closed in production until CR-09.
+  theme nor the colour-blind modes. **Opening by date** (`opening.ts`, pure rules in `phase.ts`): closed (404 in routes,
+  API and images) until `CRONICA_2026_OPENS_AT` (28-12-2026 Madrid); the **entry period** until
+  `CRONICA_2026_CLOSES_AT` (1-02-2027) shows a banner on `/` and `/statistics` plus a "Crónica 2026" link beside the
+  statistics title (`entryService.getCronicaEntry`: only people with a chronicle; the banner's X stores
+  `User.cronicaDismissedYear`, so it stays closed on every device); afterwards the chronicle stays reachable by URL.
+  It is **frozen in 2026**: `buildCronicaYear` ignores rolls of other years and memberships joined after the year,
+  so nothing in 2027 can change it (and whoever joins later has none).
   **Shared images** (1080 × 1920): `GET /api/cronica/2026/imagen?p=N|resumen` has headless Chromium
   (`playwright-core`, installed in the Docker runner image) photograph `/cronica/2026/imagen`, the same page
   without the viewer's controls, at 405 × 720 × 8/3. The renderer (`imageRenderer.ts`) reaches the app through

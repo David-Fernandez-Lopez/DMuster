@@ -1,12 +1,14 @@
 import { redirect } from "next/navigation";
 
 import CalendarBoard from "@/components/calendar/CalendarBoard";
+import CronicaBanner from "@/components/cronica/CronicaBanner";
 import MonthNav from "@/components/calendar/MonthNav";
 import StatusIcon from "@/components/status/StatusIcon";
 import { getServerTranslation } from "@/i18n/server";
 import { getUserAvailability } from "@/lib/availabilityService";
 import { auth } from "@/lib/auth";
 import { getCalendarViability } from "@/lib/calendarService";
+import { getCronicaEntry } from "@/lib/cronica/entryService";
 import { isValidIsoMonth, monthGridDays } from "@/lib/date";
 import { todayIso } from "@/lib/today";
 import { listHolidays } from "@/lib/holidayService";
@@ -47,6 +49,7 @@ export default async function CalendarPage({
     getUserAvailability(session.user.id, rangeStart, rangeEnd),
   ]);
   const holidayDates = holidays.map((holiday) => holiday.date);
+  const entry = await getCronicaEntry(session.user.id);
   const { campaigns, masters, byDate, foreignSessionsByDate } = await getCalendarViability(
     session.user.id,
     rangeStart,
@@ -59,6 +62,8 @@ export default async function CalendarPage({
       <h1 className="text-center font-display text-3xl font-semibold text-ink">
         {t("calendar.title")}
       </h1>
+
+      {entry.banner ? <CronicaBanner /> : null}
 
       <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-ink-muted">
         <span className="flex items-center gap-1.5">

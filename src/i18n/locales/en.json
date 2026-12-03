@@ -1139,6 +1139,14 @@
       "title": "My {{year}} chronicle",
       "summaryTitle": "Summary of your {{year}} chronicle",
       "summaryAlt": "Summary of your {{year}} chronicle: your year's figures on one page"
+    },
+    "entry": {
+      "region": "2026 Chronicle",
+      "title": "Your chronicle of the year is already written",
+      "open": "Open my chronicle",
+      "dismiss": "Hide the chronicle notice",
+      "dismissFailed": "The notice could not be hidden. Please try again.",
+      "link": "2026 Chronicle"
     }
   }
 }

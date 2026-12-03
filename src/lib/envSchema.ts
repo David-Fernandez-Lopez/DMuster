@@ -110,6 +110,17 @@ export const envSchema = z
     // process's container) reaches the app to photograph a screen. Internal on
     // purpose: never derived from the request's Host header, which a client
     // controls. Unset = http://127.0.0.1:$PORT (3000).
+    // When the Crónica 2026 opens, and when its entry period (the banner and the
+    // /statistics link) ends; after that it stays reachable by URL, frozen in
+    // 2026. ISO instants with an offset, so they can be moved in local and e2e.
+    CRONICA_2026_OPENS_AT: z.preprocess(
+      emptyToUndefined,
+      z.iso.datetime({ offset: true }).default("2026-12-28T00:00:00+01:00"),
+    ),
+    CRONICA_2026_CLOSES_AT: z.preprocess(
+      emptyToUndefined,
+      z.iso.datetime({ offset: true }).default("2027-02-01T00:00:00+01:00"),
+    ),
     CRONICA_RENDER_ORIGIN: z.preprocess(
       emptyToUndefined,
       z
@@ -121,6 +132,13 @@ export const envSchema = z
     ),
   })
   .superRefine((value, ctx) => {
+    if (Date.parse(value.CRONICA_2026_CLOSES_AT) <= Date.parse(value.CRONICA_2026_OPENS_AT)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["CRONICA_2026_CLOSES_AT"],
+        message: "CRONICA_2026_CLOSES_AT must be after CRONICA_2026_OPENS_AT",
+      });
+    }
     if (Boolean(value.SMTP_HOST) !== Boolean(value.SMTP_FROM)) {
       ctx.addIssue({
         code: "custom",
