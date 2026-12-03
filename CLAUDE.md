@@ -302,6 +302,11 @@ and `/forgot-password` / `/reset-password/*` return 404).
   `User.cronicaDismissedYear`, so it stays closed on every device); afterwards the chronicle stays reachable by URL.
   It is **frozen in 2026**: `buildCronicaYear` ignores rolls of other years and memberships joined after the year,
   so nothing in 2027 can change it (and whoever joins later has none).
+  **Checks that keep it honest** (CR-10): `e2e/cronica-cases.spec.ts` walks the six special cases with the handoff's
+  sample players (`?demo=`) and axe on every screen; `e2e/cronica-fit.spec.ts` checks every screen fits in Spanish and
+  English, and the Spanish with 30 % longer text; `contrast.test.ts` holds the handoff's contrast table;
+  `never.test.ts` scans for what must never appear. `CAPTURES=1 npx playwright test e2e/cronica-captures.spec.ts`
+  regenerates the side-by-side comparison with the 39 reference captures. Texture credits: `public/cronica/CREDITS.md`.
   **Shared images** (1080 × 1920): `GET /api/cronica/2026/imagen?p=N|resumen` has headless Chromium
   (`playwright-core`, installed in the Docker runner image) photograph `/cronica/2026/imagen`, the same page
   without the viewer's controls, at 405 × 720 × 8/3. The renderer (`imageRenderer.ts`) reaches the app through

@@ -24,16 +24,18 @@ import {
  * - `?v=capitulares`: chapter I with the capital at 1, 2 and 3 digits (CR-04).
  * Answers 404 in production: the chronicle does not exist there before CR-09.
  *
- * @param {{ searchParams: Promise<{ v?: string }> }} props
+ * `?lang=es|en` forces the language (to check the English fit without a profile).
+ *
+ * @param {{ searchParams: Promise<{ v?: string; lang?: string }> }} props
  * @returns {Promise<JSX.Element>}
  */
-export default async function CronicaTestPage({ searchParams }: { searchParams: Promise<{ v?: string }> }) {
+export default async function CronicaTestPage({ searchParams }: { searchParams: Promise<{ v?: string; lang?: string }> }) {
   if (process.env.NODE_ENV === "production") {
     notFound();
   }
 
-  const { v = "base" } = await searchParams;
-  const { t, locale } = await getServerTranslation();
+  const { v = "base", lang } = await searchParams;
+  const { t, locale } = await getServerTranslation(lang === "en" || lang === "es" ? lang : undefined);
   const i18n: CronicaI18n = { t, locale };
   const frame = (pos: number, total: number) => ({
     pos,

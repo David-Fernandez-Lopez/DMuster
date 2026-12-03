@@ -42,7 +42,7 @@ export default function MasterScreen({ screen }: { screen: MasterScreenData }) {
           <circle cx="205" cy="47" r="1.6" />
           <circle cx="205" cy="100" r="1.6" />
         </g>
-        <svg x="83" y="33" width="74" height="77.7" viewBox="0 0 200 210" overflow="visible">
+        <svg x="83" y="33" width="74" height="77.7" viewBox="0 0 200 210" overflow="visible" aria-hidden="true">
           <path d="M100 5 L190 57 L190 153 L100 205 L10 153 L10 57Z" style={{ fill: "var(--paper)", stroke: "var(--brand)", strokeWidth: 7, strokeLinejoin: "round" }} />
           <path
             d="M100 5 L100 40 M190 57 L152 140 M10 57 L48 140 M100 205 L48 140 M100 205 L152 140 M190 153 L152 140 M10 153 L48 140 M100 40 L190 57 M100 40 L10 57"
