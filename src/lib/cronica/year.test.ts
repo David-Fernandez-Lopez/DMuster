@@ -276,6 +276,36 @@ describe("buildCronicaYear · the group", () => {
   });
 });
 
+describe("buildCronicaYear · frozen in 2026", () => {
+  // CR-09: the chronicle stays reachable after the entry period, and 2027 must not change it.
+  const later: StatContext = {
+    ...context,
+    today: "2027-03-10",
+    campaigns: [
+      ...campaigns.map((c) => (c.id === "ac" ? { ...c, members: [...c.members, member("newbie", "Newbie", false, "2027-02-01")] } : c)),
+      { id: "nw", tag: "NW", name: "Nueva", colorSlot: 2, archivedDay: null, next: null, members: [member("paola", "Paola", true, "2027-01-15"), member("ana", "Ana", false, "2027-01-15")] },
+    ],
+  };
+  const laterSessions = [
+    ...sessions,
+    session("ac", "2027-01-09", ["ana", "david"]),
+    session("nw", "2027-02-06", ["ana"]),
+  ];
+  const laterRolls = [...rolls, roll({ date: "2027-01-09", kind: "FUMBLE" })];
+  const inMarch2027 = (userId: string) =>
+    buildCronicaYear({ userId, year: 2026, today: later.today, sessions: laterSessions, context: later, rolls: laterRolls, locale: "es", i18n: es });
+
+  it("gives exactly the same chronicle after the year ends, whatever 2027 adds", () => {
+    for (const user of ["ana", "david", "paola", "sergio"]) {
+      expect(JSON.stringify(inMarch2027(user))).toBe(JSON.stringify(yearOf(user)));
+    }
+  });
+
+  it("gives none to someone who joined after the year", () => {
+    expect(inMarch2027("newbie")).toBeNull();
+  });
+});
+
 describe("archetypes (P2)", () => {
   const base: ArchetypeInput = { userId: "x", games: 5, of: 10, pct: 50, leadDays: 0, lateJoins: 0, campaigns: 1, crit: 0, fum: 0, logged: 0, online: 0 };
 

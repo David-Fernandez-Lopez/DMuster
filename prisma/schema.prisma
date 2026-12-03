@@ -59,6 +59,10 @@ model User {
   // widens the default window (at least 16 eligible days through month end),
   // never narrows it.
   availabilityHorizonMonths Int @default(2)
+  // The year of the Crónica whose home/statistics banner this person closed with
+  // its X (2026 → hidden for good, on every device). Null = never closed. A later
+  // year's chronicle is a different number, so it would show its own banner.
+  cronicaDismissedYear Int?
   // Secret in the user's personal iCalendar subscription URL
   // (`/api/calendar/<token>.ics`). Null until they generate one from /profile.
   // Stored raw, unlike one-shot tokens (invitations, password resets), because

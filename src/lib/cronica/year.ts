@@ -132,7 +132,17 @@ function weekRunsOf(days: string[]): { weeks: number; from: string; to: string }
  * @returns {CronicaYear | null} The chronicle, or null if the user is in no campaign.
  */
 export function buildCronicaYear(input: CronicaYearInput): CronicaYear | null {
-  const { userId, year, today, sessions, context, rolls, locale, i18n } = input;
+  const { userId, year, today, sessions, locale, i18n } = input;
+  // Frozen at the year's end, so a later year can never change it: only rolls of
+  // this year count, and whoever joins a campaign afterwards is not in it (and
+  // has no chronicle); a campaign with nobody by then is not in the directory.
+  const rolls = input.rolls.filter((r) => r.date.startsWith(`${year}-`));
+  const context = {
+    ...input.context,
+    campaigns: input.context.campaigns
+      .map((c) => ({ ...c, members: c.members.filter((m) => m.joinedDay <= `${year}-12-31`) }))
+      .filter((c) => c.members.length > 0),
+  };
   const memberships = context.campaigns.filter((c) => c.members.some((m) => m.userId === userId));
   if (memberships.length === 0) return null;
 
