@@ -114,6 +114,10 @@ A player may have a **character** (`Character`) in each campaign they play, and 
 - **Changing character** closes the active one as `RETIRED` ("Se retiró") or `FALLEN` ("Cayó"), with an optional epitaph
   and `endedAt`, and creates the new one in the same transaction (`POST …/characters` with `close`). Closed characters are
   kept as history and never reopened. An epitaph only exists on a closed character.
+- **"At the table since"** (`startedAt`): chosen when a character is created or changed, and editable afterwards, with
+  **month and year** precision (`StartedSinceField`; the UI only ever shows the month). A month is stored as the 1st at
+  12:00 UTC (`characterDates.ts`), so no timezone moves it to another month; it cannot be in the future nor after the month the
+  character ended. Left out, a new character starts now. Same permissions as editing a character (the player or a DM).
 - **DMs never have a character** (`characters.errors.dmNoCharacter`); their entries go without one ("PNJ" in the UI).
 - **Entries and characters.** Logging an entry credits it to the player's active character (`DiceEvent.characterId`, `SetNull`).
   Editing an entry keeps its character unless the player changes, in which case it moves to the new player's active

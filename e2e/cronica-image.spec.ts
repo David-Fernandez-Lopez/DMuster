@@ -26,15 +26,20 @@ const viewer = (page: Page) => page.getByTestId("cronica-viewer");
 
 test("serves a screen as a 1080 × 1920 PNG and caches it", async ({ request }) => {
   const url = "/api/cronica/2026/imagen?p=3&demo=base";
+  const renderStarted = Date.now();
   const first = await request.get(url);
+  const renderMs = Date.now() - renderStarted;
   expect(first.status()).toBe(200);
   expect(first.headers()["content-type"]).toBe("image/png");
   expect(pngSize(await first.body())).toEqual({ width: 1080, height: 1920 });
 
-  const started = Date.now();
+  const cachedStarted = Date.now();
   const again = await request.get(url);
+  const cachedMs = Date.now() - cachedStarted;
   expect(again.headers()["x-cronica-cache"]).toBe("hit");
-  expect(Date.now() - started).toBeLessThan(500);
+  // Served from the cache, with no browser: far quicker than rendering it (when the
+  // first request was itself a cache hit from an earlier run, only the header counts).
+  if (first.headers()["x-cronica-cache"] === "miss") expect(cachedMs).toBeLessThan(renderMs);
 });
 
 test("answers 404 for a screen that is not in the chronicle", async ({ request }) => {

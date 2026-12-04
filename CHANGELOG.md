@@ -7,6 +7,14 @@ versions follow [SemVer](https://semver.org/).
 > intermediate commits (the merge of RW-01 and the one of CR-07) and never had a matching `package.json` or deployment.
 > After 0.5.0, the next published version is 0.8.0.
 
+## [0.8.1] - 2026-12-04
+
+### Added
+
+- **Characters**: the month and year a character has been "at the table since" can be chosen when it is created or
+  changed, and edited afterwards by the player or a DM of the campaign. Until now it was always the day it was created in
+  the app. It cannot be in the future nor after the month the character ended; left out, a new character still starts now.
+
 ## [0.8.0] - 2026-12-03
 
 The **Crónica 2026**, **characters** and the end-to-end test base of the rework.
