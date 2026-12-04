@@ -7,21 +7,15 @@ import { APP_ROUTES, PUBLIC_ROUTES } from "./routes";
 /**
  * Violations that exist today, recorded when the suite was added (RW-02) so the
  * smoke test can fail on anything NEW. Each one names the rule and the route;
- * remove it as soon as the ticket that fixes it lands (RW-06/07 for colour and
- * type, RW-35 for the final pass). Never add an entry to make a new regression pass.
+ * remove it as soon as the ticket that fixes it lands (RW-07 for type, RW-10/13 for
+ * the pills, RW-35 for the final pass). RW-06 retired the Pergamino `ink-muted` ones. Never add an entry to make a new regression pass.
  */
 const KNOWN_VIOLATIONS: { scheme: Scheme; route: string; rule: string; fixedBy: string }[] = [
   // Calendar: dimmed day numbers and other campaigns' muted chips (text-[10px]), 1.5–4.4:1.
   { scheme: "dark", route: "/", rule: "color-contrast", fixedBy: "RW-07, RW-20" },
   { scheme: "light", route: "/", rule: "color-contrast", fixedBy: "RW-07, RW-20" },
-  // Pergamino: ink-muted on the card background is 4.38:1, just under 4.5.
-  { scheme: "light", route: "/availability", rule: "color-contrast", fixedBy: "RW-06" },
-  { scheme: "light", route: "/campaigns", rule: "color-contrast", fixedBy: "RW-06" },
-  { scheme: "light", route: "/rolls", rule: "color-contrast", fixedBy: "RW-06" },
-  { scheme: "light", route: "/statistics/me", rule: "color-contrast", fixedBy: "RW-06" },
-  { scheme: "light", route: "/profile", rule: "color-contrast", fixedBy: "RW-06" },
-  // Pergamino: the S pill (green text on soft green) is 2.69:1; on-status/<state>-fill replace it.
-  { scheme: "light", route: "/sessions", rule: "color-contrast", fixedBy: "RW-06" },
+  // Pergamino: the S pill (green text on soft green) is 2.69:1; the rebuilt pills use ink text (RW-10, RW-13).
+  { scheme: "light", route: "/sessions", rule: "color-contrast", fixedBy: "RW-10, RW-13" },
 ];
 
 type Scheme = "dark" | "light";

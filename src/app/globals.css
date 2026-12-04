@@ -28,7 +28,7 @@
   --color-bg: light-dark(#f2ece0, #12201a);
   --color-bg-elevated: light-dark(#f8f3ea, #1c2c24);
   --color-ink: light-dark(#43382c, #dee6da);
-  --color-ink-muted: light-dark(#7a6b58, #94a594);
+  --color-ink-muted: light-dark(#6f6150, #94a594);
   --color-border: light-dark(#d8cbb8, #39493f);
   --color-brand: light-dark(#7a4a2e, #9cb878);
   --color-brand-soft: light-dark(#e9dece, #2c3e2f);
@@ -51,8 +51,36 @@
   --color-b: light-dark(#6a5d96, #a497d6);
   --color-b-soft: light-dark(#e0daec, #2a2640);
 
-  /* Text drawn on a solid state/brand fill (.btn-filled, pressed chips). */
-  --color-on-fill: #fff;
+  /* Text drawn directly on the page background: in Pergamino the ground is the
+     stained parchment (≈ #ba9985–#d0baaa), where ink-muted and brand do not read. */
+  --color-ground-ink: light-dark(#2b2117, #dee6da);
+
+  /* Dark text and icon on a solid state fill (<state>-fill): pressed status chips,
+     confirm buttons. One value for both themes and every palette; each <state>-fill is
+     chosen so it reaches 5:1 with it (colourVisionPalette.test.ts). Replaces on-fill. */
+  --color-on-status: #12201a;
+  /* Fills of the state buttons. In Bosque the state colour itself (or close); in
+     Pergamino lightened so that dark text reads on it. Pills, icons and charts keep
+     using the state colour. Each palette redefines them below. */
+  --color-s-fill: light-dark(#419d66, #5fbe85);
+  --color-o-fill: light-dark(#5390ce, #6ea6dc);
+  --color-t-fill: light-dark(#c79a3e, #dcb85a);
+  --color-n-fill: light-dark(#e16754, #e0745e);
+  --color-b-fill: light-dark(#9184c0, #a497d6);
+
+  /* Critical (gold, star) and fumble (crimson, bolt): apart from t and n under every
+     vision, each with its own tint. Palettes redefine them below. */
+  --color-crit: light-dark(#7a5b01, #f0ce6f);
+  --color-crit-soft: light-dark(#f7e6c3, #302504);
+  --color-fumble: light-dark(#992640, #f08698);
+  --color-fumble-soft: light-dark(#fedfe1, #3b1b21);
+
+  /* Walnut of the structure (nav bar, headers, calendar frame): never buttons or cards. */
+  --color-wood: light-dark(#6e4f35, #2c2519);
+  --color-wood-edge: light-dark(#3e2a1a, #0f0d09);
+  --color-wood-ink: light-dark(#f3e6cf, #c9c3ad);
+  --color-wood-muted: light-dark(#e9dcc6, #a49c84);
+  --color-wood-rune: light-dark(#2e1f12, #0b0906);
 }
 
 /*
@@ -75,8 +103,6 @@
   --color-border: light-dark(#8a7b64, #6c8274);
   --color-brand-soft: light-dark(#e0d0b8, #34493a);
   --color-brand: light-dark(#7a4a2e, #a9c487);
-
-  --color-on-fill: light-dark(#fff, #0d1612);
 }
 
 :root[data-color-vision="all"] {
@@ -90,6 +116,16 @@
   --color-n-soft: light-dark(#ffe9e1, #362113);
   --color-b: light-dark(#a13cb8, #ad72fd);
   --color-b-soft: light-dark(#f8e8fb, #2a2237);
+
+  --color-s-fill: light-dark(#54b1a6, #14bdac);
+  --color-o-fill: light-dark(#748fa9, #b1e7ff);
+  --color-t-fill: light-dark(#aaab4a, #ffcf1b);
+  --color-n-fill: light-dark(#feae8e, #ef7c03);
+  --color-b-fill: light-dark(#c762df, #ad72fd);
+  --color-crit: light-dark(#664b01, #dbb64c);
+  --color-crit-soft: light-dark(#f8e6c3, #302504);
+  --color-fumble: light-dark(#9d2a43, #e08795);
+  --color-fumble-soft: light-dark(#fedfe1, #3b1b21);
 }
 
 :root[data-color-vision="protan"] {
@@ -103,6 +139,16 @@
   --color-n-soft: light-dark(#ffe9e5, #371f18);
   --color-b: light-dark(#71006a, #c46aeb);
   --color-b-soft: light-dark(#fbe8f8, #2e2034);
+
+  --color-s-fill: light-dark(#4c99ab, #59ffc2);
+  --color-o-fill: light-dark(#458cfb, #87c2fd);
+  --color-t-fill: light-dark(#91931f, #debb13);
+  --color-n-fill: light-dark(#e36556, #eb693c);
+  --color-b-fill: light-dark(#cd66c2, #c46aeb);
+  --color-crit: light-dark(#6f5304, #f0ce6f);
+  --color-crit-soft: light-dark(#f7e6c3, #302504);
+  --color-fumble: light-dark(#aa2e49, #ee7c91);
+  --color-fumble-soft: light-dark(#fedfe1, #3b1b21);
 }
 
 :root[data-color-vision="deutan"] {
@@ -116,6 +162,16 @@
   --color-n-soft: light-dark(#ffe9e4, #381e1c);
   --color-b: light-dark(#572081, #c1aaff);
   --color-b-soft: light-dark(#f3eaff, #282238);
+
+  --color-s-fill: light-dark(#5f979d, #50ffd2);
+  --color-o-fill: light-dark(#8faafc, #468fff);
+  --color-t-fill: light-dark(#ada589, #f7c504);
+  --color-n-fill: light-dark(#f5553b, #fe5b57);
+  --color-b-fill: light-dark(#a975db, #c1aaff);
+  --color-crit: light-dark(#7a5b01, #d4b045);
+  --color-crit-soft: light-dark(#f7e6c3, #302504);
+  --color-fumble: light-dark(#992640, #ee7c91);
+  --color-fumble-soft: light-dark(#fedfe1, #3b1b21);
 }
 
 :root[data-color-vision="tritan"] {
@@ -129,6 +185,16 @@
   --color-n-soft: light-dark(#ffe9e5, #381f1b);
   --color-b: light-dark(#6f006d, #bb6fee);
   --color-b-soft: light-dark(#fbe8f8, #2c2135);
+
+  --color-s-fill: light-dark(#80b699, #14b139);
+  --color-o-fill: light-dark(#3992d9, #94dcff);
+  --color-t-fill: light-dark(#9f8d65, #f6ca76);
+  --color-n-fill: light-dark(#f65445, #fb584c);
+  --color-b-fill: light-dark(#cb66c6, #bb6fee);
+  --color-crit: light-dark(#6f5304, #dbb64c);
+  --color-crit-soft: light-dark(#f7e6c3, #302504);
+  --color-fumble: light-dark(#aa2e49, #ee7c91);
+  --color-fumble-soft: light-dark(#fedfe1, #3b1b21);
 }
 
 /*
@@ -224,6 +290,22 @@
   --color-o-soft: var(--color-o-soft);
   --color-b: var(--color-b);
   --color-b-soft: var(--color-b-soft);
+  --color-ground-ink: var(--color-ground-ink);
+  --color-on-status: var(--color-on-status);
+  --color-s-fill: var(--color-s-fill);
+  --color-o-fill: var(--color-o-fill);
+  --color-t-fill: var(--color-t-fill);
+  --color-n-fill: var(--color-n-fill);
+  --color-b-fill: var(--color-b-fill);
+  --color-crit: var(--color-crit);
+  --color-crit-soft: var(--color-crit-soft);
+  --color-fumble: var(--color-fumble);
+  --color-fumble-soft: var(--color-fumble-soft);
+  --color-wood: var(--color-wood);
+  --color-wood-edge: var(--color-wood-edge);
+  --color-wood-ink: var(--color-wood-ink);
+  --color-wood-muted: var(--color-wood-muted);
+  --color-wood-rune: var(--color-wood-rune);
 
   --font-display: var(--font-cinzel), serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -244,8 +326,9 @@ body {
  * and the signature double engraved fillet: a 1px border plus a 1px outline set
  * 2px out. Reuses the project's color tokens only — no new hues. The fillet
  * variants recolor just the fillet (and, for status chips, the text); the
- * active/filled state floods the surface with the solid state color and switches
- * to white text.
+ * active/filled state floods the surface with the variant's fill (`--btn-fill`: the
+ * brand, or a `<state>-fill`) and switches to the text made for it (`--btn-on`:
+ * `on-brand`, or the dark `on-status`).
  *
  * Applied through the shared `.btn` classes on action buttons and status chips
  * so the look propagates app-wide. Callers keep only their own size / spacing /
@@ -300,6 +383,8 @@ body {
   /* Fillet-color variants (text stays ink). */
   .btn-primary {
     --btn-fillet: var(--color-brand);
+    --btn-fill: var(--color-brand);
+    --btn-on: var(--color-on-brand);
   }
   .btn-secondary {
     --btn-fillet: var(--color-border);
@@ -308,36 +393,46 @@ body {
   /* Status chips: fillet and text take the S/O/T/N/B state colors. */
   .btn-yes {
     --btn-fillet: var(--color-s);
+    --btn-fill: var(--color-s-fill);
+    --btn-on: var(--color-on-status);
     color: var(--color-s);
   }
   .btn-online {
     --btn-fillet: var(--color-o);
+    --btn-fill: var(--color-o-fill);
+    --btn-on: var(--color-on-status);
     color: var(--color-o);
   }
   .btn-maybe {
     --btn-fillet: var(--color-t);
+    --btn-fill: var(--color-t-fill);
+    --btn-on: var(--color-on-status);
     color: var(--color-t);
   }
   .btn-no {
     --btn-fillet: var(--color-n);
+    --btn-fill: var(--color-n-fill);
+    --btn-on: var(--color-on-status);
     color: var(--color-n);
   }
   .btn-busy {
     --btn-fillet: var(--color-b);
+    --btn-fill: var(--color-b-fill);
+    --btn-on: var(--color-on-status);
     color: var(--color-b);
   }
 
-  /* Active/filled state: solid state color, white text, no paper texture.
-     Triggered by aria-pressed (toggle chips) or the explicit .btn-filled modifier. */
+  /* Active/filled state: the variant's solid fill with the text made for it, no paper
+     texture. Triggered by aria-pressed (toggle chips) or the explicit .btn-filled modifier. */
   .btn-yes[aria-pressed="true"],
   .btn-online[aria-pressed="true"],
   .btn-maybe[aria-pressed="true"],
   .btn-no[aria-pressed="true"],
   .btn-busy[aria-pressed="true"],
   .btn-filled {
-    background-color: var(--btn-fillet);
+    background-color: var(--btn-fill, var(--btn-fillet));
     background-image: none;
-    color: var(--color-on-fill);
+    color: var(--btn-on, var(--color-on-status));
   }
 
   .btn-yes[aria-pressed="true"]:hover:not(:disabled),
@@ -346,7 +441,8 @@ body {
   .btn-no[aria-pressed="true"]:hover:not(:disabled),
   .btn-busy[aria-pressed="true"]:hover:not(:disabled),
   .btn-filled:hover:not(:disabled) {
-    background-color: color-mix(in oklab, var(--btn-fillet) 88%, black);
+    /* Lightens, never darkens: the dark text must not lose contrast on hover. */
+    background-color: color-mix(in oklab, var(--btn-fill, var(--btn-fillet)) 90%, white);
   }
 }
 
