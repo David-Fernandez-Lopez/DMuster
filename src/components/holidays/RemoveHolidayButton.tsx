@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Button from "@/components/ui/Button";
 
 interface RemoveHolidayButtonProps {
   holidayId: string;
@@ -69,13 +70,13 @@ export default function RemoveHolidayButton({
 
   if (!confirming) {
     return (
-      <button
-        type="button"
+      <Button
+        variant="danger"
         onClick={() => setConfirming(true)}
-        className="btn btn-no min-h-[44px] shrink-0 px-3 text-ui font-semibold"
+        className="shrink-0"
       >
         {t("holidays.remove")}
-      </button>
+      </Button>
     );
   }
 
@@ -83,22 +84,20 @@ export default function RemoveHolidayButton({
     <div className="flex w-full flex-col items-end gap-2">
       <p className="text-right text-ui text-ink">{t("holidays.confirmRemove")}</p>
       <div className="flex items-center gap-2">
-        <button
-          type="button"
+        <Button
+          variant="dangerSolid"
           onClick={handleRemove}
           disabled={isPending}
-          className="btn btn-no btn-filled min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {isPending ? t("common.loading") : t("holidays.confirmRemoveYes")}
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="secondary"
           onClick={() => setConfirming(false)}
           disabled={isPending}
-          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {t("common.cancel")}
-        </button>
+        </Button>
       </div>
       {errorKey ? (
         <p className="text-right text-ui text-n" role="alert">

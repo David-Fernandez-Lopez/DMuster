@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 
 import { createCalendarFeed, regenerateCalendarFeed } from "@/app/(app)/profile/actions";
 import { useCopyToClipboard } from "@/components/useCopyToClipboard";
+import Button from "@/components/ui/Button";
+import { buttonClass } from "@/components/ui/buttonClass";
 
 /**
  * Settings row for the personal calendar subscription link. Without a link it
@@ -56,14 +58,14 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
       <p className="mt-1 text-ui text-ink-muted">{t("profile.calendarFeed.description")}</p>
 
       {url === null ? (
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           disabled={isPending}
           onClick={() => run(createCalendarFeed)}
-          className="btn btn-secondary mt-3 min-h-[44px] px-4 text-ui font-semibold"
+          className="mt-3"
         >
           {t("profile.calendarFeed.generate")}
-        </button>
+        </Button>
       ) : (
         <div className="mt-3 flex flex-col gap-3">
           <label htmlFor={inputId} className="text-ui font-medium text-ink">
@@ -78,15 +80,15 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
               onFocus={(event) => event.currentTarget.select()}
               className="min-h-[44px] min-w-0 flex-1 rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ui text-ink"
             />
-            <button
-              type="button"
+            <Button
+              variant="secondary"
               onClick={() => copy(url)}
-              className="btn btn-secondary min-h-[44px] shrink-0 px-4 text-ui font-semibold"
+              className="shrink-0"
             >
               {copyState === "copied"
                 ? t("profile.calendarFeed.copied")
                 : t("profile.calendarFeed.copy")}
-            </button>
+            </Button>
           </div>
           {copyState === "manual" ? (
             <p role="status" className="text-ui text-ink-muted">
@@ -97,7 +99,7 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
 
           <a
             href={url.replace(/^https?:\/\//, "webcal://")}
-            className="btn btn-secondary min-h-[44px] px-4 text-center text-ui font-semibold leading-[44px]"
+            className={buttonClass("secondary")}
           >
             {t("profile.calendarFeed.open")}
           </a>
@@ -117,31 +119,26 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
             <div className="flex flex-col gap-2">
               <p className="text-ui text-ink">{t("profile.calendarFeed.regenerateConfirm")}</p>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
+                <Button
+                  variant="dangerSolid"
                   disabled={isPending}
                   onClick={() => run(regenerateCalendarFeed)}
-                  className="btn btn-no btn-filled min-h-[44px] px-4 text-ui font-semibold"
                 >
                   {t("profile.calendarFeed.regenerateYes")}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setConfirmingRegenerate(false)}
-                  className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold"
-                >
+                </Button>
+                <Button variant="secondary" onClick={() => setConfirmingRegenerate(false)}>
                   {t("common.cancel")}
-                </button>
+                </Button>
               </div>
             </div>
           ) : (
-            <button
-              type="button"
+            <Button
+              variant="secondary"
               onClick={() => setConfirmingRegenerate(true)}
-              className="btn btn-secondary min-h-[44px] self-start px-4 text-ui font-semibold"
+              className="self-start"
             >
               {t("profile.calendarFeed.regenerate")}
-            </button>
+            </Button>
           )}
         </div>
       )}

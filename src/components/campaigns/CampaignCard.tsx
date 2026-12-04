@@ -1,5 +1,4 @@
 import type { TFunction } from "i18next";
-import Link from "next/link";
 
 import { CampaignRole } from "@/generated/prisma/enums";
 import type { CampaignWithRole } from "@/lib/campaignService";
@@ -10,6 +9,7 @@ import type { CharacterRow, UnassignedEntryCount } from "@/lib/characterService"
 import CampaignBadge from "./CampaignBadge";
 import DeleteCampaignButton from "./DeleteCampaignButton";
 import LeaveCampaignButton from "./LeaveCampaignButton";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 interface CampaignCardProps {
   campaign: CampaignWithRole;
@@ -80,26 +80,17 @@ export default function CampaignCard({ campaign, viewerId, t, character }: Campa
       ) : null}
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <Link
-          href={`/campaigns/${campaign.id}/rolls`}
-          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
-        >
+        <ButtonLink variant="secondary" href={`/campaigns/${campaign.id}/rolls`}>
           {t("campaigns.actions.rolls")}
-        </Link>
+        </ButtonLink>
         {isDm ? (
           <>
-            <Link
-              href={`/campaigns/${campaign.id}/players`}
-              className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
-            >
+            <ButtonLink variant="secondary" href={`/campaigns/${campaign.id}/players`}>
               {t("campaigns.actions.players")}
-            </Link>
-            <Link
-              href={`/campaigns/${campaign.id}/edit`}
-              className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
-            >
+            </ButtonLink>
+            <ButtonLink variant="secondary" href={`/campaigns/${campaign.id}/edit`}>
               {t("campaigns.actions.edit")}
-            </Link>
+            </ButtonLink>
             <DeleteCampaignButton campaignId={campaign.id} />
           </>
         ) : (

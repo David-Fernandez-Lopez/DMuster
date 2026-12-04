@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 
 import type { DiceEventCampaignContext } from "@/lib/diceEventService";
+import Button from "@/components/ui/Button";
 
 interface DiceEventFiltersProps {
   /** Campaigns the viewer belongs to. */
@@ -114,13 +115,9 @@ export default function DiceEventFilters({ campaigns, scopedCampaignId }: DiceEv
         </label>
       ) : null}
       {hasFilters ? (
-        <button
-          type="button"
-          onClick={() => router.replace(pathname)}
-          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
-        >
+        <Button variant="secondary" onClick={() => router.replace(pathname)}>
           {t("diceEvents.filters.clear")}
-        </button>
+        </Button>
       ) : null}
     </div>
   );

@@ -3,7 +3,6 @@
 import { useTranslation } from "react-i18next";
 
 import MultiSelectFilter from "@/components/calendar/MultiSelectFilter";
-import StatusIcon from "@/components/status/StatusIcon";
 import { ALL_VIABILITIES } from "@/lib/calendarFilterStorage";
 import type {
   CalendarCampaign,
@@ -11,15 +10,10 @@ import type {
 } from "@/lib/calendarService";
 import type { Viability } from "@/lib/viability";
 import Icon from "@/components/ui/Icon";
+import Button from "@/components/ui/Button";
+import StatusChoice from "@/components/ui/StatusChoice";
 
 /** Vellum status-chip variant per viability tier for the availability toggles. */
-const VIABILITY_CHIP_CLASS: Record<Viability, string> = {
-  S: "btn-yes",
-  O: "btn-online",
-  T: "btn-maybe",
-  N: "btn-no",
-  B: "btn-busy",
-};
 
 interface CalendarFiltersProps {
   /** The user's campaigns, sorted by name. */
@@ -111,29 +105,26 @@ export default function CalendarFilters({
           {ALL_VIABILITIES.map((viability) => {
             const isActive = activeViabilities.has(viability);
             return (
-              <button
+              <StatusChoice
                 key={viability}
-                type="button"
-                onClick={() => onToggleViability(viability)}
-                aria-pressed={isActive}
-                className={`btn ${VIABILITY_CHIP_CLASS[viability]} min-h-[44px] gap-1.5 px-4 text-ui font-semibold ${
-                  isActive ? "" : "border-dashed opacity-60 hover:opacity-100"
-                }`}
-              >
-                <StatusIcon kind={viability} className="h-4 w-4" />
-                {t(`calendar.viability.${viability}`)}
-                {isActive ? <Icon name="check" /> : null}
-              </button>
+                status={viability}
+                pressed={isActive}
+                label={t(`calendar.viability.${viability}`)}
+                shortLabel={t(`calendar.viability.${viability}`)}
+                layout="row"
+                mark
+                onPress={() => onToggleViability(viability)}
+              />
             );
           })}
         </div>
       </div>
 
-      <button
-        type="button"
+      <Button
+        variant="secondary"
         onClick={onToggleForeignSessions}
         aria-pressed={showForeignSessions}
-        className="btn btn-secondary min-h-[44px] w-full justify-start gap-2 px-4 text-ui font-semibold"
+        className="w-full justify-start gap-2"
       >
         <span
           aria-hidden="true"
@@ -146,15 +137,11 @@ export default function CalendarFilters({
           {showForeignSessions ? <Icon name="check" className="h-3 w-3" /> : null}
         </span>
         {t("calendar.filter.otherSessions")}
-      </button>
+      </Button>
 
-      <button
-        type="button"
-        onClick={onClear}
-        className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold"
-      >
+      <Button variant="secondary" onClick={onClear}>
         {t("calendar.filter.clear")}
-      </button>
+      </Button>
     </div>
   );
 }

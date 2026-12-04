@@ -8,6 +8,7 @@ import DiceEventFormModal, {
   type DiceEventFormValues,
 } from "@/components/dice/DiceEventFormModal";
 import type { DiceEventCampaignContext } from "@/lib/diceEventService";
+import Button from "@/components/ui/Button";
 
 interface DiceEventItemActionsProps {
   /** The entry's current values, to prefill the edit form. */
@@ -72,40 +73,30 @@ export default function DiceEventItemActions({
         <>
           <p className="text-ui text-ink">{t("diceEvents.confirmDelete")}</p>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
+            <Button
+              variant="dangerSolid"
               onClick={handleDelete}
               disabled={isPending}
-              className="btn btn-no btn-filled min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
             >
               {isPending ? t("common.loading") : t("diceEvents.confirmYes")}
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="secondary"
               onClick={() => setConfirming(false)}
               disabled={isPending}
-              className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
             >
               {t("common.cancel")}
-            </button>
+            </Button>
           </div>
         </>
       ) : (
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => (onEdit ? onEdit() : setEditing(true))}
-            className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
-          >
+          <Button variant="secondary" onClick={() => (onEdit ? onEdit() : setEditing(true))}>
             {t("diceEvents.edit")}
-          </button>
-          <button
-            type="button"
-            onClick={() => setConfirming(true)}
-            className="btn btn-no min-h-[44px] px-3 text-ui font-semibold"
-          >
+          </Button>
+          <Button variant="danger" onClick={() => setConfirming(true)}>
             {t("diceEvents.delete")}
-          </button>
+          </Button>
         </div>
       )}
       {errorKey ? (

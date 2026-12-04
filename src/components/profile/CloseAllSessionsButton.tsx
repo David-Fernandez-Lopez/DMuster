@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { closeAllSessions } from "@/app/(app)/profile/actions";
+import Button from "@/components/ui/Button";
 
 /**
  * Settings row that signs the account out of every device at once, behind a
@@ -32,13 +33,13 @@ export default function CloseAllSessionsButton() {
           <p className="mt-1 text-ui text-ink-muted">{t("profile.sessions.hint")}</p>
         </div>
         {confirming ? null : (
-          <button
-            type="button"
+          <Button
+            variant="secondary"
             onClick={() => setConfirming(true)}
-            className="btn btn-secondary min-h-[44px] shrink-0 px-4 text-ui font-semibold"
+            className="shrink-0"
           >
             {t("profile.sessions.closeAll")}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -47,20 +48,13 @@ export default function CloseAllSessionsButton() {
           <p className="text-ui text-ink">{t("profile.sessions.confirm")}</p>
           <div className="flex items-center gap-2">
             <form action={closeAllSessions}>
-              <button
-                type="submit"
-                className="btn btn-no btn-filled min-h-[44px] px-4 text-ui font-semibold"
-              >
+              <Button variant="dangerSolid" type="submit">
                 {t("profile.sessions.confirmYes")}
-              </button>
+              </Button>
             </form>
-            <button
-              type="button"
-              onClick={() => setConfirming(false)}
-              className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold"
-            >
+            <Button variant="secondary" onClick={() => setConfirming(false)}>
               {t("common.cancel")}
-            </button>
+            </Button>
           </div>
         </div>
       ) : null}

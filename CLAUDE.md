@@ -336,6 +336,14 @@ and `/forgot-password` / `/reset-password/*` return 404).
   (always `aria-hidden`; only the 18 allowed runes of `src/lib/runes.ts`, never sowilo, othala, algiz or tiwaz), `RuneDivider` and `Logo`
   (`tone="wood"` on wood: cream in Pergamino) live in `src/components/ui/`. The current nav item on wood is `[aria-current="page"]`: the brand pill
   in Bosque, a cream one in Pergamino. `/dev/wood` shows them all (development only). The favicon is `src/app/icon.svg`.
+- **Buttons (RW-10)**: every button is a `Button` (`primary`, `secondary`, `danger`, `dangerSolid`, or `icon`, whose `label` the type requires), a
+  `ButtonLink` (same look on a link, for navigation) or, for the answers, a `StatusChoice` (`src/components/ui/`); `buttonClass()` exists for the rare
+  element that cannot be one of them. The look is the `.dm-btn` recipe in `globals.css` ("vitela": 3 % hatching every 6 px, a double inset ring, radius 8,
+  **at least 44 px high**); variants only set `--ring`, `--fill` and `--ink`, and a filled button always carries `on-brand` on `brand` or the dark `on-status`
+  on a `<state>-fill`, never white; hover lightens. Call sites pass layout utilities only (`flex-1`, `w-full`, `shrink-0`). `StatusChoice` shows the state's
+  icon plus a short word (`availability.short.*`), keeps the full name as `aria-label`, carries `aria-pressed` and, when chosen, the state's fill; the word
+  goes under the icon in a container narrower than 24 rem. The old `.btn*` classes are gone (`buttonClasses.test.ts`); the Crónica's `styles.btn` is its own.
+  «Forzar» is `danger` / `dangerSolid` until RW-11 makes it a menu entry with a confirmation.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

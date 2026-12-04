@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { changePassword } from "@/app/(app)/profile/actions";
 import type { ProfileActionState } from "@/lib/validation/profile";
+import Button from "@/components/ui/Button";
 
 const INITIAL_STATE: ProfileActionState = {};
 
@@ -35,13 +36,13 @@ export default function ChangePasswordForm() {
       <div className="flex items-center justify-between gap-4">
         <span className="font-medium text-ink">{t("profile.password.label")}</span>
         {open ? null : (
-          <button
-            type="button"
+          <Button
+            variant="secondary"
             onClick={() => setOpen(true)}
-            className="btn btn-secondary min-h-[44px] shrink-0 px-4 text-ui font-semibold"
+            className="shrink-0"
           >
             {t("profile.password.change")}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -68,21 +69,20 @@ export default function ChangePasswordForm() {
           ))}
 
           <div className="flex items-center gap-2">
-            <button
+            <Button
+              variant="primary"
               type="submit"
               disabled={isPending}
-              className="btn btn-primary min-h-[44px] px-4 text-ui font-semibold disabled:opacity-60"
             >
               {isPending ? t("common.loading") : t("profile.password.submit")}
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="secondary"
               onClick={() => setOpen(false)}
               disabled={isPending}
-              className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold disabled:opacity-60"
             >
               {t("common.cancel")}
-            </button>
+            </Button>
           </div>
 
           {state.error ? (

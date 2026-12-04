@@ -21,6 +21,7 @@ import type {
   ForeignSessionDto,
 } from "@/lib/calendarService";
 import type { ResponseStatus, Viability } from "@/lib/viability";
+import Button from "@/components/ui/Button";
 
 type CalendarBoardProps = {
   /** The visible month, "YYYY-MM". */
@@ -164,16 +165,10 @@ export default function CalendarBoard({
     <>
       {campaigns.length > 0 ? (
         <div className="mt-4 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setFiltersOpen(true)}
-            className={`btn min-h-[44px] px-4 text-ui font-semibold ${
-              activeDimensions > 0 ? "btn-primary" : "btn-secondary"
-            }`}
-          >
+          <Button variant={activeDimensions > 0 ? "primary" : "secondary"} onClick={() => setFiltersOpen(true)}>
             {t("calendar.filter.button")}
             {activeDimensions > 0 ? ` (${activeDimensions})` : ""}
-          </button>
+          </Button>
         </div>
       ) : null}
 

@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import type { AssignableUser } from "@/lib/campaignPlayerService";
 import Icon from "@/components/ui/Icon";
+import Button from "@/components/ui/Button";
 
 interface AddPlayerPickerProps {
   campaignId: string;
@@ -66,14 +67,14 @@ export default function AddPlayerPicker({
 
   if (!isOpen) {
     return (
-      <button
-        type="button"
+      <Button
+        variant="primary"
         onClick={() => setIsOpen(true)}
-        className="btn btn-primary mt-4 min-h-[44px] w-full gap-2 px-4 text-ui font-semibold"
+        className="mt-4 w-full gap-2"
       >
         <Icon name="plus" />
         {t("campaigns.players.add")}
-      </button>
+      </Button>
     );
   }
 
@@ -86,15 +87,14 @@ export default function AddPlayerPicker({
       ) : (
         <div className="flex flex-wrap gap-2">
           {candidates.map((user) => (
-            <button
+            <Button
+              variant="secondary"
               key={user.id}
-              type="button"
               onClick={() => handleAdd(user.id)}
               disabled={pendingUserId !== null}
-              className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
             >
               {pendingUserId === user.id ? t("common.loading") : user.name}
-            </button>
+            </Button>
           ))}
         </div>
       )}

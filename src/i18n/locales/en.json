@@ -101,6 +101,12 @@
       "unauthorized": "You must log in.",
       "invalidHorizon": "Pick one of the available ranges.",
       "unknown": "Something went wrong. Please try again."
+    },
+    "short": {
+      "yes": "Yes",
+      "online": "Online",
+      "maybe": "Maybe",
+      "no": "No"
     }
   },
   "campaigns": {

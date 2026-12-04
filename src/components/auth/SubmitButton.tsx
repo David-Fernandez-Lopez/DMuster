@@ -1,5 +1,7 @@
 "use client";
 
+import Button from "@/components/ui/Button";
+
 /**
  * Primary submit button for the auth forms. Vellum ("vitela clara") surface with
  * the brand-colored double fillet; disabled while the action is pending.
@@ -17,12 +19,12 @@ export default function SubmitButton({
   isPending: boolean;
 }) {
   return (
-    <button
+    <Button
+      variant="primary"
       type="submit"
       disabled={isPending}
-      className="btn btn-primary min-h-[44px] px-4 font-semibold disabled:opacity-60"
     >
       {isPending ? pendingLabel : label}
-    </button>
+    </Button>
   );
 }

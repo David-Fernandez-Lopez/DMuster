@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import CharacterFormModal, { type CharacterFormMode } from "./CharacterFormModal";
 import type { UnassignedEntryCount } from "@/lib/characterService";
+import Button from "@/components/ui/Button";
 
 interface CharacterButtonProps {
   mode: CharacterFormMode;
@@ -33,18 +34,20 @@ export default function CharacterButton({ label, ariaLabel, variant = "button", 
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label={ariaLabel}
-        className={
-          variant === "link"
-            ? "min-h-[44px] text-ui font-semibold text-brand hover:underline"
-            : "btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
-        }
-      >
-        {label}
-      </button>
+      {variant === "link" ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={ariaLabel}
+          className="min-h-[44px] text-ui font-semibold text-brand hover:underline"
+        >
+          {label}
+        </button>
+      ) : (
+        <Button variant="secondary" onClick={() => setOpen(true)} aria-label={ariaLabel}>
+          {label}
+        </Button>
+      )}
       {open ? <CharacterFormModal {...modal} onClose={() => setOpen(false)} /> : null}
     </>
   );

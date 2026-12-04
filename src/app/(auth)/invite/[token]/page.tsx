@@ -7,6 +7,7 @@ import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
 import { getInvitationForToken } from "@/lib/invitationService";
 import { maskEmail } from "@/lib/maskEmail";
+import Button from "@/components/ui/Button";
 
 type InvitePageProps = { params: Promise<{ token: string }> };
 
@@ -92,12 +93,9 @@ export default async function InvitePage({ params }: InvitePageProps) {
           </p>
           <form action={logoutToInvitation}>
             <input type="hidden" name="token" value={token} />
-            <button
-              type="submit"
-              className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold"
-            >
+            <Button variant="secondary" type="submit">
               {t("invitations.accept.signOut")}
-            </button>
+            </Button>
           </form>
         </div>
       ) : (

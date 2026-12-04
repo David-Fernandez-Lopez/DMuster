@@ -8,6 +8,7 @@ import type { RequirementsWindow } from "@/lib/campaignRequirements";
 import type { RequirementsPlayer } from "@/lib/campaignRequirementsService";
 import { toUtcDate } from "@/lib/date";
 import Icon from "@/components/ui/Icon";
+import Button from "@/components/ui/Button";
 
 interface CampaignRequirementsFormProps {
   /** The campaign being configured. */
@@ -244,22 +245,22 @@ export default function CampaignRequirementsForm({
           </label>
 
           <div className="flex items-center gap-2">
-            <button
+            <Button
+              variant="primary"
               type="submit"
               disabled={isPending}
-              className="btn btn-primary min-h-[44px] flex-1 text-ui font-semibold disabled:opacity-60"
+              className="flex-1"
             >
               {isPending ? t("common.loading") : t("campaigns.requirements.save")}
-            </button>
+            </Button>
             {requirementsWindow.active ? (
-              <button
-                type="button"
+              <Button
+                variant="secondary"
                 onClick={handleReset}
                 disabled={isPending}
-                className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
               >
                 {t("campaigns.requirements.reset")}
-              </button>
+              </Button>
             ) : null}
           </div>
 
