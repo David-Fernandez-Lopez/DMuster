@@ -1,8 +1,11 @@
 import type { Prisma } from "@/generated/prisma/client";
 import { CampaignRole, type CharacterStatus } from "@/generated/prisma/enums";
 import { getCampaignRole } from "@/lib/authz";
+import { isFutureMonth, isLaterMonth, monthToStartedAt, startedAtToMonth } from "@/lib/characterDates";
+import { env } from "@/lib/env";
 import { prisma } from "@/lib/prisma";
 import { lockRow } from "@/lib/rowLock";
+import { todayIso } from "@/lib/today";
 import type { CharacterCreateInput, CharacterUpdateInput } from "@/lib/validation/character";
 
 /** A character as the UI needs it, with how many log entries it holds. */
@@ -17,6 +20,8 @@ export type CharacterRow = {
   epitaph: string | null;
   /** ISO timestamp. */
   startedAt: string;
+  /** The month it started in, "YYYY-MM", as the application's clock reads it (what the UI shows and edits). */
+  startedMonth: string;
   /** ISO timestamp, or `null` while active. */
   endedAt: string | null;
   eventCount: number;
@@ -67,6 +72,7 @@ function toCharacterRow(row: Prisma.CharacterGetPayload<{ select: typeof CHARACT
     status: row.status,
     epitaph: row.epitaph,
     startedAt: row.startedAt.toISOString(),
+    startedMonth: startedAtToMonth(row.startedAt, env.APP_TIMEZONE),
     endedAt: row.endedAt?.toISOString() ?? null,
     eventCount: row._count.diceEvents,
   };
@@ -259,8 +265,9 @@ export async function listCharactersOfUser(userId: string): Promise<CharacterRow
  * the campaign; the actor must be that player or a DM. A player has at most one
  * active character: without `close` an existing active one is an error; with
  * `close` (a change of character) the active one is closed first with that
- * ending, epitaph and end date, and kept as history. With `assignPrevious`, the
- * player's entries in the campaign that have no character move to the new one in
+ * ending, epitaph and end date, and kept as history. `startedMonth` ("YYYY-MM", not
+ * in the future) says since when the new character is at the table; left out, it is
+ * now. With `assignPrevious`, the player's entries in the campaign that have no character move to the new one in
  * the same transaction. All under the campaign lock.
  *
  * @param {string} campaignId - Id of the campaign.
@@ -278,6 +285,10 @@ export async function createCharacter(
     if (role === null) throw new CharacterError("characters.errors.playerNotMember");
     if (role === CampaignRole.DM) throw new CharacterError("characters.errors.dmNoCharacter");
     await assertCanManage(tx, campaignId, actorId, input.userId);
+
+    if (input.startedMonth && isFutureMonth(input.startedMonth, todayIso())) {
+      throw new CharacterError("characters.errors.startedFuture");
+    }
 
     const activeId = await getActiveCharacterId(tx, campaignId, input.userId);
     if (input.close) {
@@ -297,6 +308,7 @@ export async function createCharacter(
         userId: input.userId,
         name: input.name,
         concept: input.concept ?? null,
+        ...(input.startedMonth ? { startedAt: monthToStartedAt(input.startedMonth) } : {}),
         createdById: actorId,
       },
       select: { id: true },
@@ -313,8 +325,10 @@ export async function createCharacter(
 }
 
 /**
- * Edits a character's name and concept, and its epitaph once it is closed (an
- * active character has none). Status and dates never change here.
+ * Edits a character's name, concept and the month it started in, and its epitaph
+ * once it is closed (an active character has none). The month cannot be in the
+ * future, nor after the month the character ended. Status and the end date never
+ * change here.
  *
  * @param {string} campaignId - Campaign the character must belong to.
  * @param {string} characterId - Id of the character.
@@ -331,12 +345,19 @@ export async function updateCharacter(
   const result = await underCampaignLock(campaignId, "CHARACTERS/UPDATE", async (tx) => {
     const character = await tx.character.findFirst({
       where: { id: characterId, campaignId },
-      select: { userId: true, status: true },
+      select: { userId: true, status: true, endedAt: true },
     });
     if (!character) throw new CharacterError("characters.errors.notFound");
     await assertCanManage(tx, campaignId, actorId, character.userId);
     if (character.status === "ACTIVE" && input.epitaph) {
       throw new CharacterError("characters.errors.epitaphOnActive");
+    }
+    if (input.startedMonth) {
+      if (isFutureMonth(input.startedMonth, todayIso())) throw new CharacterError("characters.errors.startedFuture");
+      const endedMonth = character.endedAt ? startedAtToMonth(character.endedAt, env.APP_TIMEZONE) : null;
+      if (endedMonth && isLaterMonth(input.startedMonth, endedMonth)) {
+        throw new CharacterError("characters.errors.startedAfterEnd");
+      }
     }
 
     await tx.character.update({
@@ -344,6 +365,7 @@ export async function updateCharacter(
       data: {
         name: input.name,
         concept: input.concept ?? null,
+        ...(input.startedMonth ? { startedAt: monthToStartedAt(input.startedMonth) } : {}),
         ...(character.status === "ACTIVE" ? {} : { epitaph: input.epitaph ?? null }),
       },
       select: { id: true },

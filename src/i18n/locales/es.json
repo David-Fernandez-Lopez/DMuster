@@ -836,7 +836,11 @@
       "changeNote": "Las tiradas de {{old}} siguen siendo suyas; las nuevas irán a {{new}}.",
       "notNow": "Ahora no",
       "save": "Guardar personaje",
-      "saveChange": "Guardar cambio"
+      "saveChange": "Guardar cambio",
+      "startedLabel": "En la mesa desde",
+      "startedMonth": "Mes",
+      "startedYear": "Año",
+      "startedHint": "Mes y año en que empezó a jugarse este personaje. Puedes cambiarlo después."
     },
     "errors": {
       "unauthorized": "Debes iniciar sesión.",
@@ -854,7 +858,10 @@
       "nameRequired": "Ponle nombre al personaje.",
       "nameTooLong": "El nombre es demasiado largo.",
       "conceptTooLong": "El concepto es demasiado largo.",
-      "epitaphTooLong": "El epitafio es demasiado largo."
+      "epitaphTooLong": "El epitafio es demasiado largo.",
+      "startedInvalid": "Indica un mes y un año válidos.",
+      "startedFuture": "El personaje no puede haber empezado en el futuro.",
+      "startedAfterEnd": "El personaje no puede haber empezado después de terminar."
     },
     "epitaphQuote": "«{{text}}»",
     "editShort": "Editar",
