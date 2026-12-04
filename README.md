@@ -204,6 +204,14 @@ Notes:
 - The pinned commit sticks: a manual *Redeploy* in Coolify rebuilds the last released tag. To roll
   back, re-run an older tag's workflow run from the Actions tab.
 
+## Credits
+
+The Crónica 2026's parchment, damp stains and cracks (`public/cronica/pergamino.jpg` and
+`public/cronica/manchas/`) are free-licence textures from [Vecteezy](https://www.vecteezy.com), used with the
+attribution their licence asks for: see [`public/cronica/CREDITS.md`](public/cronica/CREDITS.md). Its typefaces
+(Cinzel Decorative, Almendra Display and Manrope) are under the SIL Open Font License; their licences travel
+with the files in `src/app/cronica/fonts/`.
+
 ## License
 
 MIT

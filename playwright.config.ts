@@ -16,6 +16,9 @@ export default defineConfig({
   retries: 0,
   reporter: [["list"]],
   timeout: 60_000,
+  // `next dev` compiles each route the first time it is visited (several seconds on a
+  // cold start), so the 5 s default made first-visit assertions flaky.
+  expect: { timeout: 15_000 },
   use: {
     baseURL: E2E_BASE_URL,
     locale: "es-ES",
