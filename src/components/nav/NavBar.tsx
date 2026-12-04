@@ -3,6 +3,7 @@ import Link from "next/link";
 import { logout } from "@/app/(auth)/actions";
 import MobileNav from "@/components/nav/MobileNav";
 import NavLinks, { type NavLinkItem } from "@/components/nav/NavLinks";
+import Logo from "@/components/ui/Logo";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
 import { isDmOfAnyCampaign } from "@/lib/authz";
@@ -45,19 +46,7 @@ export default async function NavBar() {
     <header className="sticky top-0 z-10 border-b border-border bg-bg-elevated">
       <div className="mx-auto flex max-w-wide flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
         <Link href="/" className="flex items-center gap-2 text-ink">
-          <svg
-            viewBox="0 0 24 24"
-            className="h-7 w-7 text-brand"
-            aria-hidden="true"
-          >
-            <path
-              d="M12 2 21 7v10l-9 5-9-5V7z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <Logo className="h-7 w-7" />
           <span className="font-display text-name font-semibold tracking-wide">
             {t("common.appName")}
           </span>
