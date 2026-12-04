@@ -19,6 +19,7 @@ import {
   isViable,
   type Viability,
 } from "@/lib/viability";
+import Icon from "@/components/ui/Icon";
 
 interface CampaignViabilityCardProps {
   /** The selected day, "YYYY-MM-DD" — needed to confirm a new session. */
@@ -47,16 +48,7 @@ const VIABILITY_STYLE: Record<Viability, { className: string; labelKey: string }
  */
 function ConfirmedBadgeIcon() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 text-brand">
-      <path
-        d="M5 13l4 4L19 7"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <Icon name="check" className="h-3.5 w-3.5 text-brand" />
   );
 }
 
@@ -154,20 +146,7 @@ export default function CampaignViabilityCard({
           <StatusIcon kind={campaign.viability} className="h-3 w-3" />
           {t(style.labelKey)}
         </span>
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-open:rotate-180"
-        >
-          <path
-            d="m6 9 6 6 6-6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <Icon name="chevron-down" className="h-4 w-4 text-ink-muted transition-transform group-open:rotate-180" />
       </summary>
 
       <div className="flex flex-col gap-3 px-3 pb-3">

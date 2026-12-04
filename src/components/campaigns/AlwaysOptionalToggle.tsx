@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Icon from "@/components/ui/Icon";
 
 interface AlwaysOptionalToggleProps {
   campaignId: string;
@@ -73,7 +74,7 @@ export default function AlwaysOptionalToggle({
             alwaysOptional ? "border-brand bg-brand text-bg-elevated" : "border-border"
           }`}
         >
-          {alwaysOptional ? "✓" : ""}
+          {alwaysOptional ? <Icon name="check" className="h-3 w-3" /> : null}
         </span>
         {t("campaigns.players.alwaysOptional")}
       </button>

@@ -325,6 +325,11 @@ and `/forgot-password` / `/reset-password/*` return 404).
   chart cells. The page ground (`papyrus.css`) is the green glow and grain in Bosque and the stains and vignette in
   Pergamino: only a big title goes straight on it, the rest on cards or floating pills (`.dm-floating-pill`), or in
   `text-ground-ink`. The default No red (`n`) is `#b8402f` in Pergamino so error text reads at 4.5:1 on cards.
+- **Icons (RW-08)**: one `Icon` component (`src/components/ui/Icon.tsx`): lucide-react for the generic ones (menu, chevrons, arrows,
+  ellipsis, lock, info, pencil, trash, copy, plus, minus, x, check, calendar) and DMuster's own set for what carries meaning (the five
+  answers `status-s|o|t|n|b` and `status-none`, `crit`, `fumble`, `seal`, `retired`, `fallen`), all at a 1.75 stroke, decorative unless
+  given a `label`. `StatusIcon` and `DiceKindIcon` are thin wrappers over it. No character is used as an icon (`iconChars.test.ts`),
+  and a button that is only an icon carries an `aria-label` (`e2e/icons.spec.ts`). The Crónica's own screens keep their own.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

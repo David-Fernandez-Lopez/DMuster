@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { AssignableUser } from "@/lib/campaignPlayerService";
+import Icon from "@/components/ui/Icon";
 
 interface AddPlayerPickerProps {
   campaignId: string;
@@ -68,9 +69,10 @@ export default function AddPlayerPicker({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="btn btn-primary mt-4 min-h-[44px] w-full px-4 text-ui font-semibold"
+        className="btn btn-primary mt-4 min-h-[44px] w-full gap-2 px-4 text-ui font-semibold"
       >
-        + {t("campaigns.players.add")}
+        <Icon name="plus" />
+        {t("campaigns.players.add")}
       </button>
     );
   }

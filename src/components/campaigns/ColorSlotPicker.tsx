@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { campaignColor, PICKER_SLOT_COUNT } from "@/lib/campaignColor";
+import Icon from "@/components/ui/Icon";
 
 interface ColorSlotPickerProps {
   /** Form field name the chosen slot is submitted under. */
@@ -72,7 +73,7 @@ export default function ColorSlotPicker({
                   aria-hidden="true"
                   className="flex h-full w-full items-center justify-center rounded-full border-[3px] border-bg-elevated text-ui font-bold text-bg-elevated"
                 >
-                  ✓
+                  <Icon name="check" className="h-5 w-5" />
                 </span>
               ) : null}
             </label>

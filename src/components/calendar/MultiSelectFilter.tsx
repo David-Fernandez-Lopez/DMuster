@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { campaignColor, campaignTint } from "@/lib/campaignColor";
+import Icon from "@/components/ui/Icon";
 
 /** One selectable option of a `MultiSelectFilter`. */
 export type MultiSelectOption = {
@@ -177,7 +178,7 @@ export default function MultiSelectFilter({
                   aria-label={`${t("calendar.filter.remove")} ${option.label}`}
                   className="leading-none transition-opacity hover:opacity-70"
                 >
-                  <span aria-hidden="true">×</span>
+                  <Icon name="x" className="h-3.5 w-3.5" />
                 </button>
               </span>
             ))
@@ -185,22 +186,12 @@ export default function MultiSelectFilter({
             <span className="text-ink-muted">—</span>
           )}
         </span>
-        <svg
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-          className={`h-4 w-4 shrink-0 text-ink-muted transition-transform ${
+        <Icon
+          name="chevron-down"
+          className={`h-4 w-4 text-ink-muted transition-transform ${
             open ? "rotate-180" : ""
           }`}
-        >
-          <path
-            d="m6 9 6 6 6-6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        />
       </div>
 
       {open ? (
@@ -232,7 +223,11 @@ export default function MultiSelectFilter({
                   : "border-border"
               }`}
             >
-              {allSelected ? "✓" : someSelected ? "–" : ""}
+              {allSelected ? (
+                <Icon name="check" className="h-3 w-3" />
+              ) : someSelected ? (
+                <Icon name="minus" className="h-3 w-3" />
+              ) : null}
             </span>
             {allSelected
               ? t("calendar.filter.selectNone")
@@ -259,7 +254,7 @@ export default function MultiSelectFilter({
                           : "border-border"
                       }`}
                     >
-                      {isSelected ? "✓" : ""}
+                      {isSelected ? <Icon name="check" className="h-3 w-3" /> : null}
                     </span>
                     {option.colorSlot !== undefined ? (
                       <span

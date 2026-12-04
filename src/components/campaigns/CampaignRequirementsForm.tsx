@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import type { RequirementsWindow } from "@/lib/campaignRequirements";
 import type { RequirementsPlayer } from "@/lib/campaignRequirementsService";
 import { toUtcDate } from "@/lib/date";
+import Icon from "@/components/ui/Icon";
 
 interface CampaignRequirementsFormProps {
   /** The campaign being configured. */
@@ -202,7 +203,7 @@ export default function CampaignRequirementsForm({
                           : "border-border"
                       }`}
                     >
-                      {isRequired ? "✓" : ""}
+                      {isRequired ? <Icon name="check" className="h-3 w-3" /> : null}
                     </span>
                     <span className="min-w-0 flex-1 truncate">{player.name}</span>
                     {!isRequired ? (

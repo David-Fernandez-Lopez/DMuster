@@ -11,6 +11,7 @@ import { auth } from "@/lib/auth";
 import { listCampaignArcs } from "@/lib/campaignArcService";
 import { getCampaignRequirements } from "@/lib/campaignRequirementsService";
 import { getCampaignForUser, listSystemOptions, listUsedColorSlots } from "@/lib/campaignService";
+import Icon from "@/components/ui/Icon";
 
 type EditCampaignPageProps = { params: Promise<{ id: string }> };
 
@@ -53,9 +54,10 @@ export default async function EditCampaignPage({
     <main className="mx-auto w-full max-w-form flex-1 px-6 py-8">
       <Link
         href="/campaigns"
-        className="text-ui font-semibold text-brand hover:underline"
+        className="inline-flex items-center gap-1 text-ui font-semibold text-brand hover:underline"
       >
-        ← {t("common.back")}
+        <Icon name="arrow-left" />
+        {t("common.back")}
       </Link>
 
       <h1 className="mt-4 mb-6 font-display text-title font-semibold text-ground-ink">

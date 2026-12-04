@@ -15,6 +15,7 @@ import {
 } from "@/lib/campaignPlayerService";
 import { getCampaignForUser } from "@/lib/campaignService";
 import { countUnassignedEntriesByPlayer, listCharacters, pairKey } from "@/lib/characterService";
+import Icon from "@/components/ui/Icon";
 
 type CampaignPlayersPageProps = { params: Promise<{ id: string }> };
 
@@ -63,9 +64,10 @@ export default async function CampaignPlayersPage({
     <main className="mx-auto w-full max-w-list flex-1 px-6 py-8">
       <Link
         href="/campaigns"
-        className="text-ui font-semibold text-brand hover:underline"
+        className="inline-flex items-center gap-1 text-ui font-semibold text-brand hover:underline"
       >
-        ← {t("common.back")}
+        <Icon name="arrow-left" />
+        {t("common.back")}
       </Link>
 
       <div className="mt-4 flex items-center gap-3">

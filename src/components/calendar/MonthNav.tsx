@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { addMonths, toUtcDate } from "@/lib/date";
+import Icon from "@/components/ui/Icon";
 
 type MonthNavProps = {
   /** The visible month, "YYYY-MM". */
@@ -55,7 +56,7 @@ export default function MonthNav({
           aria-label={prevLabel}
           className={arrowClass}
         >
-          ‹
+          <Icon name="chevron-left" className="h-5 w-5" />
         </Link>
         <span className="min-w-[10rem] text-center font-display text-card font-semibold text-ground-ink">
           {capitalizedLabel}
@@ -65,7 +66,7 @@ export default function MonthNav({
           aria-label={nextLabel}
           className={arrowClass}
         >
-          ›
+          <Icon name="chevron-right" className="h-5 w-5" />
         </Link>
       </div>
       {month !== currentMonth ? (

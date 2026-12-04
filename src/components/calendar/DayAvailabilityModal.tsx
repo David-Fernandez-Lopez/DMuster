@@ -14,6 +14,7 @@ import type {
 } from "@/lib/calendarService";
 import { toUtcDate } from "@/lib/date";
 import { useReturnFocusTo } from "@/lib/useReturnFocus";
+import Icon from "@/components/ui/Icon";
 
 interface DayAvailabilityModalProps {
   /** The selected day, "YYYY-MM-DD". */
@@ -135,9 +136,7 @@ export default function DayAvailabilityModal({
                 aria-label={t("common.close")}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-border text-ink-muted transition-colors hover:bg-brand-soft"
               >
-                <span aria-hidden="true" className="text-card leading-none">
-                  ×
-                </span>
+                <Icon name="x" className="h-5 w-5" />
               </button>
             </div>
 

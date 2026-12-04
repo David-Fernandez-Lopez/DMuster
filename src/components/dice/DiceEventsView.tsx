@@ -14,6 +14,7 @@ import { skillLabel } from "@/lib/diceSkillLabel";
 import { listAllDiceEvents, listDiceEventContext, listDiceEvents } from "@/lib/diceEventService";
 import { todayIso } from "@/lib/today";
 import { diceEventFilterSchema } from "@/lib/validation/diceEvent";
+import Icon from "@/components/ui/Icon";
 
 type RawSearchParams = Record<string, string | string[] | undefined>;
 
@@ -175,7 +176,7 @@ export default async function DiceEventsView({
     year: "numeric",
     timeZone: "UTC",
   });
-  const linkClass = "btn btn-secondary min-h-[44px] px-3 text-ui font-semibold";
+  const linkClass = "btn btn-secondary min-h-[44px] gap-1 px-3 text-ui font-semibold";
 
   return (
     <>
@@ -250,7 +251,8 @@ export default async function DiceEventsView({
         <nav className="mt-6 flex items-center justify-between gap-3" aria-label={t("diceEvents.title")}>
           {page.page > 1 ? (
             <Link href={href({ page: page.page - 1 })} className={linkClass}>
-              ← {t("diceEvents.pagination.previous")}
+              <Icon name="arrow-left" />
+              {t("diceEvents.pagination.previous")}
             </Link>
           ) : (
             <span />
@@ -260,7 +262,8 @@ export default async function DiceEventsView({
           </span>
           {page.page < pages ? (
             <Link href={href({ page: page.page + 1 })} className={linkClass}>
-              {t("diceEvents.pagination.next")} →
+              {t("diceEvents.pagination.next")}
+              <Icon name="arrow-right" />
             </Link>
           ) : (
             <span />

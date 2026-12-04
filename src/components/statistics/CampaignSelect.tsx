@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
+import Icon from "@/components/ui/Icon";
 
 interface CampaignSelectProps {
   /** The user's campaigns, archived last. */
@@ -41,15 +42,7 @@ export default function CampaignSelect({ campaigns, current }: CampaignSelectPro
           </option>
         ))}
       </select>
-      <svg
-        width="10"
-        height="10"
-        viewBox="0 0 10 10"
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[14px] top-1/2 -mt-[5px]"
-      >
-        <path d="M2 3.5l3 3 3-3" className="fill-none stroke-ink-muted" strokeWidth="1.4" strokeLinecap="round" />
-      </svg>
+      <Icon name="chevron-down" className="pointer-events-none absolute right-3 top-1/2 -mt-2 h-4 w-4 text-ink-muted" />
     </label>
   );
 }

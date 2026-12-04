@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { useTranslation } from "react-i18next";
 
 import { closeCronicaBanner } from "@/app/(app)/cronica-actions";
+import Icon from "@/components/ui/Icon";
 
 /**
  * The "2026" seal: a hexagon (the Crónica's mark) in the brand colour with the
@@ -86,12 +87,7 @@ export default function CronicaBanner() {
         aria-label={t("cronica.entry.dismiss")}
         className="absolute right-1 top-1 inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-control)] text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-          <path
-            d="M3 3l10 10M13 3L3 13"
-            style={{ fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" }}
-          />
-        </svg>
+        <Icon name="x" className="h-4 w-4" />
       </button>
     </section>
   );

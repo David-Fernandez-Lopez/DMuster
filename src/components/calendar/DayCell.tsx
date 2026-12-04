@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import StatusIcon, { STATUS_TEXT_CLASS } from "@/components/status/StatusIcon";
 import type { Viability } from "@/lib/viability";
+import Icon from "@/components/ui/Icon";
 
 /** A per-campaign viability chip for a day cell. */
 export type DayIndicator = {
@@ -39,16 +40,7 @@ export const MOBILE_MAX_CHIPS = 6;
  */
 function ConfirmedIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
-      <path
-        d="M5 13l4 4L19 7"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <Icon name="check" className={className} />
   );
 }
 

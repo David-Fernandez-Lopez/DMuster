@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 
 import { parsePeriod } from "@/lib/statistics/period";
+import Icon from "@/components/ui/Icon";
 
 interface PeriodSelectProps {
   /** Selectable periods, in display order. */
@@ -40,16 +41,7 @@ export default function PeriodSelect({ periods }: PeriodSelectProps) {
   return (
     <label className="relative flex items-center">
       <span className="sr-only">{t("statistics.period.label")}</span>
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 16 16"
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[10px]"
-      >
-        <rect x="2" y="3" width="12" height="11" rx="2" className="fill-none stroke-brand" strokeWidth="1.3" />
-        <path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" className="stroke-brand" strokeWidth="1.3" strokeLinecap="round" />
-      </svg>
+      <Icon name="calendar" className="pointer-events-none absolute left-[10px] h-4 w-4 text-brand" />
       <select
         value={current}
         onChange={(event) => router.push(`${pathname}?period=${event.target.value}`)}
@@ -61,15 +53,7 @@ export default function PeriodSelect({ periods }: PeriodSelectProps) {
           </option>
         ))}
       </select>
-      <svg
-        width="10"
-        height="10"
-        viewBox="0 0 10 10"
-        aria-hidden="true"
-        className="pointer-events-none absolute right-3"
-      >
-        <path d="M2 3.5l3 3 3-3" className="fill-none stroke-ink-muted" strokeWidth="1.4" strokeLinecap="round" />
-      </svg>
+      <Icon name="chevron-down" className="pointer-events-none absolute right-3 h-4 w-4 text-ink-muted" />
     </label>
   );
 }
