@@ -171,7 +171,7 @@ export default function DiceEventFormModal({
   /** Renders the translated error under a field, if the API flagged it. */
   const fieldError = (name: string) =>
     fieldErrors[name] ? (
-      <p className="text-sm text-n" role="alert">
+      <p className="text-ui text-n" role="alert">
         {t(fieldErrors[name])}
       </p>
     ) : null;
@@ -205,18 +205,18 @@ export default function DiceEventFormModal({
   if (campaign && !campaign.system) {
     return (
       <FiltersModal title={title} onClose={onClose}>
-        <p className="text-sm text-ink">{t("diceEvents.noSystem")}</p>
+        <p className="text-ui text-ink">{t("diceEvents.noSystem")}</p>
         <div className="mt-4 flex gap-2">
           <Link
             href={`/campaigns/${campaign.id}/edit`}
-            className="btn btn-primary min-h-[44px] flex-1 items-center justify-center px-4 text-sm font-semibold"
+            className="btn btn-primary min-h-[44px] flex-1 items-center justify-center px-4 text-ui font-semibold"
           >
             {t("diceEvents.noSystemAction")}
           </Link>
           <button
             type="button"
             onClick={onClose}
-            className="btn btn-secondary min-h-[44px] px-4 text-sm font-semibold"
+            className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold"
           >
             {t("common.close")}
           </button>
@@ -229,12 +229,12 @@ export default function DiceEventFormModal({
   if (campaign && campaign.members.length === 0) {
     return (
       <FiltersModal title={title} onClose={onClose}>
-        <p className="text-sm text-ink">{t("diceEvents.noPlayers")}</p>
+        <p className="text-ui text-ink">{t("diceEvents.noPlayers")}</p>
         <div className="mt-4 flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="btn btn-secondary min-h-[44px] px-4 text-sm font-semibold"
+            className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold"
           >
             {t("common.close")}
           </button>
@@ -248,7 +248,7 @@ export default function DiceEventFormModal({
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         {campaigns.length > 1 || isEdit ? (
           <div className="flex flex-col gap-1.5">
-            <label htmlFor={`${ids}-campaign`} className="text-sm font-medium text-ink">
+            <label htmlFor={`${ids}-campaign`} className="text-ui font-medium text-ink">
               {t("diceEvents.form.campaign")}
             </label>
             <select
@@ -268,7 +268,7 @@ export default function DiceEventFormModal({
         ) : null}
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${ids}-player`} className="text-sm font-medium text-ink">
+          <label htmlFor={`${ids}-player`} className="text-ui font-medium text-ink">
             {t("diceEvents.form.player")}
           </label>
           <select
@@ -287,7 +287,7 @@ export default function DiceEventFormModal({
             <button
               type="button"
               onClick={() => setAddingCharacter(true)}
-              className="min-h-[44px] self-start text-sm font-semibold text-brand hover:underline"
+              className="min-h-[44px] self-start text-ui font-semibold text-brand hover:underline"
             >
               {t("characters.add")}
             </button>
@@ -296,7 +296,7 @@ export default function DiceEventFormModal({
         </div>
 
         <fieldset className="flex flex-col gap-1.5">
-          <legend className="mb-1.5 text-sm font-medium text-ink">{t("diceEvents.form.kind")}</legend>
+          <legend className="mb-1.5 text-ui font-medium text-ink">{t("diceEvents.form.kind")}</legend>
           <div className="flex gap-2">
             {KINDS.map((k) => (
               <button
@@ -304,7 +304,7 @@ export default function DiceEventFormModal({
                 type="button"
                 aria-pressed={kind === k}
                 onClick={() => setKind(k)}
-                className={`btn ${kind === k ? "btn-primary btn-filled" : "btn-secondary"} min-h-[44px] flex-1 gap-2 px-3 text-sm font-semibold`}
+                className={`btn ${kind === k ? "btn-primary btn-filled" : "btn-secondary"} min-h-[44px] flex-1 gap-2 px-3 text-ui font-semibold`}
               >
                 <DiceKindIcon kind={k} />
                 {t(`diceEvents.kind.${k}`)}
@@ -315,7 +315,7 @@ export default function DiceEventFormModal({
         </fieldset>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${ids}-skill`} className="text-sm font-medium text-ink">
+          <label htmlFor={`${ids}-skill`} className="text-ui font-medium text-ink">
             {t("diceEvents.form.skill")}
           </label>
           <SkillCombobox
@@ -327,7 +327,7 @@ export default function DiceEventFormModal({
             locale={i18n.language}
           />
           {campaign?.system ? (
-            <p className="text-xs text-ink-muted">
+            <p className="text-help text-ink-muted">
               {t("diceEvents.form.skillHint", { system: campaign.system.name })}
             </p>
           ) : null}
@@ -336,7 +336,7 @@ export default function DiceEventFormModal({
 
         {chosen?.allowsDetail ? (
           <div className="flex flex-col gap-1.5">
-            <label htmlFor={`${ids}-detail`} className="text-sm font-medium text-ink">
+            <label htmlFor={`${ids}-detail`} className="text-ui font-medium text-ink">
               {chosen.requiresDetail ? t("diceEvents.form.detailRequired") : t("diceEvents.form.detail")}
             </label>
             <input
@@ -356,7 +356,7 @@ export default function DiceEventFormModal({
         {isEdit ? (
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={`${ids}-date`} className="text-sm font-medium text-ink">
+              <label htmlFor={`${ids}-date`} className="text-ui font-medium text-ink">
                 {t("diceEvents.form.date")}
               </label>
               <input
@@ -371,7 +371,7 @@ export default function DiceEventFormModal({
               {fieldError("date")}
             </div>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={`${ids}-time`} className="text-sm font-medium text-ink">
+              <label htmlFor={`${ids}-time`} className="text-ui font-medium text-ink">
                 {t("diceEvents.form.time")}
               </label>
               <input
@@ -388,7 +388,7 @@ export default function DiceEventFormModal({
 
         {campaign && campaign.arcs.length > 0 ? (
           <div className="flex flex-col gap-1.5">
-            <label htmlFor={`${ids}-arc`} className="text-sm font-medium text-ink">
+            <label htmlFor={`${ids}-arc`} className="text-ui font-medium text-ink">
               {t("diceEvents.form.arc")}
             </label>
             <select
@@ -410,7 +410,7 @@ export default function DiceEventFormModal({
         ) : null}
 
         {errorKey ? (
-          <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-sm text-n" role="alert">
+          <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n" role="alert">
             {t(errorKey)}
           </p>
         ) : null}
@@ -425,7 +425,7 @@ export default function DiceEventFormModal({
               (chosen?.requiresDetail === true && detail.trim() === "") ||
               (isEdit && date === "")
             }
-            className="btn btn-primary min-h-[44px] flex-1 px-4 text-sm font-semibold disabled:opacity-60"
+            className="btn btn-primary min-h-[44px] flex-1 px-4 text-ui font-semibold disabled:opacity-60"
           >
             {isPending ? t("common.loading") : t("diceEvents.form.submit")}
           </button>
@@ -433,7 +433,7 @@ export default function DiceEventFormModal({
             type="button"
             onClick={onClose}
             disabled={isPending}
-            className="btn btn-secondary min-h-[44px] px-4 text-sm font-semibold disabled:opacity-60"
+            className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold disabled:opacity-60"
           >
             {t("common.cancel")}
           </button>

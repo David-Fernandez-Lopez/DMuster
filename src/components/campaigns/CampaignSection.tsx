@@ -41,8 +41,8 @@ export default function CampaignSection({
         aria-controls={contentId}
         className="flex min-h-[44px] w-full items-center gap-2 text-left md:pointer-events-none md:cursor-default"
       >
-        <h2 className="font-display text-lg font-semibold text-ink">{title}</h2>
-        <span className="text-sm font-semibold text-ink-muted">{count}</span>
+        <h2 className="font-display text-section font-semibold text-ink">{title}</h2>
+        <span className="text-ui font-semibold text-ink-muted">{count}</span>
         <svg
           aria-hidden="true"
           viewBox="0 0 20 20"

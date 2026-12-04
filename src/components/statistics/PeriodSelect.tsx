@@ -53,7 +53,7 @@ export default function PeriodSelect({ periods }: PeriodSelectProps) {
       <select
         value={current}
         onChange={(event) => router.push(`${pathname}?period=${event.target.value}`)}
-        className="cursor-pointer appearance-none rounded-full border border-border bg-bg-elevated py-[7px] pl-[30px] pr-7 text-[13px] font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="cursor-pointer appearance-none rounded-full border border-border bg-bg-elevated py-[7px] pl-[30px] pr-7 text-help font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         {options.map((value) => (
           <option key={value} value={value}>

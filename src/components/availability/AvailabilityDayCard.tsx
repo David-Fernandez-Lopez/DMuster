@@ -49,7 +49,7 @@ export default function AvailabilityDayCard({
     <li className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
       <p className="font-semibold text-ink first-letter:uppercase">{longDate}</p>
       {tags.length > 0 ? (
-        <p className="mt-1 text-sm text-ink-muted">
+        <p className="mt-1 text-ui text-ink-muted">
           {t("availability.affects", { tags: tags.join(", ") })}
         </p>
       ) : null}

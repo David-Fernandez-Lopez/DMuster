@@ -49,7 +49,7 @@ export default function MonthlyStackedChart({
     <StatCard wide>
       <div className="mb-3 flex items-baseline justify-between gap-2">
         <CardLabel>{t("statistics.rhythm.perMonth")}</CardLabel>
-        <span className="text-[11px] text-ink-muted">
+        <span className="text-label text-ink-muted">
           {highlight
             ? t("statistics.rhythm.highlighting", { name: campaigns[highlight]?.name })
             : t("statistics.rhythm.highlightHint")}
@@ -67,7 +67,7 @@ export default function MonthlyStackedChart({
             })}
             className="flex h-full min-w-0 flex-1 flex-col justify-end"
           >
-            <div className="mb-0.5 text-center text-[10px] font-bold text-ink-muted">
+            <div className="mb-0.5 text-center text-label font-bold text-ink-muted">
               {month.total || ""}
             </div>
             <div className="flex flex-col-reverse gap-px">
@@ -93,7 +93,7 @@ export default function MonthlyStackedChart({
                       background: campaignColor(campaign?.colorSlot ?? 0),
                       opacity: highlight && highlight !== segment.campaignId ? 0.18 : 1,
                     }}
-                    className="block w-full cursor-pointer rounded-[2px] p-0 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                    className="block w-full cursor-pointer rounded-[var(--radius-cell)] p-0 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
                   />
                 );
               })}
@@ -106,7 +106,7 @@ export default function MonthlyStackedChart({
         {months.map((month) => (
           <div
             key={month.key}
-            className="min-w-0 flex-1 text-center text-[10px] font-semibold text-ink-muted"
+            className="min-w-0 flex-1 text-center text-label font-semibold text-ink-muted"
           >
             {short ? monthShort(month.key, locale) : monthInitial(month.key, locale)}
           </div>
@@ -124,7 +124,7 @@ export default function MonthlyStackedChart({
               aria-pressed={active}
               onClick={() => setHighlight(active ? null : campaignId)}
               style={{ opacity: highlight && !active ? 0.55 : 1 }}
-              className={`flex items-center gap-[5px] rounded-full border bg-bg py-[3px] pl-[5px] pr-[9px] text-[11px] font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              className={`flex items-center gap-[5px] rounded-full border bg-bg py-[3px] pl-[5px] pr-[9px] text-label font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                 active ? "border-brand" : "border-border"
               }`}
             >

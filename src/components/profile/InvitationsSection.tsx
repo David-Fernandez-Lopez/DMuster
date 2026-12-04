@@ -173,17 +173,17 @@ export default function InvitationsSection({
 
   return (
     <section className="mt-6 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6">
-      <h2 className="font-display text-xl font-semibold text-ink">
+      <h2 className="font-display text-section font-semibold text-ink">
         {t("invitations.title")}
       </h2>
-      <p className="mt-1 text-sm text-ink-muted">{t("invitations.help")}</p>
+      <p className="mt-1 text-ui text-ink-muted">{t("invitations.help")}</p>
 
       <form
         onSubmit={handleCreate}
         className="mt-4 flex flex-col gap-3 rounded-[var(--radius-control)] border border-border p-4"
       >
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={emailInputId} className="text-sm font-medium text-ink">
+          <label htmlFor={emailInputId} className="text-ui font-medium text-ink">
             {t("invitations.emailLabel")}
           </label>
           <input
@@ -197,7 +197,7 @@ export default function InvitationsSection({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={campaignSelectId} className="text-sm font-medium text-ink">
+          <label htmlFor={campaignSelectId} className="text-ui font-medium text-ink">
             {t("invitations.campaignLabel")}
           </label>
           <select
@@ -217,7 +217,7 @@ export default function InvitationsSection({
 
         {campaignId ? (
           <div className="flex flex-col gap-1.5">
-            <label htmlFor={roleSelectId} className="text-sm font-medium text-ink">
+            <label htmlFor={roleSelectId} className="text-ui font-medium text-ink">
               {t("invitations.roleLabel")}
             </label>
             <select
@@ -235,13 +235,13 @@ export default function InvitationsSection({
         <button
           type="submit"
           disabled={isPending}
-          className="btn btn-primary min-h-[44px] px-4 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-primary min-h-[44px] px-4 text-ui font-semibold disabled:opacity-60"
         >
           {isPending ? t("common.loading") : t("invitations.create")}
         </button>
 
         {errorKey ? (
-          <p className="text-sm text-n" role="alert">
+          <p className="text-ui text-n" role="alert">
             {t(errorKey)}
           </p>
         ) : null}
@@ -249,7 +249,7 @@ export default function InvitationsSection({
 
       {readyLink ? (
         <div className="mt-4 rounded-[var(--radius-control)] border border-brand bg-brand-soft p-4">
-          <p className="text-sm font-semibold text-ink">{t("invitations.showOnce")}</p>
+          <p className="text-ui font-semibold text-ink">{t("invitations.showOnce")}</p>
           <div className="mt-2 flex gap-2">
             <input
               ref={linkInputRef}
@@ -257,25 +257,25 @@ export default function InvitationsSection({
               readOnly
               value={readyLink}
               onFocus={(event) => event.currentTarget.select()}
-              className="min-h-[44px] flex-1 truncate rounded-[var(--radius-control)] border border-border bg-bg px-3 text-sm text-ink"
+              className="min-h-[44px] flex-1 truncate rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ui text-ink"
             />
             <button
               type="button"
               onClick={handleCopy}
-              className="btn btn-secondary min-h-[44px] shrink-0 px-4 text-sm font-semibold"
+              className="btn btn-secondary min-h-[44px] shrink-0 px-4 text-ui font-semibold"
             >
               {copyState === "copied" ? t("invitations.copied") : t("invitations.copy")}
             </button>
           </div>
           {copyState === "manual" ? (
-            <p className="mt-2 text-xs text-ink-muted">{t("invitations.copyManual")}</p>
+            <p className="mt-2 text-help text-ink-muted">{t("invitations.copyManual")}</p>
           ) : null}
         </div>
       ) : null}
 
       <div className="mt-6">
         {invitations.length === 0 ? (
-          <p className="text-sm text-ink-muted">{t("invitations.empty")}</p>
+          <p className="text-ui text-ink-muted">{t("invitations.empty")}</p>
         ) : (
           <ul className="flex flex-col gap-3">
             {invitations.map((invitation) => (
@@ -284,18 +284,18 @@ export default function InvitationsSection({
                 className="rounded-[var(--radius-control)] border border-border p-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <p className="min-w-0 truncate text-sm font-semibold text-ink">
+                  <p className="min-w-0 truncate text-ui font-semibold text-ink">
                     {invitation.email}
                   </p>
                   <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_TINT[invitation.status]}`}
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-help font-semibold ${STATUS_TINT[invitation.status]}`}
                   >
                     {t(`invitations.status.${invitation.status}`)}
                   </span>
                 </div>
 
                 {invitation.campaign ? (
-                  <p className="mt-1 text-xs text-ink-muted">
+                  <p className="mt-1 text-help text-ink-muted">
                     {invitation.campaign.tag} ·{" "}
                     {t(`campaigns.role.${invitation.role ?? "PLAYER"}`)}
                   </p>
@@ -303,7 +303,7 @@ export default function InvitationsSection({
 
                 {invitation.status === "pending" ? (
                   <>
-                    <p className="mt-1 text-xs text-ink-muted">
+                    <p className="mt-1 text-help text-ink-muted">
                       {t("invitations.expiresIn", { count: invitation.daysLeft })}
                     </p>
                     <div className="mt-2 flex gap-2">
@@ -311,7 +311,7 @@ export default function InvitationsSection({
                         type="button"
                         onClick={() => handleRegenerate(invitation)}
                         disabled={regeneratingId === invitation.id}
-                        className="btn btn-secondary min-h-[36px] px-3 text-xs font-semibold disabled:opacity-60"
+                        className="btn btn-secondary min-h-[36px] px-3 text-help font-semibold disabled:opacity-60"
                       >
                         {regeneratingId === invitation.id
                           ? t("common.loading")

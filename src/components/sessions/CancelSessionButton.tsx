@@ -71,7 +71,7 @@ export default function CancelSessionButton({
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="btn btn-no min-h-[44px] w-full text-sm font-semibold"
+        className="btn btn-no min-h-[44px] w-full text-ui font-semibold"
       >
         {t("sessions.cancel")}
       </button>
@@ -80,14 +80,14 @@ export default function CancelSessionButton({
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm text-ink">{t("sessions.cancelConfirmPrompt")}</p>
-      <label className="flex flex-col gap-1 text-xs text-ink-muted">
+      <p className="text-ui text-ink">{t("sessions.cancelConfirmPrompt")}</p>
+      <label className="flex flex-col gap-1 text-help text-ink-muted">
         {t("sessions.cancelCause")}
         <select
           value={causeUserId}
           onChange={(event) => setCauseUserId(event.target.value)}
           disabled={isPending}
-          className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg-elevated px-3 text-sm text-ink"
+          className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg-elevated px-3 text-ui text-ink"
         >
           <option value="">{t("sessions.cancelCauseNone")}</option>
           {members.map((member) => (
@@ -102,7 +102,7 @@ export default function CancelSessionButton({
           type="button"
           onClick={handleCancel}
           disabled={isPending}
-          className="btn btn-no btn-filled min-h-[44px] flex-1 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-no btn-filled min-h-[44px] flex-1 text-ui font-semibold disabled:opacity-60"
         >
           {isPending ? t("common.loading") : t("sessions.cancelYes")}
         </button>
@@ -110,13 +110,13 @@ export default function CancelSessionButton({
           type="button"
           onClick={() => setConfirming(false)}
           disabled={isPending}
-          className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {t("common.cancel")}
         </button>
       </div>
       {errorKey ? (
-        <p className="text-sm text-n" role="alert">
+        <p className="text-ui text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

@@ -21,10 +21,10 @@ type InvitePageProps = { params: Promise<{ token: string }> };
 function InvitationNotice({ t, messageKey }: { t: TFunction; messageKey: string }) {
   return (
     <div className="flex flex-col items-center gap-4 text-center">
-      <h2 className="font-display text-xl font-semibold text-ink">
+      <h2 className="font-display text-section font-semibold text-ink">
         {t("invitations.accept.title")}
       </h2>
-      <p className="text-sm text-ink-muted">{t(messageKey)}</p>
+      <p className="text-ui text-ink-muted">{t(messageKey)}</p>
       <Link href="/login" className="font-semibold text-brand hover:underline">
         {t("invitations.accept.backToLogin")}
       </Link>
@@ -72,29 +72,29 @@ export default async function InvitePage({ params }: InvitePageProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="text-center font-display text-xl font-semibold text-ink">
+      <h2 className="text-center font-display text-section font-semibold text-ink">
         {t("invitations.accept.title")}
       </h2>
-      <p className="text-center text-sm text-ink-muted">
+      <p className="text-center text-ui text-ink-muted">
         {t("invitations.accept.subtitle")}
       </p>
 
       {invitation.campaign ? (
-        <p className="text-center text-sm text-ink-muted">
+        <p className="text-center text-ui text-ink-muted">
           {t("invitations.accept.joiningCampaign", { campaign: invitation.campaign.name })}
         </p>
       ) : null}
 
       {session?.user ? (
         <div className="flex flex-col items-center gap-3 text-center">
-          <p className="text-sm text-ink-muted">
+          <p className="text-ui text-ink-muted">
             {t("invitations.accept.signedIn", { name: session.user.name })}
           </p>
           <form action={logoutToInvitation}>
             <input type="hidden" name="token" value={token} />
             <button
               type="submit"
-              className="btn btn-secondary min-h-[44px] px-4 text-sm font-semibold"
+              className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold"
             >
               {t("invitations.accept.signOut")}
             </button>

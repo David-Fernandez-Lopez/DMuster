@@ -144,12 +144,12 @@ export default function CampaignViabilityCard({
     >
       <summary className="flex cursor-pointer list-none items-center gap-2 p-3 [&::-webkit-details-marker]:hidden">
         <CampaignBadge tag={campaign.tag} colorSlot={campaign.colorSlot} />
-        <h3 className="min-w-0 flex-1 truncate font-display text-sm font-semibold text-ink">
+        <h3 className="min-w-0 flex-1 truncate font-display text-ui font-semibold text-ink">
           {campaign.name}
         </h3>
         {confirmedSession ? <ConfirmedBadgeIcon /> : null}
         <span
-          className={`inline-flex shrink-0 items-center gap-1 rounded-[var(--radius-control)] px-2 py-0.5 text-xs font-semibold ${style.className}`}
+          className={`inline-flex shrink-0 items-center gap-1 rounded-[var(--radius-control)] px-2 py-0.5 text-help font-semibold ${style.className}`}
         >
           <StatusIcon kind={campaign.viability} className="h-3 w-3" />
           {t(style.labelKey)}
@@ -172,7 +172,7 @@ export default function CampaignViabilityCard({
 
       <div className="flex flex-col gap-3 px-3 pb-3">
         {!confirmedSession && requirementParts.length > 0 ? (
-          <p className="text-xs text-ink-muted">{requirementParts.join(" · ")}</p>
+          <p className="text-help text-ink-muted">{requirementParts.join(" · ")}</p>
         ) : null}
 
         {!confirmedSession ? (
@@ -192,7 +192,7 @@ export default function CampaignViabilityCard({
 
         {confirmedSession ? (
           <div className="flex flex-col gap-2">
-            <p className="text-sm font-semibold text-brand">
+            <p className="text-ui font-semibold text-brand">
               {t("sessions.confirmed")}
               {" — "}
               {formatSessionTime(confirmedSession, t)}
@@ -207,7 +207,7 @@ export default function CampaignViabilityCard({
                 read, and then it is not there for the case that matters: an
                 attendee who changed their answer after the session was set. */}
             {unavailableAttendees.length > 0 ? (
-              <p className="text-sm text-n">
+              <p className="text-ui text-n">
                 {t("sessions.warning.noLongerViable", {
                   players: unavailableAttendees.map((member) => member.name).join(", "),
                 })}
@@ -239,7 +239,7 @@ export default function CampaignViabilityCard({
             ) : confirmedSession.viewerCanSelfJoin ? (
               <SelfJoinButton sessionId={confirmedSession.id} />
             ) : confirmedSession.viewerSelfJoinBlockedBy ? (
-              <p className="text-xs text-n">
+              <p className="text-help text-n">
                 {t("sessions.selfJoinBlocked", {
                   campaign: confirmedSession.viewerSelfJoinBlockedBy,
                 })}

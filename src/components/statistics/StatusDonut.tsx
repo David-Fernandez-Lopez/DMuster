@@ -64,8 +64,8 @@ export default function StatusDonut({
         style={{ width: inner, height: inner }}
         className="flex flex-col items-center justify-center rounded-full bg-bg-elevated"
       >
-        <span className="text-[15px] font-extrabold leading-none">{rate}%</span>
-        <span className="text-[9px] font-bold text-ink-muted">{caption}</span>
+        <span className="text-body font-extrabold leading-none">{rate}%</span>
+        <span className="text-label font-bold text-ink-muted">{caption}</span>
       </div>
     </div>
   );

@@ -21,7 +21,7 @@ interface CampaignBadgeProps {
 export default function CampaignBadge({
   tag,
   colorSlot,
-  className = "h-7 min-w-7 rounded-full px-1.5 text-xs",
+  className = "h-7 min-w-7 rounded-full px-1.5 text-help",
 }: CampaignBadgeProps) {
   return (
     <span

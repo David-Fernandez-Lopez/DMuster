@@ -39,8 +39,8 @@ export default function CharacterButton({ label, ariaLabel, variant = "button", 
         aria-label={ariaLabel}
         className={
           variant === "link"
-            ? "min-h-[44px] text-sm font-semibold text-brand hover:underline"
-            : "btn btn-secondary min-h-[44px] px-3 text-sm font-semibold"
+            ? "min-h-[44px] text-ui font-semibold text-brand hover:underline"
+            : "btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
         }
       >
         {label}

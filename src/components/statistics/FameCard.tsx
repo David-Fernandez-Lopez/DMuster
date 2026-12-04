@@ -67,7 +67,7 @@ export default function FameCard({
                         borderColor: campaignColor(badge.colorSlot),
                       }
                 }
-                className={`flex h-6 min-w-[34px] shrink-0 items-center justify-center rounded-full px-2 text-[11px] font-extrabold uppercase ${
+                className={`flex h-6 min-w-[34px] shrink-0 items-center justify-center rounded-full px-2 text-label font-extrabold uppercase ${
                   badge.colorSlot === undefined
                     ? "bg-brand-soft text-brand"
                     : "border-[1.5px] text-ink"
@@ -77,13 +77,13 @@ export default function FameCard({
               </span>
             )}
             <div className="min-w-0 flex-1">
-              <div className="text-[15px] font-bold [text-wrap:pretty]">{top.names}</div>
+              <div className="text-body font-bold [text-wrap:pretty]">{top.names}</div>
               {top.tie ? <TiePill label={tieLabel} /> : null}
               {top.detail ? (
-                <div className="text-xs text-ink-muted">{top.detail}</div>
+                <div className="text-help text-ink-muted">{top.detail}</div>
               ) : null}
             </div>
-            <div className="whitespace-nowrap text-sm font-extrabold text-brand">{top.value}</div>
+            <div className="whitespace-nowrap text-ui font-extrabold text-brand">{top.value}</div>
           </div>
         ) : null}
         {rest.length > 0 ? (
@@ -93,7 +93,7 @@ export default function FameCard({
             }`}
           >
             {rest.map((row) => (
-              <div key={row.position} className="flex items-baseline gap-2 text-[13px]">
+              <div key={row.position} className="flex items-baseline gap-2 text-help">
                 <span className="w-[26px] font-bold text-ink-muted">{ordinal(row.position)}</span>
                 <span className="min-w-0 flex-1">
                   {row.names}
@@ -110,7 +110,7 @@ export default function FameCard({
         ) : null}
       </div>
       {note ? (
-        <div className="mt-2 text-[11px] leading-snug text-ink-muted">{note}</div>
+        <div className="mt-2 text-label leading-snug text-ink-muted">{note}</div>
       ) : null}
     </StatCard>
   );

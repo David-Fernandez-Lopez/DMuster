@@ -33,11 +33,11 @@ export default function EmptyState({
         />
         <path d="M14 30 L20 20 L26 30" className="fill-none stroke-ink-muted" strokeWidth="1.3" />
       </svg>
-      <p className="font-display text-[17px] font-semibold text-ink">{title}</p>
-      <p className="max-w-[260px] text-[13px] leading-normal text-ink-muted">{text}</p>
+      <p className="font-display text-card font-semibold text-ink">{title}</p>
+      <p className="max-w-[260px] text-help leading-normal text-ink-muted">{text}</p>
       <Link
         href={href}
-        className="rounded-[var(--radius-control)] border border-brand px-[14px] py-2 text-[13px] font-bold text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="rounded-[var(--radius-control)] border border-brand px-[14px] py-2 text-help font-bold text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         {action}
       </Link>

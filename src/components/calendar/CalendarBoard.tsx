@@ -167,7 +167,7 @@ export default function CalendarBoard({
           <button
             type="button"
             onClick={() => setFiltersOpen(true)}
-            className={`btn min-h-[44px] px-4 text-sm font-semibold ${
+            className={`btn min-h-[44px] px-4 text-ui font-semibold ${
               activeDimensions > 0 ? "btn-primary" : "btn-secondary"
             }`}
           >

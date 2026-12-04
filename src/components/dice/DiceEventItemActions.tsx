@@ -70,13 +70,13 @@ export default function DiceEventItemActions({
     <div className="mt-3 flex flex-col gap-2">
       {confirming ? (
         <>
-          <p className="text-sm text-ink">{t("diceEvents.confirmDelete")}</p>
+          <p className="text-ui text-ink">{t("diceEvents.confirmDelete")}</p>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleDelete}
               disabled={isPending}
-              className="btn btn-no btn-filled min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+              className="btn btn-no btn-filled min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
             >
               {isPending ? t("common.loading") : t("diceEvents.confirmYes")}
             </button>
@@ -84,7 +84,7 @@ export default function DiceEventItemActions({
               type="button"
               onClick={() => setConfirming(false)}
               disabled={isPending}
-              className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+              className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
             >
               {t("common.cancel")}
             </button>
@@ -95,21 +95,21 @@ export default function DiceEventItemActions({
           <button
             type="button"
             onClick={() => (onEdit ? onEdit() : setEditing(true))}
-            className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold"
+            className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
           >
             {t("diceEvents.edit")}
           </button>
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className="btn btn-no min-h-[44px] px-3 text-sm font-semibold"
+            className="btn btn-no min-h-[44px] px-3 text-ui font-semibold"
           >
             {t("diceEvents.delete")}
           </button>
         </div>
       )}
       {errorKey ? (
-        <p className="text-sm text-n" role="alert">
+        <p className="text-ui text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

@@ -46,7 +46,7 @@ function renderGroupBody(
   characters: ViewerCharacters,
 ) {
   if (campaigns.length === 0) {
-    return <p className="text-sm text-ink-muted">{emptyHint}</p>;
+    return <p className="text-ui text-ground-ink">{emptyHint}</p>;
   }
 
   return (
@@ -109,14 +109,14 @@ export default async function CampaignsPage() {
   );
 
   return (
-    <main className="mx-auto w-full max-w-[480px] flex-1 px-6 py-8 md:max-w-4xl">
+    <main className="mx-auto w-full max-w-wide flex-1 px-6 py-8">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="font-display text-3xl font-semibold text-ink">
+        <h1 className="font-display text-title font-semibold text-ground-ink">
           {t("campaigns.title")}
         </h1>
         <Link
           href="/campaigns/new"
-          className="btn btn-primary min-h-[44px] shrink-0 px-4 text-sm font-semibold"
+          className="btn btn-primary min-h-[44px] shrink-0 px-4 text-ui font-semibold"
         >
           {t("campaigns.new")}
         </Link>
@@ -125,7 +125,7 @@ export default async function CampaignsPage() {
       {campaigns.length === 0 ? (
         <div className="mt-8 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6 text-center">
           <p className="font-bold text-ink">{t("campaigns.empty")}</p>
-          <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-1 text-ui text-ink-muted">
             {t("campaigns.emptyHint")}
           </p>
         </div>

@@ -124,7 +124,7 @@ export default function ThemeSelector({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => handleSelect(option)}
-                className={`min-h-[44px] px-4 text-sm font-semibold transition-colors ${
+                className={`min-h-[44px] px-4 text-ui font-semibold transition-colors ${
                   isActive
                     ? "bg-brand text-bg-elevated"
                     : "text-ink hover:bg-brand-soft"
@@ -139,7 +139,7 @@ export default function ThemeSelector({
 
       {error ? (
         <p
-          className="mt-2 rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-sm text-n"
+          className="mt-2 rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n"
           role="alert"
         >
           {t(error)}

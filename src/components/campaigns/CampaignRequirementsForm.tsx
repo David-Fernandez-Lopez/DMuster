@@ -163,12 +163,12 @@ export default function CampaignRequirementsForm({
 
   return (
     <section className="mt-8 flex flex-col gap-3 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
-      <h2 className="font-display text-xl font-semibold text-ink">
+      <h2 className="font-display text-section font-semibold text-ink">
         {t("campaigns.requirements.title")}
       </h2>
-      <p className="text-sm text-ink-muted">{t("campaigns.requirements.hint")}</p>
+      <p className="text-ui text-ink-muted">{t("campaigns.requirements.hint")}</p>
       <p
-        className={`rounded-[var(--radius-control)] px-3 py-2 text-sm font-semibold ${
+        className={`rounded-[var(--radius-control)] px-3 py-2 text-ui font-semibold ${
           requirementsWindow.active ? "bg-brand-soft text-brand" : "bg-bg text-ink-muted"
         }`}
       >
@@ -176,11 +176,11 @@ export default function CampaignRequirementsForm({
       </p>
 
       {players.length === 0 ? (
-        <p className="text-sm text-ink-muted">{t("campaigns.requirements.noPlayers")}</p>
+        <p className="text-ui text-ink-muted">{t("campaigns.requirements.noPlayers")}</p>
       ) : (
         <form onSubmit={handleSave} className="flex flex-col gap-3">
           <div className="flex flex-col gap-1">
-            <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+            <p className="text-help font-semibold uppercase tracking-wide text-ink-muted">
               {t("campaigns.requirements.required")}
             </p>
             <div className="flex flex-col">
@@ -192,11 +192,11 @@ export default function CampaignRequirementsForm({
                     type="button"
                     onClick={() => toggleRequired(player.userId)}
                     aria-pressed={isRequired}
-                    className="flex min-h-[44px] w-full items-center gap-2 rounded-[var(--radius-control)] px-2 text-left text-sm text-ink transition-colors hover:bg-brand-soft"
+                    className="flex min-h-[44px] w-full items-center gap-2 rounded-[var(--radius-control)] px-2 text-left text-ui text-ink transition-colors hover:bg-brand-soft"
                   >
                     <span
                       aria-hidden="true"
-                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border text-[10px] leading-none ${
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[var(--radius-cell)] border text-label leading-none ${
                         isRequired
                           ? "border-brand bg-brand text-bg-elevated"
                           : "border-border"
@@ -206,7 +206,7 @@ export default function CampaignRequirementsForm({
                     </span>
                     <span className="min-w-0 flex-1 truncate">{player.name}</span>
                     {!isRequired ? (
-                      <span className="shrink-0 text-xs text-ink-muted">
+                      <span className="shrink-0 text-help text-ink-muted">
                         {t(
                           player.alwaysOptional
                             ? "campaigns.requirements.alwaysOptionalTag"
@@ -220,7 +220,7 @@ export default function CampaignRequirementsForm({
             </div>
           </div>
 
-          <label className="flex flex-col gap-1 text-xs font-semibold text-ink-muted">
+          <label className="flex flex-col gap-1 text-help font-semibold text-ink-muted">
             {t("campaigns.requirements.minPlayers")}
             <span className="flex items-center gap-2">
               <input
@@ -234,9 +234,9 @@ export default function CampaignRequirementsForm({
                   setMinInput(event.target.value);
                   setFeedback(null);
                 }}
-                className="min-h-[44px] w-24 rounded-[var(--radius-control)] border border-border bg-bg px-2 text-sm text-ink"
+                className="min-h-[44px] w-24 rounded-[var(--radius-control)] border border-border bg-bg px-2 text-ui text-ink"
               />
-              <span className="text-xs font-normal text-ink-muted">
+              <span className="text-help font-normal text-ink-muted">
                 {t("campaigns.requirements.minPlayersHint")}
               </span>
             </span>
@@ -246,7 +246,7 @@ export default function CampaignRequirementsForm({
             <button
               type="submit"
               disabled={isPending}
-              className="btn btn-primary min-h-[44px] flex-1 text-sm font-semibold disabled:opacity-60"
+              className="btn btn-primary min-h-[44px] flex-1 text-ui font-semibold disabled:opacity-60"
             >
               {isPending ? t("common.loading") : t("campaigns.requirements.save")}
             </button>
@@ -255,7 +255,7 @@ export default function CampaignRequirementsForm({
                 type="button"
                 onClick={handleReset}
                 disabled={isPending}
-                className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+                className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
               >
                 {t("campaigns.requirements.reset")}
               </button>
@@ -266,8 +266,8 @@ export default function CampaignRequirementsForm({
             <p
               className={
                 feedback.isError
-                  ? "rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-sm text-n"
-                  : "text-sm text-s"
+                  ? "rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n"
+                  : "text-ui text-s"
               }
               role={feedback.isError ? "alert" : "status"}
             >

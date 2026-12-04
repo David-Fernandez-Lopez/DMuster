@@ -35,7 +35,7 @@ export default function StatCard({
  */
 export function CardLabel({ children }: { children: ReactNode }) {
   return (
-    <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-ink-muted">
+    <span className="text-label font-bold uppercase text-ink-muted">
       {children}
     </span>
   );

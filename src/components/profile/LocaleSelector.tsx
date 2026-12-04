@@ -45,7 +45,7 @@ export default function LocaleSelector() {
                   value={locale}
                   disabled={isPending}
                   aria-pressed={isActive}
-                  className={`min-h-[44px] px-4 text-sm font-semibold transition-colors disabled:opacity-60 ${
+                  className={`min-h-[44px] px-4 text-ui font-semibold transition-colors disabled:opacity-60 ${
                     isActive
                       ? "bg-brand text-bg-elevated"
                       : "text-ink hover:bg-brand-soft"
@@ -61,7 +61,7 @@ export default function LocaleSelector() {
 
       {state.error ? (
         <p
-          className="mt-2 rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-sm text-n"
+          className="mt-2 rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n"
           role="alert"
         >
           {t(state.error)}

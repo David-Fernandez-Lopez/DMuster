@@ -65,7 +65,7 @@ export default function StartedSinceField({ id, value, onChange, error, fieldCla
 
   return (
     <fieldset className="flex flex-col gap-1.5" aria-describedby={`${id}-hint`}>
-      <legend className="mb-1.5 text-sm font-medium text-ink">{t("characters.form.startedLabel")}</legend>
+      <legend className="mb-1.5 text-ui font-medium text-ink">{t("characters.form.startedLabel")}</legend>
       <div className="flex gap-2">
         <select
           aria-label={t("characters.form.startedMonth")}
@@ -90,11 +90,11 @@ export default function StartedSinceField({ id, value, onChange, error, fieldCla
           className={`${fieldClass} w-28`}
         />
       </div>
-      <p id={`${id}-hint`} className="text-sm text-ink-muted">
+      <p id={`${id}-hint`} className="text-ui text-ink-muted">
         {t("characters.form.startedHint")}
       </p>
       {error ? (
-        <p className="text-sm text-n" role="alert">
+        <p className="text-ui text-n" role="alert">
           {error}
         </p>
       ) : null}

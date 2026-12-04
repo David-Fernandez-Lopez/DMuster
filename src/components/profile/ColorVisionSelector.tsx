@@ -69,7 +69,7 @@ export default function ColorVisionSelector({
           <label htmlFor={selectId} className="font-medium text-ink">
             {t("profile.colorVision.label")}
           </label>
-          <p className="text-sm text-ink-muted">{t("profile.colorVision.description")}</p>
+          <p className="text-ui text-ink-muted">{t("profile.colorVision.description")}</p>
         </div>
         <select
           id={selectId}
@@ -87,7 +87,7 @@ export default function ColorVisionSelector({
       </div>
 
       {error ? (
-        <p className="mt-2 text-sm text-n" role="alert">
+        <p className="mt-2 text-ui text-n" role="alert">
           {t(error)}
         </p>
       ) : null}

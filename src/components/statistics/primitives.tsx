@@ -23,7 +23,7 @@ export function CampaignChip({
     <span
       style={{ background: campaignTint(colorSlot), borderColor: campaignColor(colorSlot) }}
       className={`inline-flex shrink-0 items-center justify-center rounded-full border-[1.5px] font-extrabold uppercase text-ink ${
-        size === "md" ? "px-[10px] py-0.5 text-xs" : "min-w-[30px] px-2 text-[10px]"
+        size === "md" ? "px-[10px] py-0.5 text-help" : "min-w-[30px] px-2 text-label"
       }`}
     >
       {tag}
@@ -42,7 +42,7 @@ export function Avatar({ label, size = 34 }: { label: string; size?: number }) {
     <span
       aria-hidden="true"
       style={{ width: size, height: size }}
-      className="flex shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-extrabold uppercase text-brand"
+      className="flex shrink-0 items-center justify-center rounded-full bg-brand-soft text-ui font-extrabold uppercase text-brand"
     >
       {label}
     </span>
@@ -57,7 +57,7 @@ export function Avatar({ label, size = 34 }: { label: string; size?: number }) {
  */
 export function TiePill({ label }: { label: string }) {
   return (
-    <span className="inline-block rounded-full border border-brand px-[7px] text-[10px] font-bold text-brand">
+    <span className="inline-block rounded-full border border-brand px-[7px] text-label font-bold text-brand">
       {label}
     </span>
   );
@@ -109,7 +109,7 @@ export function HBar({
  */
 export function FewDataNote({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-start gap-[10px] rounded-[var(--radius-card)] bg-brand-soft px-[14px] py-3 text-[13px] leading-normal">
+    <div className="flex items-start gap-[10px] rounded-[var(--radius-card)] bg-brand-soft px-[14px] py-3 text-help leading-normal">
       <span aria-hidden="true" className="font-extrabold text-brand">
         i
       </span>
@@ -126,7 +126,7 @@ export function FewDataNote({ children }: { children: ReactNode }) {
  */
 export function SectionTitle({ children }: { children: ReactNode }) {
   return (
-    <h2 className="mb-[10px] font-display text-[17px] font-semibold text-ink">
+    <h2 className="mb-[10px] font-display text-section font-semibold text-ground-ink">
       {children}
     </h2>
   );
@@ -140,10 +140,10 @@ export function SectionTitle({ children }: { children: ReactNode }) {
  */
 export function PersonChip({ name, count }: { name: string; count: number }) {
   return (
-    <span className="flex items-center gap-1.5 rounded-full border border-border bg-bg py-[3px] pl-[3px] pr-[10px] text-xs font-semibold">
+    <span className="flex items-center gap-1.5 rounded-full border border-border bg-bg py-[3px] pl-[3px] pr-[10px] text-help font-semibold">
       <span
         aria-hidden="true"
-        className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-soft text-[10px] font-extrabold uppercase text-brand"
+        className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-soft text-label font-extrabold uppercase text-brand"
       >
         {name[0]}
       </span>

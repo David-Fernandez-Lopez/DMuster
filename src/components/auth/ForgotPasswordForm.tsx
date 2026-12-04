@@ -24,10 +24,10 @@ export default function ForgotPasswordForm() {
   if (state.sent) {
     return (
       <div className="flex flex-col gap-4">
-        <p className="rounded-[var(--radius-control)] bg-s-soft px-3 py-2 text-sm text-s" role="status">
+        <p className="rounded-[var(--radius-control)] bg-s-soft px-3 py-2 text-ui text-s" role="status">
           {t("passwordReset.forgot.sent")}
         </p>
-        <Link href="/login" className="text-center text-sm text-brand underline">
+        <Link href="/login" className="text-center text-ui text-brand underline">
           {t("passwordReset.backToLogin")}
         </Link>
       </div>
@@ -36,7 +36,7 @@ export default function ForgotPasswordForm() {
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
-      <p className="text-sm text-ink-muted">{t("passwordReset.forgot.subtitle")}</p>
+      <p className="text-ui text-ink-muted">{t("passwordReset.forgot.subtitle")}</p>
       <AuthField
         id="email"
         name="email"
@@ -48,7 +48,7 @@ export default function ForgotPasswordForm() {
       />
 
       {state.error ? (
-        <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-sm text-n" role="alert">
+        <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n" role="alert">
           {t(state.error)}
         </p>
       ) : null}
@@ -58,7 +58,7 @@ export default function ForgotPasswordForm() {
         pendingLabel={t("common.loading")}
         isPending={isPending}
       />
-      <Link href="/login" className="text-center text-sm text-brand underline">
+      <Link href="/login" className="text-center text-ui text-brand underline">
         {t("passwordReset.backToLogin")}
       </Link>
     </form>

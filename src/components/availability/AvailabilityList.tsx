@@ -92,7 +92,7 @@ export default function AvailabilityList({
       </div>
 
       {visibleDays.length === 0 ? (
-        <p className="mt-6 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6 text-center text-sm text-ink-muted">
+        <p className="mt-6 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6 text-center text-ui text-ink-muted">
           {t("availability.allDone")}
         </p>
       ) : (
@@ -110,7 +110,7 @@ export default function AvailabilityList({
               <section key={group.month} aria-labelledby={`month-${group.month}`}>
                 <h2
                   id={`month-${group.month}`}
-                  className="font-display text-lg font-semibold text-ink"
+                  className="font-display text-section font-semibold text-ink"
                 >
                   {capitalizedLabel}
                 </h2>

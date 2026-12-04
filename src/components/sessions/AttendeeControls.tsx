@@ -53,13 +53,13 @@ function AttendeeRow({ member, action }: AttendeeRowProps) {
     <div className="flex items-center gap-2 py-1.5">
       <span
         aria-hidden="true"
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand"
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-help font-semibold text-brand"
       >
         {initial}
       </span>
-      <span className="min-w-0 flex-1 truncate text-xs text-ink">{member.name}</span>
+      <span className="min-w-0 flex-1 truncate text-help text-ink">{member.name}</span>
       {member.isDm ? (
-        <span className="shrink-0 rounded-[var(--radius-control)] bg-brand-soft px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand">
+        <span className="shrink-0 rounded-[var(--radius-control)] bg-brand-soft px-1.5 py-0.5 text-label font-semibold uppercase tracking-wide text-brand">
           {t("date.dmBadge")}
         </span>
       ) : null}
@@ -71,7 +71,7 @@ function AttendeeRow({ member, action }: AttendeeRowProps) {
           disabled={action.pending || action.disabled}
           title={action.hint}
           aria-label={`${action.label} ${member.name}`}
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border text-sm font-semibold text-ink-muted transition-colors hover:border-brand hover:text-brand disabled:opacity-60"
+          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border text-ui font-semibold text-ink-muted transition-colors hover:border-brand hover:text-brand disabled:opacity-60"
         >
           {action.symbol}
         </button>
@@ -168,7 +168,7 @@ export default function AttendeeControls({
       role="group"
       aria-label={t("sessions.attendees")}
     >
-      <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+      <p className="text-help font-semibold uppercase tracking-wide text-ink-muted">
         {t("sessions.attendeesCount", { count: attending.length })}
       </p>
       <div className="flex flex-col">
@@ -192,7 +192,7 @@ export default function AttendeeControls({
 
       {notAttending.length > 0 ? (
         <>
-          <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-ink-muted">
+          <p className="mt-1 text-help font-semibold uppercase tracking-wide text-ink-muted">
             {t("sessions.notAttending")}
           </p>
           <div className="flex flex-col opacity-50">
@@ -225,7 +225,7 @@ export default function AttendeeControls({
       ) : null}
 
       {errorKey ? (
-        <p className="text-sm text-n" role="alert">
+        <p className="text-ui text-n" role="alert">
           {t(errorKey, errorParams)}
         </p>
       ) : null}

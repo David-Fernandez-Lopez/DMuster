@@ -71,7 +71,7 @@ export default function AcceptInviteForm({ token, email }: AcceptInviteFormProps
       />
 
       {state.error ? (
-        <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-sm text-n" role="alert">
+        <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n" role="alert">
           {t(state.error)}
         </p>
       ) : null}

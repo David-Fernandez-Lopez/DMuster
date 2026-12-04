@@ -66,7 +66,7 @@ export default function LeaveCampaignButton({
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold"
+        className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
       >
         {t("campaigns.actions.leave")}
       </button>
@@ -75,13 +75,13 @@ export default function LeaveCampaignButton({
 
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-sm text-ink">{t("campaigns.actions.confirmLeave")}</p>
+      <p className="text-ui text-ink">{t("campaigns.actions.confirmLeave")}</p>
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={handleLeave}
           disabled={isPending}
-          className="btn btn-no btn-filled min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-no btn-filled min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {isPending ? t("common.loading") : t("campaigns.actions.confirmLeaveYes")}
         </button>
@@ -89,13 +89,13 @@ export default function LeaveCampaignButton({
           type="button"
           onClick={() => setConfirming(false)}
           disabled={isPending}
-          className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {t("common.cancel")}
         </button>
       </div>
       {errorKey ? (
-        <p className="text-sm text-n" role="alert">
+        <p className="text-ui text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

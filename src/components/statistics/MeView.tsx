@@ -66,8 +66,8 @@ export default function MeView({
       <div className="flex items-center gap-3">
         <Avatar label={name[0] ?? "?"} size={44} />
         <div>
-          <div className="text-base font-bold">{name}</div>
-          <div className="text-xs text-ink-muted">
+          <div className="text-body font-bold">{name}</div>
+          <div className="text-help text-ink-muted">
             {t("statistics.me.line", {
               count: stats.campaignCount,
               role: stats.isDm ? t("statistics.me.roleBoth") : t("statistics.me.rolePlayer"),
@@ -77,7 +77,7 @@ export default function MeView({
       </div>
 
       {stats.campaignCount === 0 ? (
-        <p className="text-sm text-ink-muted">{t("statistics.campaign.noCampaigns")}</p>
+        <p className="text-ui text-ink-muted">{t("statistics.campaign.noCampaigns")}</p>
       ) : stats.empty ? (
         <EmptyState
           title={t("statistics.me.emptyTitle", { period: periodLabel })}
@@ -88,7 +88,7 @@ export default function MeView({
       ) : (
         <>
           <div>
-            <p className="mb-1 text-base leading-[1.7] [text-wrap:pretty]">
+            <p className="mb-1 text-body leading-[1.7] [text-wrap:pretty]">
               <RichText
                 text={
                   t("statistics.me.summary", {
@@ -103,7 +103,7 @@ export default function MeView({
               />
             </p>
             {stats.streak ? (
-              <p className="text-sm text-ink-muted">
+              <p className="text-ui text-ink-muted">
                 <RichText
                   text={t("statistics.me.streak", {
                     weeks: t("statistics.units.week", { count: stats.streak.weeks }),
@@ -119,15 +119,15 @@ export default function MeView({
               <div className="mb-3 flex items-center justify-between">
                 <CardLabel>{t("statistics.me.byCampaignTitle")}</CardLabel>
                 {stats.isDm ? (
-                  <span className="flex gap-2 text-[10px] font-bold text-ink-muted">
+                  <span className="flex gap-2 text-label font-bold text-ink-muted">
                     <span className="flex items-center gap-1">
-                      <span aria-hidden="true" className="h-2 w-2.5 rounded-[2px] bg-ink-muted" />
+                      <span aria-hidden="true" className="h-2 w-2.5 rounded-[var(--radius-cell)] bg-ink-muted" />
                       {t("statistics.me.legendPlayer")}
                     </span>
                     <span className="flex items-center gap-1">
                       <span
                         aria-hidden="true"
-                        className="h-2 w-2.5 rounded-[2px]"
+                        className="h-2 w-2.5 rounded-[var(--radius-cell)]"
                         style={{ background: LEGEND_DM_STRIPES }}
                       />
                       {t("statistics.me.legendDm")}
@@ -139,7 +139,7 @@ export default function MeView({
                 {stats.campaigns.map((campaign) => (
                   <div
                     key={campaign.campaignId}
-                    className="grid grid-cols-[30px_1fr_30px_44px] items-center gap-2 text-xs"
+                    className="grid grid-cols-[30px_1fr_30px_44px] items-center gap-2 text-help"
                   >
                     <CampaignChip
                       tag={directory.campaigns[campaign.campaignId]?.tag ?? ""}
@@ -155,7 +155,7 @@ export default function MeView({
                           width: `${(campaign.asPlayer / maxTotal) * 100}%`,
                           background: campaignColor(directory.campaigns[campaign.campaignId]?.colorSlot ?? 0),
                         }}
-                        className="rounded-[2px]"
+                        className="rounded-[var(--radius-cell)]"
                       />
                       {stats.isDm ? (
                         <div
@@ -163,7 +163,7 @@ export default function MeView({
                             width: `${(campaign.asDm / maxTotal) * 100}%`,
                             background: dmStripes(directory.campaigns[campaign.campaignId]?.colorSlot ?? 0),
                           }}
-                          className="rounded-[2px]"
+                          className="rounded-[var(--radius-cell)]"
                         />
                       ) : null}
                     </div>
@@ -174,7 +174,7 @@ export default function MeView({
                   </div>
                 ))}
               </div>
-              <div className="mt-[10px] text-[11px] text-ink-muted">
+              <div className="mt-[10px] text-label text-ink-muted">
                 {t("statistics.me.byCampaignNote")}
               </div>
             </StatCard>
@@ -186,7 +186,7 @@ export default function MeView({
                 </div>
                 <div className="flex flex-col gap-2">
                   {stats.companions.map((row) => (
-                    <div key={row.position} className="flex items-center gap-[10px] text-[13px]">
+                    <div key={row.position} className="flex items-center gap-[10px] text-help">
                       <span className="w-[22px] font-bold text-ink-muted">
                         {ordinal(row.position, locale)}
                       </span>
@@ -214,7 +214,7 @@ export default function MeView({
                     caption={t("statistics.campaign.responds")}
                     size={84}
                   />
-                  <p className="text-[13px] leading-[1.6]">
+                  <p className="text-help leading-[1.6]">
                     <RichText
                       text={
                         reliability.leadDays !== null
@@ -235,7 +235,7 @@ export default function MeView({
                   {STATES.map((state) => (
                     <span
                       key={state}
-                      className="flex items-center gap-1 text-[11px] font-semibold text-ink-muted"
+                      className="flex items-center gap-1 text-label font-semibold text-ink-muted"
                     >
                       <span
                         aria-hidden="true"
@@ -246,7 +246,7 @@ export default function MeView({
                     </span>
                   ))}
                 </div>
-                <div className="mt-2 text-[11px] text-ink-muted">
+                <div className="mt-2 text-label text-ink-muted">
                   {t("statistics.me.approxShort")}
                 </div>
               </StatCard>

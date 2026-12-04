@@ -47,15 +47,15 @@ export default function HeatmapCalendar({ heat, title, legend, locale }: Heatmap
     <StatCard wide>
       <div className="mb-3 flex items-baseline justify-between">
         <CardLabel>{title}</CardLabel>
-        <span className="flex items-center gap-[5px] text-[10px] text-ink-muted">
-          <span className="h-[9px] w-[9px] rounded-[2px] bg-border" />
+        <span className="flex items-center gap-[5px] text-label text-ink-muted">
+          <span className="h-[9px] w-[9px] rounded-[var(--radius-cell)] bg-border" />
           {legend.eligible}
           <span
-            className="ml-1.5 h-[9px] w-[9px] rounded-[2px]"
+            className="ml-1.5 h-[9px] w-[9px] rounded-[var(--radius-cell)]"
             style={{ background: cellColor({ date: "", count: 1, eligible: true, future: false }) }}
           />
           {legend.one}
-          <span className="ml-1.5 h-[9px] w-[9px] rounded-[2px] bg-brand" />
+          <span className="ml-1.5 h-[9px] w-[9px] rounded-[var(--radius-cell)] bg-brand" />
           {legend.two}
         </span>
       </div>
@@ -66,7 +66,7 @@ export default function HeatmapCalendar({ heat, title, legend, locale }: Heatmap
             aria-hidden="true"
             className="grid grid-cols-[26px_repeat(31,minmax(0,1fr))_20px] items-center gap-0.5"
           >
-            <span className="text-[10px] font-semibold text-ink-muted">
+            <span className="text-label font-semibold text-ink-muted">
               {monthShort(row.month, locale)}
             </span>
             {Array.from({ length: 31 }, (_, index) => {
@@ -74,12 +74,12 @@ export default function HeatmapCalendar({ heat, title, legend, locale }: Heatmap
               return (
                 <span
                   key={index}
-                  className="aspect-square max-h-4 rounded-[2px]"
+                  className="aspect-square max-h-4 rounded-[var(--radius-cell)]"
                   style={{ background: cellColor(day) }}
                 />
               );
             })}
-            <span className="text-right text-[10px] font-bold">{row.total || ""}</span>
+            <span className="text-right text-label font-bold">{row.total || ""}</span>
           </div>
         ))}
       </div>

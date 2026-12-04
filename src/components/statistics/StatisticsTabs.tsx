@@ -34,7 +34,7 @@ export default function StatisticsTabs() {
             key={tab.key}
             href={`${tab.href}${query}`}
             aria-current={active ? "page" : undefined}
-            className={`flex-1 px-1.5 py-[10px] text-center text-[13px] font-bold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${
+            className={`flex-1 px-1.5 py-[10px] text-center text-help font-bold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${
               active ? "bg-brand text-on-brand" : "text-ink"
             }`}
           >

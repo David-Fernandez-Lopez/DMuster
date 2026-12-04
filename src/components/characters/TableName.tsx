@@ -33,7 +33,7 @@ export default function TableName({ characterName, playerName, isDm, className =
   return (
     <span className="inline-flex min-w-0 flex-col">
       <span className={className}>{first}</span>
-      <span className={`text-xs font-normal text-ink-muted ${playerClassName}`}>{playerName}</span>
+      <span className={`text-help font-normal text-ink-muted ${playerClassName}`}>{playerName}</span>
     </span>
   );
 }

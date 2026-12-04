@@ -28,17 +28,17 @@ export default async function ResetPasswordPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="text-center font-display text-xl font-semibold text-ink">
+      <h2 className="text-center font-display text-section font-semibold text-ink">
         {t("passwordReset.reset.title")}
       </h2>
       {valid ? (
         <ResetPasswordForm token={token} />
       ) : (
         <div className="flex flex-col gap-4">
-          <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-sm text-n" role="alert">
+          <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n" role="alert">
             {t("passwordReset.errors.invalidToken")}
           </p>
-          <Link href="/forgot-password" className="text-center text-sm text-brand underline">
+          <Link href="/forgot-password" className="text-center text-ui text-brand underline">
             {t("passwordReset.reset.requestAnother")}
           </Link>
         </div>

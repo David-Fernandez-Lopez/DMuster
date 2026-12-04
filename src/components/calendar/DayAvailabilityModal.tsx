@@ -125,7 +125,7 @@ export default function DayAvailabilityModal({
             <div className="flex items-start justify-between gap-3">
               <h2
                 id={titleId}
-                className="font-display text-lg font-semibold text-ink first-letter:uppercase"
+                className="font-display text-section font-semibold text-ink first-letter:uppercase"
               >
                 {longDate}
               </h2>
@@ -135,7 +135,7 @@ export default function DayAvailabilityModal({
                 aria-label={t("common.close")}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-border text-ink-muted transition-colors hover:bg-brand-soft"
               >
-                <span aria-hidden="true" className="text-lg leading-none">
+                <span aria-hidden="true" className="text-card leading-none">
                   ×
                 </span>
               </button>

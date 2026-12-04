@@ -68,7 +68,7 @@ export default function HorizonSelector({
   return (
     <div>
       <div className="flex items-center gap-2">
-        <label htmlFor={selectId} className="text-sm font-medium text-ink">
+        <label htmlFor={selectId} className="text-ui font-medium text-ink">
           {t("availability.horizon.label")}
         </label>
         <select
@@ -90,7 +90,7 @@ export default function HorizonSelector({
 
       {error ? (
         <p
-          className="mt-2 rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-sm text-n"
+          className="mt-2 rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n"
           role="alert"
         >
           {t(error)}

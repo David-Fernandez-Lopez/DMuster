@@ -47,7 +47,7 @@ export default function LoginForm({
   return (
     <form action={formAction} className="flex flex-col gap-4">
       {passwordWasReset ? (
-        <p className="rounded-[var(--radius-control)] bg-s-soft px-3 py-2 text-sm text-s" role="status">
+        <p className="rounded-[var(--radius-control)] bg-s-soft px-3 py-2 text-ui text-s" role="status">
           {t("passwordReset.reset.done")}
         </p>
       ) : null}
@@ -71,7 +71,7 @@ export default function LoginForm({
       />
 
       {state.error ? (
-        <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-sm text-n" role="alert">
+        <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n" role="alert">
           {t(state.error)}
         </p>
       ) : null}
@@ -82,7 +82,7 @@ export default function LoginForm({
         isPending={isPending}
       />
       {showForgotPassword ? (
-        <Link href="/forgot-password" className="text-center text-sm text-brand underline">
+        <Link href="/forgot-password" className="text-center text-ui text-brand underline">
           {t("auth.login.forgotPassword")}
         </Link>
       ) : null}

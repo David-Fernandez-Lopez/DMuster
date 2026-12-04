@@ -152,7 +152,7 @@ export default function CharacterFormModal({
   /** Renders the translated error under a field, if the API flagged it. */
   const fieldError = (field: string) =>
     fieldErrors[field] ? (
-      <p className="text-sm text-n" role="alert">
+      <p className="text-ui text-n" role="alert">
         {t(fieldErrors[field])}
       </p>
     ) : null;
@@ -167,12 +167,12 @@ export default function CharacterFormModal({
   return (
     <FiltersModal title={title} onClose={onClose}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <p className="-mt-2 text-sm text-ink-muted">{isOwn ? campaignName : `${campaignName} · ${player.name}`}</p>
+        <p className="-mt-2 text-ui text-ink-muted">{isOwn ? campaignName : `${campaignName} · ${player.name}`}</p>
 
         {mode === "change" && character ? (
           <>
             <fieldset className="flex flex-col gap-2">
-              <legend className="mb-2 text-sm font-medium text-ink">
+              <legend className="mb-2 text-ui font-medium text-ink">
                 {t("characters.form.whatBecame", { name: character.name })}
               </legend>
               {ENDINGS.map((value) => (
@@ -192,7 +192,7 @@ export default function CharacterFormModal({
                   />
                   <span className="flex flex-col">
                     <span className="font-semibold text-ink">{t(`characters.status.${value}`)}</span>
-                    <span className="text-sm text-ink-muted">
+                    <span className="text-ui text-ink-muted">
                       {t(value === "RETIRED" ? "characters.form.retiredHint" : "characters.form.fallenHint")}
                     </span>
                   </span>
@@ -201,7 +201,7 @@ export default function CharacterFormModal({
             </fieldset>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={`${ids}-epitaph`} className="text-sm font-medium text-ink">
+              <label htmlFor={`${ids}-epitaph`} className="text-ui font-medium text-ink">
                 {optionalLabel(t("characters.form.epitaph"))}
               </label>
               <input
@@ -221,7 +221,7 @@ export default function CharacterFormModal({
         ) : null}
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${ids}-name`} className="text-sm font-medium text-ink">
+          <label htmlFor={`${ids}-name`} className="text-ui font-medium text-ink">
             {mode === "change" ? t("characters.form.newName") : t("characters.form.name")}
           </label>
           <input
@@ -239,7 +239,7 @@ export default function CharacterFormModal({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${ids}-concept`} className="text-sm font-medium text-ink">
+          <label htmlFor={`${ids}-concept`} className="text-ui font-medium text-ink">
             {optionalLabel(t("characters.form.concept"))}
           </label>
           <input
@@ -252,7 +252,7 @@ export default function CharacterFormModal({
             aria-describedby={`${ids}-concept-hint`}
             className={fieldClass}
           />
-          <p id={`${ids}-concept-hint`} className="text-sm text-ink-muted">
+          <p id={`${ids}-concept-hint`} className="text-ui text-ink-muted">
             {t("characters.form.conceptHint")}
           </p>
           {fieldError("concept")}
@@ -289,32 +289,32 @@ export default function CharacterFormModal({
                 <DiceKindBadge kind="FUMBLE" label={t("characters.fumbles", { count: unassigned.fumble })} />
               ) : null}
             </div>
-            <p className="mt-2 pl-8 text-sm text-ink-muted">
+            <p className="mt-2 pl-8 text-ui text-ink-muted">
               {isOwn ? t("characters.form.assignHint") : t("characters.form.assignHintOther", { player: player.name })}
             </p>
           </div>
         ) : null}
 
         {mode === "change" && character ? (
-          <p className="text-sm text-ink-muted">
+          <p className="text-ui text-ink-muted">
             {t("characters.form.changeNote", { old: character.name, new: shownName })}
           </p>
         ) : null}
 
         {errorKey && errorKey !== startedErrorKey ? (
-          <p className="text-sm text-n" role="alert">
+          <p className="text-ui text-n" role="alert">
             {t(errorKey)}
           </p>
         ) : null}
 
         <div className="flex gap-2">
-          <button type="button" onClick={onClose} className="btn btn-secondary min-h-[44px] px-4 text-sm font-semibold">
+          <button type="button" onClick={onClose} className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold">
             {mode === "create" ? t("characters.form.notNow") : t("common.cancel")}
           </button>
           <button
             type="submit"
             disabled={isPending}
-            className="btn btn-primary btn-filled min-h-[44px] flex-1 px-4 text-sm font-semibold"
+            className="btn btn-primary btn-filled min-h-[44px] flex-1 px-4 text-ui font-semibold"
           >
             {mode === "change"
               ? t("characters.form.saveChange")

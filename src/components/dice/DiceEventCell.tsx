@@ -54,7 +54,7 @@ export default function DiceEventCell({
         type="button"
         onClick={() => setMode("detail")}
         title={whenLabel}
-        className="w-full rounded-[var(--radius-control)] px-2 py-1.5 text-left text-[13px] font-semibold text-ink hover:bg-brand-soft"
+        className="w-full rounded-[var(--radius-control)] px-2 py-1.5 text-left text-help font-semibold text-ink hover:bg-brand-soft"
       >
         {label}
       </button>
@@ -65,7 +65,7 @@ export default function DiceEventCell({
             <div>
               <DiceKindBadge kind={entry.kind} label={t(`diceEvents.kind.${entry.kind}`)} />
             </div>
-            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-ui">
               <dt className="text-ink-muted">{t("diceEvents.form.player")}</dt>
               <dd className="font-semibold text-ink">
                 <TableName

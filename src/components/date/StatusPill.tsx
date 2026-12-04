@@ -24,7 +24,7 @@ const STATUS_STYLE: Record<
 };
 
 const PILL_CLASS =
-  "inline-flex shrink-0 items-center gap-1 rounded-[var(--radius-control)] px-2 py-0.5 text-xs font-semibold";
+  "inline-flex shrink-0 items-center gap-1 rounded-[var(--radius-control)] px-2 py-0.5 text-help font-semibold";
 
 interface StatusPillProps {
   /** The member's stored response, or `null` when unanswered. */

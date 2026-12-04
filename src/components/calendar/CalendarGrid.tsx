@@ -230,7 +230,7 @@ export default function CalendarGrid({
         {weekdayHeaders.map((label, index) => (
           <div
             key={index}
-            className="bg-bg-elevated py-2 text-center text-xs font-semibold uppercase tracking-wide text-ink-muted"
+            className="bg-bg-elevated py-2 text-center text-help font-semibold uppercase tracking-wide text-ink-muted"
           >
             {label}
           </div>

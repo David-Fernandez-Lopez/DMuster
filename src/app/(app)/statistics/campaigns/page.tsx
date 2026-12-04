@@ -33,5 +33,5 @@ export default async function CampaignsStatisticsPage({
   }
 
   const { t } = await getServerTranslation();
-  return <p className="text-sm text-ink-muted">{t("statistics.campaign.noCampaigns")}</p>;
+  return <p className="text-ui text-ground-ink">{t("statistics.campaign.noCampaigns")}</p>;
 }

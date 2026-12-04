@@ -36,7 +36,7 @@
 
   --color-s: light-dark(#3e9a63, #5fbe85);
   --color-s-soft: light-dark(#cde9d5, #233b2c);
-  --color-n: light-dark(#c24b3a, #e0745e);
+  --color-n: light-dark(#b8402f, #e0745e);
   --color-n-soft: light-dark(#f1cfc7, #3e241e);
   --color-t: light-dark(#c79a3e, #dcb85a);
   --color-t-soft: light-dark(#ede0be, #3a3016);
@@ -310,8 +310,74 @@
   --font-display: var(--font-cinzel), serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
+  /* Radii by function: chips, filters, tags, navigation and avatars are fully round;
+     status pills, buttons and inputs 8; cards, modals and wood 14; chart cells 2. */
+  --radius-chip: 9999px;
   --radius-card: 14px;
   --radius-control: 8px;
+  --radius-cell: 2px;
+
+  /* The three page widths (max-w-form, max-w-list, max-w-wide): forms 640, lists 800,
+     grids, the calendar and tables 1100. Every page uses one of them. */
+  --container-form: 640px;
+  --container-list: 800px;
+  --container-wide: 1100px;
+
+  /*
+   * The closed type scale (RW-07). Tailwind's own sizes (text-sm, text-xl…) are removed,
+   * so nothing outside these nine roles can be written; typeScale.test.ts also checks
+   * the source. Sizes that differ between a desktop and a phone come from --fs-* below,
+   * so one class is responsive without any arbitrary value. Line height, weight and the
+   * label's tracking travel with the size.
+   */
+  --text-*: initial;
+  --text-title: var(--fs-title);
+  --text-title--line-height: 1.2;
+  --text-title--font-weight: 600;
+  --text-section: var(--fs-section);
+  --text-section--line-height: 1.25;
+  --text-section--font-weight: 600;
+  --text-name: var(--fs-name);
+  --text-name--line-height: 1.3;
+  --text-name--font-weight: 700;
+  --text-card: var(--fs-card);
+  --text-card--line-height: 1.35;
+  --text-card--font-weight: 700;
+  --text-body: var(--fs-body);
+  --text-body--line-height: 1.5;
+  --text-ui: var(--fs-ui);
+  --text-ui--line-height: 1.4;
+  --text-help: var(--fs-help);
+  --text-help--line-height: 1.4;
+  --text-label: var(--fs-label);
+  --text-label--line-height: 1.3;
+  --text-label--font-weight: 700;
+  --text-label--letter-spacing: 0.06em;
+  --text-figure: var(--fs-figure);
+  --text-figure--line-height: 1.1;
+  --text-figure--font-weight: 700;
+}
+
+/* Sizes of the type scale: the phone value, and the desktop one from 768 px (Tailwind's md). */
+:root {
+  --fs-title: 26px;
+  --fs-section: 19px;
+  --fs-name: 20px;
+  --fs-card: 17px;
+  --fs-body: 15px;
+  --fs-ui: 15px;
+  --fs-help: 13px;
+  --fs-label: 12px;
+  --fs-figure: 22px;
+}
+@media (min-width: 48rem) {
+  :root {
+    --fs-title: 32px;
+    --fs-section: 22px;
+    --fs-body: 16px;
+    --fs-ui: 14px;
+    --fs-figure: 28px;
+  }
 }
 
 body {
@@ -443,6 +509,19 @@ body {
   .btn-filled:hover:not(:disabled) {
     /* Lightens, never darkens: the dark text must not lose contrast on hover. */
     background-color: color-mix(in oklab, var(--btn-fill, var(--btn-fillet)) 90%, white);
+  }
+}
+
+/*
+ * Pills and legends that float over the page ground (the calendar's legend, notices): cream
+ * in Pergamino, a dark veil in Bosque, so the text on them never sits on the stained ground.
+ */
+@layer components {
+  .dm-floating-pill {
+    background-color: light-dark(rgb(248 243 234 / 0.92), rgb(0 0 0 / 0.35));
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-ink);
   }
 }
 

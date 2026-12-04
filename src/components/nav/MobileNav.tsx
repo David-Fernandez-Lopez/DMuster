@@ -130,7 +130,7 @@ export default function MobileNav({
           <form action={logout} className="mt-1 border-t border-border pt-1">
             <button
               type="submit"
-              className="flex min-h-[44px] w-full items-center rounded-full px-4 text-sm font-semibold text-ink-muted transition-colors hover:text-ink"
+              className="flex min-h-[44px] w-full items-center rounded-full px-4 text-ui font-semibold text-ink-muted transition-colors hover:text-ink"
             >
               {labels.logout}
             </button>

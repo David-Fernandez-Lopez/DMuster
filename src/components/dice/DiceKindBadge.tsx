@@ -23,7 +23,7 @@ export default function DiceKindBadge({ kind, label }: DiceKindBadgeProps) {
       : "border border-dashed border-brand bg-transparent text-brand";
 
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold ${style}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-help font-bold ${style}`}>
       <DiceKindIcon kind={kind} className="h-3.5 w-3.5" />
       {label}
     </span>

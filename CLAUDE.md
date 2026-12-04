@@ -317,6 +317,14 @@ and `/forgot-password` / `/reset-password/*` return 404).
   `CRONICA_RENDER_ORIGIN` (default loopback), never the request's Host, and forwards only the session cookie;
   images are cached on disk per user, screen, language and a hash of the year's data. Never Satori: it cannot draw
   the textures and stains.
+- **Type, widths, radii and ground (RW-07)**: the type scale is closed to nine roles in `globals.css`
+  (`text-title|section|name|card|body|ui|help|label|figure`; Tailwind's own sizes are removed from the theme and
+  `typeScale.test.ts` fails on any `text-sm` or `text-[13px]`). Pages use `max-w-form` (640), `max-w-list` (800) or
+  `max-w-wide` (1100) (`e2e/layout-widths.spec.ts`). Radii: `rounded-full` / `--radius-chip` for chips, tags, navigation and avatars,
+  `--radius-control` (8) for pills, buttons and inputs, `--radius-card` (14) for cards, modals and wood, `--radius-cell` (2) for
+  chart cells. The page ground (`papyrus.css`) is the green glow and grain in Bosque and the stains and vignette in
+  Pergamino: only a big title goes straight on it, the rest on cards or floating pills (`.dm-floating-pill`), or in
+  `text-ground-ink`. The default No red (`n`) is `#b8402f` in Pergamino so error text reads at 4.5:1 on cards.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

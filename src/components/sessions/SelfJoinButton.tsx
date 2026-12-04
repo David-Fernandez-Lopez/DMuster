@@ -62,12 +62,12 @@ export default function SelfJoinButton({ sessionId }: SelfJoinButtonProps) {
         type="button"
         onClick={handleClick}
         disabled={isPending}
-        className="btn btn-primary min-h-[44px] w-full text-sm font-semibold disabled:opacity-60"
+        className="btn btn-primary min-h-[44px] w-full text-ui font-semibold disabled:opacity-60"
       >
         {isPending ? t("common.loading") : t("sessions.selfJoin")}
       </button>
       {errorKey ? (
-        <p className="text-sm text-n" role="alert">
+        <p className="text-ui text-n" role="alert">
           {t(errorKey, errorParams)}
         </p>
       ) : null}
