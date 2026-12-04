@@ -49,6 +49,9 @@ test.describe.serial("characters", () => {
       const dialog = page.getByRole("dialog");
       await dialog.getByLabel("Nombre").fill("Shallan");
       await dialog.getByLabel(/Concepto/).fill("Tejedora de luz");
+      // She has played Shallan for years: the origin is not "today".
+      await dialog.getByLabel("Mes").selectOption({ label: "marzo" });
+      await dialog.getByLabel("Año").fill("2019");
       const assign = dialog.getByRole("checkbox", { name: "Asignar a Shallan tus 2 tiradas anteriores" });
       await expect(assign).toBeChecked();
       await expect(dialog.getByText("1 crítico")).toBeVisible();
@@ -58,7 +61,26 @@ test.describe.serial("characters", () => {
 
       await expect(dialog).toBeHidden();
       await expect(card.getByText("Shallan", { exact: true })).toBeVisible();
-      await expect(card.getByText(/Tejedora de luz · en la mesa desde/)).toBeVisible();
+      await expect(card.getByText(/Tejedora de luz · en la mesa desde marzo de 2019/)).toBeVisible();
+    });
+
+    test("edits the month she has been at the table since, and refuses a future one", async ({ page }) => {
+      const card = await academiaCard(page);
+      await card.getByRole("button", { name: "Editar personaje" }).click();
+      const dialog = page.getByRole("dialog");
+      await expect(dialog.getByLabel("Mes")).toHaveValue("3");
+      await expect(dialog.getByLabel("Año")).toHaveValue("2019");
+
+      await dialog.getByLabel("Año").fill(String(new Date().getFullYear() + 1));
+      await dialog.getByRole("button", { name: "Guardar" }).click();
+      await expect(dialog.getByText("El personaje no puede haber empezado en el futuro.")).toBeVisible();
+
+      await dialog.getByLabel("Mes").selectOption({ label: "enero" });
+      await dialog.getByLabel("Año").fill("2018");
+      await expectNoBlockingViolations(page, '[role="dialog"]');
+      await dialog.getByRole("button", { name: "Guardar" }).click();
+      await expect(dialog).toBeHidden();
+      await expect(card.getByText(/en la mesa desde enero de 2018/)).toBeVisible();
     });
 
     test("the log shows the character first and the player underneath", async ({ page }) => {

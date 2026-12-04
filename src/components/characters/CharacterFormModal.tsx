@@ -13,6 +13,8 @@ import {
   CHARACTER_NAME_MAX_LENGTH,
 } from "@/lib/validation/character";
 
+import StartedSinceField, { currentStartedSince, startedSinceOf, toStartedMonth } from "./StartedSinceField";
+
 /** What the modal does: a first character, a change of character, or an edit. */
 export type CharacterFormMode = "create" | "change" | "edit";
 
@@ -25,7 +27,7 @@ interface CharacterFormModalProps {
   /** Whether the viewer is that player (wording: "your rolls" vs "Ana's rolls"). */
   isOwn: boolean;
   /** The player's active character: edited in "edit", closed in "change". */
-  character?: { id: string; name: string; concept: string | null } | null;
+  character?: { id: string; name: string; concept: string | null; startedMonth?: string } | null;
   /** The player's entries in the campaign without a character (offered on create). */
   unassigned: UnassignedEntryCount;
   onClose: () => void;
@@ -59,6 +61,10 @@ export default function CharacterFormModal({
 
   const [name, setName] = useState(mode === "edit" ? (character?.name ?? "") : "");
   const [concept, setConcept] = useState(mode === "edit" ? (character?.concept ?? "") : "");
+  // Since when the character is at the table: this month for a new one, its own month on edit.
+  const initialStarted =
+    mode === "edit" && character?.startedMonth ? startedSinceOf(character.startedMonth) : currentStartedSince();
+  const [started, setStarted] = useState(initialStarted);
   const earlier = unassigned.critical + unassigned.fumble;
   const [assign, setAssign] = useState(true);
   const [ending, setEnding] = useState<(typeof ENDINGS)[number] | null>(null);
@@ -76,6 +82,9 @@ export default function CharacterFormModal({
           ? t("characters.form.createTitle")
           : t("characters.form.createTitleFor", { name: player.name });
   const shownName = name.trim() || t("characters.form.unnamed");
+  // The month's errors belong under its field, whether the API or the service raised them.
+  const startedErrorKey =
+    fieldErrors.startedMonth ?? (errorKey?.startsWith("characters.errors.started") ? errorKey : null);
 
   /**
    * Sends the form: PUT for an edit, POST otherwise (with `close` on a change
@@ -99,7 +108,14 @@ export default function CharacterFormModal({
           ? await fetch(`/api/campaigns/${campaignId}/characters/${character?.id}`, {
               method: "PUT",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ name, concept }),
+              // Only a month the person changed is sent: the stored date is kept otherwise.
+              body: JSON.stringify({
+                name,
+                concept,
+                ...(toStartedMonth(started) !== toStartedMonth(initialStarted)
+                  ? { startedMonth: toStartedMonth(started) }
+                  : {}),
+              }),
             })
           : await fetch(`/api/campaigns/${campaignId}/characters`, {
               method: "POST",
@@ -108,6 +124,7 @@ export default function CharacterFormModal({
                 userId: player.userId,
                 name,
                 concept,
+                startedMonth: toStartedMonth(started),
                 assignPrevious: mode === "create" && earlier > 0 && assign,
                 close: mode === "change" ? { status: ending, epitaph } : null,
               }),
@@ -150,9 +167,7 @@ export default function CharacterFormModal({
   return (
     <FiltersModal title={title} onClose={onClose}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <p className="-mt-2 text-sm text-ink-muted">
-          {isOwn ? campaignName : `${campaignName} · ${player.name}`}
-        </p>
+        <p className="-mt-2 text-sm text-ink-muted">{isOwn ? campaignName : `${campaignName} · ${player.name}`}</p>
 
         {mode === "change" && character ? (
           <>
@@ -243,6 +258,14 @@ export default function CharacterFormModal({
           {fieldError("concept")}
         </div>
 
+        <StartedSinceField
+          id={ids}
+          value={started}
+          onChange={setStarted}
+          error={startedErrorKey ? t(startedErrorKey) : null}
+          fieldClass={fieldClass}
+        />
+
         {mode === "create" && earlier > 0 ? (
           <div className="rounded-[var(--radius-card)] border border-border p-3">
             <label className="flex cursor-pointer items-start gap-3">
@@ -267,9 +290,7 @@ export default function CharacterFormModal({
               ) : null}
             </div>
             <p className="mt-2 pl-8 text-sm text-ink-muted">
-              {isOwn
-                ? t("characters.form.assignHint")
-                : t("characters.form.assignHintOther", { player: player.name })}
+              {isOwn ? t("characters.form.assignHint") : t("characters.form.assignHintOther", { player: player.name })}
             </p>
           </div>
         ) : null}
@@ -280,18 +301,14 @@ export default function CharacterFormModal({
           </p>
         ) : null}
 
-        {errorKey ? (
+        {errorKey && errorKey !== startedErrorKey ? (
           <p className="text-sm text-n" role="alert">
             {t(errorKey)}
           </p>
         ) : null}
 
         <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="btn btn-secondary min-h-[44px] px-4 text-sm font-semibold"
-          >
+          <button type="button" onClick={onClose} className="btn btn-secondary min-h-[44px] px-4 text-sm font-semibold">
             {mode === "create" ? t("characters.form.notNow") : t("common.cancel")}
           </button>
           <button

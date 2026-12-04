@@ -11,7 +11,7 @@ interface CharacterButtonProps {
   campaignName: string;
   player: { userId: string; name: string };
   isOwn: boolean;
-  character?: { id: string; name: string; concept: string | null } | null;
+  character?: { id: string; name: string; concept: string | null; startedMonth?: string } | null;
   unassigned: UnassignedEntryCount;
   /** Visible text of the button. */
   label: string;

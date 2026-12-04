@@ -15,6 +15,8 @@ import { lockRow } from "@/lib/rowLock";
 jest.mock("@/generated/prisma/enums", () => ({ CampaignRole: { DM: "DM", PLAYER: "PLAYER" } }));
 jest.mock("@/lib/rowLock", () => ({ lockRow: jest.fn() }));
 jest.mock("@/lib/authz", () => ({ getCampaignRole: jest.fn() }));
+jest.mock("@/lib/env", () => ({ env: { APP_TIMEZONE: "Europe/Madrid" } }));
+jest.mock("@/lib/today", () => ({ todayIso: () => "2026-12-03" }));
 jest.mock("@/lib/prisma", () => ({
   prisma: {
     $transaction: jest.fn(),
@@ -31,6 +33,7 @@ type CharacterRecord = {
   concept: string | null;
   status: "ACTIVE" | "RETIRED" | "FALLEN";
   epitaph: string | null;
+  startedAt?: Date;
   endedAt: Date | null;
   createdById: string;
 };
@@ -100,6 +103,78 @@ beforeEach(() => {
 });
 
 const active = (userId: string) => characters.filter((c) => c.userId === userId && c.status === "ACTIVE");
+
+describe("createCharacter · the month it started in", () => {
+  it("starts now when no month is given", async () => {
+    await createCharacter("academia", "ana", { userId: "ana", name: "Shallan" });
+
+    expect(characters[0].startedAt).toBeUndefined(); // the column's default (now) applies
+  });
+
+  it("stores the chosen month as noon UTC of its first day", async () => {
+    await createCharacter("academia", "ana", { userId: "ana", name: "Shallan", startedMonth: "2019-03" });
+
+    expect(characters[0].startedAt?.toISOString()).toBe("2019-03-01T12:00:00.000Z");
+  });
+
+  it("accepts the current month and refuses a future one", async () => {
+    await expect(
+      createCharacter("academia", "ana", { userId: "ana", name: "Shallan", startedMonth: "2026-12" }),
+    ).resolves.toMatchObject({ ok: true });
+
+    await expect(
+      createCharacter("academia", "david", { userId: "david", name: "Kaladin", startedMonth: "2027-01" }),
+    ).resolves.toEqual({ ok: false, error: "characters.errors.startedFuture" });
+    expect(characters).toHaveLength(1);
+  });
+
+  it("does not close the active character when the month is refused", async () => {
+    await createCharacter("academia", "ana", { userId: "ana", name: "Shallan" });
+
+    await createCharacter("academia", "ana", {
+      userId: "ana",
+      name: "Velo",
+      startedMonth: "2027-01",
+      close: { status: "RETIRED" },
+    });
+
+    expect(active("ana")).toHaveLength(1);
+    expect(characters[0].status).toBe("ACTIVE");
+  });
+});
+
+describe("updateCharacter · the month it started in", () => {
+  it("moves the start to the chosen month and keeps it when none is sent", async () => {
+    await createCharacter("academia", "ana", { userId: "ana", name: "Shallan" });
+
+    await updateCharacter("academia", "c1", "ana", { name: "Shallan", startedMonth: "2018-07" });
+    expect(characters[0].startedAt?.toISOString()).toBe("2018-07-01T12:00:00.000Z");
+
+    await updateCharacter("academia", "c1", "ana", { name: "Shallan Davar" });
+    expect(characters[0].startedAt?.toISOString()).toBe("2018-07-01T12:00:00.000Z");
+  });
+
+  it("refuses a future month", async () => {
+    await createCharacter("academia", "ana", { userId: "ana", name: "Shallan" });
+
+    await expect(updateCharacter("academia", "c1", "ana", { name: "Shallan", startedMonth: "2027-01" })).resolves.toEqual({
+      ok: false,
+      error: "characters.errors.startedFuture",
+    });
+  });
+
+  it("refuses a closed character a start after the month it ended in", async () => {
+    await createCharacter("academia", "ana", { userId: "ana", name: "Shallan", startedMonth: "2019-03" });
+    characters[0].status = "FALLEN";
+    characters[0].endedAt = new Date("2021-05-10T10:00:00Z");
+
+    await expect(updateCharacter("academia", "c1", "ana", { name: "Shallan", startedMonth: "2021-06" })).resolves.toEqual({
+      ok: false,
+      error: "characters.errors.startedAfterEnd",
+    });
+    await expect(updateCharacter("academia", "c1", "ana", { name: "Shallan", startedMonth: "2021-05" })).resolves.toMatchObject({ ok: true });
+  });
+});
 
 describe("createCharacter", () => {
   it("creates the player's character under the campaign lock, with the actor as author", async () => {

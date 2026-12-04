@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { ISO_MONTH_PATTERN } from "@/lib/characterDates";
+
 // Validation error messages are i18n keys, not user-facing text: the client
 // resolves them through `t(...)` so no copy is ever hardcoded here.
 
@@ -30,6 +32,16 @@ const name = z
   .min(1, { error: "characters.errors.nameRequired" })
   .max(CHARACTER_NAME_MAX_LENGTH, { error: "characters.errors.nameTooLong" });
 
+/**
+ * The month a character has been at the table since, "YYYY-MM". Optional: left out,
+ * a new character starts now and an edit leaves the date alone. Not-in-the-future and
+ * not-after-the-end are rules of the service, which knows today and the end date.
+ */
+const startedMonth = z
+  .string()
+  .regex(ISO_MONTH_PATTERN, { error: "characters.errors.startedInvalid" })
+  .nullish();
+
 const concept = optionalText(CHARACTER_CONCEPT_MAX_LENGTH, "characters.errors.conceptTooLong");
 const epitaph = optionalText(CHARACTER_EPITAPH_MAX_LENGTH, "characters.errors.epitaphTooLong");
 
@@ -42,6 +54,7 @@ export const characterCreateSchema = z.object({
   userId: z.string().trim().min(1, { error: "characters.errors.playerRequired" }),
   name,
   concept,
+  startedMonth,
   /** Also give the new character the player's entries in the campaign that have none yet. */
   assignPrevious: z.boolean().optional(),
   close: z
@@ -62,6 +75,7 @@ export type CharacterCreateInput = z.infer<typeof characterCreateSchema>;
 export const characterUpdateSchema = z.object({
   name,
   concept,
+  startedMonth,
   epitaph,
 });
 

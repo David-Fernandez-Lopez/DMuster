@@ -836,7 +836,11 @@
       "changeNote": "{{old}}’s rolls stay theirs; new ones will go to {{new}}.",
       "notNow": "Not now",
       "save": "Save character",
-      "saveChange": "Save change"
+      "saveChange": "Save change",
+      "startedLabel": "At the table since",
+      "startedMonth": "Month",
+      "startedYear": "Year",
+      "startedHint": "The month and year this character began to be played. You can change it later."
     },
     "errors": {
       "unauthorized": "You must sign in.",
@@ -854,7 +858,10 @@
       "nameRequired": "Give the character a name.",
       "nameTooLong": "The name is too long.",
       "conceptTooLong": "The concept is too long.",
-      "epitaphTooLong": "The epitaph is too long."
+      "epitaphTooLong": "The epitaph is too long.",
+      "startedInvalid": "Enter a valid month and year.",
+      "startedFuture": "A character cannot have started in the future.",
+      "startedAfterEnd": "A character cannot have started after it ended."
     },
     "epitaphQuote": "“{{text}}”",
     "editShort": "Edit",
