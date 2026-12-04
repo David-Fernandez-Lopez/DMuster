@@ -188,6 +188,16 @@ describe.each(PALETTES)("palette %s", (mode) => {
       }
     });
 
+    it("shows the current navigation item on the wood: the brand pill (Bosque) or a cream one (Pergamino)", () => {
+      if (theme === "dark") {
+        expect(contrastRatio(token("on-brand", theme), token("brand", theme))).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(token("brand", theme), token("wood", theme))).toBeGreaterThanOrEqual(3);
+      } else {
+        expect(contrastRatio(token("brand", theme), token("bg-elevated", theme))).toBeGreaterThanOrEqual(4.5);
+        expect(contrastRatio(token("bg-elevated", theme), token("wood", theme))).toBeGreaterThanOrEqual(3);
+      }
+    });
+
     it("reads the wood's ink on the wood, and the ground's ink on the page", () => {
       expect(contrastRatio(token("wood-ink", theme), token("wood", theme))).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(token("wood-muted", theme), token("wood", theme))).toBeGreaterThanOrEqual(4.5);

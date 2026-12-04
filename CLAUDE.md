@@ -330,6 +330,12 @@ and `/forgot-password` / `/reset-password/*` return 404).
   answers `status-s|o|t|n|b` and `status-none`, `crit`, `fumble`, `seal`, `retired`, `fallen`), all at a 1.75 stroke, decorative unless
   given a `label`. `StatusIcon` and `DiceKindIcon` are thin wrappers over it. No character is used as an icon (`iconChars.test.ts`),
   and a button that is only an icon carries an `aria-label` (`e2e/icons.spec.ts`). The Crónica's own screens keep their own.
+- **Wood, runes and logo (RW-09)**: walnut is the app's structure, never content: navigation bar, screen / modal / panel headers and the
+  calendar frame, never buttons or cards (`woodUsage.test.ts`). The recipe is `.dm-wood` + `.dm-groove` in `globals.css` (colours through
+  `light-dark()`, textures `public/textures/*.svg`, under 10 KB in total), the pieces `Wood`, `WoodBar`, `WoodHeader`, `WoodFrame`, `Rune`
+  (always `aria-hidden`; only the 18 allowed runes of `src/lib/runes.ts`, never sowilo, othala, algiz or tiwaz), `RuneDivider` and `Logo`
+  (`tone="wood"` on wood: cream in Pergamino) live in `src/components/ui/`. The current nav item on wood is `[aria-current="page"]`: the brand pill
+  in Bosque, a cream one in Pergamino. `/dev/wood` shows them all (development only). The favicon is `src/app/icon.svg`.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

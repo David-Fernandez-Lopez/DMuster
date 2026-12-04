@@ -1,4 +1,5 @@
 import { getServerTranslation } from "@/i18n/server";
+import Logo from "@/components/ui/Logo";
 
 /**
  * Layout for the authentication pages (login, invitation accept). Centers a
@@ -17,19 +18,7 @@ export default async function AuthLayout({
       <div className="w-full max-w-form">
         <div className="mx-auto w-full max-w-md">
           <div className="mb-8 flex flex-col items-center gap-3">
-            <svg
-              viewBox="0 0 24 24"
-              className="h-10 w-10 text-brand"
-              aria-hidden="true"
-            >
-              <path
-                d="M12 2 21 7v10l-9 5-9-5V7z"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <Logo className="h-10 w-10" />
             <h1 className="font-display text-title font-semibold tracking-wide text-ink">
               {t("common.appName")}
             </h1>
