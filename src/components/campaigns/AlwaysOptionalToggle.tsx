@@ -65,11 +65,11 @@ export default function AlwaysOptionalToggle({
         onClick={handleToggle}
         disabled={isPending}
         aria-pressed={alwaysOptional}
-        className="flex min-h-[44px] items-center gap-2 rounded-[var(--radius-control)] px-1 text-left text-xs text-ink-muted transition-colors hover:bg-brand-soft disabled:opacity-60"
+        className="flex min-h-[44px] items-center gap-2 rounded-[var(--radius-control)] px-1 text-left text-help text-ink-muted transition-colors hover:bg-brand-soft disabled:opacity-60"
       >
         <span
           aria-hidden="true"
-          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border text-[10px] leading-none ${
+          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[var(--radius-cell)] border text-label leading-none ${
             alwaysOptional ? "border-brand bg-brand text-bg-elevated" : "border-border"
           }`}
         >
@@ -78,7 +78,7 @@ export default function AlwaysOptionalToggle({
         {t("campaigns.players.alwaysOptional")}
       </button>
       {errorKey ? (
-        <p className="text-xs text-n" role="alert">
+        <p className="text-help text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

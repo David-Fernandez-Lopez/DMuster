@@ -36,7 +36,7 @@ export default async function LoginPage({
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="text-center font-display text-xl font-semibold text-ink">
+      <h2 className="text-center font-display text-section font-semibold text-ink">
         {t("auth.login.title")}
       </h2>
       <LoginForm showForgotPassword={isMailConfigured} passwordWasReset={reset === "1"} />

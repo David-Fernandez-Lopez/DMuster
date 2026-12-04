@@ -58,7 +58,7 @@ export default function RevokeInvitationButton({
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="btn btn-no min-h-[36px] px-3 text-xs font-semibold"
+        className="btn btn-no min-h-[36px] px-3 text-help font-semibold"
       >
         {t("invitations.revoke")}
       </button>
@@ -68,14 +68,14 @@ export default function RevokeInvitationButton({
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-2">
-        <p className="text-xs text-ink">{t("invitations.revokePrompt")}</p>
+        <p className="text-help text-ink">{t("invitations.revokePrompt")}</p>
       </div>
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={handleRevoke}
           disabled={isPending}
-          className="btn btn-no btn-filled min-h-[36px] flex-1 text-xs font-semibold disabled:opacity-60"
+          className="btn btn-no btn-filled min-h-[36px] flex-1 text-help font-semibold disabled:opacity-60"
         >
           {isPending ? t("common.loading") : t("invitations.revoke")}
         </button>
@@ -83,13 +83,13 @@ export default function RevokeInvitationButton({
           type="button"
           onClick={() => setConfirming(false)}
           disabled={isPending}
-          className="btn btn-secondary min-h-[36px] px-3 text-xs font-semibold disabled:opacity-60"
+          className="btn btn-secondary min-h-[36px] px-3 text-help font-semibold disabled:opacity-60"
         >
           {t("common.cancel")}
         </button>
       </div>
       {errorKey ? (
-        <p className="text-xs text-n" role="alert">
+        <p className="text-help text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

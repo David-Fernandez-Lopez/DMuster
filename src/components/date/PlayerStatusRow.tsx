@@ -44,17 +44,17 @@ export default function PlayerStatusRow({
     <div className="flex items-center gap-2 py-1.5">
       <span
         aria-hidden="true"
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand"
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-help font-semibold text-brand"
       >
         {initial}
       </span>
-      <span className="min-w-0 flex-1 truncate text-xs text-ink">{name}</span>
+      <span className="min-w-0 flex-1 truncate text-help text-ink">{name}</span>
       {isDm ? (
-        <span className="shrink-0 rounded-[var(--radius-control)] bg-brand-soft px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand">
+        <span className="shrink-0 rounded-[var(--radius-control)] bg-brand-soft px-1.5 py-0.5 text-label font-semibold uppercase tracking-wide text-brand">
           {t("date.dmBadge")}
         </span>
       ) : isOptional ? (
-        <span className="shrink-0 rounded-[var(--radius-control)] border border-border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-muted">
+        <span className="shrink-0 rounded-[var(--radius-control)] border border-border px-1.5 py-0.5 text-label font-semibold uppercase tracking-wide text-ink-muted">
           {t("date.optionalBadge")}
         </span>
       ) : null}

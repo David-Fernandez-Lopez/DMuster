@@ -72,7 +72,7 @@ export default function RemoveHolidayButton({
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="btn btn-no min-h-[44px] shrink-0 px-3 text-sm font-semibold"
+        className="btn btn-no min-h-[44px] shrink-0 px-3 text-ui font-semibold"
       >
         {t("holidays.remove")}
       </button>
@@ -81,13 +81,13 @@ export default function RemoveHolidayButton({
 
   return (
     <div className="flex w-full flex-col items-end gap-2">
-      <p className="text-right text-sm text-ink">{t("holidays.confirmRemove")}</p>
+      <p className="text-right text-ui text-ink">{t("holidays.confirmRemove")}</p>
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={handleRemove}
           disabled={isPending}
-          className="btn btn-no btn-filled min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-no btn-filled min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {isPending ? t("common.loading") : t("holidays.confirmRemoveYes")}
         </button>
@@ -95,13 +95,13 @@ export default function RemoveHolidayButton({
           type="button"
           onClick={() => setConfirming(false)}
           disabled={isPending}
-          className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {t("common.cancel")}
         </button>
       </div>
       {errorKey ? (
-        <p className="text-right text-sm text-n" role="alert">
+        <p className="text-right text-ui text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

@@ -115,19 +115,19 @@ export default function ConfirmSessionForm({
         <button
           type="button"
           onClick={() => setExpanded(true)}
-          className={`btn min-h-[44px] w-full text-sm font-semibold ${
+          className={`btn min-h-[44px] w-full text-ui font-semibold ${
             isEditMode ? "btn-secondary" : "btn-primary"
           }`}
         >
           {t(isEditMode ? "sessions.editTime" : "sessions.confirm")}
         </button>
         {!isEditMode && attendeeNames ? (
-          <p className="text-xs text-ink-muted">
+          <p className="text-help text-ink-muted">
             {t("sessions.confirmAttendeesHint", { players: attendeeNames.join(", ") })}
           </p>
         ) : null}
         {errorKey ? (
-          <p className="text-sm text-n" role="alert">
+          <p className="text-ui text-n" role="alert">
             {t(errorKey, errorParams)}
           </p>
         ) : null}
@@ -137,18 +137,18 @@ export default function ConfirmSessionForm({
 
   return (
     <div className="flex flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-bg p-3">
-      <label className="flex flex-col gap-1 text-xs font-semibold text-ink-muted">
+      <label className="flex flex-col gap-1 text-help font-semibold text-ink-muted">
         {t("sessions.startTime")}
         <input
           type="time"
           value={startTime}
           onChange={(event) => setStartTime(event.target.value)}
-          className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg-elevated px-2 text-sm text-ink"
+          className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg-elevated px-2 text-ui text-ink"
         />
       </label>
 
       {startTime !== "" ? (
-        <label className="flex flex-col gap-1 text-xs font-semibold text-ink-muted">
+        <label className="flex flex-col gap-1 text-help font-semibold text-ink-muted">
           {t("sessions.duration")}
           <span className="flex items-center gap-2">
             <input
@@ -158,9 +158,9 @@ export default function ConfirmSessionForm({
               step={30}
               value={durationMinutes}
               onChange={(event) => setDurationMinutes(Number(event.target.value))}
-              className="min-h-[44px] w-24 rounded-[var(--radius-control)] border border-border bg-bg-elevated px-2 text-sm text-ink"
+              className="min-h-[44px] w-24 rounded-[var(--radius-control)] border border-border bg-bg-elevated px-2 text-ui text-ink"
             />
-            <span className="text-sm font-normal text-ink-muted">
+            <span className="text-ui font-normal text-ink-muted">
               {t("sessions.durationUnit")}
             </span>
           </span>
@@ -172,7 +172,7 @@ export default function ConfirmSessionForm({
           type="button"
           onClick={handleSubmit}
           disabled={isPending}
-          className="btn btn-primary min-h-[44px] flex-1 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-primary min-h-[44px] flex-1 text-ui font-semibold disabled:opacity-60"
         >
           {isPending ? t("common.loading") : t("common.save")}
         </button>
@@ -180,14 +180,14 @@ export default function ConfirmSessionForm({
           type="button"
           onClick={() => setExpanded(false)}
           disabled={isPending}
-          className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {t("common.cancel")}
         </button>
       </div>
 
       {errorKey ? (
-        <p className="text-sm text-n" role="alert">
+        <p className="text-ui text-n" role="alert">
           {t(errorKey, errorParams)}
         </p>
       ) : null}

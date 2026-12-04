@@ -110,7 +110,7 @@ export default async function DiceEventsView({
           <NewDiceEventButton campaigns={campaigns} viewerId={viewerId} today={today} />
         </div>
       </div>
-      <p className="mt-4 text-sm text-ink-muted">{t("diceEvents.total", { count: total })}</p>
+      <p className="mt-4 text-ui text-ink-muted">{t("diceEvents.total", { count: total })}</p>
     </>
   );
 
@@ -119,17 +119,17 @@ export default async function DiceEventsView({
       <>
         {header}
         <div className="mt-4 rounded-[var(--radius-card)] border border-dashed border-border px-5 py-9 text-center">
-          <h2 className="font-display text-[17px] font-semibold text-ink">
+          <h2 className="font-display text-section font-semibold text-ink">
             {hasFilters ? t("diceEvents.emptyFilteredTitle") : t("diceEvents.emptyTitle")}
           </h2>
-          <p className="mx-auto mt-2 max-w-[260px] text-[13px] text-ink-muted">
+          <p className="mx-auto mt-2 max-w-[260px] text-help text-ink-muted">
             {hasFilters ? t("diceEvents.emptyFilteredText") : t("diceEvents.emptyText")}
           </p>
           <div className="mt-4 flex justify-center">
             {hasFilters ? (
               <Link
                 href={scopedCampaignId ? basePath : `${basePath}${view === "lista" ? "?vista=lista" : ""}`}
-                className="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] border border-brand px-3.5 text-[13px] font-bold text-brand hover:bg-brand-soft"
+                className="inline-flex min-h-[44px] items-center rounded-[var(--radius-control)] border border-brand px-3.5 text-help font-bold text-brand hover:bg-brand-soft"
               >
                 {t("diceEvents.filters.clear")}
               </Link>
@@ -175,7 +175,7 @@ export default async function DiceEventsView({
     year: "numeric",
     timeZone: "UTC",
   });
-  const linkClass = "btn btn-secondary min-h-[44px] px-3 text-sm font-semibold";
+  const linkClass = "btn btn-secondary min-h-[44px] px-3 text-ui font-semibold";
 
   return (
     <>
@@ -187,14 +187,14 @@ export default async function DiceEventsView({
             <li key={item.id} className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
               <div className="flex items-center justify-between gap-3">
                 <DiceKindBadge kind={item.kind} label={t(`diceEvents.kind.${item.kind}`)} />
-                <time dateTime={item.date} className="text-sm text-ink-muted">
+                <time dateTime={item.date} className="text-ui text-ink-muted">
                   {dateFormatter.format(toUtcDate(item.date))}
                   {item.time ? ` · ${item.time}` : ""}
                 </time>
               </div>
 
               <p className="mt-2 font-bold text-ink">{skillLabel(item.skill, item.detail, locale)}</p>
-              <p className="text-sm text-ink">
+              <p className="text-ui text-ink">
                 <TableName
                   characterName={item.character?.name ?? null}
                   playerName={item.userName}
@@ -205,7 +205,7 @@ export default async function DiceEventsView({
                 />
               </p>
 
-              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-help text-ink-muted">
                 {scopedCampaignId ? null : (
                   <span className="inline-flex items-center gap-1.5">
                     <CampaignBadge tag={item.campaignTag} colorSlot={item.campaignColorSlot} />
@@ -255,7 +255,7 @@ export default async function DiceEventsView({
           ) : (
             <span />
           )}
-          <span className="text-sm text-ink-muted">
+          <span className="text-ui text-ink-muted">
             {t("diceEvents.pagination.page", { page: page.page, pages })}
           </span>
           {page.page < pages ? (

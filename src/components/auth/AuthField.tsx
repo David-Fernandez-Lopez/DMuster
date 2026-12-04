@@ -45,7 +45,7 @@ export default function AuthField({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-ink">
+      <label htmlFor={id} className="text-ui font-medium text-ink">
         {label}
       </label>
       <input
@@ -64,7 +64,7 @@ export default function AuthField({
         }${inputClassName ? ` ${inputClassName}` : ""}`}
       />
       {errorKey ? (
-        <p className="text-sm text-n" role="alert">
+        <p className="text-ui text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

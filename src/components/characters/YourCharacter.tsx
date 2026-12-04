@@ -43,12 +43,12 @@ export default function YourCharacter({
 
   return (
     <section className="mt-3 rounded-[var(--radius-control)] border border-border p-3" aria-label={t("characters.yourCharacter")}>
-      <p className="text-xs font-bold uppercase tracking-[0.06em] text-ink-muted">{t("characters.yourCharacter")}</p>
+      <p className="text-label uppercase text-ink-muted">{t("characters.yourCharacter")}</p>
 
       {active ? (
         <>
-          <p className="mt-1 font-display text-lg font-semibold text-ink">{active.name}</p>
-          <p className="text-sm text-ink-muted">
+          <p className="mt-1 font-display text-card font-semibold text-ink">{active.name}</p>
+          <p className="text-ui text-ink-muted">
             {[active.concept, t("characters.since", { date: since })].filter(Boolean).join(" · ")}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -58,19 +58,19 @@ export default function YourCharacter({
         </>
       ) : (
         <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm text-ink-muted">{t("characters.none")}</p>
+          <p className="text-ui text-ink-muted">{t("characters.none")}</p>
           <CharacterButton {...common} mode="create" label={t("characters.add")} />
         </div>
       )}
 
       {previous.length > 0 ? (
         <details className="mt-2">
-          <summary className="min-h-[44px] cursor-pointer py-2 text-sm font-semibold text-brand">
+          <summary className="min-h-[44px] cursor-pointer py-2 text-ui font-semibold text-brand">
             {t("characters.previous", { count: previous.length })}
           </summary>
           <ul className="flex flex-col gap-1.5">
             {previous.map((c) => (
-              <li key={c.id} className="text-sm text-ink">
+              <li key={c.id} className="text-ui text-ink">
                 <span className="font-semibold">{c.name}</span>
                 <span className="text-ink-muted"> · {t(`characters.status.${c.status}`)}</span>
                 {c.epitaph ? <span className="block italic text-ink-muted">{t("characters.epitaphQuote", { text: c.epitaph })}</span> : null}

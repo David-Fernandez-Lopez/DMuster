@@ -34,8 +34,8 @@ export default async function CampaignRollsPage({ params, searchParams }: Campai
   const { t } = await getServerTranslation();
 
   return (
-    <main className="mx-auto w-full max-w-[480px] flex-1 px-6 py-8 md:max-w-[1100px]">
-      <Link href="/campaigns" className="text-sm font-semibold text-brand hover:underline">
+    <main className="mx-auto w-full max-w-wide flex-1 px-6 py-8">
+      <Link href="/campaigns" className="text-ui font-semibold text-brand hover:underline">
         ← {t("common.back")}
       </Link>
 
@@ -43,11 +43,11 @@ export default async function CampaignRollsPage({ params, searchParams }: Campai
         <CampaignBadge
           tag={campaign.tag}
           colorSlot={campaign.colorSlot}
-          className="h-10 w-10 rounded-full text-sm"
+          className="h-10 w-10 rounded-full text-ui"
         />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-2xl font-semibold text-ink">{campaign.name}</h1>
-          <p className="text-sm text-ink-muted">{t("diceEvents.title")}</p>
+          <h1 className="truncate font-display text-title font-semibold text-ground-ink">{campaign.name}</h1>
+          <p className="text-ui text-ground-ink">{t("diceEvents.title")}</p>
         </div>
       </div>
 

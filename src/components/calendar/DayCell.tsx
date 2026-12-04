@@ -93,7 +93,7 @@ type DayCellProps = {
  * A campaign with an active confirmed session (roadmap #21) renders
  * differently and always in full, exempt from the mobile cap and the "+N"
  * count (never hidden behind an overflow): the day number's own size and
- * weight (`text-sm font-bold`), so it reads at a glance over the dimmer
+ * weight (`text-ui font-bold`), so it reads at a glance over the dimmer
  * viability dots. On mobile it spans the full row (`col-span-2`) showing the
  * 2-letter tag plus a checkmark icon; on desktop it spans the full row
  * (`col-span-3`) showing the checkmark plus the **full campaign name**
@@ -138,7 +138,7 @@ export default function DayCell({
 
   const content = (
     <>
-      <span className="text-sm font-semibold text-ink">{dayNumber}</span>
+      <span className="text-ui font-semibold text-ink">{dayNumber}</span>
       {hasChips ? (
         <>
           {/* Mobile: every confirmed session first, each spanning its own full
@@ -150,7 +150,7 @@ export default function DayCell({
             {confirmed.map((indicator) => (
               <span
                 key={indicator.campaignId}
-                className="col-span-2 flex items-center gap-1 text-sm font-bold leading-none text-ink"
+                className="col-span-2 flex items-center gap-1 text-ui font-bold leading-none text-ink"
               >
                 <ConfirmedIcon className="h-3.5 w-3.5 shrink-0 text-brand" />
                 {indicator.tag}
@@ -159,7 +159,7 @@ export default function DayCell({
             {foreign.map((session) => (
               <span
                 key={session.sessionId}
-                className="col-span-2 flex items-center gap-1 text-sm font-normal leading-none text-ink-muted"
+                className="col-span-2 flex items-center gap-1 text-ui font-normal leading-none text-ink-muted"
               >
                 <ConfirmedIcon className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
                 {session.tag}
@@ -174,7 +174,7 @@ export default function DayCell({
               />
             ))}
             {moreLabel ? (
-              <span className="text-[10px] font-semibold leading-none text-ink-muted">
+              <span className="text-label font-semibold leading-none text-ink-muted">
                 {moreLabel}
               </span>
             ) : null}
@@ -187,7 +187,7 @@ export default function DayCell({
             {confirmed.map((indicator) => (
               <span
                 key={indicator.campaignId}
-                className="col-span-3 flex min-w-0 items-center gap-1 text-sm font-bold leading-tight text-ink"
+                className="col-span-3 flex min-w-0 items-center gap-1 text-ui font-bold leading-tight text-ink"
               >
                 <ConfirmedIcon className="h-3.5 w-3.5 shrink-0 text-brand" />
                 <span className="truncate">{indicator.name}</span>
@@ -196,7 +196,7 @@ export default function DayCell({
             {foreign.map((session) => (
               <span
                 key={session.sessionId}
-                className="col-span-3 flex min-w-0 items-center gap-1 text-sm font-normal leading-tight text-ink-muted"
+                className="col-span-3 flex min-w-0 items-center gap-1 text-ui font-normal leading-tight text-ink-muted"
               >
                 <ConfirmedIcon className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
                 <span className="truncate">{session.name}</span>
@@ -205,7 +205,7 @@ export default function DayCell({
             {pending.map((indicator) => (
               <span
                 key={indicator.campaignId}
-                className="flex items-center gap-1 text-[10px] font-semibold leading-tight text-ink-muted"
+                className="flex items-center gap-1 text-label font-semibold leading-tight text-ink-muted"
               >
                 <StatusIcon
                   kind={indicator.viability}

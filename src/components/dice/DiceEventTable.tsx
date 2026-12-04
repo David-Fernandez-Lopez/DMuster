@@ -63,11 +63,11 @@ export default function DiceEventTable({ campaign, rows, filters, viewerId, toda
     <section className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-3.5">
       <div className="mb-3 flex items-center gap-2.5">
         <CampaignBadge tag={campaign.tag} colorSlot={campaign.colorSlot} />
-        <h2 className="min-w-0 truncate font-display text-[17px] font-semibold text-ink">{campaign.name}</h2>
+        <h2 className="min-w-0 truncate font-display text-section font-semibold text-ink">{campaign.name}</h2>
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full border-separate border-spacing-0 text-sm">
+        <table className="w-full border-separate border-spacing-0 text-ui">
           <caption className="sr-only">{`${campaign.name}: ${t("diceEvents.title")}`}</caption>
           <thead>
             <tr>
@@ -81,7 +81,7 @@ export default function DiceEventTable({ campaign, rows, filters, viewerId, toda
                   <span className="inline-flex items-center gap-1.5">
                     <span
                       aria-hidden="true"
-                      className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-soft text-[11px] font-extrabold uppercase text-brand"
+                      className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-soft text-label font-extrabold uppercase text-brand"
                     >
                       {column.name.charAt(0)}
                     </span>
@@ -89,7 +89,7 @@ export default function DiceEventTable({ campaign, rows, filters, viewerId, toda
                       characterName={column.characterName}
                       playerName={column.name}
                       isDm={column.isDm}
-                      className="text-[13px] font-bold text-ink"
+                      className="text-help font-bold text-ink"
                     />
                   </span>
                 </th>
@@ -103,11 +103,11 @@ export default function DiceEventTable({ campaign, rows, filters, viewerId, toda
                       className="flex items-center justify-center gap-1.5 rounded-[var(--radius-control)] px-1.5 py-1"
                       style={kind === "FUMBLE" ? { backgroundImage: HATCH } : { background: "var(--color-brand-soft)" }}
                     >
-                      <span className="inline-flex items-center gap-1 rounded bg-bg-elevated px-1.5 text-[11px] font-bold uppercase tracking-[.06em] text-brand">
+                      <span className="inline-flex items-center gap-1 rounded-[var(--radius-control)] bg-bg-elevated px-1.5 text-label uppercase text-brand">
                         <DiceKindIcon kind={kind} className="h-3 w-3" />
                         {t(`diceEvents.kind.${kind}`)}
                       </span>
-                      <b className="font-display text-base text-ink">
+                      <b className="font-display text-body text-ink">
                         {kind === "CRITICAL" ? column.critical : column.fumble}
                       </b>
                     </span>
@@ -147,7 +147,7 @@ export default function DiceEventTable({ campaign, rows, filters, viewerId, toda
                   <th
                     scope="rowgroup"
                     colSpan={table.columns.length * colsPerPlayer}
-                    className="px-2 pb-1 pt-3 text-left text-[11px] font-bold uppercase tracking-[.06em] text-ink-muted"
+                    className="px-2 pb-1 pt-3 text-left text-label font-bold uppercase text-ink-muted"
                   >
                     {section.arc ? arcName(section.arc) : t("diceEvents.form.noArc")}
                   </th>

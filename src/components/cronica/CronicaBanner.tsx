@@ -70,14 +70,14 @@ export default function CronicaBanner() {
     >
       <Seal />
       <div className="min-w-0 flex-1 basis-40">
-        <p className="font-display text-lg font-semibold leading-tight">{t("cronica.entry.title")}</p>
+        <p className="font-display text-card font-semibold leading-tight">{t("cronica.entry.title")}</p>
         {failed ? (
-          <p role="status" className="mt-1 text-sm text-ink-muted">
+          <p role="status" className="mt-1 text-ui text-ink-muted">
             {t("cronica.entry.dismissFailed")}
           </p>
         ) : null}
       </div>
-      <Link href="/cronica/2026" className="btn btn-primary min-h-[44px] px-4 text-sm font-semibold">
+      <Link href="/cronica/2026" className="btn btn-primary min-h-[44px] px-4 text-ui font-semibold">
         {t("cronica.entry.open")}
       </Link>
       <button

@@ -152,7 +152,7 @@ export default function CampaignForm({ campaign, usedColorSlots = {}, systems = 
 
       {systems.length > 0 ? (
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="systemId" className="text-sm font-medium text-ink">
+          <label htmlFor="systemId" className="text-ui font-medium text-ink">
             {t("campaigns.form.system")}
           </label>
           <select
@@ -168,12 +168,12 @@ export default function CampaignForm({ campaign, usedColorSlots = {}, systems = 
               </option>
             ))}
           </select>
-          <p className="text-xs text-ink-muted">{t("campaigns.form.systemHint")}</p>
+          <p className="text-help text-ink-muted">{t("campaigns.form.systemHint")}</p>
         </div>
       ) : null}
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="showDmRolls" className="flex min-h-[44px] items-center gap-3 text-sm font-medium text-ink">
+        <label htmlFor="showDmRolls" className="flex min-h-[44px] items-center gap-3 text-ui font-medium text-ink">
           <input
             id="showDmRolls"
             name="showDmRolls"
@@ -183,13 +183,13 @@ export default function CampaignForm({ campaign, usedColorSlots = {}, systems = 
           />
           {t("campaigns.form.showDmRolls")}
         </label>
-        <p className="text-xs text-ink-muted">{t("campaigns.form.showDmRollsHint")}</p>
+        <p className="text-help text-ink-muted">{t("campaigns.form.showDmRollsHint")}</p>
       </div>
 
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="description"
-          className="text-sm font-medium text-ink"
+          className="text-ui font-medium text-ink"
         >
           {t("campaigns.form.description")}
         </label>
@@ -203,7 +203,7 @@ export default function CampaignForm({ campaign, usedColorSlots = {}, systems = 
           className="min-h-[88px] rounded-[var(--radius-control)] border border-border bg-bg px-3 py-2 text-ink outline-none focus:border-brand"
         />
         {state.fieldErrors?.description ? (
-          <p className="text-sm text-n" role="alert">
+          <p className="text-ui text-n" role="alert">
             {t(state.fieldErrors.description)}
           </p>
         ) : null}
@@ -211,7 +211,7 @@ export default function CampaignForm({ campaign, usedColorSlots = {}, systems = 
 
       {state.error ? (
         <p
-          className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-sm text-n"
+          className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n"
           role="alert"
         >
           {t(state.error)}
@@ -230,7 +230,7 @@ export default function CampaignForm({ campaign, usedColorSlots = {}, systems = 
 
       <Link
         href="/campaigns"
-        className="text-center text-sm font-semibold text-ink-muted hover:underline"
+        className="text-center text-ui font-semibold text-ink-muted hover:underline"
       >
         {t("common.cancel")}
       </Link>

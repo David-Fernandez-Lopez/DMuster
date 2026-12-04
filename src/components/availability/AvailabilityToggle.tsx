@@ -115,7 +115,7 @@ export default function AvailabilityToggle({
             onClick={() => handleSelect(option.value)}
             disabled={isPending}
             aria-pressed={status === option.value}
-            className={`btn ${option.chipClass} min-h-[44px] gap-1.5 text-sm font-semibold disabled:opacity-60`}
+            className={`btn ${option.chipClass} min-h-[44px] gap-1.5 text-ui font-semibold disabled:opacity-60`}
           >
             <StatusIcon kind={option.icon} className="h-4 w-4" />
             {t(option.labelKey)}
@@ -123,7 +123,7 @@ export default function AvailabilityToggle({
         ))}
       </div>
       {errorKey ? (
-        <p className="mt-2 text-sm text-n" role="alert">
+        <p className="mt-2 text-ui text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

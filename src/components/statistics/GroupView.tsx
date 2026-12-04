@@ -230,7 +230,7 @@ export default function GroupView({
         <FewDataNote>{t("statistics.few", { count: stats.played })}</FewDataNote>
       ) : null}
 
-      <p className="max-w-[720px] text-base leading-[1.7] [text-wrap:pretty]">
+      <p className="max-w-[720px] text-body leading-[1.7] text-ground-ink [text-wrap:pretty]">
         <RichText
           text={t("statistics.group.summary", {
             count: stats.played,
@@ -271,7 +271,7 @@ export default function GroupView({
           <StatCard>
             <CardLabel>{t("statistics.rhythm.dayTitle")}</CardLabel>
             {rhythm.favouriteDay ? (
-              <p className="mb-3 mt-1.5 text-sm leading-normal">
+              <p className="mb-3 mt-1.5 text-ui leading-normal">
                 <RichText
                   text={t("statistics.rhythm.dayFavourite", {
                     day: t(`statistics.rhythm.dayTypes.${rhythm.favouriteDay}`),
@@ -284,7 +284,7 @@ export default function GroupView({
               {rhythm.dayTypes.map((day) => (
                 <div
                   key={day.type}
-                  className="grid grid-cols-[64px_1fr_40px] items-center gap-2 text-[13px]"
+                  className="grid grid-cols-[64px_1fr_40px] items-center gap-2 text-help"
                 >
                   <span className="font-semibold">{t(`statistics.rhythm.dayTypes.${day.type}`)}</span>
                   <HBar percent={Math.max(2, pct(day.n, dayMax))} />
@@ -298,7 +298,7 @@ export default function GroupView({
             <CardLabel>{t("statistics.rhythm.scheduleTitle")}</CardLabel>
             {schedule.modeStart && schedule.avgDurationMinutes !== null ? (
               <>
-                <p className="mt-1.5 text-sm leading-[1.6]">
+                <p className="mt-1.5 text-ui leading-[1.6]">
                   <RichText
                     text={t("statistics.rhythm.schedule", {
                       start: schedule.modeStart,
@@ -313,13 +313,13 @@ export default function GroupView({
                     height={8}
                   />
                 </div>
-                <div className="mt-[5px] flex justify-between text-[11px] font-semibold text-ink-muted">
+                <div className="mt-[5px] flex justify-between text-label font-semibold text-ink-muted">
                   <span>{t("statistics.rhythm.afternoon", { pct: schedule.afternoonPct })}</span>
                   <span>{t("statistics.rhythm.evening", { pct: schedule.eveningPct })}</span>
                 </div>
               </>
             ) : (
-              <p className="mt-1.5 text-sm leading-[1.6] text-ink-muted">
+              <p className="mt-1.5 text-ui leading-[1.6] text-ink-muted">
                 {t("statistics.rhythm.scheduleNone")}
               </p>
             )}
@@ -344,7 +344,7 @@ export default function GroupView({
               {stats.gaps.map((gap) => (
                 <div
                   key={gap.campaignId}
-                  className="grid grid-cols-[30px_1fr_38px] items-center gap-2 text-xs"
+                  className="grid grid-cols-[30px_1fr_38px] items-center gap-2 text-help"
                 >
                   <CampaignChip
                     tag={directory.campaigns[gap.campaignId]?.tag ?? ""}
@@ -375,18 +375,18 @@ export default function GroupView({
                   tag={directory.campaigns[stats.forgotten.campaignId]?.tag ?? ""}
                   colorSlot={directory.campaigns[stats.forgotten.campaignId]?.colorSlot ?? 0}
                 />
-                <span className="flex-1 text-[15px] font-bold">
+                <span className="flex-1 text-body font-bold">
                   {campaignName(stats.forgotten.campaignId)}
                 </span>
-                <span className="text-[22px] font-extrabold">
+                <span className="text-figure font-extrabold">
                   {stats.forgotten.days}
-                  <span className="text-xs font-semibold text-ink-muted">
+                  <span className="text-help font-semibold text-ink-muted">
                     {" "}
                     {t("statistics.units.dayWord", { count: stats.forgotten.days })}
                   </span>
                 </span>
               </div>
-              <div className="mt-1.5 text-[13px] text-ink-muted">
+              <div className="mt-1.5 text-help text-ink-muted">
                 {t("statistics.rhythm.forgottenText", {
                   date: shortDay(stats.forgotten.lastDate, locale),
                 })}

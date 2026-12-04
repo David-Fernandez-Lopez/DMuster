@@ -61,7 +61,7 @@ export default function AddHolidayForm() {
     >
       <label
         htmlFor={inputId}
-        className="block text-sm font-semibold text-ink"
+        className="block text-ui font-semibold text-ink"
       >
         {t("holidays.dateLabel")}
       </label>
@@ -76,13 +76,13 @@ export default function AddHolidayForm() {
         <button
           type="submit"
           disabled={isPending || date === ""}
-          className="btn btn-primary min-h-[44px] shrink-0 px-4 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-primary min-h-[44px] shrink-0 px-4 text-ui font-semibold disabled:opacity-60"
         >
           {isPending ? t("common.loading") : t("holidays.add")}
         </button>
       </div>
       {errorKey ? (
-        <p className="mt-3 text-sm text-n" role="alert">
+        <p className="mt-3 text-ui text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

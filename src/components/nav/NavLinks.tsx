@@ -66,7 +66,7 @@ export default function NavLinks({
             href={item.href}
             aria-current={active ? "page" : undefined}
             onClick={onNavigate}
-            className={`flex min-h-[44px] items-center rounded-full px-4 text-sm font-semibold transition-colors ${
+            className={`flex min-h-[44px] items-center rounded-full px-4 text-ui font-semibold transition-colors ${
               vertical ? "w-full" : ""
             } ${
               active

@@ -67,7 +67,7 @@ export default function DiceEventFilters({ campaigns, scopedCampaignId }: DiceEv
   return (
     <div className="flex flex-wrap items-end gap-3" role="search" aria-label={t("diceEvents.filters.title")}>
       {scopedCampaignId ? null : (
-        <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+        <label className="flex flex-col gap-1 text-ui font-medium text-ink">
           {t("diceEvents.filters.campaign")}
           <select value={campaignId} onChange={(e) => update("campaignId", e.target.value)} className={selectClass}>
             <option value="">{t("diceEvents.filters.all")}</option>
@@ -79,7 +79,7 @@ export default function DiceEventFilters({ campaigns, scopedCampaignId }: DiceEv
           </select>
         </label>
       )}
-      <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+      <label className="flex flex-col gap-1 text-ui font-medium text-ink">
         {t("diceEvents.filters.player")}
         <select value={userId} onChange={(e) => update("userId", e.target.value)} className={selectClass}>
           <option value="">{t("diceEvents.filters.all")}</option>
@@ -90,7 +90,7 @@ export default function DiceEventFilters({ campaigns, scopedCampaignId }: DiceEv
           ))}
         </select>
       </label>
-      <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+      <label className="flex flex-col gap-1 text-ui font-medium text-ink">
         {t("diceEvents.filters.kind")}
         <select value={kind} onChange={(e) => update("kind", e.target.value)} className={selectClass}>
           <option value="">{t("diceEvents.filters.all")}</option>
@@ -99,7 +99,7 @@ export default function DiceEventFilters({ campaigns, scopedCampaignId }: DiceEv
         </select>
       </label>
       {selected && selected.arcs.length > 0 ? (
-        <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+        <label className="flex flex-col gap-1 text-ui font-medium text-ink">
           {t("diceEvents.filters.arc")}
           <select value={arcId} onChange={(e) => update("arcId", e.target.value)} className={selectClass}>
             <option value="">{t("diceEvents.filters.all")}</option>
@@ -117,7 +117,7 @@ export default function DiceEventFilters({ campaigns, scopedCampaignId }: DiceEv
         <button
           type="button"
           onClick={() => router.replace(pathname)}
-          className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold"
+          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
         >
           {t("diceEvents.filters.clear")}
         </button>

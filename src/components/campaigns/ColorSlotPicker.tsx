@@ -36,7 +36,7 @@ export default function ColorSlotPicker({
 
   return (
     <fieldset className="flex flex-col gap-2">
-      <legend className="mb-1 text-sm font-medium text-ink">
+      <legend className="mb-1 text-ui font-medium text-ink">
         {t("campaigns.form.color")}
       </legend>
       <div className="grid grid-cols-8 gap-2">
@@ -70,7 +70,7 @@ export default function ColorSlotPicker({
               {selected ? (
                 <span
                   aria-hidden="true"
-                  className="flex h-full w-full items-center justify-center rounded-full border-[3px] border-bg-elevated text-sm font-bold text-bg-elevated"
+                  className="flex h-full w-full items-center justify-center rounded-full border-[3px] border-bg-elevated text-ui font-bold text-bg-elevated"
                 >
                   ✓
                 </span>
@@ -79,7 +79,7 @@ export default function ColorSlotPicker({
           );
         })}
       </div>
-      <p className="text-xs text-ink-muted">{t("campaigns.form.colorHelp")}</p>
+      <p className="text-help text-ink-muted">{t("campaigns.form.colorHelp")}</p>
     </fieldset>
   );
 }

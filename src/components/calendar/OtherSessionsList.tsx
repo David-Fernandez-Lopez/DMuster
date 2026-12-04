@@ -33,7 +33,7 @@ export default function OtherSessionsList({ sessions }: OtherSessionsListProps) 
 
   return (
     <section aria-labelledby={titleId} className="mt-5 flex flex-col gap-2">
-      <h3 id={titleId} className="font-display text-sm font-semibold text-ink-muted">
+      <h3 id={titleId} className="font-display text-ui font-semibold text-ink-muted">
         {t("calendar.otherSessions.title")}
       </h3>
       <ul className="flex flex-col gap-2">
@@ -47,14 +47,14 @@ export default function OtherSessionsList({ sessions }: OtherSessionsListProps) 
                 tag={session.campaignTag}
                 colorSlot={session.campaignColorSlot}
               />
-              <span className="min-w-0 flex-1 truncate font-display text-sm font-semibold text-ink">
+              <span className="min-w-0 flex-1 truncate font-display text-ui font-semibold text-ink">
                 {session.campaignName}
               </span>
-              <span className="shrink-0 text-xs text-ink-muted">
+              <span className="shrink-0 text-help text-ink-muted">
                 {formatSessionTime(session, t)}
               </span>
             </div>
-            <p className="mt-1 text-xs text-ink-muted">
+            <p className="mt-1 text-help text-ink-muted">
               {t("calendar.otherSessions.players", {
                 players: session.playerNames.join(", "),
               })}

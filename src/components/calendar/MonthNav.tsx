@@ -57,7 +57,7 @@ export default function MonthNav({
         >
           ‹
         </Link>
-        <span className="min-w-[10rem] text-center font-display text-lg font-semibold text-ink">
+        <span className="min-w-[10rem] text-center font-display text-card font-semibold text-ground-ink">
           {capitalizedLabel}
         </span>
         <Link
@@ -71,7 +71,7 @@ export default function MonthNav({
       {month !== currentMonth ? (
         <Link
           href="/"
-          className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold"
+          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
         >
           {todayLabel}
         </Link>

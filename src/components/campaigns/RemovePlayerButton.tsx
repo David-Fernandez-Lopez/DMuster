@@ -62,12 +62,12 @@ export default function RemovePlayerButton({
         type="button"
         onClick={handleRemove}
         disabled={isPending}
-        className="btn btn-no min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+        className="btn btn-no min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
       >
         {isPending ? t("common.loading") : t("campaigns.players.remove")}
       </button>
       {errorKey ? (
-        <p className="text-right text-xs text-n" role="alert">
+        <p className="text-right text-help text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

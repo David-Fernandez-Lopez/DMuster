@@ -176,7 +176,7 @@ export default function SkillCombobox({ id, options, value, onChange, locale }: 
               <div key={group.category} role="group" aria-label={t(`diceEvents.category.${group.category}`)}>
                 <p
                   aria-hidden="true"
-                  className="px-2 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[.06em] text-ink-muted"
+                  className="px-2 pb-1 pt-2 text-label font-bold uppercase text-ink-muted"
                 >
                   {t(`diceEvents.category.${group.category}`)}
                 </p>
@@ -192,7 +192,7 @@ export default function SkillCombobox({ id, options, value, onChange, locale }: 
                       // Keep the focus in the field so the click is not lost to a blur.
                       onMouseDown={(event) => event.preventDefault()}
                       onClick={() => pick(entry.id)}
-                      className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[var(--radius-control)] px-2 text-sm font-semibold text-ink hover:bg-brand-soft ${
+                      className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[var(--radius-control)] px-2 text-ui font-semibold text-ink hover:bg-brand-soft ${
                         entry.id === activeId ? "bg-brand-soft" : ""
                       }`}
                     >
@@ -208,7 +208,7 @@ export default function SkillCombobox({ id, options, value, onChange, locale }: 
               </div>
             ))
           ) : (
-            <p className="px-2 py-3 text-center text-sm text-ink-muted">{t("diceEvents.form.skillNoResults")}</p>
+            <p className="px-2 py-3 text-center text-ui text-ink-muted">{t("diceEvents.form.skillNoResults")}</p>
           )}
         </div>
       ) : null}

@@ -70,17 +70,17 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
 
   return (
     <section className="mt-8 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
-      <h2 className="font-display text-xl font-semibold text-ink">{t("arcs.title")}</h2>
-      <p className="mt-1 text-sm text-ink-muted">{t("arcs.description")}</p>
+      <h2 className="font-display text-section font-semibold text-ink">{t("arcs.title")}</h2>
+      <p className="mt-1 text-ui text-ink-muted">{t("arcs.description")}</p>
 
-      {arcs.length === 0 ? <p className="mt-4 text-sm text-ink-muted">{t("arcs.empty")}</p> : null}
+      {arcs.length === 0 ? <p className="mt-4 text-ui text-ink-muted">{t("arcs.empty")}</p> : null}
 
       <ul className="mt-4 flex flex-col gap-4">
         {arcs.map((arc) => (
           <li key={arc.id} className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <span className="font-semibold text-ink">{t("diceEvents.arcLabel", { number: arc.number })}</span>
-              <span className="text-xs text-ink-muted">{t("arcs.entries", { count: arc.eventCount })}</span>
+              <span className="text-help text-ink-muted">{t("arcs.entries", { count: arc.eventCount })}</span>
             </div>
             <div className="flex gap-2">
               <input
@@ -98,14 +98,14 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
                 onClick={() =>
                   call(`/api/campaigns/${campaignId}/arcs/${arc.id}`, "PUT", { name: names[arc.id] ?? "" })
                 }
-                className="btn btn-secondary min-h-[44px] shrink-0 px-3 text-sm font-semibold disabled:opacity-60"
+                className="btn btn-secondary min-h-[44px] shrink-0 px-3 text-ui font-semibold disabled:opacity-60"
               >
                 {t("arcs.save")}
               </button>
             </div>
             {confirmingId === arc.id ? (
               <div className="flex flex-col gap-2">
-                <p className="text-sm text-ink">{t("arcs.confirmDelete")}</p>
+                <p className="text-ui text-ink">{t("arcs.confirmDelete")}</p>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -115,7 +115,7 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
                         setConfirmingId(null);
                       }
                     }}
-                    className="btn btn-no btn-filled min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+                    className="btn btn-no btn-filled min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
                   >
                     {isPending ? t("common.loading") : t("arcs.confirmYes")}
                   </button>
@@ -123,7 +123,7 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
                     type="button"
                     disabled={isPending}
                     onClick={() => setConfirmingId(null)}
-                    className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+                    className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
                   >
                     {t("common.cancel")}
                   </button>
@@ -133,7 +133,7 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
               <button
                 type="button"
                 onClick={() => setConfirmingId(arc.id)}
-                className="btn btn-no min-h-[44px] self-start px-3 text-sm font-semibold"
+                className="btn btn-no min-h-[44px] self-start px-3 text-ui font-semibold"
               >
                 {t("arcs.delete")}
               </button>
@@ -163,14 +163,14 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
         <button
           type="submit"
           disabled={isPending}
-          className="btn btn-primary min-h-[44px] shrink-0 px-3 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-primary min-h-[44px] shrink-0 px-3 text-ui font-semibold disabled:opacity-60"
         >
           {t("arcs.add")}
         </button>
       </form>
 
       {errorKey ? (
-        <p className="mt-3 text-sm text-n" role="alert">
+        <p className="mt-3 text-ui text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

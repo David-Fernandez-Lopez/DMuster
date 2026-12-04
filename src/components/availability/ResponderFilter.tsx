@@ -43,7 +43,7 @@ export default function ResponderFilter({
             type="button"
             aria-pressed={isActive}
             onClick={() => onChange(filter)}
-            className={`min-h-[44px] px-4 text-sm font-semibold transition-colors ${
+            className={`min-h-[44px] px-4 text-ui font-semibold transition-colors ${
               isActive
                 ? "bg-brand text-bg-elevated"
                 : "text-ink hover:bg-brand-soft"

@@ -39,8 +39,8 @@ export default function NewDiceEventButton({
         onClick={() => setOpen(true)}
         className={
           variant === "outline"
-            ? "min-h-[44px] rounded-[var(--radius-control)] border border-brand px-3.5 py-2 text-[13px] font-bold text-brand hover:bg-brand-soft"
-            : "btn btn-primary min-h-[44px] px-4 text-sm font-semibold"
+            ? "min-h-[44px] rounded-[var(--radius-control)] border border-brand px-3.5 py-2 text-help font-bold text-brand hover:bg-brand-soft"
+            : "btn btn-primary min-h-[44px] px-4 text-ui font-semibold"
         }
       >
         {t("diceEvents.add")}

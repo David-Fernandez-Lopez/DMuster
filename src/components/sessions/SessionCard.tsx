@@ -48,20 +48,20 @@ export default function SessionCard({ session }: SessionCardProps) {
 
   return (
     <li className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
-      <p className="text-sm font-semibold text-ink first-letter:uppercase">
+      <p className="text-ui font-semibold text-ink first-letter:uppercase">
         {longDate}
       </p>
       <div className="mt-1 flex items-center gap-2">
         <CampaignBadge
           tag={session.campaignTag}
           colorSlot={session.campaignColorSlot}
-          className="h-6 min-w-6 rounded-full px-1.5 text-[11px]"
+          className="h-6 min-w-6 rounded-full px-1.5 text-label"
         />
-        <h2 className="min-w-0 truncate font-display text-base font-semibold text-ink">
+        <h2 className="min-w-0 truncate font-display text-section font-semibold text-ink">
           {session.campaignName}
         </h2>
       </div>
-      <p className="mt-1 text-sm text-ink-muted">
+      <p className="mt-1 text-ui text-ink-muted">
         {formatSessionTime(session, t)}
       </p>
 
@@ -85,7 +85,7 @@ export default function SessionCard({ session }: SessionCardProps) {
           <SelfJoinButton sessionId={session.id} />
         </div>
       ) : session.viewerSelfJoinBlockedBy ? (
-        <p className="mt-3 text-xs text-n">
+        <p className="mt-3 text-help text-n">
           {t("sessions.selfJoinBlocked", {
             campaign: session.viewerSelfJoinBlockedBy,
           })}

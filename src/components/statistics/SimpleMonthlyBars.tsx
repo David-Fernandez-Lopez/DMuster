@@ -45,7 +45,7 @@ export default function SimpleMonthlyBars({
     <StatCard wide>
       <div className="mb-3 flex items-baseline justify-between gap-2">
         <CardLabel>{title}</CardLabel>
-        {aside ? <span className="text-[11px] text-ink-muted">{aside}</span> : null}
+        {aside ? <span className="text-label text-ink-muted">{aside}</span> : null}
       </div>
       <div className="flex items-end gap-1" style={{ height: BARS_HEIGHT + 20 }}>
         {months.map((month) => (
@@ -58,7 +58,7 @@ export default function SimpleMonthlyBars({
             })}
             className="flex h-full min-w-0 flex-1 flex-col justify-end"
           >
-            <div className="mb-0.5 text-center text-[10px] font-bold text-ink-muted">
+            <div className="mb-0.5 text-center text-label font-bold text-ink-muted">
               {month.total || ""}
             </div>
             <div
@@ -66,7 +66,7 @@ export default function SimpleMonthlyBars({
                 height: (month.total / monthMax) * BARS_HEIGHT,
                 background: campaignColor(colorSlot),
               }}
-              className="rounded-[2px]"
+              className="rounded-[var(--radius-cell)]"
             />
           </div>
         ))}
@@ -75,7 +75,7 @@ export default function SimpleMonthlyBars({
         {months.map((month) => (
           <div
             key={month.key}
-            className="min-w-0 flex-1 text-center text-[10px] font-semibold text-ink-muted"
+            className="min-w-0 flex-1 text-center text-label font-semibold text-ink-muted"
           >
             {short ? monthShort(month.key, locale) : monthInitial(month.key, locale)}
           </div>

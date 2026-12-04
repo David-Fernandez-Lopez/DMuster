@@ -54,21 +54,21 @@ export default async function ProfilePage() {
   const initial = name.trim().charAt(0).toUpperCase() || "?";
 
   return (
-    <main className="mx-auto w-full max-w-[480px] flex-1 px-6 py-8">
-      <h1 className="font-display text-3xl font-semibold text-ink">
+    <main className="mx-auto w-full max-w-list flex-1 px-6 py-8">
+      <h1 className="font-display text-title font-semibold text-ground-ink">
         {t("profile.title")}
       </h1>
 
       <div className="mt-6 flex items-center gap-4">
         <span
           aria-hidden="true"
-          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-soft text-2xl font-bold text-brand"
+          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-soft text-section font-bold text-brand"
         >
           {initial}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-lg font-bold text-ink">{name}</p>
-          <p className="truncate text-sm text-ink-muted">{session.user.email}</p>
+          <p className="truncate text-card font-bold text-ink">{name}</p>
+          <p className="truncate text-ui text-ink-muted">{session.user.email}</p>
         </div>
       </div>
 
@@ -79,7 +79,7 @@ export default async function ProfilePage() {
         <CalendarFeedSection initialUrl={calendarFeedUrl} />
       </section>
 
-      <h2 className="mt-8 mb-3 font-display text-xl font-semibold text-ink">
+      <h2 className="mt-8 mb-3 font-display text-section font-semibold text-ground-ink">
         {t("profile.security.title")}
       </h2>
       <section className="divide-y divide-border rounded-[var(--radius-card)] border border-border bg-bg-elevated px-6 py-2">

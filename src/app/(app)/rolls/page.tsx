@@ -23,9 +23,9 @@ export default async function RollsPage({ searchParams }: RollsPageProps) {
   const { t } = await getServerTranslation();
 
   return (
-    <main className="mx-auto w-full max-w-[480px] flex-1 px-6 py-8 md:max-w-[1100px]">
-      <h1 className="font-display text-3xl font-semibold text-ink">{t("diceEvents.title")}</h1>
-      <p className="mt-2 text-sm text-ink-muted">{t("diceEvents.scope")}</p>
+    <main className="mx-auto w-full max-w-wide flex-1 px-6 py-8">
+      <h1 className="font-display text-title font-semibold text-ground-ink">{t("diceEvents.title")}</h1>
+      <p className="mt-2 text-ui text-ground-ink">{t("diceEvents.scope")}</p>
 
       <DiceEventsView viewerId={session.user.id} searchParams={await searchParams} basePath="/rolls" />
     </main>

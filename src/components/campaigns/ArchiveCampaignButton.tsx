@@ -62,7 +62,7 @@ export default function ArchiveCampaignButton({
           type="button"
           onClick={archived ? handleChange : () => setConfirming(true)}
           disabled={isPending}
-          className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {archived
             ? isPending
@@ -72,7 +72,7 @@ export default function ArchiveCampaignButton({
         </button>
       ) : (
         <>
-          <p className="text-sm text-ink">
+          <p className="text-ui text-ink">
             {t("campaigns.actions.confirmArchive")}
           </p>
           <div className="flex items-center gap-2">
@@ -80,7 +80,7 @@ export default function ArchiveCampaignButton({
               type="button"
               onClick={handleChange}
               disabled={isPending}
-              className="btn btn-primary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+              className="btn btn-primary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
             >
               {isPending
                 ? t("common.loading")
@@ -90,7 +90,7 @@ export default function ArchiveCampaignButton({
               type="button"
               onClick={() => setConfirming(false)}
               disabled={isPending}
-              className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+              className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
             >
               {t("common.cancel")}
             </button>
@@ -98,7 +98,7 @@ export default function ArchiveCampaignButton({
         </>
       )}
       {errorKey ? (
-        <p className="text-sm text-n" role="alert">
+        <p className="text-ui text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

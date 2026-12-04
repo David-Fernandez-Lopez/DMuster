@@ -124,7 +124,7 @@ export default function MultiSelectFilter({
 
   return (
     <div ref={rootRef} className="relative">
-      <span className="mb-1 block font-display text-sm font-semibold text-ink">
+      <span className="mb-1 block font-display text-ui font-semibold text-ink">
         {title}
       </span>
 
@@ -146,7 +146,7 @@ export default function MultiSelectFilter({
             }
           }
         }}
-        className="flex min-h-[44px] w-full cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-border bg-bg px-2 text-sm outline-none transition-colors focus-visible:border-brand"
+        className="flex min-h-[44px] w-full cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border border-border bg-bg px-2 text-ui outline-none transition-colors focus-visible:border-brand"
       >
         <span className="flex flex-1 flex-wrap gap-1 py-1">
           {selectedOptions.length > 0 ? (
@@ -161,7 +161,7 @@ export default function MultiSelectFilter({
                         borderColor: campaignColor(option.colorSlot),
                       }
                 }
-                className={`flex items-center gap-1 rounded-[var(--radius-control)] px-2 py-0.5 text-xs font-semibold ${
+                className={`flex items-center gap-1 rounded-[var(--radius-control)] px-2 py-0.5 text-help font-semibold ${
                   option.colorSlot === undefined
                     ? "bg-brand-soft text-brand"
                     : "border-[1.5px] text-ink"
@@ -215,18 +215,18 @@ export default function MultiSelectFilter({
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("calendar.filter.search")}
             aria-label={t("calendar.filter.search")}
-            className="w-full min-h-[40px] rounded-[var(--radius-control)] border border-border bg-bg px-3 text-sm text-ink outline-none focus-visible:border-brand"
+            className="w-full min-h-[40px] rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ui text-ink outline-none focus-visible:border-brand"
           />
 
           <button
             type="button"
             onClick={toggleAll}
             aria-pressed={allSelected}
-            className="mt-2 flex min-h-[44px] w-full items-center gap-2 rounded-[var(--radius-control)] px-2 text-sm font-semibold text-ink-muted transition-colors hover:bg-brand-soft"
+            className="mt-2 flex min-h-[44px] w-full items-center gap-2 rounded-[var(--radius-control)] px-2 text-ui font-semibold text-ink-muted transition-colors hover:bg-brand-soft"
           >
             <span
               aria-hidden="true"
-              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border text-[10px] leading-none ${
+              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[var(--radius-cell)] border text-label leading-none ${
                 allSelected
                   ? "border-brand bg-brand text-bg-elevated"
                   : "border-border"
@@ -249,11 +249,11 @@ export default function MultiSelectFilter({
                     type="button"
                     onClick={() => toggle(option.id)}
                     aria-pressed={isSelected}
-                    className="flex min-h-[44px] w-full items-center gap-2 rounded-[var(--radius-control)] px-2 text-left text-sm font-semibold text-ink transition-colors hover:bg-brand-soft"
+                    className="flex min-h-[44px] w-full items-center gap-2 rounded-[var(--radius-control)] px-2 text-left text-ui font-semibold text-ink transition-colors hover:bg-brand-soft"
                   >
                     <span
                       aria-hidden="true"
-                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border text-[10px] leading-none ${
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[var(--radius-cell)] border text-label leading-none ${
                         isSelected
                           ? "border-brand bg-brand text-bg-elevated"
                           : "border-border"
@@ -272,7 +272,7 @@ export default function MultiSelectFilter({
                       {option.label}
                     </span>
                     {option.chip !== option.label ? (
-                      <span className="shrink-0 font-display text-xs font-semibold text-ink-muted">
+                      <span className="shrink-0 font-display text-help font-semibold text-ink-muted">
                         {option.chip}
                       </span>
                     ) : null}
@@ -280,7 +280,7 @@ export default function MultiSelectFilter({
                 );
               })
             ) : (
-              <p className="px-2 py-3 text-center text-sm text-ink-muted">
+              <p className="px-2 py-3 text-center text-ui text-ink-muted">
                 {t("calendar.filter.noResults")}
               </p>
             )}

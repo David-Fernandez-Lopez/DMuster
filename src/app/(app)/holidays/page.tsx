@@ -49,27 +49,27 @@ export default async function HolidaysPage() {
   });
 
   return (
-    <main className="mx-auto w-full max-w-[480px] flex-1 px-6 py-8 md:max-w-[1100px]">
+    <main className="mx-auto w-full max-w-list flex-1 px-6 py-8">
       <Link
         href="/"
-        className="text-sm font-semibold text-brand hover:underline"
+        className="text-ui font-semibold text-brand hover:underline"
       >
         ← {t("common.back")}
       </Link>
 
-      <h1 className="mt-4 font-display text-3xl font-semibold text-ink">
+      <h1 className="mt-4 font-display text-title font-semibold text-ground-ink">
         {t("holidays.title")}
       </h1>
 
       {/* Nothing on this screen used to say the list is shared. Every campaign
           in the instance plays by it, and any DM can edit it, so a change here
           is never only the editor's own. */}
-      <p className="mt-2 text-sm text-ink-muted">{t("holidays.scope")}</p>
+      <p className="mt-2 text-ui text-ground-ink">{t("holidays.scope")}</p>
 
       <AddHolidayForm />
 
       {holidays.length === 0 ? (
-        <p className="mt-8 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6 text-center text-sm text-ink-muted">
+        <p className="mt-8 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6 text-center text-ui text-ink-muted">
           {t("holidays.empty")}
         </p>
       ) : (
@@ -78,7 +78,7 @@ export default async function HolidaysPage() {
             <section key={group.year} aria-labelledby={`year-${group.year}`}>
               <h2
                 id={`year-${group.year}`}
-                className="font-display text-lg font-semibold text-ink"
+                className="font-display text-section font-semibold text-ground-ink"
               >
                 {group.year}
               </h2>

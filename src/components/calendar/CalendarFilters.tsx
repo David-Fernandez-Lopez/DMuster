@@ -99,7 +99,7 @@ export default function CalendarFilters({
       />
 
       <div>
-        <span className="mb-1 block font-display text-sm font-semibold text-ink">
+        <span className="mb-1 block font-display text-ui font-semibold text-ink">
           {t("calendar.filter.availability")}
         </span>
         <div
@@ -115,7 +115,7 @@ export default function CalendarFilters({
                 type="button"
                 onClick={() => onToggleViability(viability)}
                 aria-pressed={isActive}
-                className={`btn ${VIABILITY_CHIP_CLASS[viability]} min-h-[44px] gap-1.5 px-4 text-sm font-semibold ${
+                className={`btn ${VIABILITY_CHIP_CLASS[viability]} min-h-[44px] gap-1.5 px-4 text-ui font-semibold ${
                   isActive ? "" : "border-dashed opacity-60 hover:opacity-100"
                 }`}
               >
@@ -132,11 +132,11 @@ export default function CalendarFilters({
         type="button"
         onClick={onToggleForeignSessions}
         aria-pressed={showForeignSessions}
-        className="btn btn-secondary min-h-[44px] w-full justify-start gap-2 px-4 text-sm font-semibold"
+        className="btn btn-secondary min-h-[44px] w-full justify-start gap-2 px-4 text-ui font-semibold"
       >
         <span
           aria-hidden="true"
-          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border text-[10px] leading-none ${
+          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[var(--radius-cell)] border text-label leading-none ${
             showForeignSessions
               ? "border-brand bg-brand text-bg-elevated"
               : "border-border"
@@ -150,7 +150,7 @@ export default function CalendarFilters({
       <button
         type="button"
         onClick={onClear}
-        className="btn btn-secondary min-h-[44px] px-4 text-sm font-semibold"
+        className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold"
       >
         {t("calendar.filter.clear")}
       </button>

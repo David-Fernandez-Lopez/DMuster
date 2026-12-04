@@ -32,7 +32,7 @@ export default function CampaignSelect({ campaigns, current }: CampaignSelectPro
           const query = period ? `?period=${encodeURIComponent(period)}` : "";
           router.push(`${pathname.replace(/\/[^/]+$/, "")}/${event.target.value}${query}`);
         }}
-        className="w-full cursor-pointer appearance-none rounded-[var(--radius-control)] border border-border bg-bg-elevated py-[10px] pl-3 pr-[34px] text-sm font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        className="w-full cursor-pointer appearance-none rounded-[var(--radius-control)] border border-border bg-bg-elevated py-[10px] pl-3 pr-[34px] text-ui font-bold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         {campaigns.map((campaign) => (
           <option key={campaign.id} value={campaign.id}>

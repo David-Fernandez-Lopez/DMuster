@@ -58,14 +58,14 @@ export default async function CalendarPage({
   );
 
   return (
-    <main className="mx-auto w-full max-w-[1100px] flex-1 px-4 py-6">
-      <h1 className="text-center font-display text-3xl font-semibold text-ink">
+    <main className="mx-auto w-full max-w-wide flex-1 px-4 py-6">
+      <h1 className="text-center font-display text-title font-semibold text-ground-ink">
         {t("calendar.title")}
       </h1>
 
       {entry.banner ? <CronicaBanner /> : null}
 
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-ink-muted">
+      <div className="dm-floating-pill mx-auto mt-4 flex w-fit max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2 text-ui">
         <span className="flex items-center gap-1.5">
           <StatusIcon kind="S" className="h-3.5 w-3.5 text-s" />
           {t("calendar.legend.yes")}
@@ -113,7 +113,7 @@ export default async function CalendarPage({
         />
       </CalendarBoard>
 
-      <p className="mt-4 text-center text-sm text-ink-muted md:hidden">
+      <p className="mt-4 text-center text-ui text-ground-ink md:hidden">
         {t("calendar.help")}
       </p>
     </main>

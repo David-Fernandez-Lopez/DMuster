@@ -38,7 +38,7 @@ export default function ChangePasswordForm() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="btn btn-secondary min-h-[44px] shrink-0 px-4 text-sm font-semibold"
+            className="btn btn-secondary min-h-[44px] shrink-0 px-4 text-ui font-semibold"
           >
             {t("profile.password.change")}
           </button>
@@ -47,11 +47,11 @@ export default function ChangePasswordForm() {
 
       {open ? (
         <form action={formAction} className="mt-3 flex flex-col gap-3">
-          <p className="text-sm text-ink-muted">{t("profile.password.hint")}</p>
+          <p className="text-ui text-ink-muted">{t("profile.password.hint")}</p>
 
           {fields.map((field) => (
             <label key={field.name} className="flex flex-col gap-1">
-              <span className="text-sm font-medium text-ink">{t(field.labelKey)}</span>
+              <span className="text-ui font-medium text-ink">{t(field.labelKey)}</span>
               <input
                 type="password"
                 name={field.name}
@@ -60,7 +60,7 @@ export default function ChangePasswordForm() {
                 className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg-elevated px-3 text-ink"
               />
               {state.fieldErrors?.[field.name] ? (
-                <span className="text-sm text-n" role="alert">
+                <span className="text-ui text-n" role="alert">
                   {t(state.fieldErrors[field.name])}
                 </span>
               ) : null}
@@ -71,7 +71,7 @@ export default function ChangePasswordForm() {
             <button
               type="submit"
               disabled={isPending}
-              className="btn btn-primary min-h-[44px] px-4 text-sm font-semibold disabled:opacity-60"
+              className="btn btn-primary min-h-[44px] px-4 text-ui font-semibold disabled:opacity-60"
             >
               {isPending ? t("common.loading") : t("profile.password.submit")}
             </button>
@@ -79,7 +79,7 @@ export default function ChangePasswordForm() {
               type="button"
               onClick={() => setOpen(false)}
               disabled={isPending}
-              className="btn btn-secondary min-h-[44px] px-4 text-sm font-semibold disabled:opacity-60"
+              className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold disabled:opacity-60"
             >
               {t("common.cancel")}
             </button>
@@ -87,7 +87,7 @@ export default function ChangePasswordForm() {
 
           {state.error ? (
             <p
-              className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-sm text-n"
+              className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n"
               role="alert"
             >
               {t(state.error)}

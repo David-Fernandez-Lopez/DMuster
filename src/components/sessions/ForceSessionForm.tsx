@@ -165,7 +165,7 @@ export default function ForceSessionForm({
 
   if (dmBusy) {
     return (
-      <p className="text-xs text-n">
+      <p className="text-help text-n">
         {t("sessions.forceBlockedDmBusy", { campaign: dmBusy.campaignName })}
       </p>
     );
@@ -177,11 +177,11 @@ export default function ForceSessionForm({
         <button
           type="button"
           onClick={openWarning}
-          className="btn btn-maybe min-h-[44px] w-full text-sm font-semibold"
+          className="btn btn-maybe min-h-[44px] w-full text-ui font-semibold"
         >
           {t("sessions.force")}
         </button>
-        <p className="text-xs text-ink-muted">
+        <p className="text-help text-ink-muted">
           {t(
             viability === "B"
               ? "sessions.notViableBusy"
@@ -207,7 +207,7 @@ export default function ForceSessionForm({
     return (
       <div className="flex flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-bg p-3">
         {busyPlayers.length > 0 ? (
-          <p className="flex items-start gap-1.5 text-sm text-b">
+          <p className="flex items-start gap-1.5 text-ui text-b">
             <StatusIcon kind="B" className="mt-0.5 h-4 w-4" />
             {t("sessions.forceWarningBusy", {
               players: busyPlayers
@@ -217,7 +217,7 @@ export default function ForceSessionForm({
           </p>
         ) : null}
         {noPlayers.length > 0 ? (
-          <p className="flex items-start gap-1.5 text-sm text-n">
+          <p className="flex items-start gap-1.5 text-ui text-n">
             <StatusIcon kind="N" className="mt-0.5 h-4 w-4" />
             {t("sessions.forceWarning", {
               players: noPlayers.map((player) => player.name).join(", "),
@@ -225,7 +225,7 @@ export default function ForceSessionForm({
           </p>
         ) : null}
         {pendingPlayers.length > 0 ? (
-          <p className="flex items-start gap-1.5 text-sm text-t">
+          <p className="flex items-start gap-1.5 text-ui text-t">
             <StatusIcon kind="T" className="mt-0.5 h-4 w-4" />
             {t("sessions.forceWarningPending", {
               players: pendingPlayers.map((player) => player.name).join(", "),
@@ -233,7 +233,7 @@ export default function ForceSessionForm({
           </p>
         ) : null}
 
-        <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+        <p className="text-help font-semibold uppercase tracking-wide text-ink-muted">
           {t("sessions.selectAttendees")}
         </p>
         <div className="flex flex-col">
@@ -248,13 +248,13 @@ export default function ForceSessionForm({
                 onClick={() => toggleAttendee(player.userId)}
                 disabled={isLocked || isBusy}
                 aria-pressed={isSelected}
-                className={`flex min-h-[44px] w-full items-center gap-2 rounded-[var(--radius-control)] px-2 text-left text-sm text-ink transition-colors hover:bg-brand-soft disabled:cursor-default disabled:hover:bg-transparent ${
+                className={`flex min-h-[44px] w-full items-center gap-2 rounded-[var(--radius-control)] px-2 text-left text-ui text-ink transition-colors hover:bg-brand-soft disabled:cursor-default disabled:hover:bg-transparent ${
                   isBusy ? "opacity-60" : ""
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border text-[10px] leading-none ${
+                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[var(--radius-cell)] border text-label leading-none ${
                     isSelected
                       ? "border-brand bg-brand text-bg-elevated"
                       : "border-border"
@@ -275,14 +275,14 @@ export default function ForceSessionForm({
           <button
             type="button"
             onClick={() => setStep("time")}
-            className="btn btn-primary min-h-[44px] flex-1 text-sm font-semibold"
+            className="btn btn-primary min-h-[44px] flex-1 text-ui font-semibold"
           >
             {t("common.continue")}
           </button>
           <button
             type="button"
             onClick={() => setStep("closed")}
-            className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold"
+            className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
           >
             {t("common.cancel")}
           </button>
@@ -293,18 +293,18 @@ export default function ForceSessionForm({
 
   return (
     <div className="flex flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-bg p-3">
-      <label className="flex flex-col gap-1 text-xs font-semibold text-ink-muted">
+      <label className="flex flex-col gap-1 text-help font-semibold text-ink-muted">
         {t("sessions.startTime")}
         <input
           type="time"
           value={startTime}
           onChange={(event) => setStartTime(event.target.value)}
-          className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg-elevated px-2 text-sm text-ink"
+          className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg-elevated px-2 text-ui text-ink"
         />
       </label>
 
       {startTime !== "" ? (
-        <label className="flex flex-col gap-1 text-xs font-semibold text-ink-muted">
+        <label className="flex flex-col gap-1 text-help font-semibold text-ink-muted">
           {t("sessions.duration")}
           <span className="flex items-center gap-2">
             <input
@@ -314,9 +314,9 @@ export default function ForceSessionForm({
               step={30}
               value={durationMinutes}
               onChange={(event) => setDurationMinutes(Number(event.target.value))}
-              className="min-h-[44px] w-24 rounded-[var(--radius-control)] border border-border bg-bg-elevated px-2 text-sm text-ink"
+              className="min-h-[44px] w-24 rounded-[var(--radius-control)] border border-border bg-bg-elevated px-2 text-ui text-ink"
             />
-            <span className="text-sm font-normal text-ink-muted">
+            <span className="text-ui font-normal text-ink-muted">
               {t("sessions.durationUnit")}
             </span>
           </span>
@@ -328,7 +328,7 @@ export default function ForceSessionForm({
           type="button"
           onClick={handleSubmit}
           disabled={isPending}
-          className="btn btn-maybe min-h-[44px] flex-1 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-maybe min-h-[44px] flex-1 text-ui font-semibold disabled:opacity-60"
         >
           {isPending ? t("common.loading") : t("sessions.force")}
         </button>
@@ -336,14 +336,14 @@ export default function ForceSessionForm({
           type="button"
           onClick={() => setStep("warning")}
           disabled={isPending}
-          className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {t("common.back")}
         </button>
       </div>
 
       {errorKey ? (
-        <p className="text-sm text-n" role="alert">
+        <p className="text-ui text-n" role="alert">
           {t(errorKey, errorParams)}
         </p>
       ) : null}

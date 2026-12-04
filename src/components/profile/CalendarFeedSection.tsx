@@ -53,20 +53,20 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
   return (
     <div className="py-3">
       <p className="font-medium text-ink">{t("profile.calendarFeed.title")}</p>
-      <p className="mt-1 text-sm text-ink-muted">{t("profile.calendarFeed.description")}</p>
+      <p className="mt-1 text-ui text-ink-muted">{t("profile.calendarFeed.description")}</p>
 
       {url === null ? (
         <button
           type="button"
           disabled={isPending}
           onClick={() => run(createCalendarFeed)}
-          className="btn btn-secondary mt-3 min-h-[44px] px-4 text-sm font-semibold"
+          className="btn btn-secondary mt-3 min-h-[44px] px-4 text-ui font-semibold"
         >
           {t("profile.calendarFeed.generate")}
         </button>
       ) : (
         <div className="mt-3 flex flex-col gap-3">
-          <label htmlFor={inputId} className="text-sm font-medium text-ink">
+          <label htmlFor={inputId} className="text-ui font-medium text-ink">
             {t("profile.calendarFeed.urlLabel")}
           </label>
           <div className="flex items-center gap-2">
@@ -76,12 +76,12 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
               readOnly
               value={url}
               onFocus={(event) => event.currentTarget.select()}
-              className="min-h-[44px] min-w-0 flex-1 rounded-[var(--radius-control)] border border-border bg-bg px-3 text-sm text-ink"
+              className="min-h-[44px] min-w-0 flex-1 rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ui text-ink"
             />
             <button
               type="button"
               onClick={() => copy(url)}
-              className="btn btn-secondary min-h-[44px] shrink-0 px-4 text-sm font-semibold"
+              className="btn btn-secondary min-h-[44px] shrink-0 px-4 text-ui font-semibold"
             >
               {copyState === "copied"
                 ? t("profile.calendarFeed.copied")
@@ -89,20 +89,20 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
             </button>
           </div>
           {copyState === "manual" ? (
-            <p role="status" className="text-sm text-ink-muted">
+            <p role="status" className="text-ui text-ink-muted">
               {t("profile.calendarFeed.copyManual")}
             </p>
           ) : null}
-          <p className="text-sm text-ink-muted">{t("profile.calendarFeed.secretHint")}</p>
+          <p className="text-ui text-ink-muted">{t("profile.calendarFeed.secretHint")}</p>
 
           <a
             href={url.replace(/^https?:\/\//, "webcal://")}
-            className="btn btn-secondary min-h-[44px] px-4 text-center text-sm font-semibold leading-[44px]"
+            className="btn btn-secondary min-h-[44px] px-4 text-center text-ui font-semibold leading-[44px]"
           >
             {t("profile.calendarFeed.open")}
           </a>
 
-          <details className="text-sm text-ink-muted">
+          <details className="text-ui text-ink-muted">
             <summary className="cursor-pointer font-medium text-ink">
               {t("profile.calendarFeed.howTo.title")}
             </summary>
@@ -115,20 +115,20 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
 
           {confirmingRegenerate ? (
             <div className="flex flex-col gap-2">
-              <p className="text-sm text-ink">{t("profile.calendarFeed.regenerateConfirm")}</p>
+              <p className="text-ui text-ink">{t("profile.calendarFeed.regenerateConfirm")}</p>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   disabled={isPending}
                   onClick={() => run(regenerateCalendarFeed)}
-                  className="btn btn-no btn-filled min-h-[44px] px-4 text-sm font-semibold"
+                  className="btn btn-no btn-filled min-h-[44px] px-4 text-ui font-semibold"
                 >
                   {t("profile.calendarFeed.regenerateYes")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmingRegenerate(false)}
-                  className="btn btn-secondary min-h-[44px] px-4 text-sm font-semibold"
+                  className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold"
                 >
                   {t("common.cancel")}
                 </button>
@@ -138,7 +138,7 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
             <button
               type="button"
               onClick={() => setConfirmingRegenerate(true)}
-              className="btn btn-secondary min-h-[44px] self-start px-4 text-sm font-semibold"
+              className="btn btn-secondary min-h-[44px] self-start px-4 text-ui font-semibold"
             >
               {t("profile.calendarFeed.regenerate")}
             </button>
@@ -147,7 +147,7 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
       )}
 
       {errorKey ? (
-        <p role="alert" className="mt-3 text-sm text-n">
+        <p role="alert" className="mt-3 text-ui text-n">
           {t(errorKey)}
         </p>
       ) : null}

@@ -49,20 +49,20 @@ export default function CampaignCard({ campaign, viewerId, t, character }: Campa
         <CampaignBadge
           tag={campaign.tag}
           colorSlot={campaign.colorSlot}
-          className="h-10 w-10 rounded-full text-sm"
+          className="h-10 w-10 rounded-full text-ui"
         />
         <p className="min-w-0 flex-1 truncate font-bold text-ink">
           {campaign.name}
         </p>
         {campaign.archivedAt ? (
-          <span className="shrink-0 rounded-full border border-brand px-2 text-[10px] font-bold uppercase text-brand">
+          <span className="shrink-0 rounded-full border border-brand px-2 text-label font-bold uppercase text-brand">
             {t("campaigns.archivedBadge")}
           </span>
         ) : null}
       </div>
 
       {campaign.description ? (
-        <p className="mt-2 line-clamp-2 text-sm text-ink-muted">
+        <p className="mt-2 line-clamp-2 text-ui text-ink-muted">
           {campaign.description}
         </p>
       ) : null}
@@ -82,7 +82,7 @@ export default function CampaignCard({ campaign, viewerId, t, character }: Campa
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Link
           href={`/campaigns/${campaign.id}/rolls`}
-          className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold"
+          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
         >
           {t("campaigns.actions.rolls")}
         </Link>
@@ -90,13 +90,13 @@ export default function CampaignCard({ campaign, viewerId, t, character }: Campa
           <>
             <Link
               href={`/campaigns/${campaign.id}/players`}
-              className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold"
+              className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
             >
               {t("campaigns.actions.players")}
             </Link>
             <Link
               href={`/campaigns/${campaign.id}/edit`}
-              className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold"
+              className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
             >
               {t("campaigns.actions.edit")}
             </Link>

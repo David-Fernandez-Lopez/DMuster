@@ -27,7 +27,7 @@ export default function DiceViewToggle({ current, hrefs, labels }: DiceViewToggl
           key={view}
           href={hrefs[view]}
           aria-current={current === view ? "page" : undefined}
-          className={`flex min-h-[44px] items-center px-4 text-[13px] font-bold ${
+          className={`flex min-h-[44px] items-center px-4 text-help font-bold ${
             current === view ? "bg-brand text-bg" : "text-ink hover:bg-brand-soft"
           }`}
         >

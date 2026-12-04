@@ -7,13 +7,13 @@ import { APP_ROUTES, PUBLIC_ROUTES } from "./routes";
 /**
  * Violations that exist today, recorded when the suite was added (RW-02) so the
  * smoke test can fail on anything NEW. Each one names the rule and the route;
- * remove it as soon as the ticket that fixes it lands (RW-07 for type, RW-10/13 for
+ * remove it as soon as the ticket that fixes it lands (RW-20 for the calendar, RW-10/13 for
  * the pills, RW-35 for the final pass). RW-06 retired the Pergamino `ink-muted` ones. Never add an entry to make a new regression pass.
  */
 const KNOWN_VIOLATIONS: { scheme: Scheme; route: string; rule: string; fixedBy: string }[] = [
-  // Calendar: dimmed day numbers and other campaigns' muted chips (text-[10px]), 1.5–4.4:1.
-  { scheme: "dark", route: "/", rule: "color-contrast", fixedBy: "RW-07, RW-20" },
-  { scheme: "light", route: "/", rule: "color-contrast", fixedBy: "RW-07, RW-20" },
+  // Calendar: dimmed day numbers and other campaigns' muted chips, 1.5–4.4:1 (RW-20 redesigns the cell).
+  { scheme: "dark", route: "/", rule: "color-contrast", fixedBy: "RW-20" },
+  { scheme: "light", route: "/", rule: "color-contrast", fixedBy: "RW-20" },
   // Pergamino: the S pill (green text on soft green) is 2.69:1; the rebuilt pills use ink text (RW-10, RW-13).
   { scheme: "light", route: "/sessions", rule: "color-contrast", fixedBy: "RW-10, RW-13" },
 ];

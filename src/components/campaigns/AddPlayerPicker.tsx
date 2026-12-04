@@ -68,7 +68,7 @@ export default function AddPlayerPicker({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="btn btn-primary mt-4 min-h-[44px] w-full px-4 text-sm font-semibold"
+        className="btn btn-primary mt-4 min-h-[44px] w-full px-4 text-ui font-semibold"
       >
         + {t("campaigns.players.add")}
       </button>
@@ -78,7 +78,7 @@ export default function AddPlayerPicker({
   return (
     <div className="mt-4 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
       {candidates.length === 0 ? (
-        <p className="text-sm text-ink-muted">
+        <p className="text-ui text-ink-muted">
           {t("campaigns.players.noneToAdd")}
         </p>
       ) : (
@@ -89,7 +89,7 @@ export default function AddPlayerPicker({
               type="button"
               onClick={() => handleAdd(user.id)}
               disabled={pendingUserId !== null}
-              className="btn btn-secondary min-h-[44px] px-3 text-sm font-semibold disabled:opacity-60"
+              className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
             >
               {pendingUserId === user.id ? t("common.loading") : user.name}
             </button>
@@ -98,7 +98,7 @@ export default function AddPlayerPicker({
       )}
 
       {errorKey ? (
-        <p className="mt-3 text-sm text-n" role="alert">
+        <p className="mt-3 text-ui text-n" role="alert">
           {t(errorKey)}
         </p>
       ) : null}

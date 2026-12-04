@@ -152,6 +152,11 @@ describe.each(PALETTES)("palette %s", (mode) => {
     });
     }
 
+    // The error and destructive red is text everywhere (messages, the delete buttons): it has to read on the card.
+    it("reads the No colour as text on the card, in every palette", () => {
+      expect(contrastRatio(token("n", theme), token("bg-elevated", theme))).toBeGreaterThanOrEqual(4.5);
+    });
+
     it.each(STATES)("dark text reads on the %s fill (5:1 targeted, 4.5:1 required)", (state) => {
       expect(contrastRatio(token("on-status", theme), token(`${state}-fill`, theme))).toBeGreaterThanOrEqual(4.5);
     });

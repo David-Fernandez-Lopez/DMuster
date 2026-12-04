@@ -60,10 +60,10 @@ export default async function CampaignPlayersPage({
   ]);
 
   return (
-    <main className="mx-auto w-full max-w-[480px] flex-1 px-6 py-8">
+    <main className="mx-auto w-full max-w-list flex-1 px-6 py-8">
       <Link
         href="/campaigns"
-        className="text-sm font-semibold text-brand hover:underline"
+        className="text-ui font-semibold text-brand hover:underline"
       >
         ← {t("common.back")}
       </Link>
@@ -72,14 +72,14 @@ export default async function CampaignPlayersPage({
         <CampaignBadge
           tag={campaign.tag}
           colorSlot={campaign.colorSlot}
-          className="h-10 w-10 rounded-full text-sm"
+          className="h-10 w-10 rounded-full text-ui"
         />
-        <h1 className="min-w-0 flex-1 truncate font-display text-2xl font-semibold text-ink">
+        <h1 className="min-w-0 flex-1 truncate font-display text-title font-semibold text-ground-ink">
           {campaign.name}
         </h1>
       </div>
 
-      <h2 className="mt-6 mb-3 font-display text-xl font-semibold text-ink">
+      <h2 className="mt-6 mb-3 font-display text-section font-semibold text-ground-ink">
         {t("campaigns.players.title")}
       </h2>
 
@@ -101,17 +101,17 @@ export default async function CampaignPlayersPage({
           >
             <span
               aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold uppercase text-brand"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-ui font-bold uppercase text-brand"
             >
               {member.name.charAt(0)}
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold text-ink">{member.name}</p>
-              <p className="text-xs text-ink-muted">
+              <p className="text-help text-ink-muted">
                 {t(`campaigns.role.${member.role}`)}
               </p>
               {isPlayer ? (
-                <p className="truncate text-sm text-ink-muted">
+                <p className="truncate text-ui text-ink-muted">
                   {active
                     ? [active.name, active.concept].filter(Boolean).join(" · ")
                     : t("characters.noneOther")}

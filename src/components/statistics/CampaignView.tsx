@@ -51,13 +51,13 @@ function Kpi({
       <div
         className={
           small
-            ? "text-[15px] font-extrabold leading-tight"
-            : "text-[26px] font-extrabold leading-none"
+            ? "text-body font-extrabold leading-tight"
+            : "text-figure font-extrabold leading-none"
         }
       >
         {figure}
       </div>
-      <div className="mt-1.5 text-xs font-semibold text-ink-muted">{caption}</div>
+      <div className="mt-1.5 text-help font-semibold text-ink-muted">{caption}</div>
     </StatCard>
   );
 }
@@ -113,22 +113,22 @@ export default function CampaignView({
               aria-hidden="true"
               className="absolute right-1 top-[-4px] flex h-20 w-20 -rotate-[14deg] flex-col items-center justify-center rounded-full border-[1.5px] border-brand text-brand outline outline-1 -outline-offset-6 outline-brand"
             >
-              <span className="font-display text-[9px] font-bold uppercase tracking-[0.03em]">
+              <span className="font-display text-label font-bold uppercase tracking-[0.03em]">
                 {t("statistics.campaign.stamp")}
               </span>
               {stats.lastPlayedYear ? (
-                <span className="text-[9px] font-bold">{stats.lastPlayedYear}</span>
+                <span className="text-label font-bold">{stats.lastPlayedYear}</span>
               ) : null}
             </div>
           ) : null}
           <CampaignChip tag={campaign?.tag ?? ""} colorSlot={campaign?.colorSlot ?? 0} size="md" />
-          <h2 className="font-display text-xl font-semibold">{campaign?.name}</h2>
+          <h2 className="font-display text-section font-semibold">{campaign?.name}</h2>
         </div>
-        <div className="text-xs text-ink-muted">
+        <div className="text-help text-ink-muted">
           {t("statistics.campaign.meta", { dms: dmNames, count: stats.members.length })}
         </div>
         {stats.archived ? (
-          <p className="text-sm italic leading-[1.6] text-ink-muted">
+          <p className="text-ui italic leading-[1.6] text-ink-muted">
             {t("statistics.campaign.archivedNote")}
           </p>
         ) : null}
@@ -206,7 +206,7 @@ export default function CampaignView({
                   {rhythm.dayTypes.map((day) => (
                     <div
                       key={day.type}
-                      className="grid grid-cols-[64px_1fr_40px] items-center gap-2 text-[13px]"
+                      className="grid grid-cols-[64px_1fr_40px] items-center gap-2 text-help"
                     >
                       <span className="font-semibold">
                         {t(`statistics.rhythm.dayTypes.${day.type}`)}
@@ -225,7 +225,7 @@ export default function CampaignView({
                 <div className="mb-1.5">
                   <CardLabel>{t("statistics.campaign.scheduleTitle")}</CardLabel>
                 </div>
-                <p className="text-sm leading-[1.6]">
+                <p className="text-ui leading-[1.6]">
                   {favourite && every ? (
                     <RichText
                       text={t("statistics.campaign.cadenceDay", {
@@ -275,7 +275,7 @@ export default function CampaignView({
                     }}
                   />
                 </div>
-                <div className="mt-1.5 flex justify-between gap-2 text-xs font-semibold">
+                <div className="mt-1.5 flex justify-between gap-2 text-help font-semibold">
                   <span>{t("statistics.campaign.playedCount", { count: stats.played })}</span>
                   <span className="text-ink-muted">
                     {t("statistics.campaign.canceledLine", {
@@ -286,7 +286,7 @@ export default function CampaignView({
                 </div>
                 {stats.causes && stats.causes.length > 0 ? (
                   <>
-                    <div className="mb-1.5 mt-3 text-xs text-ink-muted">
+                    <div className="mb-1.5 mt-3 text-help text-ink-muted">
                       {t("statistics.campaign.causesTitle")}
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -304,7 +304,7 @@ export default function CampaignView({
                     <div className="mb-1.5">
                       <CardLabel>{t("statistics.campaign.forcedTitle")}</CardLabel>
                     </div>
-                    <p className="text-sm leading-[1.6]">
+                    <p className="text-ui leading-[1.6]">
                       {stats.forced > 0
                         ? t("statistics.campaign.forcedSome", {
                             forced: stats.forced,
@@ -329,7 +329,7 @@ export default function CampaignView({
                         ))}
                       </div>
                     ) : (
-                      <div className="text-xs text-ink-muted">{t("statistics.campaign.nobody")}</div>
+                      <div className="text-help text-ink-muted">{t("statistics.campaign.nobody")}</div>
                     )}
                   </div>
                 </div>
@@ -339,14 +339,14 @@ export default function CampaignView({
 
           <section>
             <div className="mb-1 flex flex-wrap items-baseline justify-between gap-[10px]">
-              <h2 className="font-display text-[17px] font-semibold">
+              <h2 className="font-display text-section font-semibold">
                 {t("statistics.campaign.reliabilityTitle")}
               </h2>
               <div className="flex flex-wrap justify-end gap-2">
                 {STATES.map((state) => (
                   <span
                     key={state}
-                    className="flex items-center gap-1 text-[10px] font-bold text-ink-muted"
+                    className="flex items-center gap-1 text-label font-bold text-ink-muted"
                   >
                     <span
                       aria-hidden="true"
@@ -358,7 +358,7 @@ export default function CampaignView({
                 ))}
               </div>
             </div>
-            <p className="mb-[10px] text-xs leading-normal text-ink-muted">
+            <p className="mb-[10px] text-help leading-normal text-ink-muted">
               {t("statistics.campaign.reliabilityBlurb")}
             </p>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,160px),1fr))] gap-2">
@@ -375,16 +375,16 @@ export default function CampaignView({
                       rate={reliability.responseRate}
                       caption={t("statistics.campaign.responds")}
                     />
-                    <div className="text-sm font-extrabold">
+                    <div className="text-ui font-extrabold">
                       {member.name}
                       {member.isDm ? (
-                        <span className="text-[10px] font-extrabold text-brand">
+                        <span className="text-label font-extrabold text-brand">
                           {" "}
                           · {t("statistics.campaign.dm")}
                         </span>
                       ) : null}
                     </div>
-                    <div className="text-[11px] leading-[1.45] text-ink-muted">
+                    <div className="text-label leading-[1.45] text-ink-muted">
                       {/* The count of days answered with No is hidden on the web (it invites
                           comparing friends); reserved for the yearly wrap. */}
                       {reliability.leadDays !== null ? (
@@ -399,7 +399,7 @@ export default function CampaignView({
                 );
               })}
             </div>
-            <div className="mt-2 text-[11px] text-ink-muted">{t("statistics.campaign.approx")}</div>
+            <div className="mt-2 text-label text-ink-muted">{t("statistics.campaign.approx")}</div>
           </section>
         </>
       )}
