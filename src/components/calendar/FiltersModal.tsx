@@ -4,6 +4,7 @@ import { useEffect, useId, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useReturnFocusTo } from "@/lib/useReturnFocus";
+import Icon from "@/components/ui/Icon";
 
 interface FiltersModalProps {
   /** Modal title, shown as the dialog heading. */
@@ -92,9 +93,7 @@ export default function FiltersModal({
                 aria-label={t("common.close")}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-control)] border border-border text-ink-muted transition-colors hover:bg-brand-soft"
               >
-                <span aria-hidden="true" className="text-card leading-none">
-                  ×
-                </span>
+                <Icon name="x" className="h-5 w-5" />
               </button>
             </div>
 

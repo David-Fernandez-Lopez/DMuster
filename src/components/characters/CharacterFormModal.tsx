@@ -14,6 +14,7 @@ import {
 } from "@/lib/validation/character";
 
 import StartedSinceField, { currentStartedSince, startedSinceOf, toStartedMonth } from "./StartedSinceField";
+import Icon from "@/components/ui/Icon";
 
 /** What the modal does: a first character, a change of character, or an edit. */
 export type CharacterFormMode = "create" | "change" | "edit";
@@ -191,7 +192,10 @@ export default function CharacterFormModal({
                     className="h-5 w-5 accent-[var(--color-brand)]"
                   />
                   <span className="flex flex-col">
-                    <span className="font-semibold text-ink">{t(`characters.status.${value}`)}</span>
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+                      <Icon name={value === "FALLEN" ? "fallen" : "retired"} />
+                      {t(`characters.status.${value}`)}
+                    </span>
                     <span className="text-ui text-ink-muted">
                       {t(value === "RETIRED" ? "characters.form.retiredHint" : "characters.form.fallenHint")}
                     </span>

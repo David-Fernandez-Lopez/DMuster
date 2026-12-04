@@ -10,6 +10,7 @@ import type {
   CalendarMaster,
 } from "@/lib/calendarService";
 import type { Viability } from "@/lib/viability";
+import Icon from "@/components/ui/Icon";
 
 /** Vellum status-chip variant per viability tier for the availability toggles. */
 const VIABILITY_CHIP_CLASS: Record<Viability, string> = {
@@ -121,7 +122,7 @@ export default function CalendarFilters({
               >
                 <StatusIcon kind={viability} className="h-4 w-4" />
                 {t(`calendar.viability.${viability}`)}
-                {isActive ? <span aria-hidden="true">✓</span> : null}
+                {isActive ? <Icon name="check" /> : null}
               </button>
             );
           })}
@@ -142,7 +143,7 @@ export default function CalendarFilters({
               : "border-border"
           }`}
         >
-          {showForeignSessions ? "✓" : ""}
+          {showForeignSessions ? <Icon name="check" className="h-3 w-3" /> : null}
         </span>
         {t("calendar.filter.otherSessions")}
       </button>

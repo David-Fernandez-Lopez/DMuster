@@ -8,6 +8,7 @@ import { auth } from "@/lib/auth";
 import { isDmOfAnyCampaign } from "@/lib/authz";
 import { groupByYear, toUtcDate } from "@/lib/date";
 import { listHolidays } from "@/lib/holidayService";
+import Icon from "@/components/ui/Icon";
 
 /**
  * Holidays management page. Restricted to a user who is DM of at least one
@@ -52,9 +53,10 @@ export default async function HolidaysPage() {
     <main className="mx-auto w-full max-w-list flex-1 px-6 py-8">
       <Link
         href="/"
-        className="text-ui font-semibold text-brand hover:underline"
+        className="inline-flex items-center gap-1 text-ui font-semibold text-brand hover:underline"
       >
-        ← {t("common.back")}
+        <Icon name="arrow-left" />
+        {t("common.back")}
       </Link>
 
       <h1 className="mt-4 font-display text-title font-semibold text-ground-ink">

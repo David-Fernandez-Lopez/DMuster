@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import Icon from "@/components/ui/Icon";
 
 interface CampaignSectionProps {
   /** Section heading, already translated by the server component. */
@@ -43,20 +44,12 @@ export default function CampaignSection({
       >
         <h2 className="font-display text-section font-semibold text-ink">{title}</h2>
         <span className="text-ui font-semibold text-ink-muted">{count}</span>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+        <Icon
+          name="chevron-down"
           className={`ml-auto h-5 w-5 text-ink-muted transition-transform md:hidden ${
             open ? "rotate-180" : ""
           }`}
-        >
-          <path d="m5 7.5 5 5 5-5" />
-        </svg>
+        />
       </button>
 
       <div

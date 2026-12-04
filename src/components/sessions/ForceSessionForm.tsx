@@ -8,6 +8,7 @@ import StatusPill from "@/components/date/StatusPill";
 import StatusIcon from "@/components/status/StatusIcon";
 import type { PlayerDayStatus } from "@/lib/calendarService";
 import { isAvailableResponse, type Viability } from "@/lib/viability";
+import Icon from "@/components/ui/Icon";
 
 /** Duration preloaded once a start time is set, per the locked #21/#22 decision. */
 const DEFAULT_DURATION_MINUTES = 240;
@@ -260,7 +261,7 @@ export default function ForceSessionForm({
                       : "border-border"
                   }`}
                 >
-                  {isSelected ? "✓" : ""}
+                  {isSelected ? <Icon name="check" className="h-3 w-3" /> : null}
                 </span>
                 <span className="min-w-0 flex-1 truncate">{player.name}</span>
                 {isBusy ? (

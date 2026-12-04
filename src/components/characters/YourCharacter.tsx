@@ -2,6 +2,7 @@ import type { TFunction } from "i18next";
 
 import CharacterButton from "./CharacterButton";
 import type { CharacterRow, UnassignedEntryCount } from "@/lib/characterService";
+import Icon from "@/components/ui/Icon";
 
 interface YourCharacterProps {
   campaignId: string;
@@ -72,7 +73,11 @@ export default function YourCharacter({
             {previous.map((c) => (
               <li key={c.id} className="text-ui text-ink">
                 <span className="font-semibold">{c.name}</span>
-                <span className="text-ink-muted"> · {t(`characters.status.${c.status}`)}</span>
+                <span className="inline-flex items-center gap-1 text-ink-muted">
+                  {" · "}
+                  <Icon name={c.status === "FALLEN" ? "fallen" : "retired"} />
+                  {t(`characters.status.${c.status}`)}
+                </span>
                 {c.epitaph ? <span className="block italic text-ink-muted">{t("characters.epitaphQuote", { text: c.epitaph })}</span> : null}
               </li>
             ))}

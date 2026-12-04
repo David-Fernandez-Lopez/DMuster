@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import StatusPill from "@/components/date/StatusPill";
 import type { SessionMemberDto } from "@/lib/confirmedSessionService";
+import Icon from "@/components/ui/Icon";
 
 /** One member of a session's campaign, with whether they currently attend it. */
 export type AttendeeListMember = SessionMemberDto & { isAttending: boolean };
@@ -26,7 +27,8 @@ interface AttendeeRowProps {
    * blocks it for a reason other than a request in flight, explained by `hint`.
    */
   action: {
-    symbol: string;
+    /** The icon of the button: "minus" removes, "plus" adds. */
+    icon: "plus" | "minus";
     label: string;
     pending: boolean;
     disabled?: boolean;
@@ -73,7 +75,7 @@ function AttendeeRow({ member, action }: AttendeeRowProps) {
           aria-label={`${action.label} ${member.name}`}
           className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border text-ui font-semibold text-ink-muted transition-colors hover:border-brand hover:text-brand disabled:opacity-60"
         >
-          {action.symbol}
+          <Icon name={action.icon} className="h-3.5 w-3.5" />
         </button>
       ) : (
         <span aria-hidden="true" className="h-6 w-6 shrink-0" />
@@ -179,7 +181,7 @@ export default function AttendeeControls({
             action={
               viewerIsDm
                 ? {
-                    symbol: "−",
+                    icon: "minus",
                     label: t("sessions.removeAttendee"),
                     pending: pendingUserIds.has(member.userId),
                     onClick: () => mutate(member.userId, "remove"),
@@ -203,7 +205,7 @@ export default function AttendeeControls({
                 action={
                   viewerIsDm
                     ? {
-                        symbol: "+",
+                        icon: "plus",
                         label: t("sessions.addAttendee"),
                         pending: pendingUserIds.has(member.userId),
                         // Already playing another campaign's session that

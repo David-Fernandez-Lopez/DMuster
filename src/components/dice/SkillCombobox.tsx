@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import type { DiceEventSkill } from "@/lib/diceEventService";
 import { skillName } from "@/lib/diceSkillLabel";
 import { filterSkillGroups } from "@/lib/skillSearch";
+import Icon from "@/components/ui/Icon";
 
 interface SkillComboboxProps {
   /** Id of the text field, so the form's `<label htmlFor>` points at it. */
@@ -148,22 +149,12 @@ export default function SkillCombobox({ id, options, value, onChange, locale }: 
         onKeyDown={handleKeyDown}
         className="min-h-[44px] w-full rounded-[var(--radius-control)] border border-border bg-bg px-3 pr-9 text-ink outline-none focus:border-brand"
       />
-      <svg
-        viewBox="0 0 24 24"
-        aria-hidden="true"
+      <Icon
+        name="chevron-down"
         className={`pointer-events-none absolute right-3 top-3.5 h-4 w-4 text-ink-muted transition-transform ${
           open ? "rotate-180" : ""
         }`}
-      >
-        <path
-          d="m6 9 6 6 6-6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      />
 
       {open ? (
         <div
@@ -198,9 +189,7 @@ export default function SkillCombobox({ id, options, value, onChange, locale }: 
                     >
                       <span className="min-w-0 flex-1 truncate">{skillName(entry, locale)}</span>
                       {selected ? (
-                        <span aria-hidden="true" className="shrink-0 text-brand">
-                          ✓
-                        </span>
+                        <Icon name="check" className="text-brand" />
                       ) : null}
                     </div>
                   );
