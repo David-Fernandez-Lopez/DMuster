@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Button from "@/components/ui/Button";
 
 interface CancelSessionButtonProps {
   sessionId: string;
@@ -68,13 +69,13 @@ export default function CancelSessionButton({
 
   if (!confirming) {
     return (
-      <button
-        type="button"
+      <Button
+        variant="danger"
         onClick={() => setConfirming(true)}
-        className="btn btn-no min-h-[44px] w-full text-ui font-semibold"
+        className="w-full"
       >
         {t("sessions.cancel")}
-      </button>
+      </Button>
     );
   }
 
@@ -98,22 +99,21 @@ export default function CancelSessionButton({
         </select>
       </label>
       <div className="flex items-center gap-2">
-        <button
-          type="button"
+        <Button
+          variant="dangerSolid"
           onClick={handleCancel}
           disabled={isPending}
-          className="btn btn-no btn-filled min-h-[44px] flex-1 text-ui font-semibold disabled:opacity-60"
+          className="flex-1"
         >
           {isPending ? t("common.loading") : t("sessions.cancelYes")}
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="secondary"
           onClick={() => setConfirming(false)}
           disabled={isPending}
-          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {t("common.cancel")}
-        </button>
+        </Button>
       </div>
       {errorKey ? (
         <p className="text-ui text-n" role="alert">

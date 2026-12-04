@@ -15,6 +15,7 @@ import { listAllDiceEvents, listDiceEventContext, listDiceEvents } from "@/lib/d
 import { todayIso } from "@/lib/today";
 import { diceEventFilterSchema } from "@/lib/validation/diceEvent";
 import Icon from "@/components/ui/Icon";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 type RawSearchParams = Record<string, string | string[] | undefined>;
 
@@ -176,7 +177,6 @@ export default async function DiceEventsView({
     year: "numeric",
     timeZone: "UTC",
   });
-  const linkClass = "btn btn-secondary min-h-[44px] gap-1 px-3 text-ui font-semibold";
 
   return (
     <>
@@ -250,10 +250,10 @@ export default async function DiceEventsView({
       {pages > 1 ? (
         <nav className="mt-6 flex items-center justify-between gap-3" aria-label={t("diceEvents.title")}>
           {page.page > 1 ? (
-            <Link href={href({ page: page.page - 1 })} className={linkClass}>
+            <ButtonLink variant="secondary" href={href({ page: page.page - 1 })}>
               <Icon name="arrow-left" />
               {t("diceEvents.pagination.previous")}
-            </Link>
+            </ButtonLink>
           ) : (
             <span />
           )}
@@ -261,10 +261,10 @@ export default async function DiceEventsView({
             {t("diceEvents.pagination.page", { page: page.page, pages })}
           </span>
           {page.page < pages ? (
-            <Link href={href({ page: page.page + 1 })} className={linkClass}>
+            <ButtonLink variant="secondary" href={href({ page: page.page + 1 })}>
               {t("diceEvents.pagination.next")}
               <Icon name="arrow-right" />
-            </Link>
+            </ButtonLink>
           ) : (
             <span />
           )}

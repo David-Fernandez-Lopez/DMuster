@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Button from "@/components/ui/Button";
 
 interface RemovePlayerButtonProps {
   campaignId: string;
@@ -58,14 +59,13 @@ export default function RemovePlayerButton({
 
   return (
     <div className="flex shrink-0 flex-col items-end gap-1">
-      <button
-        type="button"
+      <Button
+        variant="danger"
         onClick={handleRemove}
         disabled={isPending}
-        className="btn btn-no min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
       >
         {isPending ? t("common.loading") : t("campaigns.players.remove")}
-      </button>
+      </Button>
       {errorKey ? (
         <p className="text-right text-help text-n" role="alert">
           {t(errorKey)}

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Button from "@/components/ui/Button";
 
 interface ArchiveCampaignButtonProps {
   campaignId: string;
@@ -58,42 +59,39 @@ export default function ArchiveCampaignButton({
   return (
     <div className="flex flex-col gap-2">
       {archived || !confirming ? (
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           onClick={archived ? handleChange : () => setConfirming(true)}
           disabled={isPending}
-          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {archived
             ? isPending
               ? t("common.loading")
               : t("campaigns.actions.unarchive")
             : t("campaigns.actions.archive")}
-        </button>
+        </Button>
       ) : (
         <>
           <p className="text-ui text-ink">
             {t("campaigns.actions.confirmArchive")}
           </p>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
+            <Button
+              variant="primary"
               onClick={handleChange}
               disabled={isPending}
-              className="btn btn-primary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
             >
               {isPending
                 ? t("common.loading")
                 : t("campaigns.actions.confirmArchiveYes")}
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
+              variant="secondary"
               onClick={() => setConfirming(false)}
               disabled={isPending}
-              className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
             >
               {t("common.cancel")}
-            </button>
+            </Button>
           </div>
         </>
       )}

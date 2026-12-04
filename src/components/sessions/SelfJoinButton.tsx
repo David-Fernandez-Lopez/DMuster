@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Button from "@/components/ui/Button";
 
 interface SelfJoinButtonProps {
   /** The confirmed session being joined. */
@@ -58,14 +59,14 @@ export default function SelfJoinButton({ sessionId }: SelfJoinButtonProps) {
 
   return (
     <div className="flex flex-col gap-1">
-      <button
-        type="button"
+      <Button
+        variant="primary"
         onClick={handleClick}
         disabled={isPending}
-        className="btn btn-primary min-h-[44px] w-full text-ui font-semibold disabled:opacity-60"
+        className="w-full"
       >
         {isPending ? t("common.loading") : t("sessions.selfJoin")}
-      </button>
+      </Button>
       {errorKey ? (
         <p className="text-ui text-n" role="alert">
           {t(errorKey, errorParams)}

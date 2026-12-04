@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import Button from "@/components/ui/Button";
 
 /**
  * DM control for adding an extra weekday holiday. A native date input (its value
@@ -73,13 +74,14 @@ export default function AddHolidayForm() {
           onChange={(event) => setDate(event.target.value)}
           className="min-h-[44px] flex-1 rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ink"
         />
-        <button
+        <Button
+          variant="primary"
           type="submit"
           disabled={isPending || date === ""}
-          className="btn btn-primary min-h-[44px] shrink-0 px-4 text-ui font-semibold disabled:opacity-60"
+          className="shrink-0"
         >
           {isPending ? t("common.loading") : t("holidays.add")}
-        </button>
+        </Button>
       </div>
       {errorKey ? (
         <p className="mt-3 text-ui text-n" role="alert">

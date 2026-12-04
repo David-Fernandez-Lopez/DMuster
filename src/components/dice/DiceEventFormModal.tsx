@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -12,6 +11,8 @@ import SkillCombobox from "@/components/dice/SkillCombobox";
 import type { DiceEventKind } from "@/generated/prisma/enums";
 import { DICE_SKILL_MAX_LENGTH } from "@/lib/diceSkill";
 import type { DiceEventCampaignContext, DiceEventSkill } from "@/lib/diceEventService";
+import Button from "@/components/ui/Button";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 /** The editable fields of an entry, as the form holds them. */
 export type DiceEventFormValues = {
@@ -207,19 +208,16 @@ export default function DiceEventFormModal({
       <FiltersModal title={title} onClose={onClose}>
         <p className="text-ui text-ink">{t("diceEvents.noSystem")}</p>
         <div className="mt-4 flex gap-2">
-          <Link
+          <ButtonLink
+            variant="primary"
             href={`/campaigns/${campaign.id}/edit`}
-            className="btn btn-primary min-h-[44px] flex-1 items-center justify-center px-4 text-ui font-semibold"
+            className="flex-1"
           >
             {t("diceEvents.noSystemAction")}
-          </Link>
-          <button
-            type="button"
-            onClick={onClose}
-            className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold"
-          >
+          </ButtonLink>
+          <Button variant="secondary" onClick={onClose}>
             {t("common.close")}
-          </button>
+          </Button>
         </div>
       </FiltersModal>
     );
@@ -231,13 +229,9 @@ export default function DiceEventFormModal({
       <FiltersModal title={title} onClose={onClose}>
         <p className="text-ui text-ink">{t("diceEvents.noPlayers")}</p>
         <div className="mt-4 flex justify-end">
-          <button
-            type="button"
-            onClick={onClose}
-            className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold"
-          >
+          <Button variant="secondary" onClick={onClose}>
             {t("common.close")}
-          </button>
+          </Button>
         </div>
       </FiltersModal>
     );
@@ -299,16 +293,16 @@ export default function DiceEventFormModal({
           <legend className="mb-1.5 text-ui font-medium text-ink">{t("diceEvents.form.kind")}</legend>
           <div className="flex gap-2">
             {KINDS.map((k) => (
-              <button
+              <Button
                 key={k}
-                type="button"
+                variant={kind === k ? "primary" : "secondary"}
                 aria-pressed={kind === k}
                 onClick={() => setKind(k)}
-                className={`btn ${kind === k ? "btn-primary btn-filled" : "btn-secondary"} min-h-[44px] flex-1 gap-2 px-3 text-ui font-semibold`}
+                className="flex-1"
               >
                 <DiceKindIcon kind={k} />
                 {t(`diceEvents.kind.${k}`)}
-              </button>
+              </Button>
             ))}
           </div>
           {fieldError("kind")}
@@ -416,7 +410,8 @@ export default function DiceEventFormModal({
         ) : null}
 
         <div className="flex gap-2">
-          <button
+          <Button
+            variant="primary"
             type="submit"
             disabled={
               isPending ||
@@ -425,18 +420,17 @@ export default function DiceEventFormModal({
               (chosen?.requiresDetail === true && detail.trim() === "") ||
               (isEdit && date === "")
             }
-            className="btn btn-primary min-h-[44px] flex-1 px-4 text-ui font-semibold disabled:opacity-60"
+            className="flex-1"
           >
             {isPending ? t("common.loading") : t("diceEvents.form.submit")}
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            variant="secondary"
             onClick={onClose}
             disabled={isPending}
-            className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold disabled:opacity-60"
           >
             {t("common.cancel")}
-          </button>
+          </Button>
         </div>
       </form>
     </FiltersModal>

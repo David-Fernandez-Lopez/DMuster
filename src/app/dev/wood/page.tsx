@@ -7,6 +7,7 @@ import WoodBar from "@/components/ui/WoodBar";
 import WoodFrame from "@/components/ui/WoodFrame";
 import WoodHeader from "@/components/ui/WoodHeader";
 import { RUNE_NAMES } from "@/lib/runes";
+import Button from "@/components/ui/Button";
 
 /**
  * Development-only showcase of the wood, runes and logo (RW-09), to look at the pieces in both
@@ -96,9 +97,9 @@ export default function WoodShowcasePage() {
           <Logo className="h-10 w-10" />
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          <button type="button" className="btn btn-primary min-h-[44px] px-4 text-ui font-semibold">
+          <Button variant="primary">
             A button (not wood)
-          </button>
+          </Button>
           <div className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4 text-ui text-ink">
             A card (not wood)
           </div>

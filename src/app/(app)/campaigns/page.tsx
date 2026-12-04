@@ -1,5 +1,4 @@
 import type { TFunction } from "i18next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import CampaignCard from "@/components/campaigns/CampaignCard";
@@ -18,6 +17,7 @@ import {
   pairKey,
   type UnassignedEntryCount,
 } from "@/lib/characterService";
+import ButtonLink from "@/components/ui/ButtonLink";
 
 /** What a player's card needs to show their character block. */
 type ViewerCharacters = {
@@ -114,12 +114,13 @@ export default async function CampaignsPage() {
         <h1 className="font-display text-title font-semibold text-ground-ink">
           {t("campaigns.title")}
         </h1>
-        <Link
+        <ButtonLink
+          variant="primary"
           href="/campaigns/new"
-          className="btn btn-primary min-h-[44px] shrink-0 px-4 text-ui font-semibold"
+          className="shrink-0"
         >
           {t("campaigns.new")}
-        </Link>
+        </ButtonLink>
       </div>
 
       {campaigns.length === 0 ? (

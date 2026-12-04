@@ -101,6 +101,12 @@
       "unauthorized": "Debes iniciar sesión.",
       "invalidHorizon": "Elige uno de los periodos disponibles.",
       "unknown": "Algo ha ido mal. Inténtalo de nuevo."
+    },
+    "short": {
+      "yes": "Sí",
+      "online": "Online",
+      "maybe": "Tal vez",
+      "no": "No"
     }
   },
   "campaigns": {

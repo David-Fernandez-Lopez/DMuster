@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Button from "@/components/ui/Button";
 
 /** Duration preloaded once a start time is set, per the locked #21 decision. */
 const DEFAULT_DURATION_MINUTES = 240;
@@ -112,15 +113,9 @@ export default function ConfirmSessionForm({
   if (!expanded) {
     return (
       <div className="flex flex-col gap-1">
-        <button
-          type="button"
-          onClick={() => setExpanded(true)}
-          className={`btn min-h-[44px] w-full text-ui font-semibold ${
-            isEditMode ? "btn-secondary" : "btn-primary"
-          }`}
-        >
+        <Button variant={isEditMode ? "secondary" : "primary"} onClick={() => setExpanded(true)} className="w-full">
           {t(isEditMode ? "sessions.editTime" : "sessions.confirm")}
-        </button>
+        </Button>
         {!isEditMode && attendeeNames ? (
           <p className="text-help text-ink-muted">
             {t("sessions.confirmAttendeesHint", { players: attendeeNames.join(", ") })}
@@ -168,22 +163,21 @@ export default function ConfirmSessionForm({
       ) : null}
 
       <div className="mt-1 flex items-center gap-2">
-        <button
-          type="button"
+        <Button
+          variant="primary"
           onClick={handleSubmit}
           disabled={isPending}
-          className="btn btn-primary min-h-[44px] flex-1 text-ui font-semibold disabled:opacity-60"
+          className="flex-1"
         >
           {isPending ? t("common.loading") : t("common.save")}
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="secondary"
           onClick={() => setExpanded(false)}
           disabled={isPending}
-          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {t("common.cancel")}
-        </button>
+        </Button>
       </div>
 
       {errorKey ? (

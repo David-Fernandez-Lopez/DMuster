@@ -15,6 +15,7 @@ import {
 
 import StartedSinceField, { currentStartedSince, startedSinceOf, toStartedMonth } from "./StartedSinceField";
 import Icon from "@/components/ui/Icon";
+import Button from "@/components/ui/Button";
 
 /** What the modal does: a first character, a change of character, or an edit. */
 export type CharacterFormMode = "create" | "change" | "edit";
@@ -312,20 +313,21 @@ export default function CharacterFormModal({
         ) : null}
 
         <div className="flex gap-2">
-          <button type="button" onClick={onClose} className="btn btn-secondary min-h-[44px] px-4 text-ui font-semibold">
+          <Button variant="secondary" onClick={onClose}>
             {mode === "create" ? t("characters.form.notNow") : t("common.cancel")}
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="primary"
             type="submit"
             disabled={isPending}
-            className="btn btn-primary btn-filled min-h-[44px] flex-1 px-4 text-ui font-semibold"
+            className="flex-1"
           >
             {mode === "change"
               ? t("characters.form.saveChange")
               : mode === "edit"
                 ? t("common.save")
                 : t("characters.form.save")}
-          </button>
+          </Button>
         </div>
       </form>
     </FiltersModal>

@@ -8,6 +8,7 @@ import RevokeInvitationButton from "@/components/profile/RevokeInvitationButton"
 import { useCopyToClipboard } from "@/components/useCopyToClipboard";
 import type { InvitationStatus } from "@/lib/invitation";
 import type { InvitationDto } from "@/lib/invitationService";
+import Button from "@/components/ui/Button";
 
 /** A campaign the current user is DM of, offered in the campaign picker. */
 type DmCampaignOption = { id: string; name: string; tag: string };
@@ -232,13 +233,13 @@ export default function InvitationsSection({
           </div>
         ) : null}
 
-        <button
+        <Button
+          variant="primary"
           type="submit"
           disabled={isPending}
-          className="btn btn-primary min-h-[44px] px-4 text-ui font-semibold disabled:opacity-60"
         >
           {isPending ? t("common.loading") : t("invitations.create")}
-        </button>
+        </Button>
 
         {errorKey ? (
           <p className="text-ui text-n" role="alert">
@@ -259,13 +260,13 @@ export default function InvitationsSection({
               onFocus={(event) => event.currentTarget.select()}
               className="min-h-[44px] flex-1 truncate rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ui text-ink"
             />
-            <button
-              type="button"
+            <Button
+              variant="secondary"
               onClick={handleCopy}
-              className="btn btn-secondary min-h-[44px] shrink-0 px-4 text-ui font-semibold"
+              className="shrink-0"
             >
               {copyState === "copied" ? t("invitations.copied") : t("invitations.copy")}
-            </button>
+            </Button>
           </div>
           {copyState === "manual" ? (
             <p className="mt-2 text-help text-ink-muted">{t("invitations.copyManual")}</p>
@@ -307,16 +308,15 @@ export default function InvitationsSection({
                       {t("invitations.expiresIn", { count: invitation.daysLeft })}
                     </p>
                     <div className="mt-2 flex gap-2">
-                      <button
-                        type="button"
+                      <Button
+                        variant="secondary"
                         onClick={() => handleRegenerate(invitation)}
                         disabled={regeneratingId === invitation.id}
-                        className="btn btn-secondary min-h-[36px] px-3 text-help font-semibold disabled:opacity-60"
                       >
                         {regeneratingId === invitation.id
                           ? t("common.loading")
                           : t("invitations.regenerate")}
-                      </button>
+                      </Button>
                       <RevokeInvitationButton invitationId={invitation.id} />
                     </div>
                   </>

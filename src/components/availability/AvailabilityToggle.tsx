@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import StatusIcon, { type StatusKind } from "@/components/status/StatusIcon";
+import StatusChoice from "@/components/ui/StatusChoice";
 import type { ResponseStatus as StoredResponseStatus } from "@/lib/viability";
 
 /** The user's response for a day, or `null` when unanswered (pending "T"). */
@@ -15,16 +15,17 @@ type AnswerChoice = Exclude<ResponseStatus, null>;
 /** The four answer buttons, in display order (Sí / Sí (Online) / Tal vez / No). */
 const OPTIONS: ReadonlyArray<{
   value: AnswerChoice;
+  /** The full name, for assistive technology. */
   labelKey: string;
-  /** Vellum status-chip variant; the active fill is driven by `aria-pressed`. */
-  chipClass: string;
-  /** The status icon shown beside the label, so the answer never relies on colour. */
-  icon: StatusKind;
+  /** The short word shown beside (or under) the icon. */
+  shortKey: string;
+  /** The status the button stands for: its icon and its fill. */
+  status: "S" | "O" | "T" | "N";
 }> = [
-  { value: "YES", labelKey: "availability.yes", chipClass: "btn-yes", icon: "S" },
-  { value: "ONLINE", labelKey: "availability.online", chipClass: "btn-online", icon: "O" },
-  { value: "MAYBE", labelKey: "availability.maybe", chipClass: "btn-maybe", icon: "T" },
-  { value: "NO", labelKey: "availability.no", chipClass: "btn-no", icon: "N" },
+  { value: "YES", labelKey: "availability.yes", shortKey: "availability.short.yes", status: "S" },
+  { value: "ONLINE", labelKey: "availability.online", shortKey: "availability.short.online", status: "O" },
+  { value: "MAYBE", labelKey: "availability.maybe", shortKey: "availability.short.maybe", status: "T" },
+  { value: "NO", labelKey: "availability.no", shortKey: "availability.short.no", status: "N" },
 ];
 
 interface AvailabilityToggleProps {
@@ -49,9 +50,9 @@ interface AvailabilityToggleProps {
  * disponibilidad" cards and the calendar day modal — the response is global, so
  * it applies to every campaign the player belongs to.
  *
- * The buttons sit in a container-queried grid: one row of four when the toggle
- * is at least 384px wide (the day modal), a 2×2 block when narrower (the
- * desktop availability cards, three to a row), so "Sí (Online)" never wraps.
+ * Four columns always. In each button the short word sits beside the icon when the
+ * toggle is at least 384px wide (the day modal) and under it when narrower (a
+ * 360px phone, the desktop cards), so "Online" never wraps (`StatusChoice`).
  *
  * @param {AvailabilityToggleProps} props - The day, its current status, and an
  *   optional persisted callback.
@@ -107,19 +108,17 @@ export default function AvailabilityToggle({
 
   return (
     <div className="@container">
-      <div className="grid grid-cols-2 gap-2 @sm:grid-cols-4">
+      <div className="grid grid-cols-4 gap-2">
         {OPTIONS.map((option) => (
-          <button
+          <StatusChoice
             key={option.value}
-            type="button"
-            onClick={() => handleSelect(option.value)}
+            status={option.status}
+            pressed={status === option.value}
+            label={t(option.labelKey)}
+            shortLabel={t(option.shortKey)}
             disabled={isPending}
-            aria-pressed={status === option.value}
-            className={`btn ${option.chipClass} min-h-[44px] gap-1.5 text-ui font-semibold disabled:opacity-60`}
-          >
-            <StatusIcon kind={option.icon} className="h-4 w-4" />
-            {t(option.labelKey)}
-          </button>
+            onPress={() => handleSelect(option.value)}
+          />
         ))}
       </div>
       {errorKey ? (

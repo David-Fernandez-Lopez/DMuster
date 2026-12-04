@@ -9,6 +9,7 @@ import StatusIcon from "@/components/status/StatusIcon";
 import type { PlayerDayStatus } from "@/lib/calendarService";
 import { isAvailableResponse, type Viability } from "@/lib/viability";
 import Icon from "@/components/ui/Icon";
+import Button from "@/components/ui/Button";
 
 /** Duration preloaded once a start time is set, per the locked #21/#22 decision. */
 const DEFAULT_DURATION_MINUTES = 240;
@@ -175,13 +176,13 @@ export default function ForceSessionForm({
   if (step === "closed") {
     return (
       <div className="flex flex-col gap-1">
-        <button
-          type="button"
+        <Button
+          variant="danger"
           onClick={openWarning}
-          className="btn btn-maybe min-h-[44px] w-full text-ui font-semibold"
+          className="w-full"
         >
           {t("sessions.force")}
-        </button>
+        </Button>
         <p className="text-help text-ink-muted">
           {t(
             viability === "B"
@@ -273,20 +274,16 @@ export default function ForceSessionForm({
         </div>
 
         <div className="mt-1 flex items-center gap-2">
-          <button
-            type="button"
+          <Button
+            variant="primary"
             onClick={() => setStep("time")}
-            className="btn btn-primary min-h-[44px] flex-1 text-ui font-semibold"
+            className="flex-1"
           >
             {t("common.continue")}
-          </button>
-          <button
-            type="button"
-            onClick={() => setStep("closed")}
-            className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold"
-          >
+          </Button>
+          <Button variant="secondary" onClick={() => setStep("closed")}>
             {t("common.cancel")}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -325,22 +322,21 @@ export default function ForceSessionForm({
       ) : null}
 
       <div className="mt-1 flex items-center gap-2">
-        <button
-          type="button"
+        <Button
+          variant="danger"
           onClick={handleSubmit}
           disabled={isPending}
-          className="btn btn-maybe min-h-[44px] flex-1 text-ui font-semibold disabled:opacity-60"
+          className="flex-1"
         >
           {isPending ? t("common.loading") : t("sessions.force")}
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
+          variant="secondary"
           onClick={() => setStep("warning")}
           disabled={isPending}
-          className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
         >
           {t("common.back")}
-        </button>
+        </Button>
       </div>
 
       {errorKey ? (

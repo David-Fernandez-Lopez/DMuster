@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import DiceEventFormModal from "@/components/dice/DiceEventFormModal";
 import type { DiceEventCampaignContext } from "@/lib/diceEventService";
+import Button from "@/components/ui/Button";
 
 interface NewDiceEventButtonProps {
   /** Campaigns the user can log into. */
@@ -34,17 +35,19 @@ export default function NewDiceEventButton({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className={
-          variant === "outline"
-            ? "min-h-[44px] rounded-[var(--radius-control)] border border-brand px-3.5 py-2 text-help font-bold text-brand hover:bg-brand-soft"
-            : "btn btn-primary min-h-[44px] px-4 text-ui font-semibold"
-        }
-      >
-        {t("diceEvents.add")}
-      </button>
+      {variant === "outline" ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="min-h-[44px] rounded-[var(--radius-control)] border border-brand px-3.5 py-2 text-help font-bold text-brand hover:bg-brand-soft"
+        >
+          {t("diceEvents.add")}
+        </button>
+      ) : (
+        <Button variant="primary" onClick={() => setOpen(true)}>
+          {t("diceEvents.add")}
+        </Button>
+      )}
       {open ? (
         <DiceEventFormModal
           campaigns={campaigns}

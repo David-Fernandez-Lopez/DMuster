@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 
 import type { CampaignArcRow } from "@/lib/campaignArcService";
 import { ARC_NAME_MAX_LENGTH } from "@/lib/validation/diceEvent";
+import Button from "@/components/ui/Button";
 
 interface ArcManagerProps {
   campaignId: string;
@@ -92,51 +93,49 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
                 onChange={(e) => setNames((prev) => ({ ...prev, [arc.id]: e.target.value }))}
                 className={inputClass}
               />
-              <button
-                type="button"
+              <Button
+                variant="secondary"
                 disabled={isPending || (names[arc.id] ?? "") === (arc.name ?? "")}
                 onClick={() =>
                   call(`/api/campaigns/${campaignId}/arcs/${arc.id}`, "PUT", { name: names[arc.id] ?? "" })
                 }
-                className="btn btn-secondary min-h-[44px] shrink-0 px-3 text-ui font-semibold disabled:opacity-60"
+                className="shrink-0"
               >
                 {t("arcs.save")}
-              </button>
+              </Button>
             </div>
             {confirmingId === arc.id ? (
               <div className="flex flex-col gap-2">
                 <p className="text-ui text-ink">{t("arcs.confirmDelete")}</p>
                 <div className="flex items-center gap-2">
-                  <button
-                    type="button"
+                  <Button
+                    variant="dangerSolid"
                     disabled={isPending}
                     onClick={async () => {
                       if (await call(`/api/campaigns/${campaignId}/arcs/${arc.id}`, "DELETE")) {
                         setConfirmingId(null);
                       }
                     }}
-                    className="btn btn-no btn-filled min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
                   >
                     {isPending ? t("common.loading") : t("arcs.confirmYes")}
-                  </button>
-                  <button
-                    type="button"
+                  </Button>
+                  <Button
+                    variant="secondary"
                     disabled={isPending}
                     onClick={() => setConfirmingId(null)}
-                    className="btn btn-secondary min-h-[44px] px-3 text-ui font-semibold disabled:opacity-60"
                   >
                     {t("common.cancel")}
-                  </button>
+                  </Button>
                 </div>
               </div>
             ) : (
-              <button
-                type="button"
+              <Button
+                variant="danger"
                 onClick={() => setConfirmingId(arc.id)}
-                className="btn btn-no min-h-[44px] self-start px-3 text-ui font-semibold"
+                className="self-start"
               >
                 {t("arcs.delete")}
-              </button>
+              </Button>
             )}
           </li>
         ))}
@@ -160,13 +159,14 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
           onChange={(e) => setNewName(e.target.value)}
           className={inputClass}
         />
-        <button
+        <Button
+          variant="primary"
           type="submit"
           disabled={isPending}
-          className="btn btn-primary min-h-[44px] shrink-0 px-3 text-ui font-semibold disabled:opacity-60"
+          className="shrink-0"
         >
           {t("arcs.add")}
-        </button>
+        </Button>
       </form>
 
       {errorKey ? (
