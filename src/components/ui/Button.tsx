@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, Ref } from "react";
 
 import Icon, { type IconName } from "./Icon";
 import { buttonClass, type ButtonVariant } from "./buttonClass";
@@ -6,6 +6,8 @@ import { buttonClass, type ButtonVariant } from "./buttonClass";
 type CommonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "aria-label"> & {
   /** Layout utilities only (`flex-1`, `w-full`, `shrink-0`, `self-start`…): the look comes from the variant. */
   className?: string;
+  /** A ref to the underlying `<button>` (React 19 passes it as a prop). */
+  ref?: Ref<HTMLButtonElement>;
 };
 
 type TextButtonProps = CommonProps & {

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import RevokeInvitationButton from "@/components/profile/RevokeInvitationButton";
+import InvitationMenu from "@/components/profile/InvitationMenu";
 import { useCopyToClipboard } from "@/components/useCopyToClipboard";
 import type { InvitationStatus } from "@/lib/invitation";
 import type { InvitationDto } from "@/lib/invitationService";
@@ -38,8 +38,8 @@ type CreateOutcome = { ok: true; url: string } | { ok: false; error: string };
  * role in it; the link is shown exactly once, with a copy button (falling
  * back to select-to-copy when the Clipboard API is unavailable, e.g. plain
  * HTTP on a LAN address). Below, every invitation this user has sent, with
- * its derived status, a revoke control, and — for a still-pending one —
- * "Regenerate link" (only the hash is stored, so re-showing an old link is
+ * its derived status, a ⋯ menu for a still-pending one —
+ * "Regenerate link" and "Revoke" (only the hash is stored, so re-showing an old link is
  * impossible by design; regenerating revokes it and creates a fresh one).
  *
  * @param {InvitationsSectionProps} props - The user's sent invitations and DM campaigns.
@@ -307,17 +307,13 @@ export default function InvitationsSection({
                     <p className="mt-1 text-help text-ink-muted">
                       {t("invitations.expiresIn", { count: invitation.daysLeft })}
                     </p>
-                    <div className="mt-2 flex gap-2">
-                      <Button
-                        variant="secondary"
-                        onClick={() => handleRegenerate(invitation)}
-                        disabled={regeneratingId === invitation.id}
-                      >
-                        {regeneratingId === invitation.id
-                          ? t("common.loading")
-                          : t("invitations.regenerate")}
-                      </Button>
-                      <RevokeInvitationButton invitationId={invitation.id} />
+                    <div className="mt-2 flex justify-end">
+                      <InvitationMenu
+                        invitationId={invitation.id}
+                        email={invitation.email}
+                        onRegenerate={() => handleRegenerate(invitation)}
+                        regenerating={regeneratingId === invitation.id}
+                      />
                     </div>
                   </>
                 ) : null}

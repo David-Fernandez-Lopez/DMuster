@@ -7,8 +7,7 @@ import YourCharacter from "@/components/characters/YourCharacter";
 import type { CharacterRow, UnassignedEntryCount } from "@/lib/characterService";
 
 import CampaignBadge from "./CampaignBadge";
-import DeleteCampaignButton from "./DeleteCampaignButton";
-import LeaveCampaignButton from "./LeaveCampaignButton";
+import CampaignMenu from "./CampaignMenu";
 import ButtonLink from "@/components/ui/ButtonLink";
 
 interface CampaignCardProps {
@@ -91,11 +90,14 @@ export default function CampaignCard({ campaign, viewerId, t, character }: Campa
             <ButtonLink variant="secondary" href={`/campaigns/${campaign.id}/edit`}>
               {t("campaigns.actions.edit")}
             </ButtonLink>
-            <DeleteCampaignButton campaignId={campaign.id} />
           </>
-        ) : (
-          <LeaveCampaignButton campaignId={campaign.id} userId={viewerId} />
-        )}
+        ) : null}
+        <CampaignMenu
+          campaignId={campaign.id}
+          campaignName={campaign.name}
+          isDm={isDm}
+          viewerId={viewerId}
+        />
       </div>
     </li>
   );

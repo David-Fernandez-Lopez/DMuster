@@ -40,6 +40,26 @@ export async function listHolidays(): Promise<HolidayDto[]> {
 }
 
 /**
+ * How many availability answers exist on each of the given days, for the "N players already answered that
+ * day" line of the remove-holiday confirmation. Days nobody answered are absent from the result.
+ *
+ * @param {string[]} dates - Calendar days, "YYYY-MM-DD".
+ * @returns {Promise<Record<string, number>>} Answer count by day.
+ */
+export async function countAnswersByDate(dates: string[]): Promise<Record<string, number>> {
+  if (dates.length === 0) {
+    return {};
+  }
+  const rows = await prisma.availability.groupBy({
+    by: ["date"],
+    where: { date: { in: dates.map((date) => toUtcDate(date)) } },
+    _count: { _all: true },
+  });
+
+  return Object.fromEntries(rows.map((row) => [toIsoDate(row.date), row._count._all]));
+}
+
+/**
  * Adds an extra weekday holiday, stored at UTC midnight so the calendar day
  * never shifts with the host timezone. The date must already be Zod-validated
  * (real day, not a Friday or weekend). A duplicate date (unique constraint)

@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 import { createCalendarFeed, regenerateCalendarFeed } from "@/app/(app)/profile/actions";
 import { useCopyToClipboard } from "@/components/useCopyToClipboard";
 import Button from "@/components/ui/Button";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import Menu from "@/components/ui/Menu";
 import { buttonClass } from "@/components/ui/buttonClass";
 
 /**
@@ -89,6 +91,20 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
                 ? t("profile.calendarFeed.copied")
                 : t("profile.calendarFeed.copy")}
             </Button>
+            <Menu
+              label={t("menu.feed")}
+              items={[
+                {
+                  label: t("confirm.regenerateFeed.action"),
+                  destructive: true,
+                  onSelect: () => {
+                    setErrorKey(null);
+                    setConfirmingRegenerate(true);
+                  },
+                },
+              ]}
+              className="shrink-0"
+            />
           </div>
           {copyState === "manual" ? (
             <p role="status" className="text-ui text-ink-muted">
@@ -114,36 +130,21 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
               <li>{t("profile.calendarFeed.howTo.outlook")}</li>
             </ul>
           </details>
-
-          {confirmingRegenerate ? (
-            <div className="flex flex-col gap-2">
-              <p className="text-ui text-ink">{t("profile.calendarFeed.regenerateConfirm")}</p>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="dangerSolid"
-                  disabled={isPending}
-                  onClick={() => run(regenerateCalendarFeed)}
-                >
-                  {t("profile.calendarFeed.regenerateYes")}
-                </Button>
-                <Button variant="secondary" onClick={() => setConfirmingRegenerate(false)}>
-                  {t("common.cancel")}
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <Button
-              variant="secondary"
-              onClick={() => setConfirmingRegenerate(true)}
-              className="self-start"
-            >
-              {t("profile.calendarFeed.regenerate")}
-            </Button>
-          )}
         </div>
       )}
 
-      {errorKey ? (
+      <ConfirmDialog
+        open={confirmingRegenerate}
+        title={t("confirm.regenerateFeed.title")}
+        impact={t("confirm.regenerateFeed.impact")}
+        confirmLabel={t("confirm.regenerateFeed.action")}
+        onConfirm={() => run(regenerateCalendarFeed)}
+        onCancel={() => setConfirmingRegenerate(false)}
+        pending={isPending}
+        error={errorKey ? t(errorKey) : null}
+      />
+
+      {errorKey && !confirmingRegenerate ? (
         <p role="alert" className="mt-3 text-ui text-n">
           {t(errorKey)}
         </p>

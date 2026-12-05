@@ -7,10 +7,10 @@ import PlayerStatusRow from "@/components/date/PlayerStatusRow";
 import AttendeeControls, {
   type AttendeeListMember,
 } from "@/components/sessions/AttendeeControls";
-import CancelSessionButton from "@/components/sessions/CancelSessionButton";
+import CancelSessionMenu from "@/components/sessions/CancelSessionMenu";
 import StatusIcon from "@/components/status/StatusIcon";
 import ConfirmSessionForm from "@/components/sessions/ConfirmSessionForm";
-import ForceSessionForm from "@/components/sessions/ForceSessionForm";
+import ForceSessionMenu from "@/components/sessions/ForceSessionMenu";
 import SelfJoinButton from "@/components/sessions/SelfJoinButton";
 import type { CampaignDayViability } from "@/lib/calendarService";
 import { formatSessionTime } from "@/lib/sessionTime";
@@ -61,7 +61,7 @@ function ConfirmedBadgeIcon() {
  * rows with each member's response (`PlayerStatusRow`) — or "Juega en AC" for
  * a member already playing another campaign's session that day — followed by either a
  * DM's confirm action (viable `S`/`O` day) or the master override, "Forzar
- * partida" (non-viable day, roadmap #22, `ForceSessionForm`). When some
+ * partida" (non-viable day, roadmap #22, `ForceSessionMenu`). When some
  * players are optional — per the campaign's requirements governing the day
  * (roadmap #25) or for good (roadmap #25.2) — a line above the members names
  * who is required and the minimum number of players, and optional players
@@ -200,19 +200,24 @@ export default function CampaignViabilityCard({
             />
 
             {viewerIsDm ? (
-              <div className="flex flex-col gap-2">
-                <ConfirmSessionForm
-                  campaignId={campaign.campaignId}
-                  date={date}
-                  session={{
-                    id: confirmedSession.id,
-                    startTime: confirmedSession.startTime,
-                    durationMinutes: confirmedSession.durationMinutes,
-                  }}
-                />
-                <CancelSessionButton
+              <div className="flex items-start gap-2">
+                <div className="min-w-0 flex-1">
+                  <ConfirmSessionForm
+                    campaignId={campaign.campaignId}
+                    date={date}
+                    session={{
+                      id: confirmedSession.id,
+                      startTime: confirmedSession.startTime,
+                      durationMinutes: confirmedSession.durationMinutes,
+                    }}
+                  />
+                </div>
+                <CancelSessionMenu
                   sessionId={confirmedSession.id}
+                  date={date}
+                  attendeeCount={attendeeMembers.filter((member) => member.isAttending).length}
                   members={campaign.players}
+                  className="shrink-0"
                 />
               </div>
             ) : confirmedSession.viewerCanSelfJoin ? (
@@ -237,7 +242,7 @@ export default function CampaignViabilityCard({
               }
             />
           ) : (
-            <ForceSessionForm
+            <ForceSessionMenu
               campaignId={campaign.campaignId}
               date={date}
               players={campaign.players}

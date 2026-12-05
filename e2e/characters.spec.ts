@@ -59,7 +59,8 @@ test.describe.serial("characters", () => {
       await expectNoBlockingViolations(page, '[role="dialog"]');
       await dialog.getByRole("button", { name: "Guardar personaje" }).click();
 
-      await expect(dialog).toBeHidden();
+      // The first save compiles the characters route in the dev server.
+      await expect(dialog).toBeHidden({ timeout: 90_000 });
       await expect(card.getByText("Shallan", { exact: true })).toBeVisible();
       await expect(card.getByText(/Tejedora de luz · en la mesa desde marzo de 2019/)).toBeVisible();
     });
@@ -137,7 +138,8 @@ test.describe.serial("characters", () => {
 
       await card.getByRole("link", { name: "Jugadores" }).click();
       const ana = page.getByRole("listitem").filter({ hasText: "Ana" });
-      await expect(ana.getByText("Velo", { exact: true })).toBeVisible();
+      // The players page compiles on its first visit in the dev server.
+      await expect(ana.getByText("Velo", { exact: true })).toBeVisible({ timeout: 90_000 });
       const paola = page.getByRole("listitem").filter({ hasText: "Paola" });
       await expect(paola.getByRole("button", { name: /Añadir personaje/ })).toHaveCount(0);
       await expect(ana.getByRole("button", { name: "Cambiar de personaje: Ana" })).toBeVisible();
