@@ -1,105 +1,67 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
+
 import Button from "@/components/ui/Button";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import { useConfirmAction } from "@/components/ui/useConfirmAction";
 
 interface ArchiveCampaignButtonProps {
   campaignId: string;
+  campaignName: string;
   /** Whether the campaign is archived now: the control then unarchives. */
   archived: boolean;
 }
 
 /**
- * Archive / unarchive control for a campaign. Archiving is two-step like
- * `DeleteCampaignButton` (the first tap reveals an inline confirmation);
- * unarchiving is harmless and happens in one tap. A refused request (upcoming
- * sessions still active, DM role lost) surfaces its translated error.
+ * Archive / unarchive control for a campaign. Archiving asks first, through a `ConfirmDialog` (RW-11);
+ * unarchiving is harmless and happens in one tap. A refused request (upcoming sessions still active, DM
+ * role lost) surfaces its translated error: inside the dialog when archiving, beside the button otherwise.
  *
  * @param {ArchiveCampaignButtonProps} props - The campaign and its current state.
  * @returns {JSX.Element} The control.
  */
 export default function ArchiveCampaignButton({
   campaignId,
+  campaignName,
   archived,
 }: ArchiveCampaignButtonProps) {
   const { t } = useTranslation();
-  const router = useRouter();
-  const [confirming, setConfirming] = useState(false);
-  const [isPending, setIsPending] = useState(false);
-  const [errorKey, setErrorKey] = useState<string | null>(null);
+  const action = useConfirmAction("campaigns.errors.unknown");
 
-  /** Sends the archive (POST) or unarchive (DELETE) request, then refreshes. */
-  async function handleChange() {
-    setIsPending(true);
-    setErrorKey(null);
-
-    try {
-      const response = await fetch(`/api/campaigns/${campaignId}/archive`, {
-        method: archived ? "DELETE" : "POST",
-      });
-
-      if (!response.ok) {
-        const body = await response.json().catch(() => null);
-        setErrorKey(body?.error ?? "campaigns.errors.unknown");
-        setConfirming(false);
-        return;
-      }
-
-      setConfirming(false);
-      router.refresh();
-    } catch {
-      setErrorKey("campaigns.errors.unknown");
-    } finally {
-      setIsPending(false);
-    }
+  /** Sends the archive (POST) or unarchive (DELETE) request. */
+  function handleChange() {
+    void action.run(() =>
+      fetch(`/api/campaigns/${campaignId}/archive`, { method: archived ? "DELETE" : "POST" }),
+    );
   }
 
   return (
     <div className="flex flex-col gap-2">
-      {archived || !confirming ? (
-        <Button
-          variant="secondary"
-          onClick={archived ? handleChange : () => setConfirming(true)}
-          disabled={isPending}
-        >
-          {archived
-            ? isPending
-              ? t("common.loading")
-              : t("campaigns.actions.unarchive")
-            : t("campaigns.actions.archive")}
-        </Button>
-      ) : (
-        <>
-          <p className="text-ui text-ink">
-            {t("campaigns.actions.confirmArchive")}
-          </p>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="primary"
-              onClick={handleChange}
-              disabled={isPending}
-            >
-              {isPending
-                ? t("common.loading")
-                : t("campaigns.actions.confirmArchiveYes")}
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => setConfirming(false)}
-              disabled={isPending}
-            >
-              {t("common.cancel")}
-            </Button>
-          </div>
-        </>
-      )}
-      {errorKey ? (
+      <Button
+        variant="secondary"
+        onClick={archived ? handleChange : action.openDialog}
+        disabled={action.pending}
+      >
+        {archived && action.pending
+          ? t("common.loading")
+          : t(archived ? "campaigns.actions.unarchive" : "campaigns.actions.archive")}
+      </Button>
+      {archived && action.error ? (
         <p className="text-ui text-n" role="alert">
-          {t(errorKey)}
+          {action.error}
         </p>
       ) : null}
+      <ConfirmDialog
+        open={action.open}
+        title={t("confirm.archiveCampaign.title", { campaign: campaignName })}
+        impact={t("confirm.archiveCampaign.impact")}
+        confirmLabel={t("confirm.archiveCampaign.action")}
+        onConfirm={handleChange}
+        onCancel={action.close}
+        pending={action.pending}
+        error={action.error}
+      />
     </div>
   );
 }

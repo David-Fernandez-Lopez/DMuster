@@ -1,14 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useTranslation } from "react-i18next";
 
 import { closeAllSessions } from "@/app/(app)/profile/actions";
 import Button from "@/components/ui/Button";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 
 /**
  * Settings row that signs the account out of every device at once, behind a
- * two-step confirmation.
+ * `ConfirmDialog` (RW-11).
  *
  * This is the application's answer to "someone else may be signed in as me".
  * There was none: sessions are database rows the app never listed and never
@@ -23,7 +24,8 @@ import Button from "@/components/ui/Button";
  */
 export default function CloseAllSessionsButton() {
   const { t } = useTranslation();
-  const [confirming, setConfirming] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   return (
     <div className="py-3">
@@ -32,32 +34,20 @@ export default function CloseAllSessionsButton() {
           <p className="font-medium text-ink">{t("profile.sessions.label")}</p>
           <p className="mt-1 text-ui text-ink-muted">{t("profile.sessions.hint")}</p>
         </div>
-        {confirming ? null : (
-          <Button
-            variant="secondary"
-            onClick={() => setConfirming(true)}
-            className="shrink-0"
-          >
-            {t("profile.sessions.closeAll")}
-          </Button>
-        )}
+        <Button variant="danger" onClick={() => setDialogOpen(true)} className="shrink-0">
+          {t("profile.sessions.closeAll")}
+        </Button>
       </div>
 
-      {confirming ? (
-        <div className="mt-3 flex flex-col gap-2">
-          <p className="text-ui text-ink">{t("profile.sessions.confirm")}</p>
-          <div className="flex items-center gap-2">
-            <form action={closeAllSessions}>
-              <Button variant="dangerSolid" type="submit">
-                {t("profile.sessions.confirmYes")}
-              </Button>
-            </form>
-            <Button variant="secondary" onClick={() => setConfirming(false)}>
-              {t("common.cancel")}
-            </Button>
-          </div>
-        </div>
-      ) : null}
+      <ConfirmDialog
+        open={dialogOpen}
+        title={t("confirm.closeSessions.title")}
+        impact={t("confirm.closeSessions.impact")}
+        confirmLabel={t("confirm.closeSessions.action")}
+        onConfirm={() => startTransition(() => closeAllSessions())}
+        onCancel={() => setDialogOpen(false)}
+        pending={isPending}
+      />
     </div>
   );
 }

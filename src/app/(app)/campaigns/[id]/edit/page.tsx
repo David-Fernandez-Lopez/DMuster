@@ -91,6 +91,7 @@ export default async function EditCampaignPage({
       <div className="mt-6 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
         <ArchiveCampaignButton
           campaignId={campaign.id}
+          campaignName={campaign.name}
           archived={campaign.archivedAt !== null}
         />
       </div>

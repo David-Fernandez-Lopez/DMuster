@@ -146,22 +146,13 @@
     "actions": {
       "players": "Jugadores",
       "edit": "Editar",
-      "delete": "Eliminar",
-      "confirmDelete": "¿Eliminar esta campaña?",
-      "confirmYes": "Sí, eliminar",
-      "leave": "Salir de la campaña",
-      "confirmLeave": "¿Salir de esta campaña? Solo un máster podrá volver a añadirte.",
-      "confirmLeaveYes": "Sí, salir",
       "archive": "Archivar",
-      "confirmArchive": "¿Archivar esta campaña? Dejará de aparecer en el calendario y no admitirá nuevas partidas, pero su historial se conserva.",
-      "confirmArchiveYes": "Sí, archivar",
       "unarchive": "Desarchivar",
       "rolls": "Críticos y pifias"
     },
     "players": {
       "title": "Jugadores",
       "add": "Añadir jugador",
-      "remove": "Quitar",
       "noneToAdd": "No hay más usuarios registrados para añadir.",
       "alwaysOptional": "Siempre opcional",
       "errors": {
@@ -222,12 +213,9 @@
     "title": "Festivos",
     "manage": "Gestionar festivos",
     "add": "Añadir festivo",
-    "remove": "Quitar",
     "empty": "Aún no hay festivos configurados.",
     "dateLabel": "Fecha",
     "scope": "Los festivos son comunes a toda la instancia: cualquier máster puede editarlos, y cada cambio afecta a todas las campañas.",
-    "confirmRemove": "¿Quitar este festivo? Dejará de ser jugable para todas las campañas.",
-    "confirmRemoveYes": "Sí, quitar",
     "errors": {
       "invalidDate": "Introduce una fecha válida.",
       "regularPlayDay": "Los viernes y fines de semana ya son jugables; añade solo días de lunes a jueves.",
@@ -244,9 +232,6 @@
     "empty": "No hay partidas confirmadas próximamente.",
     "confirm": "Confirmar partida",
     "confirmed": "Partida confirmada",
-    "cancel": "Cancelar partida",
-    "cancelConfirmPrompt": "¿Cancelar esta partida?",
-    "cancelYes": "Sí, cancelar",
     "editTime": "Editar hora",
     "startTime": "Hora de inicio",
     "duration": "Duración",
@@ -256,7 +241,6 @@
     "notViableBusy": "Alguien ya juega ese día en otra partida. Puedes forzar la partida sin esas personas.",
     "notViableRequirements": "No se cumplen los requisitos de la partida (imprescindibles o mínimo de jugadores). Puedes forzarla y elegir quién juega.",
     "confirmAttendeesHint": "Se apuntará a quienes pueden jugar: {{players}}.",
-    "force": "Forzar partida",
     "forceWarning": "Han respondido que no: {{players}}.",
     "forceWarningPending": "No han respondido: {{players}}.",
     "forceWarningBusy": "Ya juegan ese día en otra partida: {{players}}.",
@@ -336,9 +320,7 @@
     "sessions": {
       "label": "Sesiones abiertas",
       "hint": "Ciérralas todas si crees que alguien más tiene acceso a tu cuenta.",
-      "closeAll": "Cerrar todas",
-      "confirm": "¿Cerrar todas las sesiones? Se cerrará también la de este dispositivo.",
-      "confirmYes": "Sí, cerrar todas"
+      "closeAll": "Cerrar todas"
     },
     "calendarFeed": {
       "title": "Calendario",
@@ -349,9 +331,6 @@
       "copied": "Copiado",
       "copyManual": "Selecciona el enlace y cópialo a mano.",
       "open": "Abrir en mi aplicación de calendario",
-      "regenerate": "Generar un enlace nuevo",
-      "regenerateConfirm": "¿Generar un enlace nuevo? El actual dejará de funcionar y tendrás que volver a suscribirte.",
-      "regenerateYes": "Sí, generar nuevo",
       "secretHint": "Quien tenga este enlace puede ver tus partidas. No lo compartas.",
       "howTo": {
         "title": "Cómo suscribirte",
@@ -417,9 +396,6 @@
     "copy": "Copiar",
     "copied": "¡Copiado!",
     "copyManual": "No se pudo copiar automáticamente. Selecciona el texto y cópialo con Ctrl/Cmd+C.",
-    "regenerate": "Regenerar enlace",
-    "revoke": "Revocar",
-    "revokePrompt": "¿Revocar esta invitación?",
     "empty": "Aún no has enviado ninguna invitación.",
     "expiresIn": "Caduca en {{count}} días",
     "status": {
@@ -1161,5 +1137,73 @@
       "dismissFailed": "No se pudo ocultar el aviso. Inténtalo de nuevo.",
       "link": "Crónica 2026"
     }
+  },
+  "confirm": {
+    "deleteCampaign": {
+      "title": "¿Eliminar {{campaign}}?",
+      "impact": "Se borran sus partidas, críticos y pifias y personajes. No se puede deshacer.",
+      "action": "Eliminar campaña"
+    },
+    "leaveCampaign": {
+      "title": "¿Salir de {{campaign}}?",
+      "impact": "Solo un máster podrá volver a añadirte.",
+      "action": "Salir de la campaña"
+    },
+    "archiveCampaign": {
+      "title": "¿Archivar {{campaign}}?",
+      "impact": "Deja de aparecer en el calendario y no admite partidas nuevas. Su historial se conserva y puedes desarchivarla.",
+      "action": "Archivar campaña"
+    },
+    "removePlayer": {
+      "title": "¿Quitar a {{name}} de {{campaign}}?",
+      "impact": "Sus críticos y pifias se conservan.",
+      "action": "Quitar jugador"
+    },
+    "removeHoliday": {
+      "title": "¿Quitar el festivo del {{date}}?",
+      "impactNone": "Dejará de ser jugable para todas las campañas. Nadie ha respondido ese día.",
+      "impact_one": "Dejará de ser jugable para todas las campañas. {{count}} jugador ya respondió ese día.",
+      "impact_other": "Dejará de ser jugable para todas las campañas. {{count}} jugadores ya respondieron ese día.",
+      "action": "Quitar festivo"
+    },
+    "revokeInvitation": {
+      "title": "¿Revocar la invitación a {{email}}?",
+      "impact": "El enlace deja de funcionar.",
+      "action": "Revocar invitación"
+    },
+    "regenerateInvitation": {
+      "title": "¿Generar un enlace nuevo para {{email}}?",
+      "impact": "El anterior deja de funcionar.",
+      "action": "Generar enlace nuevo"
+    },
+    "cancelSession": {
+      "title": "¿Cancelar la partida del {{date}}?",
+      "impact_one": "{{count}} jugador estaba apuntado. La partida desaparece del calendario.",
+      "impact_other": "{{count}} jugadores estaban apuntados. La partida desaparece del calendario.",
+      "action": "Cancelar partida"
+    },
+    "forceSession": {
+      "title": "¿Forzar la partida del {{date}}?",
+      "impact": "El día no es viable. Elige quién asistirá: los demás podrán apuntarse luego.",
+      "action": "Forzar partida"
+    },
+    "regenerateFeed": {
+      "title": "¿Generar un enlace nuevo?",
+      "impact": "El actual deja de funcionar en todas tus apps de calendario y tendrás que volver a suscribirte.",
+      "action": "Generar enlace nuevo"
+    },
+    "closeSessions": {
+      "title": "¿Cerrar todas las sesiones?",
+      "impact": "También esta: tendrás que volver a entrar.",
+      "action": "Cerrar todas las sesiones"
+    }
+  },
+  "menu": {
+    "campaign": "Más acciones de {{name}}",
+    "player": "Acciones sobre {{name}}",
+    "invitation": "Acciones de la invitación a {{email}}",
+    "session": "Acciones de la partida",
+    "force": "Acciones del día",
+    "feed": "Más acciones del enlace"
   }
 }

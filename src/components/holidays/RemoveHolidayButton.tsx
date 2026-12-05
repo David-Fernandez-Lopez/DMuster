@@ -1,109 +1,70 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
+
 import Button from "@/components/ui/Button";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import { useConfirmAction } from "@/components/ui/useConfirmAction";
 
 interface RemoveHolidayButtonProps {
   holidayId: string;
+  /** The holiday's date as the list shows it, for the question and the button's name. */
+  dateLabel: string;
+  /** How many availability answers already exist on that day. */
+  answerCount: number;
 }
 
 /**
- * Two-step inline control that removes a holiday.
+ * The trash button of a holiday's row, with its `ConfirmDialog` (RW-11).
  *
- * It used to remove on the first tap, on the reasoning that re-adding one is a
- * single tap in the form below. That reasoning only holds for the person
- * tapping: holidays are global, so a mis-tap takes the day away from every
- * campaign in the instance, and any campaign that had already confirmed a
- * session on it is left unable to confirm that date again. The confirmation
- * step, and the sentence it shows, are what make the reach of the action
- * visible before it happens rather than after.
+ * Holidays are global, so a mis-tap takes the day away from every campaign in the instance, and any campaign
+ * that had already confirmed a session on it is left unable to confirm that date again. The dialog makes the
+ * reach of the action visible before it happens: it counts the players who already answered that day.
  *
- * A refused removal (a session still depends on the date → 400, the DM role
- * lost mid-session → 403, already deleted → 404) shows the translated reason
- * and keeps the row.
+ * A refused removal (a session still depends on the date → 400, the DM role lost mid-session → 403, already
+ * deleted → 404) shows the translated reason inside the dialog, which stays open.
  *
- * While confirming, the control takes the full width so that, in the row's
- * wrapping flex layout, it drops onto its own line under the date instead of
- * overflowing a narrow grid card.
- *
- * @param {RemoveHolidayButtonProps} props - The holiday to remove.
- * @returns {JSX.Element} The remove control.
+ * @param {RemoveHolidayButtonProps} props
+ * @returns {JSX.Element}
  */
 export default function RemoveHolidayButton({
   holidayId,
+  dateLabel,
+  answerCount,
 }: RemoveHolidayButtonProps) {
   const { t } = useTranslation();
-  const router = useRouter();
-  const [confirming, setConfirming] = useState(false);
-  const [isPending, setIsPending] = useState(false);
-  const [errorKey, setErrorKey] = useState<string | null>(null);
-
-  /**
-   * Sends the delete request and, on success, refreshes the list so the row
-   * disappears. On failure it keeps the row visible and shows the error.
-   */
-  async function handleRemove() {
-    setIsPending(true);
-    setErrorKey(null);
-
-    try {
-      const response = await fetch(`/api/holidays/${holidayId}`, {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-      });
-
-      if (!response.ok) {
-        const body = await response.json().catch(() => null);
-        setErrorKey(body?.error ?? "holidays.errors.unknown");
-        return;
-      }
-
-      router.refresh();
-    } catch {
-      setErrorKey("holidays.errors.unknown");
-    } finally {
-      setIsPending(false);
-    }
-  }
-
-  if (!confirming) {
-    return (
-      <Button
-        variant="danger"
-        onClick={() => setConfirming(true)}
-        className="shrink-0"
-      >
-        {t("holidays.remove")}
-      </Button>
-    );
-  }
+  const action = useConfirmAction("holidays.errors.unknown");
 
   return (
-    <div className="flex w-full flex-col items-end gap-2">
-      <p className="text-right text-ui text-ink">{t("holidays.confirmRemove")}</p>
-      <div className="flex items-center gap-2">
-        <Button
-          variant="dangerSolid"
-          onClick={handleRemove}
-          disabled={isPending}
-        >
-          {isPending ? t("common.loading") : t("holidays.confirmRemoveYes")}
-        </Button>
-        <Button
-          variant="secondary"
-          onClick={() => setConfirming(false)}
-          disabled={isPending}
-        >
-          {t("common.cancel")}
-        </Button>
-      </div>
-      {errorKey ? (
-        <p className="text-right text-ui text-n" role="alert">
-          {t(errorKey)}
-        </p>
-      ) : null}
-    </div>
+    <>
+      <Button
+        variant="icon"
+        icon="trash"
+        label={`${t("confirm.removeHoliday.action")}: ${dateLabel}`}
+        onClick={action.openDialog}
+        className="shrink-0"
+      />
+      <ConfirmDialog
+        open={action.open}
+        title={t("confirm.removeHoliday.title", { date: dateLabel })}
+        impact={
+          answerCount === 0
+            ? t("confirm.removeHoliday.impactNone")
+            : t("confirm.removeHoliday.impact", { count: answerCount })
+        }
+        confirmLabel={t("confirm.removeHoliday.action")}
+        onConfirm={() =>
+          void action.run(() =>
+            fetch(`/api/holidays/${holidayId}`, {
+              method: "DELETE",
+              headers: { "Content-Type": "application/json" },
+            }),
+          )
+        }
+        onCancel={action.close}
+        pending={action.pending}
+        error={action.error}
+      />
+    </>
   );
 }

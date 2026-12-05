@@ -6,7 +6,7 @@ import CampaignBadge from "@/components/campaigns/CampaignBadge";
 import AttendeeControls, {
   type AttendeeListMember,
 } from "@/components/sessions/AttendeeControls";
-import CancelSessionButton from "@/components/sessions/CancelSessionButton";
+import CancelSessionMenu from "@/components/sessions/CancelSessionMenu";
 import SelfJoinButton from "@/components/sessions/SelfJoinButton";
 import type { UpcomingSessionDto } from "@/lib/confirmedSessionService";
 import { toUtcDate } from "@/lib/date";
@@ -22,8 +22,8 @@ interface SessionCardProps {
  * for an all-day session), and the attendee list with add/remove controls for
  * a DM (`AttendeeControls`) — in roadmap #21 always the full campaign
  * membership, roadmap #22 makes it vary and adds the greyed-out "not
- * attending" section. A DM of the session's campaign also gets the cancel
- * control; a non-attending member who answered Sí gets "Sumarme a la
+ * attending" section. A DM of the session's campaign also gets the ⋯ menu with
+ * «Cancelar partida»; a non-attending member who answered Sí gets "Sumarme a la
  * partida" instead, with the blocked case explained inline.
  *
  * @param {SessionCardProps} props
@@ -60,6 +60,15 @@ export default function SessionCard({ session }: SessionCardProps) {
         <h2 className="min-w-0 truncate font-display text-section font-semibold text-ink">
           {session.campaignName}
         </h2>
+        {session.viewerIsDm ? (
+          <CancelSessionMenu
+            sessionId={session.id}
+            date={session.date}
+            attendeeCount={session.attendees.length}
+            members={session.campaignMembers}
+            className="ml-auto shrink-0"
+          />
+        ) : null}
       </div>
       <p className="mt-1 text-ui text-ink-muted">
         {formatSessionTime(session, t)}
@@ -73,14 +82,7 @@ export default function SessionCard({ session }: SessionCardProps) {
         />
       </div>
 
-      {session.viewerIsDm ? (
-        <div className="mt-3">
-          <CancelSessionButton
-            sessionId={session.id}
-            members={session.campaignMembers}
-          />
-        </div>
-      ) : session.viewerCanSelfJoin ? (
+      {session.viewerIsDm ? null : session.viewerCanSelfJoin ? (
         <div className="mt-3">
           <SelfJoinButton sessionId={session.id} />
         </div>

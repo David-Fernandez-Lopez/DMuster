@@ -7,7 +7,7 @@ import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
 import { isDmOfAnyCampaign } from "@/lib/authz";
 import { groupByYear, toUtcDate } from "@/lib/date";
-import { listHolidays } from "@/lib/holidayService";
+import { countAnswersByDate, listHolidays } from "@/lib/holidayService";
 import Icon from "@/components/ui/Icon";
 
 /**
@@ -38,6 +38,7 @@ export default async function HolidaysPage() {
 
   const { t, locale } = await getServerTranslation();
   const holidays = await listHolidays();
+  const answerCounts = await countAnswersByDate(holidays.map((holiday) => holiday.date));
 
   // Dates are stored at UTC midnight, so format them in UTC to keep the
   // rendered calendar day from shifting in negative-offset timezones. No year:
@@ -93,7 +94,11 @@ export default async function HolidaysPage() {
                     <p className="min-w-0 flex-1 truncate font-semibold text-ink first-letter:uppercase">
                       {dateFormatter.format(toUtcDate(holiday.date))}
                     </p>
-                    <RemoveHolidayButton holidayId={holiday.id} />
+                    <RemoveHolidayButton
+                      holidayId={holiday.id}
+                      dateLabel={dateFormatter.format(toUtcDate(holiday.date))}
+                      answerCount={answerCounts[holiday.date] ?? 0}
+                    />
                   </li>
                 ))}
               </ul>

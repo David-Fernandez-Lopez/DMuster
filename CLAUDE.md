@@ -344,6 +344,17 @@ and `/forgot-password` / `/reset-password/*` return 404).
   icon plus a short word (`availability.short.*`), keeps the full name as `aria-label`, carries `aria-pressed` and, when chosen, the state's fill; the word
   goes under the icon in a container narrower than 24 rem. The old `.btn*` classes are gone (`buttonClasses.test.ts`); the Crónica's `styles.btn` is its own.
   «Forzar» is `danger` / `dangerSolid` until RW-11 makes it a menu entry with a confirmation.
+- **Menu and confirmation (RW-11)**: a destructive action never confirms inline. It is an entry of a `Menu` (the ⋯ trigger, `src/components/ui/Menu.tsx`:
+  a 44 px icon button and a list in the top layer through the Popover API; destructive entries are always last, after a separator and in red; arrows,
+  Home/End, Escape and Tab; focus returns to the trigger) or a standalone button/icon, and it opens a `ConfirmDialog` (`ConfirmDialog.tsx`): a native
+  `<dialog>` opened with `showModal()`, a question as its title, one line with the real impact, Cancel (it has the initial focus) and the action in
+  `dangerSolid`. Tab is wrapped inside it, Escape cancels (and is stopped, so the day or filters modal underneath stays open), there is no click-away, a
+  failure is shown inside it and it stays open, and focus returns to whatever had it. `useConfirmAction` holds the shared open / pending / error state and
+  refreshes on success. Texts live under `confirm.<action>.{title,impact,action}` and `menu.*`. Covered: delete / leave / archive campaign, remove player,
+  remove holiday (it counts the answers already given that day), revoke and regenerate an invitation, cancel session (with the optional cause), force
+  session (the warnings, the attendee checklist and the time are the dialog's body), regenerate the calendar link and close all sessions. Two inline
+  confirmations are left on purpose until their screens are reworked: deleting a roll entry (Undo, RW-12/18) and deleting an arc (RW-19);
+  `noInlineConfirm.test.ts` allow-lists exactly those.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

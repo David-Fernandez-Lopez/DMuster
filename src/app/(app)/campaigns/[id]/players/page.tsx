@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import AddPlayerPicker from "@/components/campaigns/AddPlayerPicker";
 import AlwaysOptionalToggle from "@/components/campaigns/AlwaysOptionalToggle";
 import CampaignBadge from "@/components/campaigns/CampaignBadge";
-import RemovePlayerButton from "@/components/campaigns/RemovePlayerButton";
+import PlayerMenu from "@/components/campaigns/PlayerMenu";
 import CharacterButton from "@/components/characters/CharacterButton";
 import { CampaignRole } from "@/generated/prisma/enums";
 import { getServerTranslation } from "@/i18n/server";
@@ -159,7 +159,7 @@ export default async function CampaignPlayersPage({
                 />
               ) : null}
             </div>
-            <RemovePlayerButton campaignId={id} userId={member.userId} />
+            <PlayerMenu campaignId={id} campaignName={campaign.name} userId={member.userId} name={member.name} />
           </li>
           );
         })}

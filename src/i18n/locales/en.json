@@ -146,22 +146,13 @@
     "actions": {
       "players": "Players",
       "edit": "Edit",
-      "delete": "Delete",
-      "confirmDelete": "Delete this campaign?",
-      "confirmYes": "Yes, delete",
-      "leave": "Leave campaign",
-      "confirmLeave": "Leave this campaign? Only a DM can add you back.",
-      "confirmLeaveYes": "Yes, leave",
       "archive": "Archive",
-      "confirmArchive": "Archive this campaign? It will leave the calendar and take no new sessions, but its history is kept.",
-      "confirmArchiveYes": "Yes, archive",
       "unarchive": "Unarchive",
       "rolls": "Crits & fumbles"
     },
     "players": {
       "title": "Players",
       "add": "Add player",
-      "remove": "Remove",
       "noneToAdd": "There are no more registered users to add.",
       "alwaysOptional": "Always optional",
       "errors": {
@@ -222,12 +213,9 @@
     "title": "Holidays",
     "manage": "Manage holidays",
     "add": "Add holiday",
-    "remove": "Remove",
     "empty": "No holidays configured yet.",
     "dateLabel": "Date",
     "scope": "Holidays are shared across the whole instance: any DM can edit them, and every change affects all campaigns.",
-    "confirmRemove": "Remove this holiday? It stops being playable for every campaign.",
-    "confirmRemoveYes": "Yes, remove",
     "errors": {
       "invalidDate": "Enter a valid date.",
       "regularPlayDay": "Fridays and weekends are already playable; add Monday to Thursday dates only.",
@@ -244,9 +232,6 @@
     "empty": "No sessions confirmed yet.",
     "confirm": "Confirm session",
     "confirmed": "Session confirmed",
-    "cancel": "Cancel session",
-    "cancelConfirmPrompt": "Cancel this session?",
-    "cancelYes": "Yes, cancel",
     "editTime": "Edit time",
     "startTime": "Start time",
     "duration": "Duration",
@@ -256,7 +241,6 @@
     "notViableBusy": "Someone is already playing another session that day. You can force the session without them.",
     "notViableRequirements": "The session requirements aren't met (required players or minimum players). You can force it and choose who plays.",
     "confirmAttendeesHint": "This will sign up everyone who can play: {{players}}.",
-    "force": "Force session",
     "forceWarning": "Answered No: {{players}}.",
     "forceWarningPending": "Haven't answered: {{players}}.",
     "forceWarningBusy": "Already playing another session that day: {{players}}.",
@@ -336,9 +320,7 @@
     "sessions": {
       "label": "Open sessions",
       "hint": "Close them all if you think someone else has access to your account.",
-      "closeAll": "Close all",
-      "confirm": "Close all sessions? This device's session ends too.",
-      "confirmYes": "Yes, close them all"
+      "closeAll": "Close all"
     },
     "calendarFeed": {
       "title": "Calendar",
@@ -349,9 +331,6 @@
       "copied": "Copied",
       "copyManual": "Select the link and copy it by hand.",
       "open": "Open in my calendar app",
-      "regenerate": "Generate a new link",
-      "regenerateConfirm": "Generate a new link? The current one will stop working and you will need to subscribe again.",
-      "regenerateYes": "Yes, generate new",
       "secretHint": "Anyone with this link can see your sessions. Don't share it.",
       "howTo": {
         "title": "How to subscribe",
@@ -417,9 +396,6 @@
     "copy": "Copy",
     "copied": "Copied!",
     "copyManual": "Couldn't copy automatically. Select the text and copy it with Ctrl/Cmd+C.",
-    "regenerate": "Regenerate link",
-    "revoke": "Revoke",
-    "revokePrompt": "Revoke this invitation?",
     "empty": "You haven't sent any invitations yet.",
     "expiresIn": "Expires in {{count}} days",
     "status": {
@@ -1161,5 +1137,73 @@
       "dismissFailed": "The notice could not be hidden. Please try again.",
       "link": "2026 Chronicle"
     }
+  },
+  "confirm": {
+    "deleteCampaign": {
+      "title": "Delete {{campaign}}?",
+      "impact": "Its sessions, crits and fumbles and characters are deleted. This cannot be undone.",
+      "action": "Delete campaign"
+    },
+    "leaveCampaign": {
+      "title": "Leave {{campaign}}?",
+      "impact": "Only a DM will be able to add you back.",
+      "action": "Leave campaign"
+    },
+    "archiveCampaign": {
+      "title": "Archive {{campaign}}?",
+      "impact": "It drops off the calendar and takes no new sessions. Its history is kept and you can unarchive it.",
+      "action": "Archive campaign"
+    },
+    "removePlayer": {
+      "title": "Remove {{name}} from {{campaign}}?",
+      "impact": "Their crits and fumbles are kept.",
+      "action": "Remove player"
+    },
+    "removeHoliday": {
+      "title": "Remove the holiday on {{date}}?",
+      "impactNone": "It stops being playable for every campaign. Nobody has answered that day.",
+      "impact_one": "It stops being playable for every campaign. {{count}} player already answered that day.",
+      "impact_other": "It stops being playable for every campaign. {{count}} players already answered that day.",
+      "action": "Remove holiday"
+    },
+    "revokeInvitation": {
+      "title": "Revoke the invitation to {{email}}?",
+      "impact": "The link stops working.",
+      "action": "Revoke invitation"
+    },
+    "regenerateInvitation": {
+      "title": "Generate a new link for {{email}}?",
+      "impact": "The previous one stops working.",
+      "action": "Generate new link"
+    },
+    "cancelSession": {
+      "title": "Cancel the session on {{date}}?",
+      "impact_one": "{{count}} player was signed up. The session disappears from the calendar.",
+      "impact_other": "{{count}} players were signed up. The session disappears from the calendar.",
+      "action": "Cancel session"
+    },
+    "forceSession": {
+      "title": "Force the session on {{date}}?",
+      "impact": "The day is not viable. Choose who will attend: the others can still join later.",
+      "action": "Force session"
+    },
+    "regenerateFeed": {
+      "title": "Generate a new link?",
+      "impact": "The current one stops working in all your calendar apps and you will have to subscribe again.",
+      "action": "Generate new link"
+    },
+    "closeSessions": {
+      "title": "Close all sessions?",
+      "impact": "This one too: you will have to sign in again.",
+      "action": "Close all sessions"
+    }
+  },
+  "menu": {
+    "campaign": "More actions for {{name}}",
+    "player": "Actions for {{name}}",
+    "invitation": "Actions for the invitation to {{email}}",
+    "session": "Session actions",
+    "force": "Day actions",
+    "feed": "More actions for the link"
   }
 }
