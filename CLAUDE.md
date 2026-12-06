@@ -352,9 +352,19 @@ and `/forgot-password` / `/reset-password/*` return 404).
   failure is shown inside it and it stays open, and focus returns to whatever had it. `useConfirmAction` holds the shared open / pending / error state and
   refreshes on success. Texts live under `confirm.<action>.{title,impact,action}` and `menu.*`. Covered: delete / leave / archive campaign, remove player,
   remove holiday (it counts the answers already given that day), revoke and regenerate an invitation, cancel session (with the optional cause), force
-  session (the warnings, the attendee checklist and the time are the dialog's body), regenerate the calendar link and close all sessions. Two inline
-  confirmations are left on purpose until their screens are reworked: deleting a roll entry (Undo, RW-12/18) and deleting an arc (RW-19);
-  `noInlineConfirm.test.ts` allow-lists exactly those.
+  session (the warnings, the attendee checklist and the time are the dialog's body), regenerate the calendar link and close all sessions. One inline
+  confirmation is left on purpose until its screen is reworked: deleting an arc (RW-19); `noInlineConfirm.test.ts` allow-lists exactly that (deleting a roll
+  became an Undo toast in RW-12).
+- **Panel and Undo toast (RW-12)**: every panel (the day, the filters, logging a roll, a character, a roll's detail) is a `Panel` (`src/components/ui/Panel.tsx`):
+  a `fixed` overlay at `z-[5]`, **under the navigation bar** (the top layer is `ConfirmDialog`'s), a bottom sheet on a phone and centred from `md`, with a
+  `WoodHeader`, a scrolling body, Escape / click-outside / focus return, and 150–250 ms entry animations (`dm-sheet-in`, `dm-panel-in`, `dm-fade-in`, `dm-toast-in` in
+  `globals.css`; a plain 150 ms fade under `prefers-reduced-motion`). No hand-made overlay is left (`panelClasses.test.ts`).
+  Quick reversible actions do not ask, they say so and offer **Deshacer**: answering a day, joining or leaving a session (a DM adding or removing an attendee too) and
+  logging a roll. `ToastProvider` (mounted in `(app)/layout.tsx`, `src/components/ui/toast/`) hosts the one `role="status"` region; `ToastController` is the pure state machine
+  (tested in node): **one toast at a time** (a new one ends the current one), ~5 s, paused on hover, focus and while the tab is hidden, `pagehide` ends it. `show({ message, onUndo,
+  onExpire })`: `onUndo` takes the action back on the server and `onExpire` runs only when the toast ends without Undo. **Deleting a roll is deferred**: the row hides
+  (`useHiddenIds`, a `data-deleted` marker the list item hides on) and the `DELETE` is sent (`keepalive`) in `onExpire`, so Undo only cancels. Since RW-12 any member may remove
+  **themselves** from a session (`canRemoveAttendee({ actorIsSelf })`), which is what undoing a self-join needs and what RW-23's «Desapuntarme» will use.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

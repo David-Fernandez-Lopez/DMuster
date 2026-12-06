@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import FiltersModal from "@/components/calendar/FiltersModal";
+import Panel from "@/components/ui/Panel";
 import CharacterFormModal from "@/components/characters/CharacterFormModal";
 import DiceKindIcon from "@/components/dice/DiceKindIcon";
 import SkillCombobox from "@/components/dice/SkillCombobox";
@@ -13,6 +13,8 @@ import { DICE_SKILL_MAX_LENGTH } from "@/lib/diceSkill";
 import type { DiceEventCampaignContext, DiceEventSkill } from "@/lib/diceEventService";
 import Button from "@/components/ui/Button";
 import ButtonLink from "@/components/ui/ButtonLink";
+import { useToast } from "@/components/ui/toast/ToastProvider";
+import { skillLabel } from "@/lib/diceSkillLabel";
 
 /** The editable fields of an entry, as the form holds them. */
 export type DiceEventFormValues = {
@@ -74,6 +76,7 @@ export default function DiceEventFormModal({
 }: DiceEventFormModalProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+  const toast = useToast();
   const ids = useId();
   const isEdit = Boolean(event);
 
@@ -158,6 +161,26 @@ export default function DiceEventFormModal({
       }
 
       router.refresh();
+      if (!isEdit) {
+        const created = await response.json().catch(() => null);
+        const newId: string | undefined = created?.data?.id;
+        toast.show({
+          message: t("toast.rollLogged", {
+            kind: t(`diceEvents.kind.${kind}`),
+            skill: chosen ? skillLabel(chosen, chosen.allowsDetail ? detail : null, i18n.language) : "",
+          }),
+          undoFailedMessage: t("toast.undoFailed"),
+          onUndo: newId
+            ? async () => {
+                const undone = await fetch(`/api/dice-events/${newId}`, { method: "DELETE" });
+                if (!undone.ok) {
+                  throw new Error(`Could not delete the new roll (${undone.status})`);
+                }
+                router.refresh();
+              }
+            : undefined,
+        });
+      }
       onClose();
     } catch {
       setErrorKey("diceEvents.errors.unknown");
@@ -205,7 +228,7 @@ export default function DiceEventFormModal({
   // No system, nothing to pick from: say how to fix it rather than show a dead form.
   if (campaign && !campaign.system) {
     return (
-      <FiltersModal title={title} onClose={onClose}>
+      <Panel title={title} onClose={onClose}>
         <p className="text-ui text-ink">{t("diceEvents.noSystem")}</p>
         <div className="mt-4 flex gap-2">
           <ButtonLink
@@ -219,26 +242,26 @@ export default function DiceEventFormModal({
             {t("common.close")}
           </Button>
         </div>
-      </FiltersModal>
+      </Panel>
     );
   }
 
   // Nobody to log for: the campaign hides its DMs and has no other member.
   if (campaign && campaign.members.length === 0) {
     return (
-      <FiltersModal title={title} onClose={onClose}>
+      <Panel title={title} onClose={onClose}>
         <p className="text-ui text-ink">{t("diceEvents.noPlayers")}</p>
         <div className="mt-4 flex justify-end">
           <Button variant="secondary" onClick={onClose}>
             {t("common.close")}
           </Button>
         </div>
-      </FiltersModal>
+      </Panel>
     );
   }
 
   return (
-    <FiltersModal title={title} onClose={onClose}>
+    <Panel title={title} onClose={onClose}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         {campaigns.length > 1 || isEdit ? (
           <div className="flex flex-col gap-1.5">
@@ -433,6 +456,6 @@ export default function DiceEventFormModal({
           </Button>
         </div>
       </form>
-    </FiltersModal>
+    </Panel>
   );
 }

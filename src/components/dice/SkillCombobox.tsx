@@ -160,7 +160,7 @@ export default function SkillCombobox({ id, options, value, onChange, locale }: 
         <div
           id={listId}
           role="listbox"
-          className="absolute left-0 right-0 z-10 mt-1 max-h-64 overflow-y-auto rounded-[var(--radius-card)] border border-border bg-bg-elevated p-1 shadow-lg"
+          className="mt-1 max-h-64 overflow-y-auto rounded-[var(--radius-card)] border border-border bg-bg-elevated p-1 shadow-lg"
         >
           {groups.length > 0 ? (
             groups.map((group) => (

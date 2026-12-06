@@ -658,8 +658,6 @@
     "addFor": "Log a {{kind}} for {{player}}",
     "edit": "Edit",
     "delete": "Delete",
-    "confirmDelete": "Delete this entry?",
-    "confirmYes": "Yes, delete",
     "noCampaigns": "You don't belong to any campaign yet.",
     "total": "Entries: {{count}}",
     "createdBy": "Logged by {{name}}",
@@ -1205,5 +1203,17 @@
     "session": "Session actions",
     "force": "Day actions",
     "feed": "More actions for the link"
+  },
+  "toast": {
+    "undo": "Undo",
+    "answered": "Answer saved: {{answer}} · {{date}}",
+    "cleared": "Answer removed · {{date}}",
+    "joined": "You joined the session",
+    "attendeeAdded": "{{name}} added to the session",
+    "attendeeRemoved": "{{name}} removed from the session",
+    "rollLogged": "Logged: {{kind}} · {{skill}}",
+    "rollDeleted": "Roll deleted",
+    "undoFailed": "Could not undo.",
+    "deleteFailed": "Could not delete the roll."
   }
 }

@@ -9,6 +9,7 @@ import DiceEventFormModal, {
 } from "@/components/dice/DiceEventFormModal";
 import type { DiceEventCampaignContext } from "@/lib/diceEventService";
 import Button from "@/components/ui/Button";
+import { useHiddenIds, useToast } from "@/components/ui/toast/ToastProvider";
 
 interface DiceEventItemActionsProps {
   /** The entry's current values, to prefill the edit form. */
@@ -24,12 +25,19 @@ interface DiceEventItemActionsProps {
    * that already shows a modal can swap it for the form.
    */
   onEdit?: () => void;
+  /** Called when "Delete" is pressed, so a parent that shows this in a panel can close it. */
+  onDeleted?: () => void;
 }
 
 /**
  * Edit and delete controls of one log entry. Any member of the campaign may use
- * both (the API enforces membership). Delete is the usual two-step inline
- * confirmation; a failed delete shows the translated error.
+ * both (the API enforces membership). Delete does not ask (RW-12): the entry hides
+ * at once and an Undo toast offers to bring it back; the `DELETE` is only sent when
+ * that toast ends, so Undo has nothing to restore. If the request then fails the
+ * entry comes back with an error notice.
+ *
+ * While hidden it renders only a `data-deleted` marker, which the list item around it
+ * uses (`has-[[data-deleted]]:hidden`) to disappear.
  *
  * @param {DiceEventItemActionsProps} props
  * @returns {JSX.Element}
@@ -40,70 +48,53 @@ export default function DiceEventItemActions({
   viewerId,
   today,
   onEdit,
+  onDeleted,
 }: DiceEventItemActionsProps) {
   const { t } = useTranslation();
   const router = useRouter();
+  const toast = useToast();
+  const hidden = useHiddenIds().has(event.id);
   const [editing, setEditing] = useState(false);
-  const [confirming, setConfirming] = useState(false);
-  const [isPending, setIsPending] = useState(false);
-  const [errorKey, setErrorKey] = useState<string | null>(null);
 
-  /** Sends the delete request and refreshes the list on success. */
-  async function handleDelete() {
-    setIsPending(true);
-    setErrorKey(null);
-    try {
-      const response = await fetch(`/api/dice-events/${event.id}`, { method: "DELETE" });
-      if (!response.ok) {
-        const body = await response.json().catch(() => null);
-        setErrorKey(body?.error ?? "diceEvents.errors.unknown");
-        return;
-      }
-      router.refresh();
-    } catch {
-      setErrorKey("diceEvents.errors.unknown");
-    } finally {
-      setIsPending(false);
-    }
+  /** Hides the entry and queues its deletion behind the Undo toast. */
+  function handleDelete() {
+    toast.hide(event.id);
+    onDeleted?.();
+    toast.show({
+      message: t("toast.rollDeleted"),
+      undoFailedMessage: t("toast.undoFailed"),
+      onUndo: () => toast.unhide(event.id),
+      onExpire: async () => {
+        try {
+          // `keepalive` lets the request outlive a page that is being left.
+          const response = await fetch(`/api/dice-events/${event.id}`, { method: "DELETE", keepalive: true });
+          if (!response.ok) {
+            throw new Error(`Could not delete the roll (${response.status})`);
+          }
+          router.refresh();
+        } catch (error) {
+          console.error("[DICE_EVENTS/DELETE] Deferred delete failed:", error);
+          toast.unhide(event.id);
+          toast.show({ message: t("toast.deleteFailed"), tone: "error" });
+        }
+      },
+    });
+  }
+
+  if (hidden) {
+    return <span hidden data-deleted="" />;
   }
 
   return (
     <div className="mt-3 flex flex-col gap-2">
-      {confirming ? (
-        <>
-          <p className="text-ui text-ink">{t("diceEvents.confirmDelete")}</p>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="dangerSolid"
-              onClick={handleDelete}
-              disabled={isPending}
-            >
-              {isPending ? t("common.loading") : t("diceEvents.confirmYes")}
-            </Button>
-            <Button
-              variant="secondary"
-              onClick={() => setConfirming(false)}
-              disabled={isPending}
-            >
-              {t("common.cancel")}
-            </Button>
-          </div>
-        </>
-      ) : (
-        <div className="flex items-center gap-2">
-          <Button variant="secondary" onClick={() => (onEdit ? onEdit() : setEditing(true))}>
-            {t("diceEvents.edit")}
-          </Button>
-          <Button variant="danger" onClick={() => setConfirming(true)}>
-            {t("diceEvents.delete")}
-          </Button>
-        </div>
-      )}
-      {errorKey ? (
-        <p className="text-ui text-n" role="alert">
-          {t(errorKey)}
-        </p>
-      ) : null}
+      <div className="flex items-center gap-2">
+        <Button variant="secondary" onClick={() => (onEdit ? onEdit() : setEditing(true))}>
+          {t("diceEvents.edit")}
+        </Button>
+        <Button variant="danger" onClick={handleDelete}>
+          {t("diceEvents.delete")}
+        </Button>
+      </div>
       {editing ? (
         <DiceEventFormModal
           campaigns={[campaign]}

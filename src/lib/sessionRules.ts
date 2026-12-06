@@ -41,23 +41,25 @@ export function canSelfJoin(input: {
 export type RemoveAttendeeRefusal = "forbidden" | "lastAttendee" | "dmMustAttend";
 
 /**
- * Decides whether removing one attendee from a session is allowed — only a DM
- * may remove (even themselves, the locked #22 decision that a player can
- * never remove themselves), and the session must be left with at least one
- * attendee and at least one DM among them.
+ * Decides whether removing one attendee from a session is allowed — a DM may
+ * remove anyone, and (RW-12) any member may remove themselves, which is what
+ * lets "Deshacer" take back a self-join and "Desapuntarme" exist. The session
+ * must be left with at least one attendee and at least one DM among them.
  *
  * @param {object} input
  * @param {boolean} input.actorIsDm - Whether the acting user is a DM of the session's campaign.
+ * @param {boolean} [input.actorIsSelf] - Whether the acting user is the attendee being removed.
  * @param {number} input.remainingAttendees - Attendee count AFTER the removal.
  * @param {number} input.remainingDms - DM-attendee count AFTER the removal.
  * @returns {{ allowed: boolean; reason?: RemoveAttendeeRefusal }} The verdict.
  */
 export function canRemoveAttendee(input: {
   actorIsDm: boolean;
+  actorIsSelf?: boolean;
   remainingAttendees: number;
   remainingDms: number;
 }): { allowed: boolean; reason?: RemoveAttendeeRefusal } {
-  if (!input.actorIsDm) {
+  if (!input.actorIsDm && !input.actorIsSelf) {
     return { allowed: false, reason: "forbidden" };
   }
   if (input.remainingAttendees < 1) {

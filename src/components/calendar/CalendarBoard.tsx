@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import CalendarFilters from "@/components/calendar/CalendarFilters";
 import CalendarGrid from "@/components/calendar/CalendarGrid";
-import FiltersModal from "@/components/calendar/FiltersModal";
+import Panel from "@/components/ui/Panel";
 import {
   ALL_VIABILITIES,
   getServerFiltersSnapshot,
@@ -195,7 +195,7 @@ export default function CalendarBoard({
       </div>
 
       {filtersOpen ? (
-        <FiltersModal
+        <Panel
           title={t("calendar.filter.title")}
           onClose={() => setFiltersOpen(false)}
         >
@@ -214,7 +214,7 @@ export default function CalendarBoard({
             }
             onClear={clearFilters}
           />
-        </FiltersModal>
+        </Panel>
       ) : null}
     </>
   );

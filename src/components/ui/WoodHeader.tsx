@@ -17,6 +17,8 @@ interface WoodHeaderProps {
   actions?: ReactNode;
   /** The heading element for the title; `h1` on a screen, `h2` in a modal or panel. */
   as?: "h1" | "h2" | "h3";
+  /** An id for the heading, so a dialog or panel can point `aria-labelledby` at it. */
+  titleId?: string;
   className?: string;
 }
 
@@ -34,13 +36,14 @@ export default function WoodHeader({
   rune,
   actions,
   as: Heading = "h2",
+  titleId,
   className = "",
 }: WoodHeaderProps) {
   return (
     <Wood className={`flex items-center gap-4 p-5 ${className}`}>
       {avatar}
       <div className="min-w-0 flex-1">
-        <Heading className="dm-wood-text truncate font-display text-name text-wood-ink">{title}</Heading>
+        <Heading id={titleId} className="dm-wood-text truncate font-display text-name text-wood-ink">{title}</Heading>
         {subtitle ? <p className="text-help text-wood-muted">{subtitle}</p> : null}
       </div>
       {rune ? <Rune name={rune} size={28} /> : null}
