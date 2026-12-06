@@ -51,7 +51,7 @@ export default function Panel({ title, subtitle, onClose, children }: PanelProps
 
   return (
     <div
-      className="dm-panel-overlay fixed inset-0 z-[5] flex items-end bg-black/40 md:items-start md:justify-center md:overflow-y-auto md:p-4 md:pt-20"
+      className="dm-panel-overlay fixed inset-0 z-[5] flex items-end bg-black/40 md:items-start md:justify-center md:p-4 md:pt-20"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -64,7 +64,7 @@ export default function Panel({ title, subtitle, onClose, children }: PanelProps
         aria-modal="false"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="dm-panel-box relative flex max-h-[calc(100dvh-5rem)] w-full flex-col overflow-hidden rounded-t-[var(--radius-card)] border border-border bg-bg-elevated text-ink outline-none md:max-h-none md:w-[min(92vw,420px)] md:rounded-[var(--radius-card)]"
+        className="dm-panel-box relative flex max-h-[calc(100dvh-5rem)] w-full flex-col overflow-hidden rounded-t-[var(--radius-card)] border border-border bg-bg-elevated text-ink outline-none md:max-h-[calc(100dvh-6.5rem)] md:w-[min(92vw,420px)] md:rounded-[var(--radius-card)]"
       >
         <span
           aria-hidden="true"

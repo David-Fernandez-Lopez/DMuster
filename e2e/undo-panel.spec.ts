@@ -109,6 +109,10 @@ test.describe("the Undo toast for rolls", () => {
       await expect(panel).toBeVisible();
       await panel.getByLabel("Habilidad o condición").click();
       // `[role="option"]` is the combobox's own list (a bare getByRole would also match the selects' <option>s).
+      // The list opens inside the panel's own scroll, not clipped by it.
+      const list = panel.getByRole("listbox");
+      await expect(list).toBeVisible();
+      expect(await list.evaluate((el) => el.scrollHeight <= el.clientHeight || getComputedStyle(el).overflowY === "auto")).toBe(true);
       await panel.locator('[role="option"]').first().click();
       await panel.getByRole("button", { name: "Guardar" }).click();
 
@@ -191,6 +195,15 @@ test.describe("the panel", () => {
     expect(box.width).toBeLessThanOrEqual(420);
     expect(box.y).toBeGreaterThanOrEqual(60);
     expect(box.y + box.height).toBeLessThan(900);
+  });
+
+  test("a short window keeps the panel inside it and scrolls the body", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 520 });
+    await openFirstDay(page);
+    const box = (await page.getByRole("dialog").boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(520);
+    const body = page.getByRole("dialog").locator(".overflow-y-auto").first();
+    expect(await body.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
   });
 
   test("Escape and the close button give focus back to the day", async ({ page }) => {

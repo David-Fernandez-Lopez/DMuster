@@ -45,6 +45,12 @@ test.describe("as Paola (DM)", () => {
 
     const menu = page.getByRole("menu", { name: "Más acciones de Academia" });
     await expect(menu).toBeVisible();
+    // It opens right under its trigger, aligned to its right edge (not pinned to a corner of the page).
+    const triggerBox = (await trigger.boundingBox())!;
+    const menuBox = (await menu.boundingBox())!;
+    expect(Math.abs(menuBox.x + menuBox.width - (triggerBox.x + triggerBox.width))).toBeLessThan(3);
+    expect(menuBox.y).toBeGreaterThanOrEqual(triggerBox.y + triggerBox.height);
+    expect(menuBox.y).toBeLessThan(triggerBox.y + triggerBox.height + 12);
     const items = menu.getByRole("menuitem");
     await expect(items.last()).toHaveText("Eliminar campaña");
     await expect(items.first()).toBeFocused();
@@ -56,6 +62,19 @@ test.describe("as Paola (DM)", () => {
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
     await expect(trigger).toBeFocused();
+  });
+
+  test("pressing the trigger again folds the menu", async ({ page }) => {
+    await page.goto("/campaigns");
+    const trigger = page.getByRole("button", { name: "Más acciones de Academia" });
+    const menu = page.getByRole("menu", { name: "Más acciones de Academia" });
+    await trigger.click();
+    await expect(menu).toBeVisible();
+    await trigger.click();
+    await expect(menu).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await trigger.click(); // and it opens again
+    await expect(menu).toBeVisible();
   });
 
   for (const colorScheme of ["dark", "light"] as const) {

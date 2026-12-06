@@ -37,7 +37,7 @@ export function groupMenuItems(items: MenuItem[]): { regular: MenuItem[]; destru
 }
 
 /**
- * The ⋯ menu (RW-11): a 44 px icon trigger and a list in the top layer (the Popover API), so no card's
+ * The ⋯ menu (RW-11): a 44 px icon trigger that opens and closes it and a list in the top layer (the Popover API), so no card's
  * `overflow` can clip it and a click outside closes it. Destructive entries are always last, apart behind a
  * separator and in red. Arrow keys, Home and End move between entries, Enter or Space chooses, Escape and
  * Tab close; on any close focus returns to the trigger, which is also where a `ConfirmDialog` opened by
@@ -51,6 +51,9 @@ export default function Menu({ label, items, className }: MenuProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  // Whether the list was open when the trigger was pressed: the popover's light dismiss closes it on pointer-up,
+  // before the trigger's `click`, so by then it always looks closed and a second press would reopen it.
+  const wasOpenOnPress = useRef(false);
   const { regular, destructive } = groupMenuItems(items);
 
   /**
@@ -64,6 +67,8 @@ export default function Menu({ label, items, className }: MenuProps) {
       return;
     }
     list.showPopover();
+    // The browser's own popover style pins it with `inset: 0`; start from a clean slate and place it by hand.
+    list.style.inset = "auto";
     const rect = trigger.getBoundingClientRect();
     const below = rect.bottom + 4;
     const fitsBelow = below + list.offsetHeight <= window.innerHeight - 8;
@@ -155,7 +160,17 @@ export default function Menu({ label, items, className }: MenuProps) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={listId}
-        onClick={show}
+        onPointerDown={() => {
+          wasOpenOnPress.current = listRef.current?.matches(":popover-open") ?? false;
+        }}
+        onClick={() => {
+          if (wasOpenOnPress.current) {
+            wasOpenOnPress.current = false;
+            hide();
+            return;
+          }
+          show();
+        }}
         className={className}
       />
       <div

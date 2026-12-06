@@ -38,6 +38,7 @@ describe("Panel", () => {
     expect(html).toContain("rounded-t-[var(--radius-card)]");
     expect(html).toContain("md:items-start");
     expect(html).toContain("md:w-[min(92vw,420px)]");
+    expect(html).toContain("md:max-h-[calc(100dvh-6.5rem)]"); // tall content scrolls inside, never off the screen
     expect(html).toContain("dm-panel-box");
   });
 
