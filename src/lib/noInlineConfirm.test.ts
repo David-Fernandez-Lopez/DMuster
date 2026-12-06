@@ -20,10 +20,10 @@ function walk(dir: string): string[] {
 }
 
 /**
- * Inline confirmations that RW-11 leaves for the tickets that rework their screens: deleting a roll entry
- * becomes an Undo toast (RW-12 / RW-18) and deleting an arc moves to the campaign's Ajustes (RW-19).
+ * The one inline confirmation left on purpose: deleting an arc moves to the campaign's Ajustes with RW-19.
+ * (Deleting a roll became an Undo toast in RW-12.)
  */
-const LEFT_FOR_LATER = new Set(["components/dice/DiceEventItemActions.tsx", "components/campaigns/ArcManager.tsx"]);
+const LEFT_FOR_LATER = new Set(["components/campaigns/ArcManager.tsx"]);
 
 describe("destructive actions", () => {
   const files = walk(SRC).map((file) => ({ rel: relative(SRC, file), text: readFileSync(file, "utf8") }));

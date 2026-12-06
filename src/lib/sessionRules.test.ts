@@ -105,10 +105,28 @@ describe("canRemoveAttendee", () => {
     ).toEqual({ allowed: true });
   });
 
-  it("refuses a non-DM — a player cannot remove themselves", () => {
+  it("refuses a non-DM removing someone else", () => {
     expect(
       canRemoveAttendee({ actorIsDm: false, remainingAttendees: 3, remainingDms: 1 }),
     ).toEqual({ allowed: false, reason: "forbidden" });
+    expect(
+      canRemoveAttendee({ actorIsDm: false, actorIsSelf: false, remainingAttendees: 3, remainingDms: 1 }),
+    ).toEqual({ allowed: false, reason: "forbidden" });
+  });
+
+  it("lets a player remove themselves (RW-12: leaving, and undoing a self-join)", () => {
+    expect(
+      canRemoveAttendee({ actorIsDm: false, actorIsSelf: true, remainingAttendees: 3, remainingDms: 1 }),
+    ).toEqual({ allowed: true });
+  });
+
+  it("still refuses a player leaving when it would empty the session or drop the last DM", () => {
+    expect(
+      canRemoveAttendee({ actorIsDm: false, actorIsSelf: true, remainingAttendees: 0, remainingDms: 0 }),
+    ).toEqual({ allowed: false, reason: "lastAttendee" });
+    expect(
+      canRemoveAttendee({ actorIsDm: false, actorIsSelf: true, remainingAttendees: 2, remainingDms: 0 }),
+    ).toEqual({ allowed: false, reason: "dmMustAttend" });
   });
 
   it("refuses removing the last attendee", () => {

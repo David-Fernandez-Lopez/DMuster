@@ -185,7 +185,7 @@ export default async function DiceEventsView({
         {page.items.map((item) => {
           const campaign = context.find((c) => c.id === item.campaignId);
           return (
-            <li key={item.id} className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
+            <li key={item.id} className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4 has-[[data-deleted]]:hidden">
               <div className="flex items-center justify-between gap-3">
                 <DiceKindBadge kind={item.kind} label={t(`diceEvents.kind.${item.kind}`)} />
                 <time dateTime={item.date} className="text-ui text-ink-muted">

@@ -7,6 +7,7 @@ import { join, relative } from "node:path";
 const SRC = join(__dirname, "..");
 const MAY_USE_WOOD = [
   "components/ui/Wood", // Wood, WoodBar, WoodHeader, WoodFrame
+  "components/ui/Panel.tsx", // the header of every panel (RW-12)
   "components/nav/", // the navigation bar (RW-14)
   "components/calendar/", // the calendar frame (RW-20)
   "app/dev/", // the showcase

@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import StatusPill from "@/components/date/StatusPill";
 import type { SessionMemberDto } from "@/lib/confirmedSessionService";
 import Icon from "@/components/ui/Icon";
+import { useToast } from "@/components/ui/toast/ToastProvider";
 
 /** One member of a session's campaign, with whether they currently attend it. */
 export type AttendeeListMember = SessionMemberDto & { isAttending: boolean };
@@ -104,6 +105,7 @@ export default function AttendeeControls({
 }: AttendeeControlsProps) {
   const { t } = useTranslation();
   const router = useRouter();
+  const toast = useToast();
   // A set, not one id. Every row stays clickable while another is in flight —
   // the rows are independent and that is deliberate — so a single scalar was
   // wrong twice over: starting a second mutation overwrote the first one's id,
@@ -134,16 +136,7 @@ export default function AttendeeControls({
     setErrorParams(undefined);
 
     try {
-      const response =
-        action === "add"
-          ? await fetch(`/api/sessions/${sessionId}/attendees`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ userId }),
-            })
-          : await fetch(`/api/sessions/${sessionId}/attendees/${userId}`, {
-              method: "DELETE",
-            });
+      const response = await send(userId, action);
 
       if (!response.ok) {
         const body = await response.json().catch(() => null);
@@ -153,6 +146,19 @@ export default function AttendeeControls({
       }
 
       router.refresh();
+      const name = members.find((member) => member.userId === userId)?.name ?? "";
+      const inverse = action === "add" ? "remove" : "add";
+      toast.show({
+        message: t(action === "add" ? "toast.attendeeAdded" : "toast.attendeeRemoved", { name }),
+        undoFailedMessage: t("toast.undoFailed"),
+        onUndo: async () => {
+          const undone = await send(userId, inverse);
+          if (!undone.ok) {
+            throw new Error(`Could not ${inverse} the attendee (${undone.status})`);
+          }
+          router.refresh();
+        },
+      });
     } catch {
       setErrorKey("sessions.errors.unknown");
     } finally {
@@ -162,6 +168,23 @@ export default function AttendeeControls({
         return next;
       });
     }
+  }
+
+  /**
+   * Sends one add or remove request.
+   *
+   * @param {string} userId - The target member.
+   * @param {"add" | "remove"} action - Which mutation.
+   * @returns {Promise<Response>} The API's response.
+   */
+  function send(userId: string, action: "add" | "remove"): Promise<Response> {
+    return action === "add"
+      ? fetch(`/api/sessions/${sessionId}/attendees`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId }),
+        })
+      : fetch(`/api/sessions/${sessionId}/attendees/${userId}`, { method: "DELETE" });
   }
 
   return (

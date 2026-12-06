@@ -604,3 +604,69 @@ body {
     transform: rotate(360deg);
   }
 }
+
+/*
+ * Panel and toast animations (RW-12): 150–250 ms entries. A panel slides up from the bottom on a phone (it is a
+ * sheet there) and fades in with a hint of scale from `md` up; the toast rises a few pixels. With reduced motion
+ * every one of them becomes the same 150 ms fade, with no movement.
+ */
+@keyframes dm-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes dm-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dm-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes dm-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer components {
+  .dm-panel-overlay {
+    animation: dm-fade-in 150ms ease-out;
+  }
+  .dm-panel-box {
+    animation: dm-sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (min-width: 48rem) {
+    .dm-panel-box {
+      animation: dm-panel-in 180ms ease-out;
+    }
+  }
+  .dm-toast {
+    animation: dm-toast-in 200ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dm-panel-overlay,
+    .dm-panel-box,
+    .dm-toast {
+      animation: dm-fade-in 150ms ease-out;
+    }
+  }
+}

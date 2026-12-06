@@ -14,6 +14,8 @@ import { formatSessionTime } from "@/lib/sessionTime";
 
 interface SessionCardProps {
   session: UpcomingSessionDto;
+  /** The signed-in user, for self-join and its Undo. */
+  viewerId: string;
 }
 
 /**
@@ -29,7 +31,7 @@ interface SessionCardProps {
  * @param {SessionCardProps} props
  * @returns {JSX.Element}
  */
-export default function SessionCard({ session }: SessionCardProps) {
+export default function SessionCard({ session, viewerId }: SessionCardProps) {
   const { t, i18n } = useTranslation();
 
   const longDate = new Intl.DateTimeFormat(i18n.language, {
@@ -84,7 +86,7 @@ export default function SessionCard({ session }: SessionCardProps) {
 
       {session.viewerIsDm ? null : session.viewerCanSelfJoin ? (
         <div className="mt-3">
-          <SelfJoinButton sessionId={session.id} />
+          <SelfJoinButton sessionId={session.id} viewerId={viewerId} />
         </div>
       ) : session.viewerSelfJoinBlockedBy ? (
         <p className="mt-3 text-help text-n">

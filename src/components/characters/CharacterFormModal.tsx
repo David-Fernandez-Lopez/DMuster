@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import FiltersModal from "@/components/calendar/FiltersModal";
+import Panel from "@/components/ui/Panel";
 import DiceKindBadge from "@/components/dice/DiceKindBadge";
 import type { UnassignedEntryCount } from "@/lib/characterService";
 import {
@@ -167,7 +167,7 @@ export default function CharacterFormModal({
   );
 
   return (
-    <FiltersModal title={title} onClose={onClose}>
+    <Panel title={title} onClose={onClose}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <p className="-mt-2 text-ui text-ink-muted">{isOwn ? campaignName : `${campaignName} · ${player.name}`}</p>
 
@@ -330,6 +330,6 @@ export default function CharacterFormModal({
           </Button>
         </div>
       </form>
-    </FiltersModal>
+    </Panel>
   );
 }

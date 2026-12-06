@@ -5,6 +5,8 @@ import { useTranslation } from "react-i18next";
 
 import StatusChoice from "@/components/ui/StatusChoice";
 import type { ResponseStatus as StoredResponseStatus } from "@/lib/viability";
+import { useToast } from "@/components/ui/toast/ToastProvider";
+import { toUtcDate } from "@/lib/date";
 
 /** The user's response for a day, or `null` when unanswered (pending "T"). */
 export type ResponseStatus = StoredResponseStatus | null;
@@ -63,15 +65,40 @@ export default function AvailabilityToggle({
   initialStatus,
   onPersisted,
 }: AvailabilityToggleProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const toast = useToast();
   const [status, setStatus] = useState<ResponseStatus>(initialStatus);
   const [isPending, setIsPending] = useState(false);
   const [errorKey, setErrorKey] = useState<string | null>(null);
 
   /**
+   * Sends one answer to the API: `PUT` for a status, `DELETE` to clear it.
+   *
+   * @param {ResponseStatus} target - The answer to store, or `null` to clear it.
+   * @returns {Promise<{ ok: boolean; errorKey?: string }>} Whether it was stored, and why not.
+   */
+  async function send(target: ResponseStatus): Promise<{ ok: boolean; errorKey?: string }> {
+    try {
+      const response = await fetch(`/api/availability/${date}`, {
+        method: target === null ? "DELETE" : "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: target === null ? undefined : JSON.stringify({ status: target }),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        return { ok: false, errorKey: body?.error ?? "availability.errors.unknown" };
+      }
+      return { ok: true };
+    } catch {
+      return { ok: false, errorKey: "availability.errors.unknown" };
+    }
+  }
+
+  /**
    * Applies a tap on an answer button: re-tapping the active answer clears it.
    * Updates the button immediately (optimistic), then persists the change,
-   * reverting to the previous value if the request fails.
+   * reverting to the previous value if the request fails. On success an Undo
+   * toast offers to put the previous answer back, on the server too.
    *
    * @param {AnswerChoice} choice - The tapped answer.
    */
@@ -83,27 +110,33 @@ export default function AvailabilityToggle({
     setErrorKey(null);
     setIsPending(true);
 
-    try {
-      const response = await fetch(`/api/availability/${date}`, {
-        method: target === null ? "DELETE" : "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: target === null ? undefined : JSON.stringify({ status: target }),
-      });
-
-      if (!response.ok) {
-        const body = await response.json().catch(() => null);
-        setStatus(previous);
-        setErrorKey(body?.error ?? "availability.errors.unknown");
-        return;
-      }
-
-      onPersisted?.(date, target);
-    } catch {
+    const result = await send(target);
+    setIsPending(false);
+    if (!result.ok) {
       setStatus(previous);
-      setErrorKey("availability.errors.unknown");
-    } finally {
-      setIsPending(false);
+      setErrorKey(result.errorKey ?? "availability.errors.unknown");
+      return;
     }
+
+    onPersisted?.(date, target);
+    const dateLabel = new Intl.DateTimeFormat(i18n.language, { day: "numeric", month: "short", timeZone: "UTC" }).format(
+      toUtcDate(date),
+    );
+    const option = OPTIONS.find((candidate) => candidate.value === target);
+    toast.show({
+      message: option
+        ? t("toast.answered", { answer: t(option.labelKey), date: dateLabel })
+        : t("toast.cleared", { date: dateLabel }),
+      undoFailedMessage: t("toast.undoFailed"),
+      onUndo: async () => {
+        const undone = await send(previous);
+        if (!undone.ok) {
+          throw new Error(undone.errorKey);
+        }
+        setStatus(previous);
+        onPersisted?.(date, previous);
+      },
+    });
   }
 
   return (

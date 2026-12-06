@@ -13,8 +13,7 @@ const FORBIDDEN_ERRORS = new Set(["sessions.errors.forbidden"]);
 
 /**
  * Maps a failed `removeAttendee` call to its HTTP status: a missing session
- * or attendee is 404, a non-DM actor (including the player removing
- * themselves) is 403, an unexpected failure is 500, and the remaining
+ * or attendee is 404, a non-DM removing someone else is 403, an unexpected failure is 500, and the remaining
  * business-rule keys (`lastAttendee`, `dmMustAttend`) are 400.
  *
  * @param {string} error - The i18n error key returned by the service.
@@ -35,10 +34,10 @@ function attendeeMutationStatus(error: string): number {
 
 /**
  * DELETE /api/sessions/[id]/attendees/[userId] — removes an attendee from an
- * active session (roadmap #22). DM-of-that-campaign only, even to remove
- * themselves — a player can never remove themselves. Ladder: 401 → 404
- * (missing session/attendee, or a non-member actor) → 403 (member, not DM) →
- * 400 (`lastAttendee` / `dmMustAttend`).
+ * active session (roadmap #22). A DM of that campaign may remove anyone, and
+ * since RW-12 any member may remove themselves. Ladder: 401 → 404 (missing
+ * session/attendee, or a non-member actor) → 403 (a member removing someone
+ * else) → 400 (`lastAttendee` / `dmMustAttend`).
  *
  * @param {Request} _request - The incoming request (unused).
  * @param {RouteContext} context - Route context with the async `params`.

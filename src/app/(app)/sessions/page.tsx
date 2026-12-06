@@ -34,7 +34,7 @@ export default async function SessionsPage() {
       ) : (
         <ul className="mt-6 flex flex-col gap-3">
           {sessions.map((upcomingSession) => (
-            <SessionCard key={upcomingSession.id} session={upcomingSession} />
+            <SessionCard key={upcomingSession.id} session={upcomingSession} viewerId={session.user.id} />
           ))}
         </ul>
       )}

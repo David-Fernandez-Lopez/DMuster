@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import FiltersModal from "@/components/calendar/FiltersModal";
+import Panel from "@/components/ui/Panel";
 import DiceEventFormModal from "@/components/dice/DiceEventFormModal";
 import TableName from "@/components/characters/TableName";
 import DiceEventItemActions from "@/components/dice/DiceEventItemActions";
 import DiceKindBadge from "@/components/dice/DiceKindBadge";
 import type { DiceEventRow, DiceEventCampaignContext } from "@/lib/diceEventService";
+import { useHiddenIds } from "@/components/ui/toast/ToastProvider";
 
 interface DiceEventCellProps {
   /** The entry this cell shows. */
@@ -47,6 +48,12 @@ export default function DiceEventCell({
 }: DiceEventCellProps) {
   const { t } = useTranslation();
   const [mode, setMode] = useState<"closed" | "detail" | "edit">("closed");
+  // Hidden while its deletion waits behind the Undo toast (RW-12).
+  const hidden = useHiddenIds().has(entry.id);
+
+  if (hidden) {
+    return <span hidden data-deleted="" />;
+  }
 
   return (
     <>
@@ -60,7 +67,7 @@ export default function DiceEventCell({
       </button>
 
       {mode === "detail" ? (
-        <FiltersModal title={label} onClose={() => setMode("closed")}>
+        <Panel title={label} onClose={() => setMode("closed")}>
           <div className="flex flex-col gap-2">
             <div>
               <DiceKindBadge kind={entry.kind} label={t(`diceEvents.kind.${entry.kind}`)} />
@@ -116,9 +123,10 @@ export default function DiceEventCell({
               viewerId={viewerId}
               today={today}
               onEdit={() => setMode("edit")}
+              onDeleted={() => setMode("closed")}
             />
           </div>
-        </FiltersModal>
+        </Panel>
       ) : null}
 
       {mode === "edit" ? (

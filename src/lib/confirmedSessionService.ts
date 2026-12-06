@@ -666,6 +666,43 @@ export async function authorizeSessionMutation(
 }
 
 /**
+ * Authorizes removing one attendee (RW-12): a DM of the session's campaign may remove anyone, and any
+ * member may remove themselves. A missing or cancelled session and a non-member collapse into "not found";
+ * a member removing someone else gets "forbidden".
+ *
+ * @param {string} sessionId - The session.
+ * @param {string} targetUserId - The attendee being removed.
+ * @param {string} actingUserId - The requesting user.
+ * @returns {Promise<{ campaignId: string; actorIsDm: boolean } | { error: string }>} The campaign and
+ *   whether the actor is its DM, or the error key.
+ */
+async function authorizeAttendeeRemoval(
+  sessionId: string,
+  targetUserId: string,
+  actingUserId: string,
+): Promise<{ campaignId: string; actorIsDm: boolean } | { error: string }> {
+  const session = await prisma.confirmedSession.findFirst({
+    where: { id: sessionId, ...ACTIVE_SESSION },
+    select: { campaignId: true },
+  });
+  if (!session) {
+    return { error: "sessions.errors.notFound" };
+  }
+
+  const role = await getCampaignRole(actingUserId, session.campaignId);
+  if (role === null) {
+    return { error: "sessions.errors.notFound" };
+  }
+  if (role === CampaignRole.DM) {
+    return { campaignId: session.campaignId, actorIsDm: true };
+  }
+  if (actingUserId === targetUserId) {
+    return { campaignId: session.campaignId, actorIsDm: false };
+  }
+  return { error: "sessions.errors.forbidden" };
+}
+
+/**
  * Updates an active session's time fields — a full replace, not a partial
  * patch: passing `null` for a field clears it (how a timed session is turned
  * back into an all-day one). Campaign and date are not editable (cancel and
@@ -911,15 +948,14 @@ export async function addAttendee(
 }
 
 /**
- * Removes one attendee from an active session (roadmap #22). DM-only, always
- * — even to remove themselves, a player can never remove themselves — reusing
- * `authorizeSessionMutation` for that guard exactly like `updateSession`/
- * `cancelSession`. Refuses to leave the session with zero attendees or with
+ * Removes one attendee from an active session (roadmap #22). A DM of the campaign
+ * may remove anyone; since RW-12 any member may also remove themselves (leaving, or
+ * undoing a self-join) — see `authorizeAttendeeRemoval`. Refuses to leave the session with zero attendees or with
  * no DM among the remaining attendees (`sessionRules.ts`'s `canRemoveAttendee`).
  *
  * @param {string} sessionId - The session to remove an attendee from.
  * @param {string} targetUserId - The attendee being removed.
- * @param {string} actingUserId - The requesting user (must be a DM of the campaign).
+ * @param {string} actingUserId - The requesting user (a DM of the campaign, or the attendee themselves).
  * @returns {Promise<AttendeeMutationResult>} The removed attendee, or an error key.
  */
 export async function removeAttendee(
@@ -927,7 +963,7 @@ export async function removeAttendee(
   targetUserId: string,
   actingUserId: string,
 ): Promise<AttendeeMutationResult> {
-  const authorized = await authorizeSessionMutation(sessionId, actingUserId);
+  const authorized = await authorizeAttendeeRemoval(sessionId, targetUserId, actingUserId);
   if ("error" in authorized) {
     return { ok: false, error: authorized.error };
   }
@@ -963,7 +999,8 @@ export async function removeAttendee(
       ).length;
 
       const verdict = canRemoveAttendee({
-        actorIsDm: true, // guaranteed by authorizeSessionMutation above
+        actorIsDm: authorized.actorIsDm,
+        actorIsSelf: actingUserId === targetUserId,
         remainingAttendees: remainingIds.length,
         remainingDms,
       });

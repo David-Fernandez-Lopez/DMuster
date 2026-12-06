@@ -658,8 +658,6 @@
     "addFor": "Anotar {{kind}} de {{player}}",
     "edit": "Editar",
     "delete": "Eliminar",
-    "confirmDelete": "¿Eliminar esta entrada?",
-    "confirmYes": "Sí, eliminar",
     "noCampaigns": "Todavía no perteneces a ninguna campaña.",
     "total": "Entradas: {{count}}",
     "createdBy": "Anotado por {{name}}",
@@ -1205,5 +1203,17 @@
     "session": "Acciones de la partida",
     "force": "Acciones del día",
     "feed": "Más acciones del enlace"
+  },
+  "toast": {
+    "undo": "Deshacer",
+    "answered": "Respuesta guardada: {{answer}} · {{date}}",
+    "cleared": "Respuesta quitada · {{date}}",
+    "joined": "Te has apuntado a la partida",
+    "attendeeAdded": "{{name}} añadido a la partida",
+    "attendeeRemoved": "{{name}} quitado de la partida",
+    "rollLogged": "Anotado: {{kind}} · {{skill}}",
+    "rollDeleted": "Tirada borrada",
+    "undoFailed": "No se pudo deshacer.",
+    "deleteFailed": "No se pudo borrar la tirada."
   }
 }

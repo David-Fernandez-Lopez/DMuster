@@ -221,7 +221,7 @@ export default function CampaignViabilityCard({
                 />
               </div>
             ) : confirmedSession.viewerCanSelfJoin ? (
-              <SelfJoinButton sessionId={confirmedSession.id} />
+              <SelfJoinButton sessionId={confirmedSession.id} viewerId={currentUserId} />
             ) : confirmedSession.viewerSelfJoinBlockedBy ? (
               <p className="text-help text-n">
                 {t("sessions.selfJoinBlocked", {
