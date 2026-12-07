@@ -21,9 +21,16 @@ describe("CharacterName", () => {
   it("organisation: player first, character and concept under, a hint when there is none", () => {
     const html = render(CharacterName, { context: "organisation", playerName: "Ana", character: { name: "Shallan", concept: "Tejedora" } });
     expect(html.indexOf("Ana")).toBeLessThan(html.indexOf("Shallan"));
-    expect(html).toContain("Shallan · Tejedora");
+    expect(html.replace(/<!-- -->/g, "")).toContain("Shallan · Tejedora");
     expect(render(CharacterName, { context: "organisation", playerName: "Marcos" })).toContain("characters.noneOther");
     expect(render(CharacterName, { context: "organisation", playerName: "Paola", isDm: true })).not.toContain("characters.noneOther");
+  });
+
+  it("renders the character line without React key warnings", () => {
+    const warn = jest.spyOn(console, "error").mockImplementation(() => {});
+    render(CharacterName, { context: "organisation", playerName: "Ana", character: { name: "Shallan", concept: "Tejedora" } });
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 
   it("marks a retired or fallen character with an icon and a word, never colour alone", () => {
