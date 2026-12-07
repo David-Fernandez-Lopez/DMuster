@@ -91,6 +91,8 @@ export type DiceEventCampaignContext = {
   showDmRolls: boolean;
   /** Whether the viewer is a DM here (may manage any player's character). */
   viewerIsDm: boolean;
+  /** An archived campaign's log is read-only in the interface (RW-15): nothing is logged, edited or deleted. */
+  archived: boolean;
   members: {
     userId: string;
     name: string;
@@ -276,6 +278,7 @@ export async function listDiceEventContext(
       tag: true,
       colorSlot: true,
       showDmRolls: true,
+      archivedAt: true,
       players: {
         select: { role: true, user: { select: { id: true, name: true } } },
         orderBy: { user: { name: "asc" } },
@@ -307,6 +310,7 @@ export async function listDiceEventContext(
     tag: campaign.tag,
     colorSlot: campaign.colorSlot,
     showDmRolls: campaign.showDmRolls,
+    archived: campaign.archivedAt !== null,
     viewerIsDm: campaign.players.some((p) => p.user.id === viewerId && p.role === "DM"),
     // With the option off the DMs are not offered anywhere (table columns, filter, form).
     members: campaign.players

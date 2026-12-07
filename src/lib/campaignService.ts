@@ -3,6 +3,7 @@ import { CampaignRole } from "@/generated/prisma/enums";
 import { nextFreeSlot } from "@/lib/campaignColor";
 import { prisma } from "@/lib/prisma";
 import { todayIso } from "@/lib/today";
+import type { CampaignHeaderData } from "@/lib/campaignHeader";
 import { toUtcDate } from "@/lib/date";
 import type { CampaignInput } from "@/lib/validation/campaign";
 
@@ -385,4 +386,42 @@ export async function setCampaignArchived(
     console.error("[CAMPAIGNS/ARCHIVE] Failed to change archive state:", error);
     return { ok: false, error: "campaigns.errors.unknown" };
   }
+}
+
+/**
+ * What the header of a campaign's detail page shows (RW-15). `null` when the campaign does not exist or the user is not a member,
+ * so callers answer 404 without revealing which.
+ *
+ * @param {string} campaignId - The campaign.
+ * @param {string} userId - The signed-in user.
+ * @returns {Promise<CampaignHeaderData | null>} The header's data.
+ */
+export async function getCampaignHeader(campaignId: string, userId: string): Promise<CampaignHeaderData | null> {
+  const campaign = await prisma.campaign.findFirst({
+    where: { id: campaignId, players: { some: { userId } } },
+    select: {
+      name: true,
+      tag: true,
+      colorSlot: true,
+      archivedAt: true,
+      system: { select: { name: true } },
+      players: { select: { role: true, userId: true, user: { select: { name: true } } }, orderBy: { user: { name: "asc" } } },
+    },
+  });
+  if (!campaign) {
+    return null;
+  }
+
+  return {
+    name: campaign.name,
+    tag: campaign.tag,
+    colorSlot: campaign.colorSlot,
+    archived: campaign.archivedAt !== null,
+    viewerIsDm: campaign.players.some((player) => player.userId === userId && player.role === CampaignRole.DM),
+    systemName: campaign.system?.name ?? null,
+    dms: campaign.players
+      .filter((player) => player.role === CampaignRole.DM)
+      .map((player) => ({ name: player.user.name, isViewer: player.userId === userId })),
+    playerCount: campaign.players.filter((player) => player.role === CampaignRole.PLAYER).length,
+  };
 }

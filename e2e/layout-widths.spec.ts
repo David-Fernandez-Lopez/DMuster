@@ -42,16 +42,19 @@ test.describe("page widths", () => {
     });
   }
 
-  test("a campaign's own pages: players is a list, edit a form, rolls a grid", async ({ page }) => {
+  test("a campaign's own pages: a wide page whose tab content is a list (players) or a form (settings)", async ({ page }) => {
     await page.goto("/campaigns");
     const card = page.getByRole("listitem").filter({ hasText: "Academia" }).first();
     const href = async (name: string) => (await card.getByRole("link", { name }).first().getAttribute("href")) ?? "";
-    const [players, edit, rolls] = [await href("Jugadores"), await href("Editar"), await href("Críticos y pifias")];
+    const [players, settings, rolls] = [await href("Jugadores"), await href("Ajustes"), await href("Críticos y pifias")];
+    const contentWidth = () =>
+      page.locator("[data-tab-content]").evaluate((node) => Number.parseFloat(getComputedStyle(node).maxWidth));
 
     await page.goto(players);
-    expect(await mainWidth(page)).toBe(WIDTHS.list);
-    await page.goto(edit);
-    expect(await mainWidth(page)).toBe(WIDTHS.form);
+    expect(await mainWidth(page)).toBe(WIDTHS.wide);
+    expect(await contentWidth()).toBe(WIDTHS.list);
+    await page.goto(settings);
+    expect(await contentWidth()).toBe(WIDTHS.form);
     await page.goto(rolls);
     expect(await mainWidth(page)).toBe(WIDTHS.wide);
   });

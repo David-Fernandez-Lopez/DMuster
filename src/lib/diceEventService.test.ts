@@ -424,6 +424,7 @@ describe("listDiceEventContext", () => {
         tag: "OR",
         colorSlot: 1,
         showDmRolls: true,
+        archivedAt: null,
         characters: [],
         players: [{ role: "PLAYER", user: { id: "paola", name: "Paola" } }],
         arcs: [{ id: "a1", number: 1, name: null }],
@@ -439,6 +440,7 @@ describe("listDiceEventContext", () => {
         colorSlot: 1,
         showDmRolls: true,
         viewerIsDm: false,
+        archived: false,
         members: [
           { userId: "paola", name: "Paola", role: "PLAYER", character: null, unassigned: { critical: 0, fumble: 0 } },
         ],
@@ -457,8 +459,8 @@ describe("listDiceEventContext", () => {
       { role: "PLAYER", user: { id: "paola", name: "Paola" } },
     ];
     db.campaign.findMany.mockResolvedValue([
-      { id: "hidden", name: "H", tag: "HH", colorSlot: 0, showDmRolls: false, characters: [], players, arcs: [], system: null },
-      { id: "shown", name: "S", tag: "SS", colorSlot: 1, showDmRolls: true, characters: [], players, arcs: [], system: null },
+      { id: "hidden", name: "H", tag: "HH", colorSlot: 0, showDmRolls: false, archivedAt: null, characters: [], players, arcs: [], system: null },
+      { id: "shown", name: "S", tag: "SS", colorSlot: 1, showDmRolls: true, archivedAt: null, characters: [], players, arcs: [], system: null },
     ]);
 
     const [hidden, shown] = await listDiceEventContext("david");
@@ -470,8 +472,8 @@ describe("listDiceEventContext", () => {
 
   it("treats roles per campaign: the same person is hidden as DM in one and shown as a player in the other", async () => {
     db.campaign.findMany.mockResolvedValue([
-      { id: "a", name: "A", tag: "AA", colorSlot: 0, showDmRolls: false, characters: [], arcs: [], system: null, players: [{ role: "DM", user: { id: "u", name: "U" } }] },
-      { id: "b", name: "B", tag: "BB", colorSlot: 1, showDmRolls: false, characters: [], arcs: [], system: null, players: [{ role: "PLAYER", user: { id: "u", name: "U" } }] },
+      { id: "a", name: "A", tag: "AA", colorSlot: 0, showDmRolls: false, archivedAt: null, characters: [], arcs: [], system: null, players: [{ role: "DM", user: { id: "u", name: "U" } }] },
+      { id: "b", name: "B", tag: "BB", colorSlot: 1, showDmRolls: false, archivedAt: null, characters: [], arcs: [], system: null, players: [{ role: "PLAYER", user: { id: "u", name: "U" } }] },
     ]);
 
     const [a, b] = await listDiceEventContext("david");

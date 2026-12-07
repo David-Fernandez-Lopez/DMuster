@@ -115,7 +115,6 @@
   "campaigns": {
     "title": "My campaigns",
     "new": "New campaign",
-    "editTitle": "Edit campaign",
     "empty": "You don't have any campaigns yet.",
     "emptyHint": "Create your first campaign to get started.",
     "groups": {
@@ -148,7 +147,6 @@
     },
     "actions": {
       "players": "Players",
-      "edit": "Edit",
       "archive": "Archive",
       "unarchive": "Unarchive",
       "rolls": "Crits & fumbles"
@@ -211,7 +209,29 @@
       "systemLocked": "The role system cannot be changed: the campaign already has crits or fumbles logged.",
       "systemInvalid": "The chosen role system does not exist."
     },
-    "archivedBadge": "Archived"
+    "archivedBadge": "Archived",
+    "back": "Campaigns",
+    "tabs": {
+      "label": "Campaign sections",
+      "summary": "Summary",
+      "players": "Players",
+      "rolls": "Crits and fumbles",
+      "settings": "Settings"
+    },
+    "header": {
+      "you": "{{name}} (you)",
+      "dms_one": "DM: {{names}}",
+      "dms_other": "DMs: {{names}}",
+      "players_one": "{{count}} player",
+      "players_other": "{{count}} players",
+      "noSystem": "No system"
+    },
+    "archivedReadOnly": "This campaign is archived and read-only. Unarchive it to change anything.",
+    "summary": {
+      "about": "The campaign",
+      "emptyTitle": "The scroll is blank",
+      "emptyText": "This campaign has no description yet."
+    }
   },
   "holidays": {
     "title": "Holidays",

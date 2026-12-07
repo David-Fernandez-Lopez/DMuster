@@ -8,6 +8,7 @@ import type { CharacterRow, UnassignedEntryCount } from "@/lib/characterService"
 
 import CampaignBadge from "@/components/ui/CampaignBadge";
 import CampaignMenu from "./CampaignMenu";
+import Link from "next/link";
 import ButtonLink from "@/components/ui/ButtonLink";
 
 interface CampaignCardProps {
@@ -46,9 +47,12 @@ export default function CampaignCard({ campaign, viewerId, t, character }: Campa
     <li className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
       <div className="flex items-center gap-3">
         <CampaignBadge tag={campaign.tag} colorSlot={campaign.colorSlot} shape="circle" />
-        <p className="min-w-0 flex-1 truncate font-bold text-ink">
-          {campaign.name}
-        </p>
+        <Link
+          href={`/campaigns/${campaign.id}`}
+          className="flex min-h-[44px] min-w-0 flex-1 items-center font-bold text-ink hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+        >
+          <span className="truncate">{campaign.name}</span>
+        </Link>
         {campaign.archivedAt ? (
           <span className="shrink-0 rounded-full border border-brand px-2 text-label font-bold uppercase text-brand">
             {t("campaigns.archivedBadge")}
@@ -83,8 +87,8 @@ export default function CampaignCard({ campaign, viewerId, t, character }: Campa
             <ButtonLink variant="secondary" href={`/campaigns/${campaign.id}/players`}>
               {t("campaigns.actions.players")}
             </ButtonLink>
-            <ButtonLink variant="secondary" href={`/campaigns/${campaign.id}/edit`}>
-              {t("campaigns.actions.edit")}
+            <ButtonLink variant="secondary" href={`/campaigns/${campaign.id}/settings`}>
+              {t("campaigns.tabs.settings")}
             </ButtonLink>
           </>
         ) : null}

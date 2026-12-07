@@ -116,7 +116,7 @@ export default function DiceEventTable({ campaign, rows, filters, viewerId, toda
                       className={`min-w-[104px] px-1 pb-2 ${index === 0 ? "border-l border-border first:border-l-0" : ""}`}
                     >
                       {/* Pressing it logs for that player and kind, but only for someone the form can offer. */}
-                      {campaign.members.some((member) => member.userId === column.userId) ? (
+                      {!campaign.archived && campaign.members.some((member) => member.userId === column.userId) ? (
                         <DiceTableAddButton
                           campaign={campaign}
                           viewerId={viewerId}

@@ -58,8 +58,8 @@ export default function Tabs({ label, items, preserveParams = [] }: TabsProps) {
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex min-h-[44px] items-center gap-1.5 border-b-2 px-4 text-ui focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${
                   active
-                    ? "border-brand font-semibold text-ink"
-                    : "border-transparent text-ink-muted hover:text-ink"
+                    ? "border-brand font-semibold text-ground-ink"
+                    : "dm-tab-idle border-transparent hover:text-ground-ink"
                 }`}
               >
                 {item.label}

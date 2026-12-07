@@ -115,7 +115,6 @@
   "campaigns": {
     "title": "Mis campañas",
     "new": "Nueva campaña",
-    "editTitle": "Editar campaña",
     "empty": "Aún no tienes campañas.",
     "emptyHint": "Crea tu primera campaña para empezar.",
     "groups": {
@@ -148,7 +147,6 @@
     },
     "actions": {
       "players": "Jugadores",
-      "edit": "Editar",
       "archive": "Archivar",
       "unarchive": "Desarchivar",
       "rolls": "Críticos y pifias"
@@ -211,7 +209,29 @@
       "systemLocked": "No se puede cambiar el sistema de rol: la campaña ya tiene críticos o pifias anotados.",
       "systemInvalid": "El sistema de rol elegido no existe."
     },
-    "archivedBadge": "Archivada"
+    "archivedBadge": "Archivada",
+    "back": "Campañas",
+    "tabs": {
+      "label": "Secciones de la campaña",
+      "summary": "Resumen",
+      "players": "Jugadores",
+      "rolls": "Críticos y pifias",
+      "settings": "Ajustes"
+    },
+    "header": {
+      "you": "{{name}} (tú)",
+      "dms_one": "Máster: {{names}}",
+      "dms_other": "Másteres: {{names}}",
+      "players_one": "{{count}} jugador",
+      "players_other": "{{count}} jugadores",
+      "noSystem": "Sin sistema"
+    },
+    "archivedReadOnly": "Esta campaña está archivada y es de solo lectura. Desarchívala para cambiar algo.",
+    "summary": {
+      "about": "La campaña",
+      "emptyTitle": "El pergamino está en blanco",
+      "emptyText": "Esta campaña aún no tiene descripción."
+    }
   },
   "holidays": {
     "title": "Festivos",

@@ -84,6 +84,9 @@ export default function DiceEventItemActions({
   if (hidden) {
     return <span hidden data-deleted="" />;
   }
+  if (campaign.archived) {
+    return null; // read-only (RW-15)
+  }
 
   return (
     <div className="mt-3 flex flex-col gap-2">
