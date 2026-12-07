@@ -1264,7 +1264,8 @@
     "invitation": "Actions for the invitation to {{email}}",
     "session": "Session actions",
     "force": "Day actions",
-    "feed": "More actions for the link"
+    "feed": "More actions for the link",
+    "character": "Actions for {{name}}"
   },
   "toast": {
     "undo": "Undo",

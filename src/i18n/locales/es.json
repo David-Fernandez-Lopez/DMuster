@@ -1264,7 +1264,8 @@
     "invitation": "Acciones de la invitación a {{email}}",
     "session": "Acciones de la partida",
     "force": "Acciones del día",
-    "feed": "Más acciones del enlace"
+    "feed": "Más acciones del enlace",
+    "character": "Acciones de {{name}}"
   },
   "toast": {
     "undo": "Deshacer",

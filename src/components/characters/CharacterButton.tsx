@@ -18,8 +18,8 @@ interface CharacterButtonProps {
   label: string;
   /** Accessible name when the visible text alone would be ambiguous in a list. */
   ariaLabel?: string;
-  /** Looks like a link instead of a button, or is just the pencil (its name is `ariaLabel` or `label`). */
-  variant?: "button" | "link" | "icon";
+  /** Looks like a link instead of a button. */
+  variant?: "button" | "link";
 }
 
 /**
@@ -34,9 +34,7 @@ export default function CharacterButton({ label, ariaLabel, variant = "button", 
 
   return (
     <>
-      {variant === "icon" ? (
-        <Button variant="icon" icon="pencil" label={ariaLabel ?? label} onClick={() => setOpen(true)} className="shrink-0" />
-      ) : variant === "link" ? (
+      {variant === "link" ? (
         <button
           type="button"
           onClick={() => setOpen(true)}

@@ -8,6 +8,8 @@ jest.mock("./CharacterButton", () => ({
   default: ({ mode }: { mode: string }) => `[button ${mode}]`,
 }));
 
+jest.mock("./CharacterMenu", () => ({ __esModule: true, default: () => "[button menu]" }));
+
 const base = {
   campaignId: "c1",
   campaignName: "Academia",
@@ -25,14 +27,13 @@ const velo = { id: "k0", name: "Velo", concept: null, status: "FALLEN", startedA
 const card = (props: object) => render(CharacterCard, { ...base, ...props } as never);
 
 describe("CharacterCard", () => {
-  it("shows the character, its criticals and fumbles, edit and change, and the earlier ones", () => {
+  it("shows the character, its criticals and fumbles, its menu, and the earlier ones", () => {
     const html = card({ characters: [shallan, velo] });
     expect(html).toContain("Shallan");
     expect(html).toContain("Tejedora");
     expect(html).toContain("characters.criticals");
     expect(html).toContain("&quot;count&quot;:12");
-    expect(html).toContain("[button edit]");
-    expect(html).toContain("[button change]");
+    expect(html).toContain("[button menu]");
     expect(html).toContain("characters.previous");
     expect(html).toContain("Velo");
   });

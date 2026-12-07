@@ -1,4 +1,5 @@
 import CharacterButton from "./CharacterButton";
+import CharacterMenu from "./CharacterMenu";
 import DiceKindBadge from "@/components/dice/DiceKindBadge";
 import Avatar from "@/components/ui/Avatar";
 import Icon from "@/components/ui/Icon";
@@ -23,7 +24,7 @@ interface CharacterCardProps {
 
 /**
  * «Tu personaje» on a campaign's summary (RW-16), for a player (DMs have none): the active character with its concept and since
- * when, its criticals and fumbles, the pencil to edit it, «Cambiar de personaje» and the earlier ones folded away; or «Sin
+ * when, its criticals and fumbles, a ⋯ menu to edit it or change character, and the earlier ones folded away; or «Sin
  * personaje todavía» with the way to add one. Read-only in an archived campaign. None of its buttons is the page's main action.
  *
  * @param {CharacterCardProps} props
@@ -53,11 +54,22 @@ export default function CharacterCard({
       className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4"
       aria-label={t("characters.yourCharacter")}
     >
-      <h2 className="text-label font-bold uppercase text-ink-muted">{t("characters.yourCharacter")}</h2>
+      <div className="flex min-h-[44px] items-center justify-between gap-3">
+        <h2 className="text-label font-bold uppercase text-ink-muted">{t("characters.yourCharacter")}</h2>
+        {active && !readOnly ? (
+          <CharacterMenu
+            campaignId={campaignId}
+            campaignName={campaignName}
+            player={viewer}
+            character={active}
+            unassigned={unassigned}
+          />
+        ) : null}
+      </div>
 
       {active ? (
         <>
-          <div className="mt-2 flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <Avatar name={active.name} size="md" />
             <div className="min-w-0 flex-1">
               <p className="break-words font-display text-card font-semibold text-ink">{active.name}</p>
@@ -65,22 +77,14 @@ export default function CharacterCard({
                 {[active.concept, t("characters.since", { date: since })].filter(Boolean).join(" · ")}
               </p>
             </div>
-            {readOnly ? null : (
-              <CharacterButton {...common} mode="edit" character={active} label={t("characters.edit")} variant="icon" />
-            )}
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <DiceKindBadge kind="CRITICAL" label={t("characters.criticals", { count: criticals })} />
             <DiceKindBadge kind="FUMBLE" label={t("characters.fumbles", { count: fumbles })} />
           </div>
-          {readOnly ? null : (
-            <div className="mt-3">
-              <CharacterButton {...common} mode="change" character={active} label={t("characters.change")} />
-            </div>
-          )}
         </>
       ) : (
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-ui text-ink-muted">{t("characters.none")}</p>
           {readOnly ? null : <CharacterButton {...common} mode="create" label={t("characters.add")} />}
         </div>

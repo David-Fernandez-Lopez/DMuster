@@ -69,7 +69,8 @@ test.describe.serial("characters", () => {
 
     test("edits the month she has been at the table since, and refuses a future one", async ({ page }) => {
       const card = await academiaCard(page);
-      await card.getByRole("button", { name: "Editar personaje" }).click();
+      await card.getByRole("button", { name: /^Acciones de/ }).click();
+      await card.getByRole("menuitem", { name: "Editar personaje" }).click();
       const dialog = page.getByRole("dialog");
       await expect(dialog.getByLabel("Mes")).toHaveValue("3");
       await expect(dialog.getByLabel("Año")).toHaveValue("2019");
@@ -102,7 +103,8 @@ test.describe.serial("characters", () => {
 
     test("changes character: Shallan falls, Velo takes over, the history stays", async ({ page }) => {
       const card = await academiaCard(page);
-      await card.getByRole("button", { name: "Cambiar de personaje" }).click();
+      await card.getByRole("button", { name: /^Acciones de/ }).click();
+      await card.getByRole("menuitem", { name: "Cambiar de personaje" }).click();
 
       const dialog = page.getByRole("dialog");
       await expect(dialog.getByText("¿Qué fue de Shallan?")).toBeVisible();
