@@ -18,7 +18,10 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "statistics": "Statistics",
-    "rolls": "Crits & fumbles"
+    "rolls": "Crits & fumbles",
+    "pendingDays_one": "{{count}} day to answer",
+    "pendingDays_other": "{{count}} days to answer",
+    "primary": "Main navigation"
   },
   "calendar": {
     "title": "Session calendar",

@@ -7,6 +7,42 @@ versions follow [SemVer](https://semver.org/).
 > intermediate commits (the merge of RW-01 and the one of CR-07) and never had a matching `package.json` or deployment.
 > After 0.5.0, the next published version is 0.8.0.
 
+## [0.9.0] - 2026-12-07
+
+The **visual foundations and shared components** of the rework (RW-06 to RW-14): the app looks new from the navigation bar down, and every
+screen that follows is built from the same pieces.
+
+### Added
+
+- **Wooden navigation bar**: a walnut bar with the logo, the main destinations and the ☰ button, which opens a wooden panel and turns with six
+  runes (dagaz → fehu → raidho → kenaz → gebo → ingwaz, one per 60°). From 1280 px five destinations sit in one row (the panel keeps
+  Estadísticas, Gestionar festivos, Perfil and Cerrar sesión) and the logo's hexagon makes a lap every now and then, stopping on its rune; below
+  that the panel holds everything. With reduced motion nothing turns.
+- **Pending-days counter** on «Mi disponibilidad» and on the ☰ button: the number of days still waiting for your answer, equal to the
+  «Pendientes» list and updated as you answer.
+- **Undo notice**: answering a day, joining or leaving a session (and a game master adding or removing an attendee) and logging a roll show a
+  short notice with «Deshacer». Deleting a roll hides it at once and is only carried out when the notice ends, so Undo has nothing to restore.
+- **Panel**: the day, the filters, logging a roll and the character form share one panel, a bottom sheet on a phone and centred on desktop, with a
+  wooden header.
+- **⋯ menus and confirmation dialogs**: destructive actions (delete, leave or archive a campaign, remove a player or a holiday, revoke or regenerate
+  an invitation, cancel or force a session, regenerate the calendar link, close all sessions) no longer confirm inline: they are menu entries that
+  open a dialog saying what is lost.
+- **Shared kit**: `Button`, `StatusChoice`, `Menu`, `ConfirmDialog`, `Panel`, `CampaignBadge` (circle and pill), `Avatar`, `CharacterName`,
+  `CompactRow`, `SessionSeal`, `Switch`, `Stepper`, `AutoTextarea`, `InfoTip`, `Tabs`, `SegmentedControl`, `EmptyState` (four own illustrations)
+  and `Skeleton`. `/dev/kit` and `/dev/wood` show them in development.
+- **New design tokens** for state fills with dark text (never white on a state colour), critical and fumble tints, text over the page ground and
+  the wood, all checked for contrast under every colour-blind palette. A closed type scale of nine roles, three page widths, four radii and a
+  new page ground. A single icon component (lucide-react plus our own set) and a new logo with an incised rune, also the favicon.
+- A **minimum of players** is now chosen with a stepper («4 de 7», «Sin mínimo» at zero) and the campaign description grows with its text.
+
+### Changed
+
+- A member may now **remove themselves from a session** (it is what makes undoing a sign-up possible). Removing someone else is still for game
+  masters, and a session still keeps at least one attendee and a game master.
+- **Estadísticas** moved from the bar into the ☰ menu. The navigation shows links in a row from **1280 px** instead of 1024 px.
+- Removing a player from a campaign now asks first; the holidays list is a single list, and empty lists show an illustration and a phrase.
+- The statistics tabs are underlined links; the language, theme, availability and table/list switches share one segmented control.
+
 ## [0.8.1] - 2026-12-04
 
 ### Added

@@ -1,74 +1,82 @@
 import Link from "next/link";
 
 import { logout } from "@/app/(auth)/actions";
-import MobileNav from "@/components/nav/MobileNav";
+import BrandMark from "@/components/nav/BrandMark";
 import NavLinks, { type NavLinkItem } from "@/components/nav/NavLinks";
+import NavMenu from "@/components/nav/NavMenu";
 import Logo from "@/components/ui/Logo";
+import WoodBar from "@/components/ui/WoodBar";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
+import { getPendingDayCount } from "@/lib/availabilityService";
 import { isDmOfAnyCampaign } from "@/lib/authz";
 
 /**
- * Shared top navigation bar rendered above every authenticated page by the
- * `(app)` route-group layout. Carries the brand mark, the primary destinations
- * (with active-route highlight, handled client-side by `NavLinks`) inline from
- * `lg` up, and an always-visible hamburger (`MobileNav`) holding the
- * account-type actions (Gestionar festivos, Perfil, Cerrar sesión) on desktop
- * and every destination on mobile. Stays a server component — all
- * interactivity lives in the children.
+ * The wooden navigation bar (RW-14), rendered above every authenticated page by the `(app)` layout. It is a server component: it reads
+ * who is signed in, whether they are a DM of some campaign (Gestionar festivos only shows to them) and how many days «Mi disponibilidad»
+ * still asks them to answer; all interactivity lives in its children.
+ *
+ * From `xl` (1280 px) it shows five destinations in a row with the counter on «Mi disponibilidad», and the logo turns now and then
+ * (`BrandMark`). The ☰ (`NavMenu`, which turns) is there at every width: below `xl` it holds every destination and carries the counter;
+ * from `xl` only Estadísticas, Gestionar festivos, Perfil and logout. It sticks to the top at `z-10`, over the `Panel` overlay's `z-[5]`.
  *
  * @returns {Promise<JSX.Element>}
  */
 export default async function NavBar() {
   const { t } = await getServerTranslation();
   const session = await auth();
-  const canManageHolidays = session?.user
-    ? await isDmOfAnyCampaign(session.user.id)
-    : false;
+  const userId = session?.user?.id;
+  const [canManageHolidays, pending] = userId
+    ? await Promise.all([isDmOfAnyCampaign(userId), getPendingDayCount(userId)])
+    : [false, 0];
+  const pendingLabel = t("nav.pendingDays", { count: pending });
 
   const primaryItems: NavLinkItem[] = [
     { href: "/", label: t("nav.calendar") },
     { href: "/sessions", label: t("nav.sessions") },
-    { href: "/availability", label: t("nav.availability") },
+    { href: "/availability", label: t("nav.availability"), badge: pending, badgeLabel: pendingLabel },
     { href: "/campaigns", label: t("nav.campaigns") },
-    { href: "/statistics", label: t("nav.statistics") },
     { href: "/rolls", label: t("nav.rolls") },
   ];
 
+  // Not used often enough for a place in the bar: they live in the ☰ at every width.
   const menuItems: NavLinkItem[] = [
-    ...(canManageHolidays
-      ? [{ href: "/holidays", label: t("holidays.manage") }]
-      : []),
+    { href: "/statistics", label: t("nav.statistics") },
+    ...(canManageHolidays ? [{ href: "/holidays", label: t("holidays.manage") }] : []),
     { href: "/profile", label: t("nav.profile") },
   ];
 
   return (
-    <header className="sticky top-0 z-10 border-b border-border bg-bg-elevated">
-      <div className="mx-auto flex max-w-wide flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 text-ink">
-          <Logo className="h-7 w-7" />
-          <span className="font-display text-name font-semibold tracking-wide">
-            {t("common.appName")}
-          </span>
+    <div className="sticky top-0 z-10 xl:px-4 xl:pt-3">
+      <WoodBar className="mx-auto max-w-wide rounded-t-none px-4 py-2 xl:rounded-t-[var(--radius-card)] xl:px-5">
+        <Link
+          href="/"
+          className="flex items-center gap-2 rounded-full text-wood-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-wood-ink"
+        >
+          <Logo tone="wood" className="h-7 w-7 xl:hidden" />
+          <BrandMark className="hidden h-7 w-7 xl:block" />
+          <span className="dm-wood-text font-display text-name font-semibold tracking-wide">{t("common.appName")}</span>
         </Link>
 
-        {/* Desktop (lg+): primary links inline; account actions stay in the hamburger. */}
-        <div className="ml-auto hidden items-center gap-x-4 lg:flex">
-          <NavLinks items={primaryItems} />
+        {/* Desktop (xl+): the main destinations in a row. */}
+        <div className="ml-4 hidden items-center xl:flex">
+          <NavLinks items={primaryItems} label={t("nav.primary")} />
         </div>
 
-        {/* Always-visible hamburger: account actions on desktop, everything on mobile. */}
-        <MobileNav
+        {/* The ☰ at every width, at the right end. */}
+        <NavMenu
           primaryItems={primaryItems}
           menuItems={menuItems}
           logout={logout}
+          pending={pending}
           labels={{
             open: t("nav.openMenu"),
             close: t("nav.closeMenu"),
             logout: t("nav.logout"),
+            pending: pendingLabel,
           }}
         />
-      </div>
-    </header>
+      </WoodBar>
+    </div>
   );
 }

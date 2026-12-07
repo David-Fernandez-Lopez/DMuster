@@ -565,6 +565,12 @@ body {
     stroke: var(--color-wood-rune);
   }
 
+  /* Red on wood, for logout: the theme's `n` in Bosque; in Pergamino a pale red, because the dark `n` of that theme
+     is lost against the walnut (`woodDanger.test.ts` holds both to 4.5:1 in every palette). */
+  .dm-wood-danger {
+    color: light-dark(#ffc2b8, var(--color-n));
+  }
+
   /* The logo on wood: sage in Bosque; in Pergamino the wood's cream ink, because the brown of the
      brand is lost against the walnut. */
   .dm-wood-logo {
@@ -593,17 +599,67 @@ body {
 }
 
 /*
- * Continuous rotation for the mobile menu toggle's hexagon
- * (components/nav/MenuToggleIcon.tsx), applied there via the Tailwind arbitrary
- * utility `animate-[spin-hex_3s_linear_infinite]`. Defined by hand because
- * Tailwind only emits its built-in `spin` keyframes when an `animate-spin`
- * utility is used.
+ * The brand hexagon's turn (RW-14), used by the ☰ button (components/nav/MenuToggleIcon.tsx, applied via the Tailwind arbitrary
+ * utility `animate-[spin-hex_6s_linear_infinite]`) and by the desktop logo (components/nav/BrandMark.tsx, one lap at a time).
+ * Defined by hand because Tailwind only emits its built-in `spin` keyframes when an `animate-spin` utility is used.
+ * One lap lasts 6 s (`TURN_SECONDS` in src/lib/brandMark.ts); the rune cycle below lasts the same, so a rune changes exactly every 60°.
  */
 @keyframes spin-hex {
   to {
     transform: rotate(360deg);
   }
 }
+
+/*
+ * The six runes in the centre of the hexagon. Only dagaz (`.is-first`) is lit at rest and under reduced motion; while the hexagon
+ * turns, each rune takes its sixth of the lap (its `animation-delay` is index × 1 s) and is gone when the next one comes, entering
+ * with a slight scale and fade.
+ */
+.rune-step {
+  opacity: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.rune-step.is-first {
+  opacity: 1;
+  transition: opacity 0.2s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rune-step.is-cycling {
+    animation: rune-cycle 6s linear infinite backwards;
+  }
+  .rune-step.is-cycling-once {
+    animation: rune-cycle 6s linear 1 backwards;
+  }
+}
+@keyframes rune-cycle {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  1.6% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  15.4% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  16.66% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 
 /*
  * Panel and toast animations (RW-12): 150–250 ms entries. A panel slides up from the bottom on a phone (it is a

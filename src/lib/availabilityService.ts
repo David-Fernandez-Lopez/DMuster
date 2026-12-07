@@ -1,7 +1,11 @@
 import { Prisma } from "@/generated/prisma/client";
 import { AvailabilityStatus } from "@/generated/prisma/enums";
+import { availabilityDays, countPendingDays } from "@/lib/availabilityHorizon";
 import { toIsoDate, toUtcDate } from "@/lib/date";
+import { listHolidays } from "@/lib/holidayService";
 import { prisma } from "@/lib/prisma";
+import { todayIso } from "@/lib/today";
+import { getUserAvailabilityHorizon } from "@/lib/userService";
 
 /** Prisma error code raised when a record to update/delete does not exist. */
 const RECORD_NOT_FOUND = "P2025";
@@ -110,4 +114,19 @@ export async function clearAvailability(
   }
 
   return { ok: true };
+}
+
+/**
+ * The number on the navigation bar (RW-14): how many days «Mi disponibilidad» still asks the user to answer. It is built
+ * the way that page builds its list (today, the user's horizon, the holidays), so the two always agree.
+ *
+ * @param {string} userId - The signed-in user.
+ * @returns {Promise<number>} The pending days.
+ */
+export async function getPendingDayCount(userId: string): Promise<number> {
+  const start = todayIso();
+  const [holidays, horizon] = await Promise.all([listHolidays(), getUserAvailabilityHorizon(userId)]);
+  const days = availabilityDays(start, horizon, new Set(holidays.map((holiday) => holiday.date)));
+  const responses = await getUserAvailability(userId, start, days.at(-1) ?? start);
+  return countPendingDays(days, responses);
 }

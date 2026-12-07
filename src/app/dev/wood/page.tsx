@@ -24,7 +24,7 @@ export default function WoodShowcasePage() {
 
       <section className="flex flex-col gap-3" aria-label="Barra">
         <h2 className="font-display text-section text-ground-ink">WoodBar</h2>
-        <WoodBar>
+        <WoodBar className="flex-wrap px-5 py-3">
           <span className="flex items-center gap-2">
             <Logo tone="wood" className="h-7 w-7" />
             <span className="dm-wood-text font-display text-name text-wood-ink">DMuster</span>

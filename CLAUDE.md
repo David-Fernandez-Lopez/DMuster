@@ -377,6 +377,16 @@ and `/forgot-password` / `/reset-password/*` return 404).
   our four illustrations: rune, dice, map, scroll; a chronicler's phrase and one action or your own controls) and `Skeleton` / `SkeletonGroup` (`motion-safe` pulse, announced once). The pieces
   they replaced are gone and `uiKit.test.ts` checks that each is imported by a real screen. Left on purpose until RW-17 reworks it: the always-optional toggle and the requirements form's
   checkbox list on the players page.
+- **Wooden navigation bar (RW-14)** (`src/components/nav/`): `NavBar` (server) is a `WoodBar` inside a sticky `z-10` wrapper, over the `Panel` overlay's `z-[5]`. **From `xl` (1280 px)**
+  five destinations (Calendario, Próximas partidas, Mi disponibilidad, Campañas, Críticos y pifias; `NavLinks`, one line each, 44 px, `wood-muted`; the current one takes the
+  `[aria-current="page"]` pill of `globals.css`) sit in a row and the logo is `BrandMark`. **The ☰ (`NavMenu`, `MenuToggleIcon`) is at every width**, at the right end, with a wooden
+  dropdown: Estadísticas (not used often enough for the bar), Gestionar festivos (only for a DM of some campaign), Perfil and logout; below `xl` it also lists the five main
+  destinations. Below `xl` its button carries the counter. The counter
+  (`PendingBadge`, amber `t-fill` with `on-status`, `99+` cap, words for screen readers: «N días por responder», also in the ☰'s name) is `getPendingDayCount`
+  (`availabilityService.ts`): the same list `/availability` builds, so it **is** the Pendientes tab; answering a day calls `router.refresh()` so it follows. **The runes**
+  (`src/lib/brandMark.ts`): the hexagon turns once per **6 s** and the rune in its centre changes every 60° (dagaz → fehu → raidho → kenaz → gebo → ingwaz, ending on the logo's rune); `spin-hex`
+  and `rune-cycle` last the same 6 s and start with the same class; `BrandMark` turns the first time ~4 s after load, then rests a random 5–10 s, never with the tab hidden (it puts the lap off)
+  and never with `prefers-reduced-motion`, which keeps dagaz still (`brandMark.test.ts` pins all of it). Wood is structure only: the bar and its panel, never buttons or cards.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

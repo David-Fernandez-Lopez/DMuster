@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -56,6 +57,7 @@ export default function AvailabilityList({
   horizon,
 }: AvailabilityListProps) {
   const { t, i18n } = useTranslation();
+  const router = useRouter();
   const [filter, setFilter] = useState<"pending" | "all">("pending");
   const [responses, setResponses] =
     useState<Record<string, StoredResponseStatus>>(initialResponses);
@@ -77,6 +79,8 @@ export default function AvailabilityList({
       }
       return next;
     });
+    // The navigation bar's counter is server-rendered: ask for it again.
+    router.refresh();
   }
 
   const visibleDays =
