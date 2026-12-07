@@ -133,3 +133,20 @@ export function requirementsApplyOn(
 ): boolean {
   return window.active && (window.untilDate === null || dateIso <= window.untilDate);
 }
+
+/** What the players tab's selector says about a player (RW-17). `REQUIRED_ONCE` only exists for an always-optional one. */
+export const ATTENDANCE = ["REQUIRED", "OPTIONAL_ONCE", "ALWAYS_OPTIONAL", "REQUIRED_ONCE"] as const;
+export type Attendance = (typeof ATTENDANCE)[number];
+
+/**
+ * Names a player's two flags as one of the selector's four states.
+ *
+ * @param {{ optional: boolean; alwaysOptional: boolean }} player - The next-session and standing flags.
+ * @param {boolean} windowActive - Whether custom requirements are in force (`optional` means nothing otherwise).
+ * @returns {Attendance} The state.
+ */
+export function attendanceOf(player: { optional: boolean; alwaysOptional: boolean }, windowActive: boolean): Attendance {
+  const optional = isOptionalOn(player, windowActive);
+  if (player.alwaysOptional) return optional ? "ALWAYS_OPTIONAL" : "REQUIRED_ONCE";
+  return optional ? "OPTIONAL_ONCE" : "REQUIRED";
+}

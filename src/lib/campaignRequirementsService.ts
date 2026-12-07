@@ -1,6 +1,8 @@
 import { Prisma } from "@/generated/prisma/client";
 import { CampaignRole } from "@/generated/prisma/enums";
 import {
+  attendanceOf,
+  type Attendance,
   DEFAULT_REQUIREMENTS_WINDOW,
   isOptionalOn,
   resolveRequirementsWindow,
@@ -28,6 +30,8 @@ export type RequirementsPlayer = {
   required: boolean;
   /** Whether the player is optional for good (roadmap #25.2), set on the players page. */
   alwaysOptional: boolean;
+  /** The same two facts as the players tab's selector names them (RW-17). */
+  attendance: Attendance;
 };
 
 /** A campaign's requirements as the DM edits them (serializable to the client). */
@@ -56,11 +60,13 @@ export type CampaignRequirementsMutationResult =
  *
  * @param {ReadonlyArray<{ id: string; requirementsSetAt: Date | null }>} campaigns -
  *   The campaigns, with when their requirements were saved.
+ * @param {Pick<Prisma.TransactionClient, "confirmedSession">} [client] - The transaction to read in, if any.
  * @returns {Promise<Map<string, RequirementsWindow>>} The window of every
  *   campaign passed in, keyed by campaign id.
  */
 export async function loadRequirementWindows(
   campaigns: ReadonlyArray<{ id: string; requirementsSetAt: Date | null }>,
+  client: Pick<Prisma.TransactionClient, "confirmedSession"> = prisma,
 ): Promise<Map<string, RequirementsWindow>> {
   const windows = new Map<string, RequirementsWindow>(
     campaigns.map((campaign) => [campaign.id, DEFAULT_REQUIREMENTS_WINDOW]),
@@ -75,7 +81,7 @@ export async function loadRequirementWindows(
     return windows;
   }
 
-  const sessions = await prisma.confirmedSession.findMany({
+  const sessions = await client.confirmedSession.findMany({
     where: {
       cancelledAt: null,
       OR: customised.map((campaign) => ({
@@ -159,6 +165,7 @@ export async function getCampaignRequirements(
       name: player.user.name,
       required: !isOptionalOn(player, window.active),
       alwaysOptional: player.alwaysOptional,
+      attendance: attendanceOf(player, window.active),
     })),
   };
 }
@@ -198,46 +205,7 @@ export async function setCampaignRequirements(
           where: { campaignId, role: CampaignRole.PLAYER },
           select: { userId: true, alwaysOptional: true },
         });
-        const playerIds = new Set(players.map((player) => player.userId));
-        const requiredIds = new Set(input.requiredUserIds);
-        const defaultRequiredIds = players
-          .filter((player) => !player.alwaysOptional)
-          .map((player) => player.userId);
-
-        if ([...requiredIds].some((id) => !playerIds.has(id))) {
-          return { ok: false, error: "campaigns.requirements.errors.notPlayer" };
-        }
-        if (input.minPlayers !== null && input.minPlayers > playerIds.size) {
-          return { ok: false, error: "campaigns.requirements.errors.minTooHigh" };
-        }
-        const isDefaultRule =
-          input.minPlayers === null &&
-          requiredIds.size === defaultRequiredIds.length &&
-          defaultRequiredIds.every((id) => requiredIds.has(id));
-        if (isDefaultRule) {
-          await clearRequirements(tx, campaignId);
-          return { ok: true };
-        }
-        if (requiredIds.size === 0 && input.minPlayers === null) {
-          return { ok: false, error: "campaigns.requirements.errors.empty" };
-        }
-
-        const optionalIds = [...playerIds].filter((id) => !requiredIds.has(id));
-        await tx.campaignPlayer.updateMany({
-          where: { campaignId, userId: { notIn: optionalIds } },
-          data: { optional: false },
-        });
-        await tx.campaignPlayer.updateMany({
-          where: { campaignId, userId: { in: optionalIds } },
-          data: { optional: true },
-        });
-        await tx.campaign.update({
-          where: { id: campaignId },
-          data: { minPlayers: input.minPlayers, requirementsSetAt: new Date() },
-          select: { id: true },
-        });
-
-        return { ok: true };
+        return applyRequirements(tx, campaignId, players, input);
       },
     );
   } catch (error) {
@@ -250,6 +218,140 @@ export async function setCampaignRequirements(
 
     console.error(
       `[CAMPAIGN_REQUIREMENTS/SET] Failed to save requirements for campaign ${campaignId}:`,
+      error,
+    );
+    return { ok: false, error: "campaigns.errors.unknown" };
+  }
+}
+
+/**
+ * Validates and writes the next session's requirements inside a transaction that already holds the campaign row lock. Nothing
+ * is written when it refuses.
+ *
+ * @param {Prisma.TransactionClient} tx - The transaction to write in.
+ * @param {string} campaignId - The campaign.
+ * @param {{ userId: string; alwaysOptional: boolean }[]} players - Its players, with the standing flag they will have.
+ * @param {CampaignRequirementsInput} input - The required players and minimum.
+ * @returns {Promise<CampaignRequirementsMutationResult>} Success, or an error key.
+ */
+async function applyRequirements(
+  tx: Prisma.TransactionClient,
+  campaignId: string,
+  players: { userId: string; alwaysOptional: boolean }[],
+  input: CampaignRequirementsInput,
+): Promise<CampaignRequirementsMutationResult> {
+  const playerIds = new Set(players.map((player) => player.userId));
+  const requiredIds = new Set(input.requiredUserIds);
+  const defaultRequiredIds = players
+    .filter((player) => !player.alwaysOptional)
+    .map((player) => player.userId);
+
+  if ([...requiredIds].some((id) => !playerIds.has(id))) {
+    return { ok: false, error: "campaigns.requirements.errors.notPlayer" };
+  }
+  if (input.minPlayers !== null && input.minPlayers > playerIds.size) {
+    return { ok: false, error: "campaigns.requirements.errors.minTooHigh" };
+  }
+  const isDefaultRule =
+    input.minPlayers === null &&
+    requiredIds.size === defaultRequiredIds.length &&
+    defaultRequiredIds.every((id) => requiredIds.has(id));
+  if (isDefaultRule) {
+    await clearRequirements(tx, campaignId);
+    return { ok: true };
+  }
+  if (requiredIds.size === 0 && input.minPlayers === null) {
+    return { ok: false, error: "campaigns.requirements.errors.empty" };
+  }
+
+  const optionalIds = [...playerIds].filter((id) => !requiredIds.has(id));
+  await tx.campaignPlayer.updateMany({
+    where: { campaignId, userId: { notIn: optionalIds } },
+    data: { optional: false },
+  });
+  await tx.campaignPlayer.updateMany({
+    where: { campaignId, userId: { in: optionalIds } },
+    data: { optional: true },
+  });
+  await tx.campaign.update({
+    where: { id: campaignId },
+    data: { minPlayers: input.minPlayers, requirementsSetAt: new Date() },
+    select: { id: true },
+  });
+
+  return { ok: true };
+}
+
+/**
+ * Sets one player's attendance from the players tab (RW-17): the standing "always optional" flag and whether the next session
+ * needs them, keeping everyone else and the minimum as they are. Choosing back the default rule closes the window by itself.
+ * Under the campaign row lock.
+ *
+ * @param {string} campaignId - The campaign.
+ * @param {string} userId - The player.
+ * @param {Attendance} attendance - The state chosen.
+ * @returns {Promise<CampaignRequirementsMutationResult>} Success, or an error key (`notMember`, `notPlayer`,
+ *   `lastRequired`, `empty`, `campaigns.errors.unknown`).
+ */
+export async function setPlayerAttendance(
+  campaignId: string,
+  userId: string,
+  attendance: Attendance,
+): Promise<CampaignRequirementsMutationResult> {
+  try {
+    return await prisma.$transaction(async (tx): Promise<CampaignRequirementsMutationResult> => {
+      await lockRow(tx, "campaign", campaignId);
+
+      const campaign = await tx.campaign.findUnique({
+        where: { id: campaignId },
+        select: {
+          id: true,
+          minPlayers: true,
+          requirementsSetAt: true,
+          players: { select: { userId: true, role: true, optional: true, alwaysOptional: true } },
+        },
+      });
+      const target = campaign?.players.find((player) => player.userId === userId);
+      if (!campaign || !target) {
+        return { ok: false, error: "campaigns.players.errors.notMember" };
+      }
+      if (target.role !== CampaignRole.PLAYER) {
+        return { ok: false, error: "campaigns.players.errors.notPlayer" };
+      }
+
+      const players = campaign.players.filter((player) => player.role === CampaignRole.PLAYER);
+      const alwaysOptional = attendance === "ALWAYS_OPTIONAL" || attendance === "REQUIRED_ONCE";
+      if (alwaysOptional && !players.some((player) => player.userId !== userId && !player.alwaysOptional)) {
+        return { ok: false, error: "campaigns.players.errors.lastRequired" };
+      }
+
+      const window =
+        (await loadRequirementWindows([campaign], tx)).get(campaign.id) ?? DEFAULT_REQUIREMENTS_WINDOW;
+      const required = attendance === "REQUIRED" || attendance === "REQUIRED_ONCE";
+      const result = await applyRequirements(
+        tx,
+        campaignId,
+        players.map((player) => (player.userId === userId ? { userId, alwaysOptional } : player)),
+        {
+          requiredUserIds: players
+            .filter((player) => (player.userId === userId ? required : !isOptionalOn(player, window.active)))
+            .map((player) => player.userId),
+          minPlayers: window.active ? campaign.minPlayers : null,
+        },
+      );
+
+      if (result.ok && alwaysOptional !== target.alwaysOptional) {
+        await tx.campaignPlayer.update({
+          where: { campaignId_userId: { campaignId, userId } },
+          data: { alwaysOptional },
+          select: { campaignId: true },
+        });
+      }
+      return result;
+    });
+  } catch (error) {
+    console.error(
+      `[CAMPAIGN_REQUIREMENTS/ATTENDANCE] Failed to update player ${userId} in campaign ${campaignId}:`,
       error,
     );
     return { ok: false, error: "campaigns.errors.unknown" };

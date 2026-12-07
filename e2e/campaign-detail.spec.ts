@@ -81,8 +81,8 @@ test.describe("as a DM", () => {
       await expect(page.getByRole("textbox", { name: "Nombre", exact: true })).toHaveCount(0); // no form
 
       await page.goto(`${base}/players`);
-      await expect(page.getByRole("heading", { name: "Jugadores" })).toBeVisible();
-      await expect(page.getByRole("button", { name: /Acciones sobre|personaje|Siempre opcional/i })).toHaveCount(0);
+      await expect(page.getByRole("heading", { name: /^En la mesa/ })).toBeVisible();
+      await expect(page.getByRole("button", { name: /Acciones sobre|personaje|Invitar|jugadores/i })).toHaveCount(0);
 
       await page.goto(`${base}/rolls?vista=lista`);
       await expect(page.getByRole("listitem").filter({ hasText: "Anotado por" }).first()).toBeVisible();
@@ -103,8 +103,8 @@ test.describe("as a player", () => {
     await expect(tabs(page).getByRole("link")).toHaveText(["Resumen", "Jugadores", "Críticos y pifias"]);
 
     await page.goto(`${base}/players`);
-    await expect(page.getByRole("heading", { name: "Jugadores" })).toBeVisible();
-    await expect(page.getByRole("button", { name: /Acciones sobre|personaje|Siempre opcional/i })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: /^En la mesa/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Acciones sobre|personaje|Invitar|jugadores/i })).toHaveCount(0);
 
     expect((await page.goto(`${base}/settings`))!.status()).toBe(404);
   });

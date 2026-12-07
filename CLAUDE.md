@@ -193,10 +193,10 @@ are not viable: a DM can only force a session there, and busy players can never 
 By default every member of a campaign is required. Two settings relax that; DMs are always
 required under both and never count towards a minimum:
 
-- **Always-optional players** (`CampaignPlayer.alwaysOptional`), toggled per player on the
-  campaign's players page: a player who comes and goes. It **never expires**. At least one player
+- **Always-optional players** (`CampaignPlayer.alwaysOptional`), set per player on the
+  campaign's players tab: a player who comes and goes. It **never expires**. At least one player
   must stay required, so the toggle refuses to mark the last one.
-- **Requirements for the next session**, set in "Editar campaña": which players are required (the
+- **Requirements for the next session**, set in the campaign's players tab: which players are required (the
   rest become **optional**) and/or a **minimum number of players**. Always-optional players start
   unchecked there, but the DM can require one for that session.
 
@@ -374,8 +374,7 @@ and `/forgot-password` / `/reset-password/*` return 404).
   press like `Menu`), `Tabs` (route links, current one underlined and `aria-current`, `preserveParams` carries `?period=`; under a `<Suspense>`), `SegmentedControl` (links with `href`,
   toggle buttons with `onChange`, or form submits with `name`; the active segment is filled **and** ticked, the tick `aria-hidden` and its room reserved), `EmptyState` (dashed card, one of
   our four illustrations: rune, dice, map, scroll; a chronicler's phrase and one action or your own controls) and `Skeleton` / `SkeletonGroup` (`motion-safe` pulse, announced once). The pieces
-  they replaced are gone and `uiKit.test.ts` checks that each is imported by a real screen. Left on purpose until RW-17 reworks it: the always-optional toggle and the requirements form's
-  checkbox list on the players page.
+  they replaced are gone and `uiKit.test.ts` checks that each is imported by a real screen.
 - **Wooden navigation bar (RW-14)** (`src/components/nav/`): `NavBar` (server) is a `WoodBar` inside a sticky `z-10` wrapper, over the `Panel` overlay's `z-[5]`. **From `xl` (1280 px)**
   five destinations (Calendario, Próximas partidas, Mi disponibilidad, Campañas, Críticos y pifias; `NavLinks`, one line each, 44 px, `wood-muted`; the current one takes the
   `[aria-current="page"]` pill of `globals.css`) sit in a row and the logo is `BrandMark`. **The ☰ (`NavMenu`, `MenuToggleIcon`) is at every width**, at the right end, with a wooden
@@ -387,14 +386,19 @@ and `/forgot-password` / `/reset-password/*` return 404).
   and `rune-cycle` last the same 6 s and start with the same class; `BrandMark` turns the first time ~4 s after load, then rests a random 5–10 s, never with the tab hidden (it puts the lap off)
   and never with `prefers-reduced-motion`, which keeps dagaz still (`brandMark.test.ts` pins all of it). Wood is structure only: the bar and its panel, never buttons or cards.
 - **Campaign detail (RW-15)** (`/campaigns/[id]`): the layout shows «← Campañas», `CampaignHeader` (wood: badge, name, «system · DM(s) · N players», built by `campaignSubtitle`, and `ArchivedSeal`) and
-  route `Tabs`: **Resumen**, **Jugadores** (any member; a DM of a live campaign manages, everyone else reads), **Críticos y pifias** and **Ajustes** (DMs only,
-  404 for the rest: form, requirements, arcs, archive). `/edit` redirects to `/settings`. The layout is not re-run between tabs, so **each page checks the viewer itself**; non-members get 404. The page is
-  `max-w-wide` and the tab content fills it: from `lg`, Jugadores is a card per person two to a row, all the same height, with the DM's marked by a brand tint and a thicker edge (`CompactRow highlight`) and Ajustes two columns (details | requirements, arcs, archive). In Mis campañas the archived ones get a third column. **An archived campaign is read-only in the interface only** (the API is unchanged): no player, character or settings
+  route `Tabs`: **Resumen**, **Jugadores** (any member; a DM of a live campaign manages, everyone else reads; see below), **Críticos y pifias** and **Ajustes** (DMs only,
+  404 for the rest: form, arcs, archive). `/edit` redirects to `/settings`. The layout is not re-run between tabs, so **each page checks the viewer itself**; non-members get 404. The page is
+  `max-w-wide` and the tab content fills it: from `lg`, Jugadores is a card per person two to a row, all the same height, with the DM's marked by a brand tint and a thicker edge (`CompactRow highlight`) and Ajustes two columns (details | arcs, archive). In Mis campañas the archived ones get a third column. **An archived campaign is read-only in the interface only** (the API is unchanged): no player, character or settings
   controls (Ajustes keeps only «Desarchivar»), and its log offers no logging, editing or deleting anywhere, `/rolls` included (`DiceEventCampaignContext.archived`).
 - **Campaign summary (RW-16)** (`campaigns/[id]/page.tsx`, data in `campaignSummaryService`, rules in `campaignSummary.ts`): **Próxima partida** (seal, date, start – end, «En N días», who plays / said no / has not answered) or, with no date,
   the viable days **from today to the end of next month** (six, then «y N más»), each linking to its month; **Tu personaje** (players); **La campaña** (description and figures: games, hours, then average attendance and rhythm for the DM or your own
   attendance for a player, and «Ver estadísticas»); and from `lg` **En la mesa** (DM first, optional tags, the requirements line). **One main action at most** (`primaryAction`): add players (DM, empty table), «Apuntarme» (whoever can still join), «Ver días
   viables» (DM with no date), otherwise none; an archived campaign has no next-session card and nothing to press.
+- **Players tab (RW-17)** (`campaigns/[id]/players/page.tsx`): **Próxima partida** (`RequirementsCard`: «Necesitas a X de Y jugadores · mínimo Z», until when, the minimum on a `Stepper` that saves itself ~0.6 s after the last tap, «Restablecer») and **En la mesa**
+  (DMs first). Each player has one `AttendanceSelect`: **Imprescindible · Opcional esta vez · Siempre opcional**, plus **Imprescindible esta vez** only for someone always optional (`attendanceOf`; saved by `setPlayerAttendance`, which keeps the "at least one not always
+  optional" rule and closes the window when the choice brings back the default). The ⋯ (not on your own row) holds the character actions, **Hacer máster / Hacer jugador** and Quitar. `changeMemberRole` never lets the last DM step down; promoting a player
+  **retires their active character**, clears their optional flags and lowers a minimum that no longer fits. «Invitar a la mesa» (the one main action) opens a panel with the registered users not in the campaign. `PUT …/players` takes `{ userId, attendance }` or
+  `{ userId, role }`.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

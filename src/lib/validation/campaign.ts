@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { ATTENDANCE } from "@/lib/campaignRequirements";
+
 import { MAX_COLOR_SLOT } from "@/lib/campaignColor";
 
 // Validation error messages are i18n keys, not user-facing text: the client
@@ -76,15 +78,15 @@ export const campaignPlayerSchema = z.object({
 export type CampaignPlayerInput = z.infer<typeof campaignPlayerSchema>;
 
 /**
- * Payload for `PUT /api/campaigns/[id]/players` (roadmap #25.2): marks one
- * player of the campaign as always optional, or clears it. Like the other
- * membership handlers, the target user travels in the body.
+ * Payload for `PUT /api/campaigns/[id]/players` (RW-17): either a player's attendance (the players tab's selector) or a
+ * member's new role.
  */
-export const campaignPlayerOptionalSchema = campaignPlayerSchema.extend({
-  alwaysOptional: z.boolean({ error: "campaigns.players.errors.validation" }),
-});
+export const campaignMemberUpdateSchema = z.union([
+  campaignPlayerSchema.extend({ attendance: z.enum(ATTENDANCE) }).strict(),
+  campaignPlayerSchema.extend({ role: z.enum(["DM", "PLAYER"]) }).strict(),
+]);
 
-export type CampaignPlayerOptionalInput = z.infer<typeof campaignPlayerOptionalSchema>;
+export type CampaignMemberUpdateInput = z.infer<typeof campaignMemberUpdateSchema>;
 
 /**
  * Upper bound on the ids accepted in a requirements payload — far above any

@@ -149,9 +149,9 @@ test.describe.serial("characters", () => {
       await expect(ana.getByText("Velo", { exact: true })).toBeVisible({ timeout: 90_000 });
       const paola = page.getByRole("listitem").filter({ hasText: "Paola" });
       await expect(paola.getByRole("button", { name: /Añadir personaje/ })).toHaveCount(0);
-      await expect(ana.getByRole("button", { name: "Cambiar de personaje: Ana" })).toBeVisible();
-      // Hovering "Siempre opcional" turns its background brand-soft, under which its
-      // ink-muted text drops below 4.5:1 (existing token issue, RW-06): check at rest.
+      await ana.getByRole("button", { name: "Acciones sobre Ana" }).click();
+      await expect(ana.getByRole("menuitem", { name: "Cambiar de personaje" })).toBeVisible();
+      await page.keyboard.press("Escape");
       await page.mouse.move(0, 0);
       await expectNoBlockingViolations(page);
     });

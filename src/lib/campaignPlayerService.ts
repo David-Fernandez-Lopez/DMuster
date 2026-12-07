@@ -1,5 +1,5 @@
 import { Prisma } from "@/generated/prisma/client";
-import { CampaignRole } from "@/generated/prisma/enums";
+import { CampaignRole, CharacterStatus } from "@/generated/prisma/enums";
 import { toUtcDate } from "@/lib/date";
 import { prisma } from "@/lib/prisma";
 import { lockRow } from "@/lib/rowLock";
@@ -186,6 +186,68 @@ export async function setPlayerAlwaysOptional(
       `[CAMPAIGN_PLAYERS/ALWAYS_OPTIONAL] Failed to update player ${userId} in campaign ${campaignId}:`,
       error,
     );
+    return { ok: false, error: "campaigns.errors.unknown" };
+  }
+}
+
+/**
+ * Changes a member's role in a campaign (RW-17), under the campaign row lock. The last DM cannot step down. A DM has no
+ * character and is not counted by the next session's requirements, so promoting a player retires their active character,
+ * clears their optional flags and lowers a minimum that no longer fits (with no players left, the requirements go).
+ *
+ * @param {string} campaignId - The campaign.
+ * @param {string} userId - The member.
+ * @param {CampaignRole} role - The role they should hold.
+ * @returns {Promise<CampaignPlayerMutationResult>} Success, or an error key (`notMember` / `lastDm` /
+ *   `campaigns.errors.unknown`).
+ */
+export async function changeMemberRole(
+  campaignId: string,
+  userId: string,
+  role: CampaignRole,
+): Promise<CampaignPlayerMutationResult> {
+  try {
+    return await prisma.$transaction(async (tx): Promise<CampaignPlayerMutationResult> => {
+      await lockRow(tx, "campaign", campaignId);
+
+      const membership = await tx.campaignPlayer.findUnique({
+        where: { campaignId_userId: { campaignId, userId } },
+        select: { role: true },
+      });
+      if (!membership) {
+        return { ok: false, error: "campaigns.players.errors.notMember" };
+      }
+      if (membership.role === role) {
+        return { ok: true };
+      }
+      if (membership.role === CampaignRole.DM) {
+        const dmCount = await tx.campaignPlayer.count({ where: { campaignId, role: CampaignRole.DM } });
+        if (dmCount <= 1) {
+          return { ok: false, error: "campaigns.players.errors.lastDm" };
+        }
+      }
+
+      await tx.campaignPlayer.update({
+        where: { campaignId_userId: { campaignId, userId } },
+        data: { role, optional: false, alwaysOptional: false },
+        select: { campaignId: true },
+      });
+
+      if (role === CampaignRole.DM) {
+        await tx.character.updateMany({
+          where: { campaignId, userId, status: CharacterStatus.ACTIVE },
+          data: { status: CharacterStatus.RETIRED, endedAt: new Date() },
+        });
+        const players = await tx.campaignPlayer.count({ where: { campaignId, role: CampaignRole.PLAYER } });
+        await tx.campaign.updateMany({
+          where: { id: campaignId, minPlayers: { gt: players } },
+          data: players > 0 ? { minPlayers: players } : { minPlayers: null, requirementsSetAt: null },
+        });
+      }
+      return { ok: true };
+    });
+  } catch (error) {
+    console.error(`[CAMPAIGN_PLAYERS/ROLE] Failed to change the role of ${userId} in campaign ${campaignId}:`, error);
     return { ok: false, error: "campaigns.errors.unknown" };
   }
 }

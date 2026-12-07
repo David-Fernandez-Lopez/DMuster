@@ -8,11 +8,12 @@ import {
   addPlayerToCampaign,
   type CampaignPlayerMutationResult,
   removePlayerFromCampaign,
-  setPlayerAlwaysOptional,
+  changeMemberRole,
 } from "@/lib/campaignPlayerService";
+import { setPlayerAttendance } from "@/lib/campaignRequirementsService";
 import { firstFieldErrors } from "@/lib/validation/auth";
 import {
-  campaignPlayerOptionalSchema,
+  campaignMemberUpdateSchema,
   campaignPlayerSchema,
 } from "@/lib/validation/campaign";
 
@@ -24,6 +25,7 @@ const BAD_REQUEST_ERRORS = new Set([
   "campaigns.players.errors.lastDm",
   "campaigns.players.errors.notPlayer",
   "campaigns.players.errors.lastRequired",
+  "campaigns.requirements.errors.empty",
 ]);
 
 /**
@@ -184,10 +186,8 @@ export async function POST(
 }
 
 /**
- * PUT /api/campaigns/[id]/players — marks a player as always optional, or
- * clears it (roadmap #25.2). Restricted to a DM of the campaign. Authorization
- * runs before body validation: non-member → 404, player → 403, malformed body
- * → 400; a DM target or the last required player → 400.
+ * PUT /api/campaigns/[id]/players — changes a member (RW-17): `{ userId, attendance }` sets how the sessions count a player,
+ * `{ userId, role }` makes them DM or player. Restricted to a DM of the campaign.
  *
  * @param {Request} request - The incoming request with the JSON body.
  * @param {RouteContext} context - Route context with the async `params`.
@@ -206,7 +206,7 @@ export async function PUT(
   }
 
   const body = await request.json().catch(() => null);
-  const parsed = campaignPlayerOptionalSchema.safeParse(body);
+  const parsed = campaignMemberUpdateSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       {
@@ -217,14 +217,14 @@ export async function PUT(
     );
   }
 
-  const result = await setPlayerAlwaysOptional(
-    membership.campaignId,
-    parsed.data.userId,
-    parsed.data.alwaysOptional,
-  );
+  const { userId } = parsed.data;
+  const result =
+    "role" in parsed.data
+      ? await changeMemberRole(membership.campaignId, userId, parsed.data.role)
+      : await setPlayerAttendance(membership.campaignId, userId, parsed.data.attendance);
   return respondToMutation(
     result,
-    { campaignId: membership.campaignId, userId: parsed.data.userId },
+    { campaignId: membership.campaignId, userId },
     200,
   );
 }

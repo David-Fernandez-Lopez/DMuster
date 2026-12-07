@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { AssignableUser } from "@/lib/campaignPlayerService";
-import Icon from "@/components/ui/Icon";
 import Button from "@/components/ui/Button";
 
 interface AddPlayerPickerProps {
@@ -15,11 +14,9 @@ interface AddPlayerPickerProps {
 }
 
 /**
- * DM control for adding players to a campaign. Collapsed to a single button; once
- * open it lists every registered user not already in the campaign as a
- * vellum chip. Tapping one adds it as a player and refreshes the
- * server-rendered roster (which also drops it from this picker). A failed add
- * surfaces a translated error.
+ * The users a DM can add to the campaign (inside the «Invitar a la mesa» panel): every registered user not already in it, as
+ * vellum chips. Tapping one adds them as a player and refreshes the server-rendered table (which also drops them from this
+ * list). A failed add surfaces a translated error.
  *
  * @param {AddPlayerPickerProps} props - The campaign and the assignable users.
  * @returns {JSX.Element} The add-player control.
@@ -30,7 +27,6 @@ export default function AddPlayerPicker({
 }: AddPlayerPickerProps) {
   const { t } = useTranslation();
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState(false);
   const [pendingUserId, setPendingUserId] = useState<string | null>(null);
   const [errorKey, setErrorKey] = useState<string | null>(null);
 
@@ -65,21 +61,8 @@ export default function AddPlayerPicker({
     }
   }
 
-  if (!isOpen) {
-    return (
-      <Button
-        variant="primary"
-        onClick={() => setIsOpen(true)}
-        className="mt-4 w-full gap-2"
-      >
-        <Icon name="plus" />
-        {t("campaigns.players.add")}
-      </Button>
-    );
-  }
-
   return (
-    <div className="mt-4 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
+    <div>
       {candidates.length === 0 ? (
         <p className="text-ui text-ink-muted">
           {t("campaigns.players.noneToAdd")}

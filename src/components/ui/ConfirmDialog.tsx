@@ -26,6 +26,8 @@ interface ConfirmDialogProps {
   children?: ReactNode;
   /** Keeps the confirming button off until the body is valid. */
   confirmDisabled?: boolean;
+  /** `primary` for a consequential question that destroys nothing (a change of role). */
+  tone?: "danger" | "primary";
 }
 
 /** What Tab can land on inside the dialog. */
@@ -58,7 +60,7 @@ function trapTab(event: { shiftKey: boolean; preventDefault: () => void }, dialo
 }
 
 /**
- * The only way to confirm a destructive action (RW-11): a native `<dialog>` opened with `showModal()`, so
+ * The only way to confirm a destructive (or, with `tone="primary"`, a consequential) action (RW-11): a native `<dialog>` opened with `showModal()`, so
  * the rest of the page is inert and focus cannot leave it. A question for a title, one line with the real
  * impact, Cancel and the action in `dangerSolid`.
  *
@@ -81,6 +83,7 @@ export default function ConfirmDialog({
   error = null,
   children,
   confirmDisabled = false,
+  tone = "danger",
 }: ConfirmDialogProps) {
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -164,7 +167,7 @@ export default function ConfirmDialog({
         <Button ref={cancelRef} variant="secondary" onClick={onCancel} disabled={pending}>
           {t("common.cancel")}
         </Button>
-        <Button variant="dangerSolid" onClick={onConfirm} disabled={pending || confirmDisabled}>
+        <Button variant={tone === "danger" ? "dangerSolid" : "primary"} onClick={onConfirm} disabled={pending || confirmDisabled}>
           {pending ? t("common.loading") : confirmLabel}
         </Button>
       </div>

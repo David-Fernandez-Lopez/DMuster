@@ -153,7 +153,6 @@
     },
     "players": {
       "title": "Jugadores",
-      "add": "Añadir jugador",
       "noneToAdd": "No hay más usuarios registrados para añadir.",
       "alwaysOptional": "Siempre opcional",
       "errors": {
@@ -164,24 +163,26 @@
         "lastDm": "No puedes quitar al último máster de la campaña.",
         "notPlayer": "Los másteres siempre son imprescindibles.",
         "lastRequired": "Al menos un jugador tiene que ser imprescindible."
+      },
+      "invite": "Invitar a la mesa",
+      "tableCount": "En la mesa · {{total}}",
+      "attendanceOf": "Asistencia de {{name}}",
+      "attendance": {
+        "REQUIRED": "Imprescindible",
+        "OPTIONAL_ONCE": "Opcional esta vez",
+        "ALWAYS_OPTIONAL": "Siempre opcional",
+        "REQUIRED_ONCE": "Imprescindible esta vez"
       }
     },
     "requirements": {
-      "title": "Requisitos de la próxima partida",
-      "hint": "Por defecto todos los jugadores son imprescindibles, salvo los marcados como «Siempre opcional» en Jugadores. Marca solo a quien necesitas y, si quieres, un mínimo de jugadores. Los másteres siempre son imprescindibles y no cuentan para el mínimo.",
+      "hint": "Los opcionales no bloquean el día; solo suman al mínimo.",
       "statusDefault": "Ahora mismo todos son imprescindibles.",
       "statusDefaultWithOptional": "Ahora mismo todos son imprescindibles salvo los siempre opcionales.",
-      "alwaysOptionalTag": "Siempre opcional",
       "statusOpen": "Vigentes hasta que pase la próxima partida que se confirme.",
       "statusUntil": "Vigentes hasta la partida del {{date}}. Después se vuelve a la regla por defecto.",
-      "required": "Imprescindibles",
       "minPlayers": "Mínimo de jugadores",
-      "minPlayersHint": "En «Sin mínimo» solo cuentan los imprescindibles; los opcionales suman al mínimo, no bloquean el día.",
       "noPlayers": "Añade jugadores a la campaña para configurar los requisitos.",
-      "save": "Guardar requisitos",
       "reset": "Restablecer",
-      "saved": "Requisitos guardados.",
-      "resetDone": "Requisitos restablecidos: se vuelve a la regla por defecto.",
       "errors": {
         "validation": "Revisa los requisitos.",
         "notPlayer": "Alguno de los jugadores marcados ya no está en la campaña. Recarga la página.",
@@ -189,7 +190,9 @@
         "empty": "Marca al menos un imprescindible o indica un mínimo de jugadores.",
         "minPlayersInvalid": "El mínimo debe ser un número entero mayor que 0."
       },
-      "noMinimum": "Sin mínimo"
+      "noMinimum": "Sin mínimo",
+      "need_one": "Necesitas a {{required}} de {{count}} jugador",
+      "need_other": "Necesitas a {{required}} de {{count}} jugadores"
     },
     "errors": {
       "nameRequired": "El nombre es obligatorio.",
@@ -1256,6 +1259,17 @@
       "title": "¿Cerrar todas las sesiones?",
       "impact": "También esta: tendrás que volver a entrar.",
       "action": "Cerrar todas las sesiones"
+    },
+    "makeDm": {
+      "title": "¿Hacer máster a {{name}}?",
+      "impact": "Podrá gestionar la campaña, sus jugadores y sus ajustes.",
+      "impactCharacter": "Podrá gestionar la campaña. Los másteres no tienen personaje: {{character}} pasará a retirado.",
+      "action": "Hacer máster"
+    },
+    "makePlayer": {
+      "title": "¿Pasar a {{name}} a jugador?",
+      "impact": "Dejará de poder gestionar la campaña.",
+      "action": "Hacer jugador"
     }
   },
   "menu": {

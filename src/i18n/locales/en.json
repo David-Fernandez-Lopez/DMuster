@@ -153,7 +153,6 @@
     },
     "players": {
       "title": "Players",
-      "add": "Add player",
       "noneToAdd": "There are no more registered users to add.",
       "alwaysOptional": "Always optional",
       "errors": {
@@ -164,24 +163,26 @@
         "lastDm": "You can't remove the last DM of the campaign.",
         "notPlayer": "DMs are always required.",
         "lastRequired": "At least one player has to be required."
+      },
+      "invite": "Invite to the table",
+      "tableCount": "At the table · {{total}}",
+      "attendanceOf": "Attendance of {{name}}",
+      "attendance": {
+        "REQUIRED": "Required",
+        "OPTIONAL_ONCE": "Optional this time",
+        "ALWAYS_OPTIONAL": "Always optional",
+        "REQUIRED_ONCE": "Required this time"
       }
     },
     "requirements": {
-      "title": "Next session requirements",
-      "hint": "By default every player is required, except the ones marked “Always optional” in Players. Mark only the ones you need and, if you like, a minimum number of players. DMs are always required and don't count towards the minimum.",
+      "hint": "Optional players never block the day; they only count towards the minimum.",
       "statusDefault": "Right now everyone is required.",
       "statusDefaultWithOptional": "Right now everyone is required except the always-optional players.",
-      "alwaysOptionalTag": "Always optional",
       "statusOpen": "In force until the next session that gets confirmed has passed.",
       "statusUntil": "In force until the session on {{date}}. After that the default rule applies again.",
-      "required": "Required",
       "minPlayers": "Minimum players",
-      "minPlayersHint": "At «No minimum» only the required players count; optional ones add to the minimum and never block the day.",
       "noPlayers": "Add players to the campaign to set requirements.",
-      "save": "Save requirements",
       "reset": "Reset",
-      "saved": "Requirements saved.",
-      "resetDone": "Requirements reset: back to the default rule.",
       "errors": {
         "validation": "Check the requirements.",
         "notPlayer": "One of the selected players is no longer in the campaign. Reload the page.",
@@ -189,7 +190,9 @@
         "empty": "Mark at least one required player or set a minimum number of players.",
         "minPlayersInvalid": "The minimum must be a whole number greater than 0."
       },
-      "noMinimum": "No minimum"
+      "noMinimum": "No minimum",
+      "need_one": "You need {{required}} of {{count}} player",
+      "need_other": "You need {{required}} of {{count}} players"
     },
     "errors": {
       "nameRequired": "Name is required.",
@@ -1256,6 +1259,17 @@
       "title": "Close all sessions?",
       "impact": "This one too: you will have to sign in again.",
       "action": "Close all sessions"
+    },
+    "makeDm": {
+      "title": "Make {{name}} a DM?",
+      "impact": "They will be able to manage the campaign, its players and its settings.",
+      "impactCharacter": "They will be able to manage the campaign. DMs have no character: {{character}} will be retired.",
+      "action": "Make DM"
+    },
+    "makePlayer": {
+      "title": "Make {{name}} a player?",
+      "impact": "They will no longer be able to manage the campaign.",
+      "action": "Make player"
     }
   },
   "menu": {
