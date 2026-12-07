@@ -22,6 +22,13 @@ describe("CompactRow", () => {
     expect(html).toContain("truncate");
   });
 
+  it("marks a highlighted row and keeps its subtitle in full ink", () => {
+    const html = render(CompactRow, { title: "Ana", subtitle: "Máster", highlight: true });
+    expect(html).toContain('data-highlight="true"');
+    expect(html).not.toContain("text-ink-muted");
+    expect(render(CompactRow, { title: "Ana", subtitle: "Jugador" })).not.toContain("data-highlight");
+  });
+
   it("leaves out the slots it is not given", () => {
     const html = render(CompactRow, { title: "Only" });
     expect(html).not.toContain("text-help");

@@ -56,6 +56,18 @@ test.describe("page widths", () => {
     await page.goto(players);
     expect(await mainWidth(page)).toBe(WIDTHS.wide);
     expect(await columns("[data-tab-content] ul > li")).toBe(2);
+    // Every person's card is the same height, the DM's included, and each one closes its bottom edge.
+    const cards = await page.locator("[data-tab-content] ul > li").evaluateAll((nodes) =>
+      nodes.map((node) => ({
+        height: Math.round(node.getBoundingClientRect().height),
+        bottom: getComputedStyle(node).borderBottomWidth,
+        dm: node.hasAttribute("data-highlight"),
+        edge: getComputedStyle(node).borderTopWidth,
+      })),
+    );
+    expect(new Set(cards.map((card) => card.height)).size).toBe(1);
+    expect(cards.filter((card) => card.bottom === "0px")).toEqual([]);
+    expect(cards.filter((card) => card.dm).map((card) => card.edge)).toEqual(["2px"]);
     await page.goto(settings);
     expect(await columns("[data-tab-content] > *")).toBe(2);
     await page.goto(rolls);

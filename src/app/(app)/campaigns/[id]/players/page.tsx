@@ -59,8 +59,11 @@ export default async function CampaignPlayersPage({
         {t("campaigns.players.title")}
       </h2>
 
-      {/* One list card on a phone; from `lg` each person gets their own card, two to a row. */}
-      <ul className="rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-3 lg:border-0 lg:bg-transparent lg:px-0 lg:[&>li]:rounded-[var(--radius-card)] lg:[&>li]:border lg:[&>li]:border-border lg:[&>li]:bg-bg-elevated lg:[&>li]:px-4">
+      {/*
+        One list card on a phone; from `lg` each person gets their own card, two to a row and all the same height. A DM's
+        stands out (brand tint and, as a card, a thicker brand edge) on top of the word «Máster».
+      */}
+      <ul className="rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4 lg:grid lg:auto-rows-fr lg:grid-cols-2 lg:gap-3 lg:border-0 lg:bg-transparent lg:px-0 [&>li[data-highlight]]:-mx-4 [&>li[data-highlight]]:bg-brand-soft [&>li[data-highlight]]:px-4 lg:[&>li]:flex lg:[&>li]:flex-col lg:[&>li]:justify-center lg:[&>li]:rounded-[var(--radius-card)] lg:[&>li]:border lg:[&>li]:border-border lg:[&>li]:px-4 lg:[&>li:not([data-highlight])]:bg-bg-elevated lg:[&>li:last-child]:border-b-[1px] lg:[&>li[data-highlight]]:mx-0 lg:[&>li[data-highlight]]:border-2 lg:[&>li[data-highlight]]:border-brand">
         {members.map((member) => {
           const isPlayer = member.role === CampaignRole.PLAYER;
           const active = characters.find((c) => c.userId === member.userId && c.status === "ACTIVE") ?? null;
@@ -74,7 +77,9 @@ export default async function CampaignPlayersPage({
           return (
             <CompactRow
               key={member.userId}
-              leading={<Avatar name={member.name} size="md" />}
+              highlight={!isPlayer}
+              // On the tinted DM row the avatar takes the card colour, or it would melt into the tint.
+              leading={<Avatar name={member.name} size="md" className={isPlayer ? "" : "bg-bg-elevated!"} />}
               title={
                 <CharacterName
                   context="organisation"
