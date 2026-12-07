@@ -18,13 +18,13 @@ interface CharacterButtonProps {
   label: string;
   /** Accessible name when the visible text alone would be ambiguous in a list. */
   ariaLabel?: string;
-  /** Looks like a link instead of a button. */
-  variant?: "button" | "link";
+  /** Looks like a link instead of a button, or is just the pencil (its name is `ariaLabel` or `label`). */
+  variant?: "button" | "link" | "icon";
 }
 
 /**
  * Button that opens the character modal in the given mode. Lets server
- * components (campaign card, players page) offer the character actions.
+ * components (campaign summary, players page) offer the character actions.
  *
  * @param {CharacterButtonProps} props
  * @returns {JSX.Element}
@@ -34,7 +34,9 @@ export default function CharacterButton({ label, ariaLabel, variant = "button", 
 
   return (
     <>
-      {variant === "link" ? (
+      {variant === "icon" ? (
+        <Button variant="icon" icon="pencil" label={ariaLabel ?? label} onClick={() => setOpen(true)} className="shrink-0" />
+      ) : variant === "link" ? (
         <button
           type="button"
           onClick={() => setOpen(true)}

@@ -24,8 +24,7 @@ async function expectNoBlockingViolations(page: Page, include?: string): Promise
 }
 
 /**
- * Opens /campaigns, unfolds "Como jugador" (collapsed on phones) and returns
- * Academia's card.
+ * Opens Academia from the list and returns its «Tu personaje» card on the summary tab (RW-16).
  *
  * @param {Page} page - Signed-in page.
  * @returns {Promise<import("@playwright/test").Locator>} The card.
@@ -34,7 +33,10 @@ async function academiaCard(page: Page) {
   await page.goto("/campaigns");
   const section = page.getByRole("button", { name: /Como jugador/ });
   if ((await section.getAttribute("aria-expanded")) === "false") await section.click();
-  return page.getByRole("listitem").filter({ hasText: "Academia" }).filter({ has: page.getByText("Tu personaje") });
+  await page.locator("main").getByRole("link", { name: "Academia", exact: true }).first().click();
+  const card = page.getByRole("region", { name: "Tu personaje" });
+  await expect(card).toBeVisible({ timeout: 90_000 });
+  return card;
 }
 
 test.describe.serial("characters", () => {
@@ -85,8 +87,11 @@ test.describe.serial("characters", () => {
     });
 
     test("the log shows the character first and the player underneath", async ({ page }) => {
-      const card = await academiaCard(page);
-      await card.getByRole("link", { name: "Críticos y pifias" }).click();
+      await academiaCard(page);
+      await page
+        .getByRole("navigation", { name: "Secciones de la campaña" })
+        .getByRole("link", { name: "Críticos y pifias" })
+        .click();
       await page.getByRole("link", { name: "Lista" }).click();
 
       const anaRows = page.getByRole("listitem").filter({ hasText: "Ana" });

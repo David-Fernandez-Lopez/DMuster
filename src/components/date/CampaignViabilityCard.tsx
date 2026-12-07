@@ -60,7 +60,7 @@ const VIABILITY_STYLE: Record<Viability, { className: string; labelKey: string }
  * summary, the attendee list with add/remove controls for a DM
  * (`AttendeeControls`, roadmap #22, itself showing every member's answer), and
  * then either a DM's edit-time/cancel controls (roadmap #21) or — for a
- * non-attending member who answered Sí or Sí (Online) — "Sumarme a la partida"
+ * non-attending member who answered Sí or Sí (Online) — "Apuntarme"
  * (`SelfJoinButton`, roadmap #22), with the blocked case explained inline
  * instead of a disabled button. Built on native `<details>/<summary>` so it is
  * collapsed by default, accessible and keyboard-operable with no state. The
