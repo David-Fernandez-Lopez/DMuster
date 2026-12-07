@@ -46,7 +46,7 @@ export default function Tabs({ label, items, preserveParams = [] }: TabsProps) {
   }, [pathname]);
 
   return (
-    <nav aria-label={label} className="mb-4 overflow-x-auto border-b border-border">
+    <nav aria-label={label} className="mb-4 overflow-x-auto overflow-y-hidden border-b border-border">
       <ul className="flex min-w-max gap-1">
         {items.map((item) => {
           const active = item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -56,7 +56,7 @@ export default function Tabs({ label, items, preserveParams = [] }: TabsProps) {
                 ref={active ? activeRef : undefined}
                 href={`${item.href}${query}`}
                 aria-current={active ? "page" : undefined}
-                className={`-mb-px inline-flex min-h-[44px] items-center gap-1.5 border-b-2 px-4 text-ui focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 border-b-2 px-4 text-ui focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand ${
                   active
                     ? "border-brand font-semibold text-ink"
                     : "border-transparent text-ink-muted hover:text-ink"

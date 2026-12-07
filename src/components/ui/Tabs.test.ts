@@ -38,7 +38,10 @@ describe("Tabs", () => {
     pathname = "/statistics/me";
   });
 
-  it("scrolls sideways", () => {
-    expect(render(Tabs, { label: "x", items })).toContain("overflow-x-auto");
+  it("scrolls sideways and never up and down (no negative margin overflowing the box)", () => {
+    const html = render(Tabs, { label: "x", items });
+    expect(html).toContain("overflow-x-auto");
+    expect(html).toContain("overflow-y-hidden");
+    expect(html).not.toContain("-mb-px");
   });
 });

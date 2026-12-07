@@ -83,6 +83,8 @@ test.describe("the screens", () => {
     await page.goto("/statistics/group?period=last12");
     const tabs = page.getByRole("navigation", { name: "Secciones de estadísticas" });
     await expect(tabs.getByRole("link", { name: "Grupo" })).toHaveAttribute("aria-current", "page");
+    // No scroll arrows where nothing scrolls: the strip may move sideways, never up and down.
+    expect(await tabs.evaluate((el) => el.scrollHeight <= el.clientHeight)).toBe(true);
     await expect(tabs.getByRole("link", { name: "Yo" })).toHaveAttribute("href", /period=last12/);
     await tabs.getByRole("link", { name: "Yo" }).click();
     await expect(page).toHaveURL(/\/statistics\/me\?period=last12/);
