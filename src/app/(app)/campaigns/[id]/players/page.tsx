@@ -54,12 +54,13 @@ export default async function CampaignPlayersPage({
   ]);
 
   return (
-    <div className="max-w-list" data-tab-content>
+    <div data-tab-content>
       <h2 className="mb-3 font-display text-section font-semibold text-ground-ink">
         {t("campaigns.players.title")}
       </h2>
 
-      <ul className="rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4">
+      {/* One list card on a phone; from `lg` each person gets their own card, two to a row. */}
+      <ul className="rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-3 lg:border-0 lg:bg-transparent lg:px-0 lg:[&>li]:rounded-[var(--radius-card)] lg:[&>li]:border lg:[&>li]:border-border lg:[&>li]:bg-bg-elevated lg:[&>li]:px-4">
         {members.map((member) => {
           const isPlayer = member.role === CampaignRole.PLAYER;
           const active = characters.find((c) => c.userId === member.userId && c.status === "ACTIVE") ?? null;
@@ -141,7 +142,11 @@ export default async function CampaignPlayersPage({
         })}
       </ul>
 
-      {canManage ? <AddPlayerPicker campaignId={id} candidates={assignableUsers} /> : null}
+      {canManage ? (
+        <div className="lg:mx-auto lg:max-w-md">
+          <AddPlayerPicker campaignId={id} candidates={assignableUsers} />
+        </div>
+      ) : null}
     </div>
   );
 }

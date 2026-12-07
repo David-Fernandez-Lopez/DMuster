@@ -40,7 +40,7 @@ export default function ColorSlotPicker({
       <legend className="mb-1 text-ui font-medium text-ink">
         {t("campaigns.form.color")}
       </legend>
-      <div className="grid grid-cols-8 gap-2">
+      <div className="flex flex-wrap gap-2.5">
         {slots.map((slot) => {
           const holder = used[slot];
           const taken = holder !== undefined;
@@ -49,7 +49,7 @@ export default function ColorSlotPicker({
             <label
               key={slot}
               title={taken ? t("campaigns.form.colorTaken", { tag: holder }) : undefined}
-              className={`relative flex aspect-square items-center justify-center rounded-full ${
+              className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
                 taken ? "cursor-not-allowed opacity-30" : "cursor-pointer"
               } has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand`}
               style={{ background: campaignColor(slot) }}

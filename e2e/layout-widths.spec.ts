@@ -42,19 +42,22 @@ test.describe("page widths", () => {
     });
   }
 
-  test("a campaign's own pages: a wide page whose tab content is a list (players) or a form (settings)", async ({ page }) => {
+  test("a campaign's own pages are wide, and their tab content fills them in two columns", async ({ page }) => {
     await page.goto("/campaigns");
     const card = page.getByRole("listitem").filter({ hasText: "Academia" }).first();
     const href = async (name: string) => (await card.getByRole("link", { name }).first().getAttribute("href")) ?? "";
     const [players, settings, rolls] = [await href("Jugadores"), await href("Ajustes"), await href("Críticos y pifias")];
-    const contentWidth = () =>
-      page.locator("[data-tab-content]").evaluate((node) => Number.parseFloat(getComputedStyle(node).maxWidth));
+    // How many columns the content's blocks stand in: the number of distinct left edges.
+    const columns = (selector: string) =>
+      page
+        .locator(selector)
+        .evaluateAll((nodes) => new Set(nodes.map((node) => Math.round(node.getBoundingClientRect().left))).size);
 
     await page.goto(players);
     expect(await mainWidth(page)).toBe(WIDTHS.wide);
-    expect(await contentWidth()).toBe(WIDTHS.list);
+    expect(await columns("[data-tab-content] ul > li")).toBe(2);
     await page.goto(settings);
-    expect(await contentWidth()).toBe(WIDTHS.form);
+    expect(await columns("[data-tab-content] > *")).toBe(2);
     await page.goto(rolls);
     expect(await mainWidth(page)).toBe(WIDTHS.wide);
   });
