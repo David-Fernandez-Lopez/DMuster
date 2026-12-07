@@ -814,7 +814,7 @@ export async function cancelSession(
 
 /**
  * Adds one member as an attendee of an active session (roadmap #22) — serves
- * both a DM-driven addition and a player's own last-minute rejoin ("Sumarme a
+ * both a DM-driven addition and a player's own last-minute rejoin ("Apuntarme",
  * la partida"), branching on whether the actor targets themselves. Neither path
  * may touch a session whose date has passed. The DM path may add any campaign
  * member; the self path additionally requires the actor to have answered `YES`

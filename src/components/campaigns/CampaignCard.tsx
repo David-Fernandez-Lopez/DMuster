@@ -3,8 +3,6 @@ import type { TFunction } from "i18next";
 import { CampaignRole } from "@/generated/prisma/enums";
 import type { CampaignWithRole } from "@/lib/campaignService";
 
-import YourCharacter from "@/components/characters/YourCharacter";
-import type { CharacterRow, UnassignedEntryCount } from "@/lib/characterService";
 
 import CampaignBadge from "@/components/ui/CampaignBadge";
 import CampaignMenu from "./CampaignMenu";
@@ -17,13 +15,8 @@ interface CampaignCardProps {
   viewerId: string;
   /** Server-side translation function from `getServerTranslation`. */
   t: TFunction;
-  /** The viewer's characters here, when they play this campaign; `null` for a DM. */
-  character: {
-    viewer: { userId: string; name: string };
-    locale: string;
-    characters: CharacterRow[];
-    unassigned: UnassignedEntryCount;
-  } | null;
+  /** For a player, their active character's name (`null` if they have none); `undefined` for a DM, who has none. */
+  characterName?: string | null;
 }
 
 /**
@@ -40,7 +33,7 @@ interface CampaignCardProps {
  * @param {CampaignCardProps} props - The campaign, the viewer, and the server `t`.
  * @returns {JSX.Element} The campaign card.
  */
-export default function CampaignCard({ campaign, viewerId, t, character }: CampaignCardProps) {
+export default function CampaignCard({ campaign, viewerId, t, characterName }: CampaignCardProps) {
   const isDm = campaign.role === CampaignRole.DM;
 
   return (
@@ -66,16 +59,10 @@ export default function CampaignCard({ campaign, viewerId, t, character }: Campa
         </p>
       ) : null}
 
-      {character && !campaign.archivedAt ? (
-        <YourCharacter
-          campaignId={campaign.id}
-          campaignName={campaign.name}
-          viewer={character.viewer}
-          characters={character.characters}
-          unassigned={character.unassigned}
-          locale={character.locale}
-          t={t}
-        />
+      {characterName !== undefined && !campaign.archivedAt ? (
+        <p className="mt-2 text-ui text-ink-muted">
+          {characterName === null ? t("characters.none") : t("campaigns.card.yourCharacter", { name: characterName })}
+        </p>
       ) : null}
 
       <div className="mt-4 flex flex-wrap items-center gap-2">

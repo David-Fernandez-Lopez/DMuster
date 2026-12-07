@@ -25,8 +25,8 @@ interface SessionCardProps {
  * a DM (`AttendeeControls`) — in roadmap #21 always the full campaign
  * membership, roadmap #22 makes it vary and adds the greyed-out "not
  * attending" section. A DM of the session's campaign also gets the ⋯ menu with
- * «Cancelar partida»; a non-attending member who answered Sí gets "Sumarme a la
- * partida" instead, with the blocked case explained inline.
+ * «Cancelar partida»; a non-attending member who answered Sí gets "Apuntarme"
+ * instead, with the blocked case explained inline.
  *
  * @param {SessionCardProps} props
  * @returns {JSX.Element}

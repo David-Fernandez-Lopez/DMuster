@@ -14,7 +14,7 @@ interface SelfJoinButtonProps {
 }
 
 /**
- * "Sumarme a la partida" (roadmap #22): lets a member who missed the initial
+ * "Apuntarme" (roadmap #22): lets a member who missed the initial
  * attendee set add themselves once they've answered Sí, without bothering the
  * DM. Posts with an empty body — the server resolves the session user as the
  * self-join target. Only rendered by the caller when

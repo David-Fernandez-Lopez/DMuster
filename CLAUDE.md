@@ -126,10 +126,9 @@ A player may have a **character** (`Character`) in each campaign they play, and 
   player or campaign never move. Imported entries stay without a character until someone assigns them.
 - **Permissions:** the player themselves or any DM of the campaign may create, change, edit and assign; any member can
   read; non-members get 404. Leaving a campaign does not close a character.
-- **UI (interim, until the campaign detail tabs of RW-15/16):** a player manages their character from the "Tu personaje"
-  block on each campaign card in `/campaigns`; a DM manages any player's from the players page. Organisation screens show
+- **UI:** a player manages their character from the «Tu personaje» card on their campaign's summary tab (`CharacterCard`, RW-16); the cards of Mis campañas only name it. A DM manages any player's from the players tab. Organisation screens show
   the player first and the character underneath; table screens (the rolls log) the character first, the player underneath,
-  and "PNJ" for a DM (`TableName`). The log form offers "Añadir personaje" when the chosen player has none.
+  and "PNJ" for a DM (`CharacterName`). The log form offers "Añadir personaje" when the chosen player has none.
 
 ### Campaign colour
 
@@ -388,10 +387,14 @@ and `/forgot-password` / `/reset-password/*` return 404).
   and `rune-cycle` last the same 6 s and start with the same class; `BrandMark` turns the first time ~4 s after load, then rests a random 5–10 s, never with the tab hidden (it puts the lap off)
   and never with `prefers-reduced-motion`, which keeps dagaz still (`brandMark.test.ts` pins all of it). Wood is structure only: the bar and its panel, never buttons or cards.
 - **Campaign detail (RW-15)** (`/campaigns/[id]`): the layout shows «← Campañas», `CampaignHeader` (wood: badge, name, «system · DM(s) · N players», built by `campaignSubtitle`, and `ArchivedSeal`) and
-  route `Tabs`: **Resumen** (the description for now; RW-16 fills it), **Jugadores** (any member; a DM of a live campaign manages, everyone else reads), **Críticos y pifias** and **Ajustes** (DMs only,
+  route `Tabs`: **Resumen**, **Jugadores** (any member; a DM of a live campaign manages, everyone else reads), **Críticos y pifias** and **Ajustes** (DMs only,
   404 for the rest: form, requirements, arcs, archive). `/edit` redirects to `/settings`. The layout is not re-run between tabs, so **each page checks the viewer itself**; non-members get 404. The page is
   `max-w-wide` and the tab content fills it: from `lg`, Jugadores is a card per person two to a row, all the same height, with the DM's marked by a brand tint and a thicker edge (`CompactRow highlight`) and Ajustes two columns (details | requirements, arcs, archive). In Mis campañas the archived ones get a third column. **An archived campaign is read-only in the interface only** (the API is unchanged): no player, character or settings
   controls (Ajustes keeps only «Desarchivar»), and its log offers no logging, editing or deleting anywhere, `/rolls` included (`DiceEventCampaignContext.archived`).
+- **Campaign summary (RW-16)** (`campaigns/[id]/page.tsx`, data in `campaignSummaryService`, rules in `campaignSummary.ts`): **Próxima partida** (seal, date, start – end, «En N días», who plays / said no / has not answered) or, with no date,
+  the viable days **from today to the end of next month** (six, then «y N más»), each linking to its month; **Tu personaje** (players); **La campaña** (description and figures: games, hours, then average attendance and rhythm for the DM or your own
+  attendance for a player, and «Ver estadísticas»); and from `lg` **En la mesa** (DM first, optional tags, the requirements line). **One main action at most** (`primaryAction`): add players (DM, empty table), «Apuntarme» (whoever can still join), «Ver días
+  viables» (DM with no date), otherwise none; an archived campaign has no next-session card and nothing to press.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

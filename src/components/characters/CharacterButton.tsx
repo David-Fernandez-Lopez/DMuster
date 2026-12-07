@@ -24,7 +24,7 @@ interface CharacterButtonProps {
 
 /**
  * Button that opens the character modal in the given mode. Lets server
- * components (campaign card, players page) offer the character actions.
+ * components (campaign summary, players page) offer the character actions.
  *
  * @param {CharacterButtonProps} props
  * @returns {JSX.Element}
