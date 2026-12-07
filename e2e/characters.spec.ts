@@ -93,12 +93,11 @@ test.describe.serial("characters", () => {
         .getByRole("navigation", { name: "Secciones de la campaña" })
         .getByRole("link", { name: "Críticos y pifias" })
         .click();
-      await page.getByRole("link", { name: "Lista" }).click();
-
-      const anaRows = page.getByRole("listitem").filter({ hasText: "Ana" });
+      const rows = page.locator("[data-roll-list] > li");
+      const anaRows = rows.filter({ hasText: "Ana" });
       await expect(anaRows.first().getByText("Shallan", { exact: true })).toBeVisible();
       // David's rolls belong to his fallen Kaladin, not to his current Teft.
-      await expect(page.getByRole("listitem").filter({ hasText: "David" }).first().getByText("Kaladin")).toBeVisible();
+      await expect(rows.filter({ hasText: "David" }).first().getByText("Kaladin")).toBeVisible();
     });
 
     test("changes character: Shallan falls, Velo takes over, the history stays", async ({ page }) => {

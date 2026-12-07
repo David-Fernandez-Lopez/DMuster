@@ -84,9 +84,9 @@ test.describe("as a DM", () => {
       await expect(page.getByRole("heading", { name: /^En la mesa/ })).toBeVisible();
       await expect(page.getByRole("button", { name: /Acciones sobre|personaje|Invitar|jugadores/i })).toHaveCount(0);
 
-      await page.goto(`${base}/rolls?vista=lista`);
-      await expect(page.getByRole("listitem").filter({ hasText: "Anotado por" }).first()).toBeVisible();
-      await expect(page.getByRole("button", { name: /^(Anotar|Editar|Eliminar)$/ })).toHaveCount(0);
+      await page.goto(`${base}/rolls`);
+      await expect(page.locator("[data-roll-list] > li").first()).toBeVisible();
+      await expect(page.getByRole("button", { name: /^Anotar|^Gestionar arcos|^Acciones de la tirada/ })).toHaveCount(0);
     } finally {
       await page.goto(`${base}/settings`);
       await unarchive.click();

@@ -7,11 +7,13 @@ import { useTranslation } from "react-i18next";
 import Panel from "@/components/ui/Panel";
 import CharacterFormModal from "@/components/characters/CharacterFormModal";
 import DiceKindIcon from "@/components/dice/DiceKindIcon";
+import { DICE_KIND_LOOK } from "@/components/dice/DiceKindPill";
 import SkillCombobox from "@/components/dice/SkillCombobox";
 import type { DiceEventKind } from "@/generated/prisma/enums";
 import { DICE_SKILL_MAX_LENGTH } from "@/lib/diceSkill";
 import type { DiceEventCampaignContext, DiceEventSkill } from "@/lib/diceEventService";
 import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { useToast } from "@/components/ui/toast/ToastProvider";
 import { skillLabel } from "@/lib/diceSkillLabel";
@@ -201,6 +203,12 @@ export default function DiceEventFormModal({
     ) : null;
 
   const title = isEdit ? t("diceEvents.form.editTitle") : t("diceEvents.form.createTitle");
+  const arc = campaign?.arcs.find((a) => a.id === arcId);
+  const subtitle = isEdit
+    ? undefined
+    : [t("diceEvents.form.now"), arc ? t("diceEvents.arcLabel", { number: arc.number }) : null]
+        .filter(Boolean)
+        .join(" · ");
 
   // A player without a character gets "Add character", if the viewer may create
   // it (themselves or a DM of the campaign). DMs never have one.
@@ -260,8 +268,15 @@ export default function DiceEventFormModal({
     );
   }
 
+  /** Who the roll is for, as the button names them: the character, else the player. */
+  const rollerName = selected?.character?.name ?? selected?.name ?? "";
+  const suggestedId = campaign?.suggested?.[userId];
+  /** A tile of a radio group: the input is there for the keyboard and assistive technology, the tile is what is seen. */
+  const tile =
+    "relative flex min-h-[56px] cursor-pointer flex-col items-center justify-center rounded-[var(--radius-control)] px-1 text-center has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand";
+
   return (
-    <Panel title={title} onClose={onClose}>
+    <Panel title={title} subtitle={subtitle} onClose={onClose}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         {campaigns.length > 1 || isEdit ? (
           <div className="flex flex-col gap-1.5">
@@ -284,48 +299,66 @@ export default function DiceEventFormModal({
           </div>
         ) : null}
 
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor={`${ids}-player`} className="text-ui font-medium text-ink">
-            {t("diceEvents.form.player")}
-          </label>
-          <select
-            id={`${ids}-player`}
-            value={userId}
-            onChange={(e) => setUserId(e.target.value)}
-            className={fieldClass}
-          >
+        <fieldset>
+          <legend className="mb-1.5 text-ui font-medium text-ink">{t("diceEvents.form.who")}</legend>
+          <div className="grid grid-cols-3 gap-2">
             {campaign?.members.map((m) => (
-              <option key={m.userId} value={m.userId}>
-                {m.character ? `${m.character.name} · ${m.name}` : m.name}
-              </option>
+              <label
+                key={m.userId}
+                className={`${tile} ${userId === m.userId ? "border-2 border-brand bg-brand-soft" : "border border-border bg-bg"}`}
+              >
+                <input
+                  type="radio"
+                  name={`${ids}-player`}
+                  value={m.userId}
+                  checked={userId === m.userId}
+                  onChange={() => setUserId(m.userId)}
+                  className="sr-only"
+                />
+                <span className="w-full truncate font-display text-ui font-semibold text-ink">
+                  {m.character?.name ?? m.name}
+                </span>
+                <span className={`w-full truncate text-help ${userId === m.userId ? "text-ink" : "text-ink-muted"}`}>
+                  {m.character ? m.name : t(m.role === "DM" ? "characters.npc" : "characters.noneOther")}
+                </span>
+              </label>
             ))}
-          </select>
+          </div>
           {canAddCharacter ? (
             <button
               type="button"
               onClick={() => setAddingCharacter(true)}
-              className="min-h-[44px] self-start text-ui font-semibold text-brand hover:underline"
+              className="min-h-[44px] text-ui font-semibold text-brand hover:underline"
             >
               {t("characters.add")}
             </button>
           ) : null}
           {fieldError("userId")}
-        </div>
+        </fieldset>
 
-        <fieldset className="flex flex-col gap-1.5">
-          <legend className="mb-1.5 text-ui font-medium text-ink">{t("diceEvents.form.kind")}</legend>
-          <div className="flex gap-2">
+        <fieldset>
+          <legend className="mb-1.5 text-ui font-medium text-ink">{t("diceEvents.form.what")}</legend>
+          <div className="grid grid-cols-2 gap-2">
             {KINDS.map((k) => (
-              <Button
+              <label
                 key={k}
-                variant={kind === k ? "primary" : "secondary"}
-                aria-pressed={kind === k}
-                onClick={() => setKind(k)}
-                className="flex-1"
+                // Each kind keeps its own shape; the chosen one gets a ring around it.
+                className={`${tile} !flex-row gap-2 text-ui font-bold ${DICE_KIND_LOOK[k]} ${
+                  kind === k ? "outline outline-2 outline-offset-2 outline-brand" : ""
+                }`}
               >
+                <input
+                  type="radio"
+                  name={`${ids}-kind`}
+                  value={k}
+                  checked={kind === k}
+                  onChange={() => setKind(k)}
+                  className="sr-only"
+                />
                 <DiceKindIcon kind={k} />
                 {t(`diceEvents.kind.${k}`)}
-              </Button>
+                {kind === k ? <Icon name="check" className="h-4 w-4" /> : null}
+              </label>
             ))}
           </div>
           {fieldError("kind")}
@@ -342,6 +375,8 @@ export default function DiceEventFormModal({
             value={skillId}
             onChange={setSkillId}
             locale={i18n.language}
+            suggestedId={isEdit ? undefined : suggestedId}
+            suggestedHint={t("diceEvents.form.mostUsed", { name: rollerName })}
           />
           {campaign?.system ? (
             <p className="text-help text-ink-muted">
@@ -445,7 +480,13 @@ export default function DiceEventFormModal({
             }
             className="flex-1"
           >
-            {isPending ? t("common.loading") : t("diceEvents.form.submit")}
+            {isPending
+              ? t("common.loading")
+              : isEdit
+                ? t("diceEvents.form.submit")
+                : t(kind === "CRITICAL" ? "diceEvents.form.submitCritical" : "diceEvents.form.submitFumble", {
+                    name: rollerName,
+                  })}
           </Button>
           <Button
             variant="secondary"

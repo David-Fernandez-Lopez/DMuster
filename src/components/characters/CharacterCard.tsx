@@ -1,6 +1,6 @@
 import CharacterButton from "./CharacterButton";
 import CharacterMenu from "./CharacterMenu";
-import DiceKindBadge from "@/components/dice/DiceKindBadge";
+import DiceKindPill from "@/components/dice/DiceKindPill";
 import Avatar from "@/components/ui/Avatar";
 import Icon from "@/components/ui/Icon";
 import type { CharacterRow, UnassignedEntryCount } from "@/lib/characterService";
@@ -79,8 +79,8 @@ export default function CharacterCard({
             </div>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
-            <DiceKindBadge kind="CRITICAL" label={t("characters.criticals", { count: criticals })} />
-            <DiceKindBadge kind="FUMBLE" label={t("characters.fumbles", { count: fumbles })} />
+            <DiceKindPill kind="CRITICAL">{t("characters.criticals", { count: criticals })}</DiceKindPill>
+            <DiceKindPill kind="FUMBLE">{t("characters.fumbles", { count: fumbles })}</DiceKindPill>
           </div>
         </>
       ) : (

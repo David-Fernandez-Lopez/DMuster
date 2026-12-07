@@ -4,8 +4,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import DiceEventFormModal from "@/components/dice/DiceEventFormModal";
-import type { DiceEventCampaignContext } from "@/lib/diceEventService";
 import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import type { DiceEventCampaignContext } from "@/lib/diceEventService";
 
 interface NewDiceEventButtonProps {
   /** Campaigns the user can log into. */
@@ -14,47 +15,33 @@ interface NewDiceEventButtonProps {
   viewerId: string;
   /** "YYYY-MM-DD" of today. */
   today: string;
-  /** "outline" is the quieter button the empty state uses. */
-  variant?: "primary" | "outline";
+  /** The log's main button, which floats over the page on a phone; otherwise a quiet one (the empty state's). */
+  main?: boolean;
 }
 
 /**
- * Button that opens the "log a crit or fumble" form.
+ * «Anotar»: opens the form to log a critical or a fumble. As the log's main action (RW-18) it is a floating button at the
+ * bottom right of a phone's screen (under the panels and the toast) and an ordinary primary button from `md`.
  *
  * @param {NewDiceEventButtonProps} props
  * @returns {JSX.Element}
  */
-export default function NewDiceEventButton({
-  campaigns,
-  viewerId,
-  today,
-  variant = "primary",
-}: NewDiceEventButtonProps) {
+export default function NewDiceEventButton({ campaigns, viewerId, today, main = false }: NewDiceEventButtonProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      {variant === "outline" ? (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="min-h-[44px] rounded-[var(--radius-control)] border border-brand px-3.5 py-2 text-help font-bold text-brand hover:bg-brand-soft"
-        >
-          {t("diceEvents.add")}
-        </button>
-      ) : (
-        <Button variant="primary" onClick={() => setOpen(true)}>
-          {t("diceEvents.add")}
-        </Button>
-      )}
+      <Button
+        variant={main ? "primary" : "secondary"}
+        onClick={() => setOpen(true)}
+        className={main ? "gap-2 max-md:fixed max-md:bottom-4 max-md:right-4 max-md:z-[4] max-md:shadow-lg" : "gap-2"}
+      >
+        <Icon name="plus" />
+        {t("diceEvents.add")}
+      </Button>
       {open ? (
-        <DiceEventFormModal
-          campaigns={campaigns}
-          viewerId={viewerId}
-          today={today}
-          onClose={() => setOpen(false)}
-        />
+        <DiceEventFormModal campaigns={campaigns} viewerId={viewerId} today={today} onClose={() => setOpen(false)} />
       ) : null}
     </>
   );

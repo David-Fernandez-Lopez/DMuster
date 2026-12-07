@@ -1,19 +1,17 @@
 import { notFound, redirect } from "next/navigation";
 
-import ArcManager from "@/components/campaigns/ArcManager";
 import ArchiveCampaignButton from "@/components/campaigns/ArchiveCampaignButton";
 import CampaignForm from "@/components/campaigns/CampaignForm";
 import { CampaignRole } from "@/generated/prisma/enums";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
-import { listCampaignArcs } from "@/lib/campaignArcService";
 import { getCampaignForUser, listSystemOptions, listUsedColorSlots } from "@/lib/campaignService";
 
 type CampaignSettingsPageProps = { params: Promise<{ id: string }> };
 
 /**
  * The campaign's Ajustes tab (RW-15), for its DMs only: anyone else gets the not-found page (the API still answers 403
- * regardless). Holds the campaign's details, the arcs and
+ * regardless). Holds the campaign's details and
  * archiving, in two columns on a wide screen. An archived campaign is read-only, so all that is left is unarchiving it.
  *
  * @param {CampaignSettingsPageProps} props - Route props with the async `params`.
@@ -53,9 +51,8 @@ export default async function CampaignSettingsPage({
     );
   }
 
-  const [usedColorSlots, arcs, systems] = await Promise.all([
+  const [usedColorSlots, systems] = await Promise.all([
     listUsedColorSlots(campaign.id),
-    listCampaignArcs(campaign.id),
     listSystemOptions(campaign.systemId),
   ]);
 
@@ -79,7 +76,6 @@ export default async function CampaignSettingsPage({
 
       {/* The sections bring their own top margin for a single column; here the gap spaces them. */}
       <div className="flex min-w-0 flex-col gap-6 [&>*]:mt-0">
-        <ArcManager key={arcs.map((arc) => `${arc.id}:${arc.name}`).join("|")} campaignId={campaign.id} arcs={arcs} />
         <div>{archiveControl}</div>
       </div>
     </div>

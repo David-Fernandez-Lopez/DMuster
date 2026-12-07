@@ -59,7 +59,7 @@ export default function DiceEventFilters({ campaigns, scopedCampaignId }: DiceEv
     }
     next.delete("page");
     const query = next.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname);
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   }
 
   const selectClass =

@@ -100,8 +100,8 @@ test.describe("the Undo toast for rolls", () => {
     test.use({ storageState: storageStatePath("ana"), viewport: { width: 1280, height: 900 } });
 
     test("a new roll can be taken back, and is gone after a reload", async ({ page }) => {
-      await page.goto("/rolls?vista=lista");
-      const items = page.getByRole("listitem").filter({ has: page.getByRole("button", { name: "Eliminar" }) });
+      await page.goto("/rolls");
+      const items = page.locator("[data-roll-list] > li");
       const before = await items.count();
 
       await page.getByRole("button", { name: "Anotar", exact: true }).first().click();
@@ -114,7 +114,7 @@ test.describe("the Undo toast for rolls", () => {
       await expect(list).toBeVisible();
       expect(await list.evaluate((el) => el.scrollHeight <= el.clientHeight || getComputedStyle(el).overflowY === "auto")).toBe(true);
       await panel.locator('[role="option"]').first().click();
-      await panel.getByRole("button", { name: "Guardar" }).click();
+      await panel.getByRole("button", { name: /^Anotar (crítico|pifia) de/ }).click();
 
       await expect(panel).toBeHidden({ timeout: 90_000 });
       await expect(page.getByRole("status").filter({ hasText: "Anotado" })).toBeVisible();
@@ -131,12 +131,13 @@ test.describe("the Undo toast for rolls", () => {
     test.use({ storageState: storageStatePath("paola"), viewport: { width: 1280, height: 900 } });
 
     test("the entry hides at once, Undo brings it back, and without Undo it is deleted when the toast ends", async ({ page }) => {
-      await page.goto("/rolls?vista=lista");
-      const items = page.getByRole("listitem").filter({ has: page.getByRole("button", { name: "Eliminar" }) });
+      await page.goto("/rolls");
+      const items = page.locator("[data-roll-list] > li");
       const before = await items.count();
       expect(before).toBeGreaterThan(1);
 
-      await items.first().getByRole("button", { name: "Eliminar" }).click();
+      await items.first().getByRole("button", { name: /^Acciones de la tirada/ }).click();
+      await page.getByRole("menuitem", { name: "Eliminar" }).click();
       await expect(items).toHaveCount(before - 1);
       await expect(page.getByRole("status").filter({ hasText: "Tirada borrada" })).toBeVisible();
       await page.getByRole("button", { name: "Deshacer" }).click();
@@ -144,7 +145,8 @@ test.describe("the Undo toast for rolls", () => {
       await page.reload();
       await expect(items).toHaveCount(before); // nothing was ever deleted on the server
 
-      await items.first().getByRole("button", { name: "Eliminar" }).click();
+      await items.first().getByRole("button", { name: /^Acciones de la tirada/ }).click();
+      await page.getByRole("menuitem", { name: "Eliminar" }).click();
       await expect(items).toHaveCount(before - 1);
       // The toast ends by itself after about five seconds and only then is the entry deleted.
       await expect(page.getByRole("button", { name: "Deshacer" })).toHaveCount(0, { timeout: 15_000 });

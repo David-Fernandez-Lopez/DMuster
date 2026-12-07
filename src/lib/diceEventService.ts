@@ -107,6 +107,8 @@ export type DiceEventCampaignContext = {
   system: { id: string; key: string; name: string } | null;
   /** The system's active catalogue, in its own order. Empty without a system. */
   skills: DiceEventSkill[];
+  /** Each player's most logged skill here (skill id by user id), which the form offers first. Filled by the log. */
+  suggested?: Record<string, string>;
 };
 
 /** Result of a mutation. `error` holds an i18n key on failure. */
@@ -168,6 +170,7 @@ async function buildWhere(viewerId: string, filters: DiceEventFilters): Promise<
     ...(filters.userId ? { userId: filters.userId } : {}),
     ...(filters.kind ? { kind: filters.kind } : {}),
     ...(filters.arcId ? { arcId: filters.arcId } : {}),
+    ...(filters.characterId ? { characterId: filters.characterId } : {}),
   };
 }
 
@@ -236,8 +239,8 @@ export async function listDiceEvents(
 }
 
 /**
- * Lists every entry matching the filters, oldest first, with no paging: the
- * table view needs the whole log so its column totals are complete. Capped far
+ * Lists every entry matching the filters, oldest first, with no paging: «La
+ * mesa» needs the whole log so its counts are complete. Capped far
  * above any real log as a guard. `page` and `pageSize` in the filters are
  * ignored.
  *

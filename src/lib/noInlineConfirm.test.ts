@@ -19,19 +19,12 @@ function walk(dir: string): string[] {
   });
 }
 
-/**
- * The one inline confirmation left on purpose: deleting an arc moves to the campaign's Ajustes with RW-19.
- * (Deleting a roll became an Undo toast in RW-12.)
- */
-const LEFT_FOR_LATER = new Set(["components/campaigns/ArcManager.tsx"]);
-
 describe("destructive actions", () => {
   const files = walk(SRC).map((file) => ({ rel: relative(SRC, file), text: readFileSync(file, "utf8") }));
   const app = files.filter(({ rel }) => !rel.startsWith("components/cronica") && !rel.startsWith("app/cronica"));
 
   it("keeps no inline two-step confirmation (a `confirming` state)", () => {
     const found = app
-      .filter(({ rel }) => !LEFT_FOR_LATER.has(rel))
       .filter(({ text }) => /\[confirming,\s*setConfirming\]|setConfirming\(/.test(text))
       .map(({ rel }) => rel);
     expect(found).toEqual([]);
@@ -39,7 +32,7 @@ describe("destructive actions", () => {
 
   it("opens every dangerSolid button from a dialog, never inline on a card", () => {
     const found = app
-      .filter(({ rel }) => !rel.startsWith("components/ui/") && !LEFT_FOR_LATER.has(rel))
+      .filter(({ rel }) => !rel.startsWith("components/ui/"))
       .filter(({ text }) => /variant="dangerSolid"/.test(text) && !/ConfirmDialog/.test(text))
       .map(({ rel }) => rel);
     expect(found).toEqual([]);
@@ -47,6 +40,7 @@ describe("destructive actions", () => {
 
   it("routes each listed action through ConfirmDialog", () => {
     const listed = [
+      "components/campaigns/ArcManager.tsx",
       "components/campaigns/CampaignMenu.tsx",
       "components/campaigns/ArchiveCampaignButton.tsx",
       "components/campaigns/PlayerMenu.tsx",

@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -9,7 +8,8 @@ import DiceEventFormModal, {
 } from "@/components/dice/DiceEventFormModal";
 import type { DiceEventCampaignContext } from "@/lib/diceEventService";
 import Button from "@/components/ui/Button";
-import { useHiddenIds, useToast } from "@/components/ui/toast/ToastProvider";
+import { useHiddenIds } from "@/components/ui/toast/ToastProvider";
+import { useDeleteRoll } from "@/components/dice/useDeleteRoll";
 
 interface DiceEventItemActionsProps {
   /** The entry's current values, to prefill the edit form. */
@@ -51,34 +51,14 @@ export default function DiceEventItemActions({
   onDeleted,
 }: DiceEventItemActionsProps) {
   const { t } = useTranslation();
-  const router = useRouter();
-  const toast = useToast();
+  const deleteRoll = useDeleteRoll();
   const hidden = useHiddenIds().has(event.id);
   const [editing, setEditing] = useState(false);
 
   /** Hides the entry and queues its deletion behind the Undo toast. */
   function handleDelete() {
-    toast.hide(event.id);
+    deleteRoll(event.id);
     onDeleted?.();
-    toast.show({
-      message: t("toast.rollDeleted"),
-      undoFailedMessage: t("toast.undoFailed"),
-      onUndo: () => toast.unhide(event.id),
-      onExpire: async () => {
-        try {
-          // `keepalive` lets the request outlive a page that is being left.
-          const response = await fetch(`/api/dice-events/${event.id}`, { method: "DELETE", keepalive: true });
-          if (!response.ok) {
-            throw new Error(`Could not delete the roll (${response.status})`);
-          }
-          router.refresh();
-        } catch (error) {
-          console.error("[DICE_EVENTS/DELETE] Deferred delete failed:", error);
-          toast.unhide(event.id);
-          toast.show({ message: t("toast.deleteFailed"), tone: "error" });
-        }
-      },
-    });
   }
 
   if (hidden) {
