@@ -76,3 +76,14 @@ export function availabilityDays(
   }
   return days;
 }
+
+/**
+ * How many of the listed days have no answer yet: the length of the «Pendientes» list of "Mi disponibilidad".
+ *
+ * @param {string[]} days - The days the list shows, "YYYY-MM-DD".
+ * @param {Record<string, unknown>} responses - The user's stored answers, keyed by day.
+ * @returns {number} The days without an answer.
+ */
+export function countPendingDays(days: string[], responses: Record<string, unknown>): number {
+  return days.filter((day) => !(day in responses)).length;
+}

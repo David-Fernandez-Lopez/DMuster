@@ -1,12 +1,11 @@
+import { RUNES } from "@/lib/runes";
+import { RUNE_CYCLE, STEP_SECONDS } from "@/lib/brandMark";
+
 /**
- * Presentational icon for the mobile menu toggle. Driven entirely by the `open`
- * prop through conditional Tailwind classes (no global CSS beyond the `spin-hex`
- * keyframes): closed it is a three-bar hamburger; when opened the bars rotate and
- * converge toward the center and fade out while the brand hexagon scales in and
- * spins continuously on its center. Keeping the state on the component (rather
- * than a global `[data-open]` selector) means React re-renders the classes on
- * every toggle, which is reliable under HMR. `motion-safe:` gates the continuous
- * spin so `prefers-reduced-motion` users just get the crossfade.
+ * The ☰ button's glyph (RW-14). Closed it is a three-bar hamburger; opened, the bars converge and fade, the brand hexagon comes in and
+ * turns once every 6 s, and in its centre an incised rune changes every 60° of the turn (dagaz → fehu → raidho → kenaz → gebo → ingwaz,
+ * in a loop). The rune stays upright. The turn and the cycle start together with the same `open` class and last the same 6 s
+ * (`spin-hex` and `rune-cycle` in `globals.css`). With reduced motion nothing turns and dagaz stays.
  *
  * @param {object} props - Component props.
  * @param {boolean} props.open - Whether the menu is currently open.
@@ -20,15 +19,10 @@ export default function MenuToggleIcon({
   open: boolean;
   className?: string;
 }) {
-  const barBase =
-    "origin-center [transform-box:fill-box] transition-all duration-300 ease-in-out";
+  const barBase = "origin-center [transform-box:fill-box] transition-all duration-300 ease-in-out";
 
   return (
-    <svg
-      viewBox="0 0 24 24"
-      className={`overflow-visible ${className}`}
-      aria-hidden="true"
-    >
+    <svg viewBox="0 0 24 24" className={`overflow-visible ${className}`} aria-hidden="true">
       {/* Hamburger bars: converge to the center and fade out when open. */}
       <g fill="currentColor">
         <rect
@@ -37,33 +31,22 @@ export default function MenuToggleIcon({
           width="18"
           height="2"
           rx="1"
-          className={`${barBase} ${
-            open ? "translate-y-[5px] rotate-[120deg] opacity-0" : ""
-          }`}
+          className={`${barBase} ${open ? "translate-y-[5px] rotate-[120deg] opacity-0" : ""}`}
         />
-        <rect
-          x="3"
-          y="11"
-          width="18"
-          height="2"
-          rx="1"
-          className={`${barBase} ${open ? "rotate-[60deg] opacity-0" : ""}`}
-        />
+        <rect x="3" y="11" width="18" height="2" rx="1" className={`${barBase} ${open ? "rotate-[60deg] opacity-0" : ""}`} />
         <rect
           x="3"
           y="16"
           width="18"
           height="2"
           rx="1"
-          className={`${barBase} ${
-            open ? "-translate-y-[5px] -rotate-[120deg] opacity-0" : ""
-          }`}
+          className={`${barBase} ${open ? "-translate-y-[5px] -rotate-[120deg] opacity-0" : ""}`}
         />
       </g>
 
-      {/* Brand hexagon: scales in when open; the path itself spins on its center. */}
+      {/* Brand hexagon: scales in when open; the path itself turns on its center, once per 6 s. */}
       <g
-        className={`origin-center [transform-box:fill-box] text-brand transition-all duration-300 ease-in-out ${
+        className={`origin-center [transform-box:fill-box] text-wood-ink transition-all duration-300 ease-in-out ${
           open ? "scale-100 opacity-100" : "scale-[0.6] opacity-0"
         }`}
       >
@@ -73,10 +56,20 @@ export default function MenuToggleIcon({
           stroke="currentColor"
           strokeWidth="1.75"
           strokeLinejoin="round"
-          className={`origin-center [transform-box:fill-box] ${
-            open ? "motion-safe:animate-[spin-hex_3s_linear_infinite]" : ""
-          }`}
+          className={`origin-center [transform-box:fill-box] ${open ? "motion-safe:animate-[spin-hex_6s_linear_infinite]" : ""}`}
         />
+
+        {/* The runes (viewBox 10 × 16) scaled to the hexagon's centre; only one is lit at a time. */}
+        <g transform="translate(9 7.2) scale(0.6)">
+          {RUNE_CYCLE.map((name, index) => (
+            <path
+              key={name}
+              d={RUNES[name]}
+              className={`rune-step ${open ? "is-cycling" : ""} ${index === 0 ? "is-first" : ""}`}
+              style={{ animationDelay: `${index * STEP_SECONDS}s` }}
+            />
+          ))}
+        </g>
       </g>
     </svg>
   );

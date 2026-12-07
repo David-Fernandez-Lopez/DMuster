@@ -1,4 +1,4 @@
-import type { ElementType, ReactNode } from "react";
+import type { ElementType, ReactNode, Ref } from "react";
 
 interface WoodProps {
   /** The element to render: a landmark such as `header` or `section`, or a plain `div`. */
@@ -7,6 +7,10 @@ interface WoodProps {
   groove?: boolean;
   className?: string;
   children?: ReactNode;
+  /** For a panel that something points at (`aria-controls`). */
+  id?: string;
+  /** A ref to the element (React 19 passes it as a prop). */
+  ref?: Ref<HTMLElement>;
 }
 
 /**
@@ -17,6 +21,10 @@ interface WoodProps {
  * @param {WoodProps} props
  * @returns {JSX.Element}
  */
-export default function Wood({ as: Tag = "div", groove = true, className = "", children }: WoodProps) {
-  return <Tag className={`dm-wood ${groove ? "dm-groove" : ""} ${className}`}>{children}</Tag>;
+export default function Wood({ as: Tag = "div", groove = true, className = "", children, id, ref }: WoodProps) {
+  return (
+    <Tag id={id} ref={ref} className={`dm-wood ${groove ? "dm-groove" : ""} ${className}`}>
+      {children}
+    </Tag>
+  );
 }

@@ -60,7 +60,7 @@ export default function MultiSelectFilter({
     setQuery("");
   }, []);
 
-  // Close on Escape or an outside click; only while open (mirrors MobileNav).
+  // Close on Escape or an outside click; only while open (mirrors NavMenu).
   useEffect(() => {
     if (!open) {
       return;

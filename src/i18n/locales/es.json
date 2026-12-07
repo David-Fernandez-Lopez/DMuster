@@ -18,7 +18,10 @@
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "statistics": "Estadísticas",
-    "rolls": "Críticos y pifias"
+    "rolls": "Críticos y pifias",
+    "pendingDays_one": "{{count}} día por responder",
+    "pendingDays_other": "{{count}} días por responder",
+    "primary": "Navegación principal"
   },
   "calendar": {
     "title": "Calendario de sesiones",
