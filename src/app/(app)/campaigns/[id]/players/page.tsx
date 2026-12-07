@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 
 import AddPlayerPicker from "@/components/campaigns/AddPlayerPicker";
 import AlwaysOptionalToggle from "@/components/campaigns/AlwaysOptionalToggle";
-import CampaignBadge from "@/components/campaigns/CampaignBadge";
+import CampaignBadge from "@/components/ui/CampaignBadge";
 import PlayerMenu from "@/components/campaigns/PlayerMenu";
 import CharacterButton from "@/components/characters/CharacterButton";
 import { CampaignRole } from "@/generated/prisma/enums";
@@ -16,6 +16,9 @@ import {
 import { getCampaignForUser } from "@/lib/campaignService";
 import { countUnassignedEntriesByPlayer, listCharacters, pairKey } from "@/lib/characterService";
 import Icon from "@/components/ui/Icon";
+import Avatar from "@/components/ui/Avatar";
+import CharacterName from "@/components/ui/CharacterName";
+import CompactRow from "@/components/ui/CompactRow";
 
 type CampaignPlayersPageProps = { params: Promise<{ id: string }> };
 
@@ -71,11 +74,7 @@ export default async function CampaignPlayersPage({
       </Link>
 
       <div className="mt-4 flex items-center gap-3">
-        <CampaignBadge
-          tag={campaign.tag}
-          colorSlot={campaign.colorSlot}
-          className="h-10 w-10 rounded-full text-ui"
-        />
+        <CampaignBadge tag={campaign.tag} colorSlot={campaign.colorSlot} shape="circle" />
         <h1 className="min-w-0 flex-1 truncate font-display text-title font-semibold text-ground-ink">
           {campaign.name}
         </h1>
@@ -85,7 +84,7 @@ export default async function CampaignPlayersPage({
         {t("campaigns.players.title")}
       </h2>
 
-      <ul className="flex flex-col gap-3">
+      <ul className="rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4">
         {members.map((member) => {
           const isPlayer = member.role === CampaignRole.PLAYER;
           const active = characters.find((c) => c.userId === member.userId && c.status === "ACTIVE") ?? null;
@@ -97,70 +96,63 @@ export default async function CampaignPlayersPage({
             unassigned: unassigned.get(pairKey(id, member.userId)) ?? { critical: 0, fumble: 0 },
           };
           return (
-          <li
-            key={member.userId}
-            className="flex items-center gap-3 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-3"
-          >
-            <span
-              aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-ui font-bold uppercase text-brand"
-            >
-              {member.name.charAt(0)}
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="truncate font-semibold text-ink">{member.name}</p>
-              <p className="text-help text-ink-muted">
-                {t(`campaigns.role.${member.role}`)}
-              </p>
-              {isPlayer ? (
-                <p className="truncate text-ui text-ink-muted">
-                  {active
-                    ? [active.name, active.concept].filter(Boolean).join(" · ")
-                    : t("characters.noneOther")}
-                </p>
-              ) : null}
-              {isPlayer ? (
-                <div className="flex flex-wrap gap-x-4">
-                  {active ? (
-                    <>
-                      <CharacterButton
-                        {...characterProps}
-                        mode="edit"
-                        character={active}
-                        label={t("characters.editShort")}
-                        ariaLabel={`${t("characters.edit")}: ${member.name}`}
-                        variant="link"
-                      />
-                      <CharacterButton
-                        {...characterProps}
-                        mode="change"
-                        character={active}
-                        label={t("characters.changeShort")}
-                        ariaLabel={`${t("characters.change")}: ${member.name}`}
-                        variant="link"
-                      />
-                    </>
-                  ) : (
-                    <CharacterButton
-                      {...characterProps}
-                      mode="create"
-                      label={t("characters.add")}
-                      ariaLabel={`${t("characters.add")}: ${member.name}`}
-                      variant="link"
-                    />
-                  )}
-                </div>
-              ) : null}
-              {member.role === CampaignRole.PLAYER ? (
-                <AlwaysOptionalToggle
-                  campaignId={id}
-                  userId={member.userId}
-                  alwaysOptional={member.alwaysOptional}
+            <CompactRow
+              key={member.userId}
+              leading={<Avatar name={member.name} size="md" />}
+              title={
+                <CharacterName
+                  context="organisation"
+                  playerName={member.name}
+                  character={active}
+                  isDm={!isPlayer}
                 />
-              ) : null}
-            </div>
-            <PlayerMenu campaignId={id} campaignName={campaign.name} userId={member.userId} name={member.name} />
-          </li>
+              }
+              subtitle={t(`campaigns.role.${member.role}`)}
+              action={
+                <PlayerMenu campaignId={id} campaignName={campaign.name} userId={member.userId} name={member.name} />
+              }
+              below={
+                isPlayer ? (
+                  <div className="flex flex-col gap-1 pl-12">
+                    <div className="flex flex-wrap gap-x-4">
+                      {active ? (
+                        <>
+                          <CharacterButton
+                            {...characterProps}
+                            mode="edit"
+                            character={active}
+                            label={t("characters.editShort")}
+                            ariaLabel={`${t("characters.edit")}: ${member.name}`}
+                            variant="link"
+                          />
+                          <CharacterButton
+                            {...characterProps}
+                            mode="change"
+                            character={active}
+                            label={t("characters.changeShort")}
+                            ariaLabel={`${t("characters.change")}: ${member.name}`}
+                            variant="link"
+                          />
+                        </>
+                      ) : (
+                        <CharacterButton
+                          {...characterProps}
+                          mode="create"
+                          label={t("characters.add")}
+                          ariaLabel={`${t("characters.add")}: ${member.name}`}
+                          variant="link"
+                        />
+                      )}
+                    </div>
+                    <AlwaysOptionalToggle
+                      campaignId={id}
+                      userId={member.userId}
+                      alwaysOptional={member.alwaysOptional}
+                    />
+                  </div>
+                ) : null
+              }
+            />
           );
         })}
       </ul>

@@ -8,6 +8,7 @@ import StatusPill from "@/components/date/StatusPill";
 import type { SessionMemberDto } from "@/lib/confirmedSessionService";
 import Icon from "@/components/ui/Icon";
 import { useToast } from "@/components/ui/toast/ToastProvider";
+import Avatar from "@/components/ui/Avatar";
 
 /** One member of a session's campaign, with whether they currently attend it. */
 export type AttendeeListMember = SessionMemberDto & { isAttending: boolean };
@@ -50,16 +51,10 @@ interface AttendeeRowProps {
  */
 function AttendeeRow({ member, action }: AttendeeRowProps) {
   const { t } = useTranslation();
-  const initial = member.name.charAt(0).toUpperCase();
 
   return (
     <div className="flex items-center gap-2 py-1.5">
-      <span
-        aria-hidden="true"
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-help font-semibold text-brand"
-      >
-        {initial}
-      </span>
+      <Avatar name={member.name} size="sm" />
       <span className="min-w-0 flex-1 truncate text-help text-ink">{member.name}</span>
       {member.isDm ? (
         <span className="shrink-0 rounded-[var(--radius-control)] bg-brand-soft px-1.5 py-0.5 text-label font-semibold uppercase tracking-wide text-brand">

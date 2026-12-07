@@ -1,53 +1,6 @@
 import type { ReactNode } from "react";
 
-import { campaignColor, campaignTint } from "@/lib/campaignColor";
-
-/**
- * Two-letter campaign chip (tag), a pill tinted with the campaign's own colour.
- * Not hidden from assistive tech: in the charts the tag is the row's only label.
- *
- * @param {{ tag: string; colorSlot: number; size?: "sm" | "md" }} props - The tag, the
- *   campaign's palette slot and the size.
- * @returns {JSX.Element}
- */
-export function CampaignChip({
-  tag,
-  colorSlot,
-  size = "sm",
-}: {
-  tag: string;
-  colorSlot: number;
-  size?: "sm" | "md";
-}) {
-  return (
-    <span
-      style={{ background: campaignTint(colorSlot), borderColor: campaignColor(colorSlot) }}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border-[1.5px] font-extrabold uppercase text-ink ${
-        size === "md" ? "px-[10px] py-0.5 text-help" : "min-w-[30px] px-2 text-label"
-      }`}
-    >
-      {tag}
-    </span>
-  );
-}
-
-/**
- * Round avatar with an initial (or any short mark such as "=").
- *
- * @param {{ label: string; size?: number }} props - The mark and diameter in px.
- * @returns {JSX.Element}
- */
-export function Avatar({ label, size = 34 }: { label: string; size?: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      style={{ width: size, height: size }}
-      className="flex shrink-0 items-center justify-center rounded-full bg-brand-soft text-ui font-extrabold uppercase text-brand"
-    >
-      {label}
-    </span>
-  );
-}
+import Avatar from "@/components/ui/Avatar";
 
 /**
  * The "empate" pill shown next to tied entries.
@@ -141,12 +94,7 @@ export function SectionTitle({ children }: { children: ReactNode }) {
 export function PersonChip({ name, count }: { name: string; count: number }) {
   return (
     <span className="flex items-center gap-1.5 rounded-full border border-border bg-bg py-[3px] pl-[3px] pr-[10px] text-help font-semibold">
-      <span
-        aria-hidden="true"
-        className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-soft text-label font-extrabold uppercase text-brand"
-      >
-        {name[0]}
-      </span>
+      <Avatar name={name} size="xs" />
       {name} · {count}
     </span>
   );

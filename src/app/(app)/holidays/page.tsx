@@ -9,6 +9,8 @@ import { isDmOfAnyCampaign } from "@/lib/authz";
 import { groupByYear, toUtcDate } from "@/lib/date";
 import { countAnswersByDate, listHolidays } from "@/lib/holidayService";
 import Icon from "@/components/ui/Icon";
+import CompactRow from "@/components/ui/CompactRow";
+import EmptyState from "@/components/ui/EmptyState";
 
 /**
  * Holidays management page. Restricted to a user who is DM of at least one
@@ -72,9 +74,9 @@ export default async function HolidaysPage() {
       <AddHolidayForm />
 
       {holidays.length === 0 ? (
-        <p className="mt-8 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6 text-center text-ui text-ink-muted">
-          {t("holidays.empty")}
-        </p>
+        <div className="mt-8">
+          <EmptyState illustration="scroll" title={t("holidays.empty")} />
+        </div>
       ) : (
         <div className="mt-8 flex flex-col gap-6">
           {groupByYear(holidays).map((group) => (
@@ -85,21 +87,19 @@ export default async function HolidaysPage() {
               >
                 {group.year}
               </h2>
-              <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-3 rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4">
                 {group.items.map((holiday) => (
-                  <li
+                  <CompactRow
                     key={holiday.id}
-                    className="flex flex-wrap items-center gap-3 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-3"
-                  >
-                    <p className="min-w-0 flex-1 truncate font-semibold text-ink first-letter:uppercase">
-                      {dateFormatter.format(toUtcDate(holiday.date))}
-                    </p>
-                    <RemoveHolidayButton
-                      holidayId={holiday.id}
-                      dateLabel={dateFormatter.format(toUtcDate(holiday.date))}
-                      answerCount={answerCounts[holiday.date] ?? 0}
-                    />
-                  </li>
+                    title={<span className="first-letter:uppercase">{dateFormatter.format(toUtcDate(holiday.date))}</span>}
+                    action={
+                      <RemoveHolidayButton
+                        holidayId={holiday.id}
+                        dateLabel={dateFormatter.format(toUtcDate(holiday.date))}
+                        answerCount={answerCounts[holiday.date] ?? 0}
+                      />
+                    }
+                  />
                 ))}
               </ul>
             </section>

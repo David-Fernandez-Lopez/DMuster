@@ -9,6 +9,7 @@ import type { RequirementsPlayer } from "@/lib/campaignRequirementsService";
 import { toUtcDate } from "@/lib/date";
 import Icon from "@/components/ui/Icon";
 import Button from "@/components/ui/Button";
+import Stepper from "@/components/ui/Stepper";
 
 interface CampaignRequirementsFormProps {
   /** The campaign being configured. */
@@ -53,7 +54,8 @@ export default function CampaignRequirementsForm({
     () =>
       new Set(players.filter((player) => player.required).map((player) => player.userId)),
   );
-  const [minInput, setMinInput] = useState(minPlayers === null ? "" : String(minPlayers));
+  // 0 is «no minimum» (stored as null).
+  const [minValue, setMinValue] = useState(minPlayers ?? 0);
   const [isPending, setIsPending] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>(null);
 
@@ -112,12 +114,7 @@ export default function CampaignRequirementsForm({
   async function handleSave(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const trimmed = minInput.trim();
-    const min = trimmed === "" ? null : Number(trimmed);
-    if (min !== null && (!Number.isInteger(min) || min < 1)) {
-      setFeedback({ key: "campaigns.requirements.errors.minPlayersInvalid", isError: true });
-      return;
-    }
+    const min = minValue === 0 ? null : minValue;
 
     await send(
       {
@@ -141,7 +138,7 @@ export default function CampaignRequirementsForm({
           players.filter((player) => !player.alwaysOptional).map((player) => player.userId),
         ),
       );
-      setMinInput("");
+      setMinValue(0);
     }
   }
 
@@ -222,27 +219,26 @@ export default function CampaignRequirementsForm({
             </div>
           </div>
 
-          <label className="flex flex-col gap-1 text-help font-semibold text-ink-muted">
-            {t("campaigns.requirements.minPlayers")}
-            <span className="flex items-center gap-2">
-              <input
-                type="number"
-                inputMode="numeric"
-                min={1}
+          <div className="flex flex-col gap-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="text-ui font-medium text-ink">{t("campaigns.requirements.minPlayers")}</span>
+              <Stepper
+                label={t("campaigns.requirements.minPlayers")}
+                value={minValue}
+                min={0}
                 max={players.length}
-                step={1}
-                value={minInput}
-                onChange={(event) => {
-                  setMinInput(event.target.value);
+                total={players.length}
+                format={(value) =>
+                  value === 0 ? t("campaigns.requirements.noMinimum") : t("stepper.of", { value, total: players.length })
+                }
+                onChange={(value) => {
+                  setMinValue(value);
                   setFeedback(null);
                 }}
-                className="min-h-[44px] w-24 rounded-[var(--radius-control)] border border-border bg-bg px-2 text-ui text-ink"
               />
-              <span className="text-help font-normal text-ink-muted">
-                {t("campaigns.requirements.minPlayersHint")}
-              </span>
-            </span>
-          </label>
+            </div>
+            <p className="text-help text-ink-muted">{t("campaigns.requirements.minPlayersHint")}</p>
+          </div>
 
           <div className="flex items-center gap-2">
             <Button

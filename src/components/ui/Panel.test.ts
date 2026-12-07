@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import Panel from "./Panel";
@@ -8,12 +8,11 @@ import Panel from "./Panel";
 jest.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => (key === "common.close" ? "Cerrar" : key) }) }));
 
 const html = renderToStaticMarkup(
-  createElement(Panel, {
-    title: "Viernes, 4 de diciembre",
-    subtitle: "2 campañas viables",
-    onClose: () => {},
-    children: createElement("p", null, "Body"),
-  }),
+  createElement(
+    Panel,
+    { title: "Viernes, 4 de diciembre", subtitle: "2 campañas viables", onClose: () => {} } as ComponentProps<typeof Panel>,
+    createElement("p", null, "Body"),
+  ),
 );
 
 describe("Panel", () => {

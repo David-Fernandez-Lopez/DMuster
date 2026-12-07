@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { updateLocale } from "@/app/(app)/profile/actions";
 import { LOCALES } from "@/i18n/settings";
 import type { ProfileActionState } from "@/lib/validation/profile";
+import SegmentedControl from "@/components/ui/SegmentedControl";
 
 const INITIAL_STATE: ProfileActionState = {};
 
@@ -30,32 +31,13 @@ export default function LocaleSelector() {
       <div className="flex items-center justify-between gap-4">
         <span className="font-medium text-ink">{t("profile.language.label")}</span>
         <form action={formAction}>
-          <div
-            role="group"
-            aria-label={t("profile.language.label")}
-            className="inline-flex overflow-hidden rounded-[var(--radius-control)] border border-border"
-          >
-            {LOCALES.map((locale) => {
-              const isActive = active === locale;
-              return (
-                <button
-                  key={locale}
-                  type="submit"
-                  name="locale"
-                  value={locale}
-                  disabled={isPending}
-                  aria-pressed={isActive}
-                  className={`min-h-[44px] px-4 text-ui font-semibold transition-colors disabled:opacity-60 ${
-                    isActive
-                      ? "bg-brand text-bg-elevated"
-                      : "text-ink hover:bg-brand-soft"
-                  }`}
-                >
-                  {t(`profile.language.${locale}`)}
-                </button>
-              );
-            })}
-          </div>
+          <SegmentedControl
+            label={t("profile.language.label")}
+            name="locale"
+            value={active}
+            disabled={isPending}
+            options={LOCALES.map((locale) => ({ value: locale, label: t(`profile.language.${locale}`) }))}
+          />
         </form>
       </div>
 

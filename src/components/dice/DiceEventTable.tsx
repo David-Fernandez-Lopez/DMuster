@@ -1,7 +1,8 @@
 import type { TFunction } from "i18next";
 
-import CampaignBadge from "@/components/campaigns/CampaignBadge";
-import TableName from "@/components/characters/TableName";
+import CampaignBadge from "@/components/ui/CampaignBadge";
+import Avatar from "@/components/ui/Avatar";
+import CharacterName from "@/components/ui/CharacterName";
 import DiceEventCell from "@/components/dice/DiceEventCell";
 import DiceKindIcon from "@/components/dice/DiceKindIcon";
 import DiceTableAddButton from "@/components/dice/DiceTableAddButton";
@@ -79,14 +80,10 @@ export default function DiceEventTable({ campaign, rows, filters, viewerId, toda
                   className="border-l border-border px-2 pb-1.5 text-center first:border-l-0"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <span
-                      aria-hidden="true"
-                      className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-soft text-label font-extrabold uppercase text-brand"
-                    >
-                      {column.name.charAt(0)}
-                    </span>
-                    <TableName
-                      characterName={column.characterName}
+                    <Avatar name={column.name} size="xs" />
+                    <CharacterName
+                      context="table"
+                      character={column.characterName ? { name: column.characterName } : null}
                       playerName={column.name}
                       isDm={column.isDm}
                       className="text-help font-bold text-ink"

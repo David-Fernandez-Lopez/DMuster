@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { campaignColor, campaignTint } from "@/lib/campaignColor";
+import { campaignColor } from "@/lib/campaignColor";
 import Icon from "@/components/ui/Icon";
+import CampaignBadge from "@/components/ui/CampaignBadge";
 
 /** One selectable option of a `MultiSelectFilter`. */
 export type MultiSelectOption = {
@@ -154,21 +155,13 @@ export default function MultiSelectFilter({
             selectedOptions.map((option) => (
               <span
                 key={option.id}
-                style={
-                  option.colorSlot === undefined
-                    ? undefined
-                    : {
-                        background: campaignTint(option.colorSlot),
-                        borderColor: campaignColor(option.colorSlot),
-                      }
-                }
-                className={`flex items-center gap-1 rounded-[var(--radius-control)] px-2 py-0.5 text-help font-semibold ${
-                  option.colorSlot === undefined
-                    ? "bg-brand-soft text-brand"
-                    : "border-[1.5px] text-ink"
-                }`}
+                className="flex items-center gap-1 rounded-[var(--radius-control)] bg-brand-soft px-2 py-0.5 text-help font-semibold text-brand"
               >
-                {option.chip}
+                {option.colorSlot === undefined ? (
+                  option.chip
+                ) : (
+                  <CampaignBadge tag={option.chip} colorSlot={option.colorSlot} size="sm" />
+                )}
                 <button
                   type="button"
                   onClick={(event) => {

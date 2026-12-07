@@ -10,6 +10,7 @@ import {
   THEMES,
   type Theme,
 } from "@/lib/theme";
+import SegmentedControl from "@/components/ui/SegmentedControl";
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
@@ -111,30 +112,12 @@ export default function ThemeSelector({
     <div className="py-3">
       <div className="flex items-center justify-between gap-4">
         <span className="font-medium text-ink">{t("profile.theme.label")}</span>
-        <div
-          role="group"
-          aria-label={t("profile.theme.label")}
-          className="inline-flex overflow-hidden rounded-[var(--radius-control)] border border-border"
-        >
-          {THEMES.map((option) => {
-            const isActive = active === option;
-            return (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => handleSelect(option)}
-                className={`min-h-[44px] px-4 text-ui font-semibold transition-colors ${
-                  isActive
-                    ? "bg-brand text-bg-elevated"
-                    : "text-ink hover:bg-brand-soft"
-                }`}
-              >
-                {t(`profile.theme.${option}`)}
-              </button>
-            );
-          })}
-        </div>
+        <SegmentedControl
+          label={t("profile.theme.label")}
+          value={active}
+          onChange={(value) => handleSelect(value as (typeof THEMES)[number])}
+          options={THEMES.map((option) => ({ value: option, label: t(`profile.theme.${option}`) }))}
+        />
       </div>
 
       {error ? (

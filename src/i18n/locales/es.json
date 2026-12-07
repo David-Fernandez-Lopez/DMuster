@@ -175,7 +175,7 @@
       "statusUntil": "Vigentes hasta la partida del {{date}}. Después se vuelve a la regla por defecto.",
       "required": "Imprescindibles",
       "minPlayers": "Mínimo de jugadores",
-      "minPlayersHint": "Déjalo vacío si no hay mínimo.",
+      "minPlayersHint": "En «Sin mínimo» solo cuentan los imprescindibles; los opcionales suman al mínimo, no bloquean el día.",
       "noPlayers": "Añade jugadores a la campaña para configurar los requisitos.",
       "save": "Guardar requisitos",
       "reset": "Restablecer",
@@ -183,11 +183,12 @@
       "resetDone": "Requisitos restablecidos: se vuelve a la regla por defecto.",
       "errors": {
         "validation": "Revisa los requisitos.",
-        "minPlayersInvalid": "El mínimo debe ser un número entero mayor que 0.",
         "notPlayer": "Alguno de los jugadores marcados ya no está en la campaña. Recarga la página.",
         "minTooHigh": "El mínimo no puede superar el número de jugadores de la campaña.",
-        "empty": "Marca al menos un imprescindible o indica un mínimo de jugadores."
-      }
+        "empty": "Marca al menos un imprescindible o indica un mínimo de jugadores.",
+        "minPlayersInvalid": "El mínimo debe ser un número entero mayor que 0."
+      },
+      "noMinimum": "Sin mínimo"
     },
     "errors": {
       "nameRequired": "El nombre es obligatorio.",
@@ -1215,5 +1216,13 @@
     "rollDeleted": "Tirada borrada",
     "undoFailed": "No se pudo deshacer.",
     "deleteFailed": "No se pudo borrar la tirada."
+  },
+  "stepper": {
+    "of": "{{value}} de {{total}}",
+    "decrease": "Reducir: {{label}}",
+    "increase": "Aumentar: {{label}}"
+  },
+  "infoTip": {
+    "label": "Más información"
   }
 }

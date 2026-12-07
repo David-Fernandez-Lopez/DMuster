@@ -8,12 +8,11 @@ import {
   type ResponseStatus,
 } from "@/components/availability/AvailabilityToggle";
 import HorizonSelector from "@/components/availability/HorizonSelector";
-import ResponderFilter, {
-  type ResponderFilterValue,
-} from "@/components/availability/ResponderFilter";
+import SegmentedControl from "@/components/ui/SegmentedControl";
 import type { AvailabilityHorizon } from "@/lib/availabilityHorizon";
 import { groupDaysByMonth, toUtcDate } from "@/lib/date";
 import type { ResponseStatus as StoredResponseStatus } from "@/lib/viability";
+import EmptyState from "@/components/ui/EmptyState";
 
 interface AvailabilityListProps {
   /** Upcoming eligible days to show, ascending ("YYYY-MM-DD"). */
@@ -57,7 +56,7 @@ export default function AvailabilityList({
   horizon,
 }: AvailabilityListProps) {
   const { t, i18n } = useTranslation();
-  const [filter, setFilter] = useState<ResponderFilterValue>("pending");
+  const [filter, setFilter] = useState<"pending" | "all">("pending");
   const [responses, setResponses] =
     useState<Record<string, StoredResponseStatus>>(initialResponses);
 
@@ -87,14 +86,22 @@ export default function AvailabilityList({
   return (
     <div className="mt-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <ResponderFilter value={filter} onChange={setFilter} />
+        <SegmentedControl
+          label={t("availability.title")}
+          value={filter}
+          onChange={(value) => setFilter(value as "pending" | "all")}
+          options={[
+            { value: "pending", label: t("availability.filter.pending") },
+            { value: "all", label: t("availability.filter.all") },
+          ]}
+        />
         <HorizonSelector initialHorizon={horizon} />
       </div>
 
       {visibleDays.length === 0 ? (
-        <p className="mt-6 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6 text-center text-ui text-ink-muted">
-          {t("availability.allDone")}
-        </p>
+        <div className="mt-6">
+          <EmptyState illustration="rune" title={t("availability.allDone")} />
+        </div>
       ) : (
         <div className="mt-4 flex flex-col gap-6">
           {monthGroups.map((group) => {

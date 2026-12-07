@@ -16,6 +16,7 @@ import { getFeedUrlForUser } from "@/lib/calendarFeedService";
 import { type CampaignWithRole, listCampaignsForUser } from "@/lib/campaignService";
 import { type InvitationDto, listInvitations } from "@/lib/invitationService";
 import { resolveTheme, THEME_COOKIE } from "@/lib/theme";
+import Avatar from "@/components/ui/Avatar";
 
 /**
  * Profile page. Shows the user's identity (avatar initial, name, email) and a
@@ -51,7 +52,6 @@ export default async function ProfilePage() {
     .map((campaign) => ({ id: campaign.id, name: campaign.name, tag: campaign.tag }));
 
   const name = session.user.name ?? "";
-  const initial = name.trim().charAt(0).toUpperCase() || "?";
 
   return (
     <main className="mx-auto w-full max-w-list flex-1 px-6 py-8">
@@ -60,12 +60,7 @@ export default async function ProfilePage() {
       </h1>
 
       <div className="mt-6 flex items-center gap-4">
-        <span
-          aria-hidden="true"
-          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-brand-soft text-section font-bold text-brand"
-        >
-          {initial}
-        </span>
+        <Avatar name={name} size="lg" />
         <div className="min-w-0">
           <p className="truncate text-card font-bold text-ink">{name}</p>
           <p className="truncate text-ui text-ink-muted">{session.user.email}</p>

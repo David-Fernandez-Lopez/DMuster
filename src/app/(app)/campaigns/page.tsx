@@ -18,6 +18,7 @@ import {
   type UnassignedEntryCount,
 } from "@/lib/characterService";
 import ButtonLink from "@/components/ui/ButtonLink";
+import EmptyState from "@/components/ui/EmptyState";
 
 /** What a player's card needs to show their character block. */
 type ViewerCharacters = {
@@ -124,11 +125,13 @@ export default async function CampaignsPage() {
       </div>
 
       {campaigns.length === 0 ? (
-        <div className="mt-8 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6 text-center">
-          <p className="font-bold text-ink">{t("campaigns.empty")}</p>
-          <p className="mt-1 text-ui text-ink-muted">
-            {t("campaigns.emptyHint")}
-          </p>
+        <div className="mt-8">
+          <EmptyState
+            illustration="scroll"
+            title={t("campaigns.empty")}
+            text={t("campaigns.emptyHint")}
+            action={{ label: t("campaigns.new"), href: "/campaigns/new" }}
+          />
         </div>
       ) : (
         <div className="mt-6 flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-6 md:items-start">

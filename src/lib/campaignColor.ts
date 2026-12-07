@@ -128,6 +128,16 @@ export function campaignTint(slot: number): string {
 }
 
 /**
+ * The fill of a campaign's circle badge (RW-13): the colour at 35 % over the card background.
+ *
+ * @param {number} slot - The slot, a non-negative integer.
+ * @returns {string} A CSS colour.
+ */
+export function campaignFill(slot: number): string {
+  return `color-mix(in oklch, ${campaignColor(slot)} 35%, var(--color-bg-elevated))`;
+}
+
+/**
  * The smallest slot nobody uses yet: what a new campaign gets by default.
  *
  * @param {number[]} used - Slots already taken, in any order, repeats allowed.
