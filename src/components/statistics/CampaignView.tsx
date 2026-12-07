@@ -388,7 +388,7 @@ export default function CampaignView({
                       {/* The count of days answered with No is hidden on the web (it invites
                           comparing friends); reserved for the yearly wrap. */}
                       {reliability.leadDays !== null ? (
-                        <span className="border-b border-dotted border-ink-muted">
+                        <span className="border-b-[1px] border-dotted border-ink-muted">
                           {t("statistics.campaign.leadDays", { count: reliability.leadDays })}
                         </span>
                       ) : (

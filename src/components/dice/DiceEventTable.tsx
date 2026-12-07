@@ -158,7 +158,7 @@ export default function DiceEventTable({ campaign, rows, filters, viewerId, toda
                       return (
                         <td
                           key={`${column.userId}-${kind}`}
-                          className={`border-t border-border px-1 py-0.5 align-top ${index === 0 ? "border-l first:border-l-0" : ""}`}
+                          className={`border-t-[1px] border-border px-1 py-0.5 align-top ${index === 0 ? "border-l first:border-l-0" : ""}`}
                         >
                           {entry ? (
                             <DiceEventCell

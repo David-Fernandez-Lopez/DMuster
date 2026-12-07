@@ -24,7 +24,7 @@ interface CompactRowProps {
  */
 export default function CompactRow({ leading, title, subtitle, tags, action, below }: CompactRowProps) {
   return (
-    <li className="border-b border-border py-3 last:border-b-0">
+    <li className="border-b-[1px] border-border py-3 last:border-b-0">
       <div className="flex min-h-[44px] items-center gap-3">
         {leading}
         <div className="min-w-0 flex-1">
