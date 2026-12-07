@@ -125,8 +125,14 @@ test.describe("as Paola (DM)", () => {
     const day = new Date();
     day.setUTCDate(day.getUTCDate() + 42);
     while (day.getUTCDay() !== 1) day.setUTCDate(day.getUTCDate() + 1);
-    await page.getByLabel("Fecha").fill(day.toISOString().slice(0, 10));
-    await page.getByRole("button", { name: "Añadir festivo" }).click();
+    // Typing before the page hydrates leaves the field filled but the button off: type again until it takes.
+    const add = page.getByRole("button", { name: "Añadir festivo" });
+    await expect(async () => {
+      await page.getByLabel("Fecha").fill("");
+      await page.getByLabel("Fecha").fill(day.toISOString().slice(0, 10));
+      await expect(add).toBeEnabled({ timeout: 1_000 });
+    }).toPass({ timeout: 90_000 });
+    await add.click();
     await expect(trash).toHaveCount(before + 1);
 
     await trash.last().click();
