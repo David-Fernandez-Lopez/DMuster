@@ -12,7 +12,7 @@ export const CAMPAIGN_NAME_MAX_LENGTH = 100;
 export const CAMPAIGN_TAG_LENGTH = 2;
 
 /** Maximum length accepted for a campaign description. */
-export const CAMPAIGN_DESCRIPTION_MAX_LENGTH = 500;
+export const CAMPAIGN_DESCRIPTION_MAX_LENGTH = 3000;
 
 /**
  * Campaign create/update payload. `PUT` is a full replace, so the same schema
