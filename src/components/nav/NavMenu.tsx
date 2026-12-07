@@ -98,7 +98,7 @@ export default function NavMenu({ primaryItems, menuItems, logout, pending, labe
           id={panelId}
           className="absolute right-0 top-full z-20 mt-2 w-60 origin-top-right p-2 shadow-lg"
         >
-          {/* `divide-y`, not `border-t`/`border-b`: those also name the «tal vez» and «ocupado» colours here. */}
+          {/* `divide-y` here: a bare top or bottom border class would also paint a state colour (see borderSides.test.ts). */}
           <div className="divide-y divide-black/60">
             <div className="xl:hidden">
               <NavLinks

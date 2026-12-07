@@ -185,7 +185,7 @@ export default function Menu({ label, items, className }: MenuProps) {
       >
         {regular.map(renderItem)}
         {regular.length > 0 && destructive.length > 0 ? (
-          <div role="separator" className="mx-2 my-1 border-t border-border" />
+          <div role="separator" className="mx-2 my-1 border-t-[1px] border-border" />
         ) : null}
         {destructive.map(renderItem)}
       </div>

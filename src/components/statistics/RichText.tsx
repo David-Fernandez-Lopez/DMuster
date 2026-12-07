@@ -28,7 +28,7 @@ export default function RichText({ text }: { text: string }) {
           {match[2]}
         </b>
       ) : match[1] === "approx" ? (
-        <b key={`b${index}`} className="border-b border-dotted border-ink-muted">
+        <b key={`b${index}`} className="border-b-[1px] border-dotted border-ink-muted">
           {match[2]}
         </b>
       ) : (

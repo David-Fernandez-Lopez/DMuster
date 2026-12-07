@@ -71,7 +71,7 @@ export default function SimpleMonthlyBars({
           </div>
         ))}
       </div>
-      <div aria-hidden="true" className="mt-1.5 flex gap-1 border-t border-border pt-[5px]">
+      <div aria-hidden="true" className="mt-1.5 flex gap-1 border-t-[1px] border-border pt-[5px]">
         {months.map((month) => (
           <div
             key={month.key}

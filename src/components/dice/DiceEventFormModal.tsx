@@ -233,7 +233,7 @@ export default function DiceEventFormModal({
         <div className="mt-4 flex gap-2">
           <ButtonLink
             variant="primary"
-            href={`/campaigns/${campaign.id}/edit`}
+            href={`/campaigns/${campaign.id}/settings`}
             className="flex-1"
           >
             {t("diceEvents.noSystemAction")}

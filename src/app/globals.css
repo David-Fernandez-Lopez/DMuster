@@ -565,6 +565,12 @@ body {
     stroke: var(--color-wood-rune);
   }
 
+  /* A tab that is not the current one sits on the page ground: muted in Bosque, but full ground ink in Pergamino, where
+     the muted ink is lost against the stains. */
+  .dm-tab-idle {
+    color: light-dark(var(--color-ground-ink), var(--color-ink-muted));
+  }
+
   /* Red on wood, for logout: the theme's `n` in Bosque; in Pergamino a pale red, because the dark `n` of that theme
      is lost against the walnut (`woodDanger.test.ts` holds both to 4.5:1 in every palette). */
   .dm-wood-danger {

@@ -13,6 +13,11 @@ interface CompactRowProps {
   action?: ReactNode;
   /** Extra controls under the text, for rows that carry more than one action. */
   below?: ReactNode;
+  /**
+   * Marks a row apart from the rest (a campaign's DM): `data-highlight`, which the list styles, and the subtitle in full
+   * ink, since muted ink does not reach 4.5:1 on the brand tint. Never the only sign: say it in words too.
+   */
+  highlight?: boolean;
 }
 
 /**
@@ -22,14 +27,14 @@ interface CompactRowProps {
  * @param {CompactRowProps} props
  * @returns {JSX.Element}
  */
-export default function CompactRow({ leading, title, subtitle, tags, action, below }: CompactRowProps) {
+export default function CompactRow({ leading, title, subtitle, tags, action, below, highlight = false }: CompactRowProps) {
   return (
-    <li className="border-b border-border py-3 last:border-b-0">
+    <li data-highlight={highlight || undefined} className="border-b-[1px] border-border py-3 last:border-b-0">
       <div className="flex min-h-[44px] items-center gap-3">
         {leading}
         <div className="min-w-0 flex-1">
           <div className="truncate font-semibold text-ink">{title}</div>
-          {subtitle ? <div className="truncate text-help text-ink-muted">{subtitle}</div> : null}
+          {subtitle ? <div className={`truncate text-help ${highlight ? "text-ink" : "text-ink-muted"}`}>{subtitle}</div> : null}
         </div>
         {tags ? <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">{tags}</div> : null}
         {action}

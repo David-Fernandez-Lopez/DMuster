@@ -196,6 +196,7 @@ export default function CampaignForm({ campaign, usedColorSlots = {}, systems = 
           id="description"
           name="description"
           maxLength={CAMPAIGN_DESCRIPTION_MAX_LENGTH}
+          maxRows={16}
           defaultValue={campaign?.description ?? ""}
           aria-invalid={state.fieldErrors?.description ? true : undefined}
         />

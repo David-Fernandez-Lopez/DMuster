@@ -76,8 +76,8 @@ function renderGroupBody(
 
 /**
  * Campaigns list page. Shows the campaigns the session user belongs to, split
- * into two groups — where they are DM and where they are a player. On desktop
- * the groups are two columns; on mobile they are collapsible accordions (DM
+ * into groups — where they are DM, where they are a player and the archived ones.
+ * On desktop the groups are columns (a third one for the archived, when there are any); on mobile they are collapsible accordions (DM
  * open, player collapsed). Reads directly through the service layer; mutations
  * go through the API.
  *
@@ -134,7 +134,11 @@ export default async function CampaignsPage() {
           />
         </div>
       ) : (
-        <div className="mt-6 flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-6 md:items-start">
+        <div
+          className={`mt-6 flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-6 md:items-start ${
+            archivedCampaigns.length > 0 ? "lg:grid-cols-3" : ""
+          }`}
+        >
           <CampaignSection
             title={t("campaigns.groups.dm")}
             count={dmCampaigns.length}

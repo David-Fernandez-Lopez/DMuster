@@ -70,6 +70,8 @@ export default async function DiceEventsView({
   }
 
   const today = todayIso();
+  // An archived campaign's log is read-only (RW-15): nothing is offered to log into it.
+  const loggable = campaigns.filter((campaign) => !campaign.archived);
   const hasFilters = Boolean(filters.userId || filters.kind || filters.arcId || (!scopedCampaignId && filters.campaignId));
 
   /** Builds a link to this page that keeps the active filters. */
@@ -109,7 +111,7 @@ export default async function DiceEventsView({
               { value: "lista", label: t("diceEvents.view.list"), href: href({ vista: "lista" }) },
             ]}
           />
-          <NewDiceEventButton campaigns={campaigns} viewerId={viewerId} today={today} />
+          {loggable.length > 0 ? <NewDiceEventButton campaigns={loggable} viewerId={viewerId} today={today} /> : null}
         </div>
       </div>
       <p className="mt-4 text-ui text-ink-muted">{t("diceEvents.total", { count: total })}</p>
@@ -133,9 +135,9 @@ export default async function DiceEventsView({
               >
                 {t("diceEvents.filters.clear")}
               </Link>
-            ) : (
-              <NewDiceEventButton campaigns={campaigns} viewerId={viewerId} today={today} variant="outline" />
-            )}
+            ) : loggable.length > 0 ? (
+              <NewDiceEventButton campaigns={loggable} viewerId={viewerId} today={today} variant="outline" />
+            ) : null}
           </EmptyState>
         </div>
       </>

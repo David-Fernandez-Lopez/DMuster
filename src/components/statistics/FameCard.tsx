@@ -72,7 +72,7 @@ export default function FameCard({
         ) : null}
         {rest.length > 0 ? (
           <div
-            className={`mt-[10px] flex flex-col gap-1.5 border-t border-border pt-[10px] ${
+            className={`mt-[10px] flex flex-col gap-1.5 border-t-[1px] border-border pt-[10px] ${
               featured ? "sm:flex-1 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0" : ""
             }`}
           >

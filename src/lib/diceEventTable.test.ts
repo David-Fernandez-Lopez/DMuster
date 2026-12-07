@@ -13,6 +13,7 @@ const campaign: DiceEventCampaignContext = {
   colorSlot: 0,
   showDmRolls: true,
   viewerIsDm: false,
+  archived: false,
   system: { id: "s", key: "pf2e", name: "Pathfinder 2e" },
   skills: [],
   members: [

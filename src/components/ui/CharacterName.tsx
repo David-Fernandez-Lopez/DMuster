@@ -65,11 +65,14 @@ export default function CharacterName({
     );
   }
 
-  const second = character
-    ? [characterLabel, character.concept ? ` · ${character.concept}` : ""]
-    : isDm
-      ? null
-      : t("characters.noneOther");
+  const second = character ? (
+    <>
+      {characterLabel}
+      {character.concept ? ` · ${character.concept}` : ""}
+    </>
+  ) : isDm ? null : (
+    t("characters.noneOther")
+  );
   return (
     <span className="flex min-w-0 flex-col">
       <span className={`truncate ${className}`}>{playerName}</span>

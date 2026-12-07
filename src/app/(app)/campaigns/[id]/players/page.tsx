@@ -1,9 +1,7 @@
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 import AddPlayerPicker from "@/components/campaigns/AddPlayerPicker";
 import AlwaysOptionalToggle from "@/components/campaigns/AlwaysOptionalToggle";
-import CampaignBadge from "@/components/ui/CampaignBadge";
 import PlayerMenu from "@/components/campaigns/PlayerMenu";
 import CharacterButton from "@/components/characters/CharacterButton";
 import { CampaignRole } from "@/generated/prisma/enums";
@@ -15,7 +13,6 @@ import {
 } from "@/lib/campaignPlayerService";
 import { getCampaignForUser } from "@/lib/campaignService";
 import { countUnassignedEntriesByPlayer, listCharacters, pairKey } from "@/lib/characterService";
-import Icon from "@/components/ui/Icon";
 import Avatar from "@/components/ui/Avatar";
 import CharacterName from "@/components/ui/CharacterName";
 import CompactRow from "@/components/ui/CompactRow";
@@ -23,17 +20,12 @@ import CompactRow from "@/components/ui/CompactRow";
 type CampaignPlayersPageProps = { params: Promise<{ id: string }> };
 
 /**
- * Campaign players management page. Restricted to a DM of the campaign:
- * non-members (and unknown ids) get the not-found page, and members who are
- * only players are redirected to the list. This mirrors the API guard as
- * defense-in-depth — the mutations still return 403/404 regardless.
+ * The campaign's Jugadores tab (RW-15). Any member may open it; non-members (and unknown ids) get the not-found page.
  *
- * Lists the current members with their role and a remove control — players
- * also get the "Siempre opcional" switch (roadmap #25.2) — and offers a picker
- * of registered users not yet in the campaign. Each player shows their active
- * character under their name (organisation screens put the player first), and
- * the DM can create, edit or change it; DMs have no character (RW-04). Reads go straight through the
- * service layer; mutations go through the API.
+ * It lists the members with their role and active character (organisation screens put the player first; DMs have none, RW-04).
+ * A DM of a live campaign also gets the controls: the ⋯ menu, the character buttons, the "Siempre opcional" switch
+ * (roadmap #25.2) and the picker of users not yet in it. For everyone else, and for everyone in an archived campaign, it is
+ * read-only and "Siempre opcional" is just a label. The API guards the mutations regardless.
  *
  * @param {CampaignPlayersPageProps} props - Route props with the async `params`.
  * @returns {Promise<JSX.Element>}
@@ -51,40 +43,27 @@ export default async function CampaignPlayersPage({
   if (!campaign) {
     notFound();
   }
-  if (campaign.role !== CampaignRole.DM) {
-    redirect("/campaigns");
-  }
+  const canManage = campaign.role === CampaignRole.DM && campaign.archivedAt === null;
 
   const { t } = await getServerTranslation();
   const [members, assignableUsers, characters, unassigned] = await Promise.all([
     listCampaignMembers(id),
-    listAssignableUsers(id),
+    canManage ? listAssignableUsers(id) : Promise.resolve([]),
     listCharacters(id),
     countUnassignedEntriesByPlayer({ campaignId: id }),
   ]);
 
   return (
-    <main className="mx-auto w-full max-w-list flex-1 px-6 py-8">
-      <Link
-        href="/campaigns"
-        className="inline-flex items-center gap-1 text-ui font-semibold text-brand hover:underline"
-      >
-        <Icon name="arrow-left" />
-        {t("common.back")}
-      </Link>
-
-      <div className="mt-4 flex items-center gap-3">
-        <CampaignBadge tag={campaign.tag} colorSlot={campaign.colorSlot} shape="circle" />
-        <h1 className="min-w-0 flex-1 truncate font-display text-title font-semibold text-ground-ink">
-          {campaign.name}
-        </h1>
-      </div>
-
-      <h2 className="mt-6 mb-3 font-display text-section font-semibold text-ground-ink">
+    <div data-tab-content>
+      <h2 className="mb-3 font-display text-section font-semibold text-ground-ink">
         {t("campaigns.players.title")}
       </h2>
 
-      <ul className="rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4">
+      {/*
+        One list card on a phone; from `lg` each person gets their own card, two to a row and all the same height. A DM's
+        stands out (brand tint and, as a card, a thicker brand edge) on top of the word «Máster».
+      */}
+      <ul className="rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4 lg:grid lg:auto-rows-fr lg:grid-cols-2 lg:gap-3 lg:border-0 lg:bg-transparent lg:px-0 [&>li[data-highlight]]:-mx-4 [&>li[data-highlight]]:bg-brand-soft [&>li[data-highlight]]:px-4 lg:[&>li]:flex lg:[&>li]:flex-col lg:[&>li]:justify-center lg:[&>li]:rounded-[var(--radius-card)] lg:[&>li]:border lg:[&>li]:border-border lg:[&>li]:px-4 lg:[&>li:not([data-highlight])]:bg-bg-elevated lg:[&>li:last-child]:border-b-[1px] lg:[&>li[data-highlight]]:mx-0 lg:[&>li[data-highlight]]:border-2 lg:[&>li[data-highlight]]:border-brand">
         {members.map((member) => {
           const isPlayer = member.role === CampaignRole.PLAYER;
           const active = characters.find((c) => c.userId === member.userId && c.status === "ACTIVE") ?? null;
@@ -98,7 +77,9 @@ export default async function CampaignPlayersPage({
           return (
             <CompactRow
               key={member.userId}
-              leading={<Avatar name={member.name} size="md" />}
+              highlight={!isPlayer}
+              // On the tinted DM row the avatar takes the card colour, or it would melt into the tint.
+              leading={<Avatar name={member.name} size="md" className={isPlayer ? "" : "bg-bg-elevated!"} />}
               title={
                 <CharacterName
                   context="organisation"
@@ -108,11 +89,20 @@ export default async function CampaignPlayersPage({
                 />
               }
               subtitle={t(`campaigns.role.${member.role}`)}
+              tags={
+                !canManage && isPlayer && member.alwaysOptional ? (
+                  <span className="text-label font-bold uppercase text-ink-muted">
+                    {t("campaigns.players.alwaysOptional")}
+                  </span>
+                ) : null
+              }
               action={
-                <PlayerMenu campaignId={id} campaignName={campaign.name} userId={member.userId} name={member.name} />
+                canManage ? (
+                  <PlayerMenu campaignId={id} campaignName={campaign.name} userId={member.userId} name={member.name} />
+                ) : null
               }
               below={
-                isPlayer ? (
+                canManage && isPlayer ? (
                   <div className="flex flex-col gap-1 pl-12">
                     <div className="flex flex-wrap gap-x-4">
                       {active ? (
@@ -157,7 +147,11 @@ export default async function CampaignPlayersPage({
         })}
       </ul>
 
-      <AddPlayerPicker campaignId={id} candidates={assignableUsers} />
-    </main>
+      {canManage ? (
+        <div className="lg:mx-auto lg:max-w-md">
+          <AddPlayerPicker campaignId={id} candidates={assignableUsers} />
+        </div>
+      ) : null}
+    </div>
   );
 }

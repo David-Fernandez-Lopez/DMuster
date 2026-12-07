@@ -116,7 +116,7 @@ export default function DiceEventTable({ campaign, rows, filters, viewerId, toda
                       className={`min-w-[104px] px-1 pb-2 ${index === 0 ? "border-l border-border first:border-l-0" : ""}`}
                     >
                       {/* Pressing it logs for that player and kind, but only for someone the form can offer. */}
-                      {campaign.members.some((member) => member.userId === column.userId) ? (
+                      {!campaign.archived && campaign.members.some((member) => member.userId === column.userId) ? (
                         <DiceTableAddButton
                           campaign={campaign}
                           viewerId={viewerId}
@@ -158,7 +158,7 @@ export default function DiceEventTable({ campaign, rows, filters, viewerId, toda
                       return (
                         <td
                           key={`${column.userId}-${kind}`}
-                          className={`border-t border-border px-1 py-0.5 align-top ${index === 0 ? "border-l first:border-l-0" : ""}`}
+                          className={`border-t-[1px] border-border px-1 py-0.5 align-top ${index === 0 ? "border-l first:border-l-0" : ""}`}
                         >
                           {entry ? (
                             <DiceEventCell
