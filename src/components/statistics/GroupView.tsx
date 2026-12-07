@@ -5,7 +5,7 @@ import type { GroupStats, RankRow } from "@/lib/statistics/metrics";
 import { pct } from "@/lib/statistics/metrics";
 import type { StatisticsDirectory } from "@/lib/statistics/statisticsService";
 
-import EmptyState from "./EmptyState";
+import EmptyState from "@/components/ui/EmptyState";
 import FameCard, { type FameRowView } from "./FameCard";
 import {
   durationLabel,
@@ -18,7 +18,8 @@ import {
 } from "./format";
 import HeatmapCalendar from "./HeatmapCalendar";
 import MonthlyStackedChart from "./MonthlyStackedChart";
-import { CampaignChip, FewDataNote, HBar, SectionTitle } from "./primitives";
+import CampaignBadge from "@/components/ui/CampaignBadge";
+import { FewDataNote, HBar, SectionTitle } from "./primitives";
 import RichText from "./RichText";
 import StatCard, { CardGrid, CardLabel } from "./StatCard";
 
@@ -144,10 +145,10 @@ export default function GroupView({
   if (stats.empty) {
     return (
       <EmptyState
+        illustration="dice"
         title={t("statistics.empty.title", { period: periodLabel })}
         text={t("statistics.empty.text")}
-        action={t("statistics.empty.showAll")}
-        href={showAllHref}
+        action={{ label: t("statistics.empty.showAll"), href: showAllHref }}
       />
     );
   }
@@ -344,9 +345,11 @@ export default function GroupView({
               {stats.gaps.map((gap) => (
                 <div
                   key={gap.campaignId}
-                  className="grid grid-cols-[30px_1fr_38px] items-center gap-2 text-help"
+                  className="grid grid-cols-[3.25rem_1fr_38px] items-center gap-2 text-help"
                 >
-                  <CampaignChip
+                  <CampaignBadge
+                    labelled
+                    size="sm"
                     tag={directory.campaigns[gap.campaignId]?.tag ?? ""}
                     colorSlot={directory.campaigns[gap.campaignId]?.colorSlot ?? 0}
                   />
@@ -370,7 +373,8 @@ export default function GroupView({
                 <CardLabel>{t("statistics.rhythm.forgottenTitle")}</CardLabel>
               </div>
               <div className="flex items-center gap-[10px]">
-                <CampaignChip
+                <CampaignBadge
+                  labelled
                   size="md"
                   tag={directory.campaigns[stats.forgotten.campaignId]?.tag ?? ""}
                   colorSlot={directory.campaigns[stats.forgotten.campaignId]?.colorSlot ?? 0}

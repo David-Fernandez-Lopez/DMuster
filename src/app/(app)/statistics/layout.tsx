@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import CronicaBanner from "@/components/cronica/CronicaBanner";
 import PeriodSelect from "@/components/statistics/PeriodSelect";
-import StatisticsTabs from "@/components/statistics/StatisticsTabs";
+import Tabs from "@/components/ui/Tabs";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
 import { getCronicaEntry } from "@/lib/cronica/entryService";
@@ -54,7 +54,15 @@ export default async function StatisticsLayout({
       </div>
       {entry.banner ? <div className="mb-[14px]"><CronicaBanner /></div> : null}
       <Suspense>
-        <StatisticsTabs />
+        <Tabs
+          label={t("statistics.tabs.label")}
+          preserveParams={["period"]}
+          items={[
+            { href: "/statistics/group", label: t("statistics.tabs.group") },
+            { href: "/statistics/campaigns", label: t("statistics.tabs.campaigns") },
+            { href: "/statistics/me", label: t("statistics.tabs.me") },
+          ]}
+        />
       </Suspense>
       {children}
     </main>

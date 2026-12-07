@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
-import CampaignBadge from "@/components/campaigns/CampaignBadge";
+import CampaignBadge from "@/components/ui/CampaignBadge";
 import DiceEventsView from "@/components/dice/DiceEventsView";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
@@ -42,11 +42,7 @@ export default async function CampaignRollsPage({ params, searchParams }: Campai
       </Link>
 
       <div className="mt-4 flex items-center gap-3">
-        <CampaignBadge
-          tag={campaign.tag}
-          colorSlot={campaign.colorSlot}
-          className="h-10 w-10 rounded-full text-ui"
-        />
+        <CampaignBadge tag={campaign.tag} colorSlot={campaign.colorSlot} shape="circle" />
         <div className="min-w-0 flex-1">
           <h1 className="truncate font-display text-title font-semibold text-ground-ink">{campaign.name}</h1>
           <p className="text-ui text-ground-ink">{t("diceEvents.title")}</p>

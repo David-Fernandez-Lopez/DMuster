@@ -9,9 +9,9 @@ import type {
   CalendarMaster,
 } from "@/lib/calendarService";
 import type { Viability } from "@/lib/viability";
-import Icon from "@/components/ui/Icon";
 import Button from "@/components/ui/Button";
 import StatusChoice from "@/components/ui/StatusChoice";
+import Switch from "@/components/ui/Switch";
 
 /** Vellum status-chip variant per viability tier for the availability toggles. */
 
@@ -120,24 +120,11 @@ export default function CalendarFilters({
         </div>
       </div>
 
-      <Button
-        variant="secondary"
-        onClick={onToggleForeignSessions}
-        aria-pressed={showForeignSessions}
-        className="w-full justify-start gap-2"
-      >
-        <span
-          aria-hidden="true"
-          className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[var(--radius-cell)] border text-label leading-none ${
-            showForeignSessions
-              ? "border-brand bg-brand text-bg-elevated"
-              : "border-border"
-          }`}
-        >
-          {showForeignSessions ? <Icon name="check" className="h-3 w-3" /> : null}
-        </span>
-        {t("calendar.filter.otherSessions")}
-      </Button>
+      <Switch
+        checked={showForeignSessions}
+        onChange={onToggleForeignSessions}
+        label={t("calendar.filter.otherSessions")}
+      />
 
       <Button variant="secondary" onClick={onClear}>
         {t("calendar.filter.clear")}

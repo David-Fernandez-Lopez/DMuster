@@ -365,6 +365,18 @@ and `/forgot-password` / `/reset-password/*` return 404).
   onExpire })`: `onUndo` takes the action back on the server and `onExpire` runs only when the toast ends without Undo. **Deleting a roll is deferred**: the row hides
   (`useHiddenIds`, a `data-deleted` marker the list item hides on) and the `DELETE` is sent (`keepalive`) in `onExpire`, so Undo only cancels. Since RW-12 any member may remove
   **themselves** from a session (`canRemoveAttendee({ actorIsSelf })`), which is what undoing a self-join needs and what RW-23's «Desapuntarme» will use.
+- **Shared kit (RW-13)**, all in `src/components/ui/` and shown in `/dev/kit` (development only): compose these, do not hand-build a circle of initials, a switch,
+  a stepper, an empty card, a pulsing block or a segmented bar. `CampaignBadge` (`shape="circle"` 40 px with a 2 px ring over a 35 % tint, or `"pill"` with a dot of the colour,
+  optionally a state `status` icon; decorative unless `labelled`; the circle's tag is held to 4.5:1 by `campaignBadgeContrast.test.ts`), `Avatar` (initial on `brand-soft`,
+  never a chosen colour), `CharacterName` (`context="table"`: character first, «PNJ» for a DM; `"organisation"`: player first; retired / fallen get their own icon + a
+  screen-reader word), `CompactRow` (an `<li>` of leading · text · labels · action, with `below` for extra controls), `SessionSeal` (the own `seal` icon + word + time, `compact` for
+  a crowded header), `Switch` (a native `<input type="checkbox" role="switch">`, so it submits in a form and works with Space; visible label, a tick in the thumb), `Stepper`
+  (− / + around «4 de 7», one semantic: buttons + a polite `<output>`; 0 means «sin mínimo» in the requirements form), `AutoTextarea`, `InfoTip` (a ⓘ button + a popover, folds on a second
+  press like `Menu`), `Tabs` (route links, current one underlined and `aria-current`, `preserveParams` carries `?period=`; under a `<Suspense>`), `SegmentedControl` (links with `href`,
+  toggle buttons with `onChange`, or form submits with `name`; the active segment is filled **and** ticked, the tick `aria-hidden` and its room reserved), `EmptyState` (dashed card, one of
+  our four illustrations: rune, dice, map, scroll; a chronicler's phrase and one action or your own controls) and `Skeleton` / `SkeletonGroup` (`motion-safe` pulse, announced once). The pieces
+  they replaced are gone and `uiKit.test.ts` checks that each is imported by a real screen. Left on purpose until RW-17 reworks it: the always-optional toggle and the requirements form's
+  checkbox list on the players page.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

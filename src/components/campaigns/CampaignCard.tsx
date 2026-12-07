@@ -6,7 +6,7 @@ import type { CampaignWithRole } from "@/lib/campaignService";
 import YourCharacter from "@/components/characters/YourCharacter";
 import type { CharacterRow, UnassignedEntryCount } from "@/lib/characterService";
 
-import CampaignBadge from "./CampaignBadge";
+import CampaignBadge from "@/components/ui/CampaignBadge";
 import CampaignMenu from "./CampaignMenu";
 import ButtonLink from "@/components/ui/ButtonLink";
 
@@ -45,11 +45,7 @@ export default function CampaignCard({ campaign, viewerId, t, character }: Campa
   return (
     <li className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
       <div className="flex items-center gap-3">
-        <CampaignBadge
-          tag={campaign.tag}
-          colorSlot={campaign.colorSlot}
-          className="h-10 w-10 rounded-full text-ui"
-        />
+        <CampaignBadge tag={campaign.tag} colorSlot={campaign.colorSlot} shape="circle" />
         <p className="min-w-0 flex-1 truncate font-bold text-ink">
           {campaign.name}
         </p>

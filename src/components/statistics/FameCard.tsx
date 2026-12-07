@@ -1,7 +1,8 @@
-import { campaignColor, campaignTint } from "@/lib/campaignColor";
 
 import StatCard, { CardLabel } from "./StatCard";
-import { Avatar, TiePill } from "./primitives";
+import Avatar from "@/components/ui/Avatar";
+import CampaignBadge from "@/components/ui/CampaignBadge";
+import { TiePill } from "./primitives";
 
 /** One displayed position of a hall-of-fame card. */
 export type FameRowView = {
@@ -54,27 +55,10 @@ export default function FameCard({
       <div className={featured ? "sm:flex sm:items-start sm:gap-6" : undefined}>
         {top ? (
           <div className={`mt-[10px] flex items-center gap-[10px] ${featured ? "sm:flex-1" : ""}`}>
-            {badge.kind === "round" ? (
-              <Avatar label={badge.text} />
+            {badge.kind !== "round" && badge.colorSlot !== undefined ? (
+              <CampaignBadge tag={badge.text} colorSlot={badge.colorSlot} labelled size="md" />
             ) : (
-              <span
-                aria-hidden="true"
-                style={
-                  badge.colorSlot === undefined
-                    ? undefined
-                    : {
-                        background: campaignTint(badge.colorSlot),
-                        borderColor: campaignColor(badge.colorSlot),
-                      }
-                }
-                className={`flex h-6 min-w-[34px] shrink-0 items-center justify-center rounded-full px-2 text-label font-extrabold uppercase ${
-                  badge.colorSlot === undefined
-                    ? "bg-brand-soft text-brand"
-                    : "border-[1.5px] text-ink"
-                }`}
-              >
-                {badge.text}
-              </span>
+              <Avatar mark={badge.text} size="md" />
             )}
             <div className="min-w-0 flex-1">
               <div className="text-body font-bold [text-wrap:pretty]">{top.names}</div>

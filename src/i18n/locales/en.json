@@ -175,7 +175,7 @@
       "statusUntil": "In force until the session on {{date}}. After that the default rule applies again.",
       "required": "Required",
       "minPlayers": "Minimum players",
-      "minPlayersHint": "Leave it empty for no minimum.",
+      "minPlayersHint": "At «No minimum» only the required players count; optional ones add to the minimum and never block the day.",
       "noPlayers": "Add players to the campaign to set requirements.",
       "save": "Save requirements",
       "reset": "Reset",
@@ -183,11 +183,12 @@
       "resetDone": "Requirements reset: back to the default rule.",
       "errors": {
         "validation": "Check the requirements.",
-        "minPlayersInvalid": "The minimum must be a whole number greater than 0.",
         "notPlayer": "One of the selected players is no longer in the campaign. Reload the page.",
         "minTooHigh": "The minimum can't be higher than the number of players in the campaign.",
-        "empty": "Mark at least one required player or set a minimum number of players."
-      }
+        "empty": "Mark at least one required player or set a minimum number of players.",
+        "minPlayersInvalid": "The minimum must be a whole number greater than 0."
+      },
+      "noMinimum": "No minimum"
     },
     "errors": {
       "nameRequired": "Name is required.",
@@ -1215,5 +1216,13 @@
     "rollDeleted": "Roll deleted",
     "undoFailed": "Could not undo.",
     "deleteFailed": "Could not delete the roll."
+  },
+  "stepper": {
+    "of": "{{value}} of {{total}}",
+    "decrease": "Decrease: {{label}}",
+    "increase": "Increase: {{label}}"
+  },
+  "infoTip": {
+    "label": "More information"
   }
 }

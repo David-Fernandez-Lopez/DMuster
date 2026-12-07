@@ -2,7 +2,7 @@
 
 import { useTranslation } from "react-i18next";
 
-import CampaignBadge from "@/components/campaigns/CampaignBadge";
+import CampaignBadge from "@/components/ui/CampaignBadge";
 import AttendeeControls, {
   type AttendeeListMember,
 } from "@/components/sessions/AttendeeControls";
@@ -54,11 +54,7 @@ export default function SessionCard({ session, viewerId }: SessionCardProps) {
         {longDate}
       </p>
       <div className="mt-1 flex items-center gap-2">
-        <CampaignBadge
-          tag={session.campaignTag}
-          colorSlot={session.campaignColorSlot}
-          className="h-6 min-w-6 rounded-full px-1.5 text-label"
-        />
+        <CampaignBadge tag={session.campaignTag} colorSlot={session.campaignColorSlot} shape="circle" size="sm" />
         <h2 className="min-w-0 truncate font-display text-section font-semibold text-ink">
           {session.campaignName}
         </h2>

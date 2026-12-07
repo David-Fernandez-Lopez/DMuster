@@ -4,6 +4,7 @@ import SessionCard from "@/components/sessions/SessionCard";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
 import { listUpcomingSessions } from "@/lib/confirmedSessionService";
+import EmptyState from "@/components/ui/EmptyState";
 
 /**
  * "Próximas partidas" page (`/sessions`) — lists the user's own campaigns'
@@ -28,9 +29,9 @@ export default async function SessionsPage() {
       </h1>
 
       {sessions.length === 0 ? (
-        <p className="mt-6 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6 text-center text-ui text-ink-muted">
-          {t("sessions.empty")}
-        </p>
+        <div className="mt-6">
+          <EmptyState illustration="map" title={t("sessions.empty")} action={{ label: t("calendar.title"), href: "/" }} />
+        </div>
       ) : (
         <ul className="mt-6 flex flex-col gap-3">
           {sessions.map((upcomingSession) => (

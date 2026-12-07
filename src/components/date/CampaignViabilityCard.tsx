@@ -2,7 +2,8 @@
 
 import { useTranslation } from "react-i18next";
 
-import CampaignBadge from "@/components/campaigns/CampaignBadge";
+import CampaignBadge from "@/components/ui/CampaignBadge";
+import SessionSeal from "@/components/ui/SessionSeal";
 import PlayerStatusRow from "@/components/date/PlayerStatusRow";
 import AttendeeControls, {
   type AttendeeListMember,
@@ -39,18 +40,6 @@ const VIABILITY_STYLE: Record<Viability, { className: string; labelKey: string }
     T: { className: "bg-t-soft text-t", labelKey: "calendar.viability.T" },
     B: { className: "bg-b-soft text-b", labelKey: "calendar.viability.B" },
   };
-
-/**
- * Small checkmark badge marking a confirmed session, shown next to the
- * viability pill in the card summary.
- *
- * @returns {JSX.Element}
- */
-function ConfirmedBadgeIcon() {
-  return (
-    <Icon name="check" className="h-3.5 w-3.5 text-brand" />
-  );
-}
 
 /**
  * A collapsible card for one of the user's campaigns inside the day modal. The
@@ -139,7 +128,7 @@ export default function CampaignViabilityCard({
         <h3 className="min-w-0 flex-1 truncate font-display text-ui font-semibold text-ink">
           {campaign.name}
         </h3>
-        {confirmedSession ? <ConfirmedBadgeIcon /> : null}
+        {confirmedSession ? <SessionSeal compact label={t("sessions.confirmed")} /> : null}
         <span
           className={`inline-flex shrink-0 items-center gap-1 rounded-[var(--radius-control)] px-2 py-0.5 text-help font-semibold ${style.className}`}
         >
@@ -171,11 +160,7 @@ export default function CampaignViabilityCard({
 
         {confirmedSession ? (
           <div className="flex flex-col gap-2">
-            <p className="text-ui font-semibold text-brand">
-              {t("sessions.confirmed")}
-              {" — "}
-              {formatSessionTime(confirmedSession, t)}
-            </p>
+            <SessionSeal label={t("sessions.confirmed")} time={formatSessionTime(confirmedSession, t)} className="self-start" />
 
             {/* Over the people actually playing, not over the whole campaign.
                 Forcing a session is a supported move — the DM picks a subset

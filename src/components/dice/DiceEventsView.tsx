@@ -1,12 +1,12 @@
 import Link from "next/link";
 
-import CampaignBadge from "@/components/campaigns/CampaignBadge";
-import TableName from "@/components/characters/TableName";
+import CampaignBadge from "@/components/ui/CampaignBadge";
+import CharacterName from "@/components/ui/CharacterName";
 import DiceEventFilters from "@/components/dice/DiceEventFilters";
 import DiceEventItemActions from "@/components/dice/DiceEventItemActions";
 import DiceEventTable from "@/components/dice/DiceEventTable";
 import DiceKindBadge from "@/components/dice/DiceKindBadge";
-import DiceViewToggle from "@/components/dice/DiceViewToggle";
+import SegmentedControl from "@/components/ui/SegmentedControl";
 import NewDiceEventButton from "@/components/dice/NewDiceEventButton";
 import { getServerTranslation } from "@/i18n/server";
 import { toUtcDate } from "@/lib/date";
@@ -16,6 +16,7 @@ import { todayIso } from "@/lib/today";
 import { diceEventFilterSchema } from "@/lib/validation/diceEvent";
 import Icon from "@/components/ui/Icon";
 import ButtonLink from "@/components/ui/ButtonLink";
+import EmptyState from "@/components/ui/EmptyState";
 
 type RawSearchParams = Record<string, string | string[] | undefined>;
 
@@ -100,14 +101,13 @@ export default async function DiceEventsView({
       <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
         <DiceEventFilters campaigns={context} scopedCampaignId={scopedCampaignId} />
         <div className="flex flex-wrap items-center gap-3">
-          <DiceViewToggle
-            current={view}
-            hrefs={{ tabla: href({ vista: "tabla" }), lista: href({ vista: "lista" }) }}
-            labels={{
-              tabla: t("diceEvents.view.table"),
-              lista: t("diceEvents.view.list"),
-              group: t("diceEvents.view.label"),
-            }}
+          <SegmentedControl
+            label={t("diceEvents.view.label")}
+            value={view}
+            options={[
+              { value: "tabla", label: t("diceEvents.view.table"), href: href({ vista: "tabla" }) },
+              { value: "lista", label: t("diceEvents.view.list"), href: href({ vista: "lista" }) },
+            ]}
           />
           <NewDiceEventButton campaigns={campaigns} viewerId={viewerId} today={today} />
         </div>
@@ -120,14 +120,12 @@ export default async function DiceEventsView({
     return (
       <>
         {header}
-        <div className="mt-4 rounded-[var(--radius-card)] border border-dashed border-border px-5 py-9 text-center">
-          <h2 className="font-display text-section font-semibold text-ink">
-            {hasFilters ? t("diceEvents.emptyFilteredTitle") : t("diceEvents.emptyTitle")}
-          </h2>
-          <p className="mx-auto mt-2 max-w-[260px] text-help text-ink-muted">
-            {hasFilters ? t("diceEvents.emptyFilteredText") : t("diceEvents.emptyText")}
-          </p>
-          <div className="mt-4 flex justify-center">
+        <div className="mt-4">
+          <EmptyState
+            illustration="dice"
+            title={hasFilters ? t("diceEvents.emptyFilteredTitle") : t("diceEvents.emptyTitle")}
+            text={hasFilters ? t("diceEvents.emptyFilteredText") : t("diceEvents.emptyText")}
+          >
             {hasFilters ? (
               <Link
                 href={scopedCampaignId ? basePath : `${basePath}${view === "lista" ? "?vista=lista" : ""}`}
@@ -138,7 +136,7 @@ export default async function DiceEventsView({
             ) : (
               <NewDiceEventButton campaigns={campaigns} viewerId={viewerId} today={today} variant="outline" />
             )}
-          </div>
+          </EmptyState>
         </div>
       </>
     );
@@ -196,8 +194,9 @@ export default async function DiceEventsView({
 
               <p className="mt-2 font-bold text-ink">{skillLabel(item.skill, item.detail, locale)}</p>
               <p className="text-ui text-ink">
-                <TableName
-                  characterName={item.character?.name ?? null}
+                <CharacterName
+                  context="table"
+                  character={item.character}
                   playerName={item.userName}
                   isDm={
                     context.find((c) => c.id === item.campaignId)?.members.find((m) => m.userId === item.userId)

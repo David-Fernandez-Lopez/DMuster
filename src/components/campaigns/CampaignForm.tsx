@@ -17,6 +17,9 @@ import {
   type CampaignFormState,
   campaignSchema,
 } from "@/lib/validation/campaign";
+import AutoTextarea from "@/components/ui/AutoTextarea";
+import InfoTip from "@/components/ui/InfoTip";
+import Switch from "@/components/ui/Switch";
 
 interface CampaignFormProps {
   /**
@@ -172,18 +175,14 @@ export default function CampaignForm({ campaign, usedColorSlots = {}, systems = 
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="showDmRolls" className="flex min-h-[44px] items-center gap-3 text-ui font-medium text-ink">
-          <input
-            id="showDmRolls"
-            name="showDmRolls"
-            type="checkbox"
-            defaultChecked={campaign?.showDmRolls ?? false}
-            className="h-5 w-5 shrink-0 accent-[var(--color-brand)]"
-          />
-          {t("campaigns.form.showDmRolls")}
-        </label>
-        <p className="text-help text-ink-muted">{t("campaigns.form.showDmRollsHint")}</p>
+      <div className="flex items-center gap-2">
+        <Switch
+          name="showDmRolls"
+          defaultChecked={campaign?.showDmRolls ?? false}
+          label={t("campaigns.form.showDmRolls")}
+          className="flex-1"
+        />
+        <InfoTip label={t("campaigns.form.showDmRolls")}>{t("campaigns.form.showDmRollsHint")}</InfoTip>
       </div>
 
       <div className="flex flex-col gap-1.5">
@@ -193,14 +192,12 @@ export default function CampaignForm({ campaign, usedColorSlots = {}, systems = 
         >
           {t("campaigns.form.description")}
         </label>
-        <textarea
+        <AutoTextarea
           id="description"
           name="description"
-          rows={3}
           maxLength={CAMPAIGN_DESCRIPTION_MAX_LENGTH}
           defaultValue={campaign?.description ?? ""}
           aria-invalid={state.fieldErrors?.description ? true : undefined}
-          className="min-h-[88px] rounded-[var(--radius-control)] border border-border bg-bg px-3 py-2 text-ink outline-none focus:border-brand"
         />
         {state.fieldErrors?.description ? (
           <p className="text-ui text-n" role="alert">

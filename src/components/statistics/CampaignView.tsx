@@ -5,10 +5,9 @@ import type { CampaignStats } from "@/lib/statistics/metrics";
 import { pct } from "@/lib/statistics/metrics";
 import type { StatisticsDirectory } from "@/lib/statistics/statisticsService";
 
-import EmptyState from "./EmptyState";
+import EmptyState from "@/components/ui/EmptyState";
 import { decimal, durationLabel, joinNames, shortDay } from "./format";
 import {
-  CampaignChip,
   FewDataNote,
   HBar,
   PersonChip,
@@ -18,6 +17,7 @@ import RichText from "./RichText";
 import SimpleMonthlyBars from "./SimpleMonthlyBars";
 import StatCard, { CardGrid, CardLabel } from "./StatCard";
 import StatusDonut from "./StatusDonut";
+import CampaignBadge from "@/components/ui/CampaignBadge";
 
 /** The four answer states, in donut and legend order. */
 const STATES = ["S", "O", "T", "N"] as const;
@@ -121,7 +121,7 @@ export default function CampaignView({
               ) : null}
             </div>
           ) : null}
-          <CampaignChip tag={campaign?.tag ?? ""} colorSlot={campaign?.colorSlot ?? 0} size="md" />
+          <CampaignBadge labelled tag={campaign?.tag ?? ""} colorSlot={campaign?.colorSlot ?? 0} size="md" />
           <h2 className="font-display text-section font-semibold">{campaign?.name}</h2>
         </div>
         <div className="text-help text-ink-muted">
@@ -136,10 +136,10 @@ export default function CampaignView({
 
       {stats.empty ? (
         <EmptyState
+          illustration="map"
           title={t("statistics.empty.title", { period: periodLabel })}
           text={t("statistics.empty.text")}
-          action={t("statistics.empty.showAll")}
-          href={showAllHref}
+          action={{ label: t("statistics.empty.showAll"), href: showAllHref }}
         />
       ) : (
         <>

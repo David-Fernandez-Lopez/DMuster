@@ -4,9 +4,10 @@ import { campaignColor, campaignTint } from "@/lib/campaignColor";
 import type { MeStats } from "@/lib/statistics/metrics";
 import type { StatisticsDirectory } from "@/lib/statistics/statisticsService";
 
-import EmptyState from "./EmptyState";
+import EmptyState from "@/components/ui/EmptyState";
 import { joinNames, ordinal, shortRange } from "./format";
-import { Avatar, CampaignChip } from "./primitives";
+import Avatar from "@/components/ui/Avatar";
+import CampaignBadge from "@/components/ui/CampaignBadge";
 import RichText from "./RichText";
 import StatCard, { CardLabel } from "./StatCard";
 import StatusDonut from "./StatusDonut";
@@ -64,7 +65,7 @@ export default function MeView({
   return (
     <div className="flex flex-col gap-[22px]">
       <div className="flex items-center gap-3">
-        <Avatar label={name[0] ?? "?"} size={44} />
+        <Avatar name={name} size="md" />
         <div>
           <div className="text-body font-bold">{name}</div>
           <div className="text-help text-ink-muted">
@@ -80,10 +81,10 @@ export default function MeView({
         <p className="text-ui text-ink-muted">{t("statistics.campaign.noCampaigns")}</p>
       ) : stats.empty ? (
         <EmptyState
+          illustration="rune"
           title={t("statistics.me.emptyTitle", { period: periodLabel })}
           text={t("statistics.me.emptyText")}
-          action={t("statistics.me.emptyAction")}
-          href={showAllHref}
+          action={{ label: t("statistics.me.emptyAction"), href: showAllHref }}
         />
       ) : (
         <>
@@ -139,9 +140,11 @@ export default function MeView({
                 {stats.campaigns.map((campaign) => (
                   <div
                     key={campaign.campaignId}
-                    className="grid grid-cols-[30px_1fr_30px_44px] items-center gap-2 text-help"
+                    className="grid grid-cols-[3.25rem_1fr_30px_44px] items-center gap-2 text-help"
                   >
-                    <CampaignChip
+                    <CampaignBadge
+                      labelled
+                      size="sm"
                       tag={directory.campaigns[campaign.campaignId]?.tag ?? ""}
                       colorSlot={directory.campaigns[campaign.campaignId]?.colorSlot ?? 0}
                     />
@@ -190,7 +193,7 @@ export default function MeView({
                       <span className="w-[22px] font-bold text-ink-muted">
                         {ordinal(row.position, locale)}
                       </span>
-                      <Avatar label={userName(row.items[0].key)[0] ?? "?"} size={26} />
+                      <Avatar name={userName(row.items[0].key)} size="sm" />
                       <span className="flex-1 font-semibold">
                         {joinNames(row.items.map((item) => userName(item.key)), t, locale)}
                       </span>

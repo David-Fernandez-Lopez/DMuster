@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
-import CampaignBadge from "@/components/campaigns/CampaignBadge";
+import CampaignBadge from "@/components/ui/CampaignBadge";
 import type { ForeignSessionDto } from "@/lib/calendarService";
 import { formatSessionTime } from "@/lib/sessionTime";
 

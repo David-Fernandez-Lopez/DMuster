@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import StatusPill from "@/components/date/StatusPill";
 import type { PlayerStatusValue } from "@/lib/calendarService";
 import type { BusySession } from "@/lib/sessionConflict";
+import Avatar from "@/components/ui/Avatar";
 
 interface PlayerStatusRowProps {
   /** The member's display name. */
@@ -38,16 +39,10 @@ export default function PlayerStatusRow({
   busyIn,
 }: PlayerStatusRowProps) {
   const { t } = useTranslation();
-  const initial = name.charAt(0).toUpperCase();
 
   return (
     <div className="flex items-center gap-2 py-1.5">
-      <span
-        aria-hidden="true"
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-help font-semibold text-brand"
-      >
-        {initial}
-      </span>
+      <Avatar name={name} size="sm" />
       <span className="min-w-0 flex-1 truncate text-help text-ink">{name}</span>
       {isDm ? (
         <span className="shrink-0 rounded-[var(--radius-control)] bg-brand-soft px-1.5 py-0.5 text-label font-semibold uppercase tracking-wide text-brand">
