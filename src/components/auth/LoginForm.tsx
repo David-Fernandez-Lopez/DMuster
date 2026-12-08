@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { login } from "@/app/(auth)/actions";
+import AuthAlert from "@/components/auth/AuthAlert";
 import AuthField from "@/components/auth/AuthField";
 import SubmitButton from "@/components/auth/SubmitButton";
 import { forgetStoredSelection } from "@/lib/calendarFilterStorage";
@@ -40,17 +41,16 @@ export default function LoginForm({
   const { t } = useTranslation();
   const [state, formAction, isPending] = useActionState(login, INITIAL_STATE);
 
+  const [email, setEmail] = useState("");
+
   useEffect(() => {
     forgetStoredSelection();
   }, []);
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
-      {passwordWasReset ? (
-        <p className="rounded-[var(--radius-control)] bg-s-soft px-3 py-2 text-ui text-s" role="status">
-          {t("passwordReset.reset.done")}
-        </p>
-      ) : null}
+      {passwordWasReset ? <AuthAlert tone="success">{t("passwordReset.reset.done")}</AuthAlert> : null}
+      {state.error ? <AuthAlert id="login-error">{t(state.error)}</AuthAlert> : null}
       <AuthField
         id="email"
         name="email"
@@ -58,6 +58,8 @@ export default function LoginForm({
         label={t("auth.login.email")}
         autoComplete="email"
         required
+        value={email}
+        onChange={setEmail}
         errorKey={state.fieldErrors?.email}
       />
       <AuthField
@@ -68,24 +70,16 @@ export default function LoginForm({
         autoComplete="current-password"
         required
         errorKey={state.fieldErrors?.password}
+        invalid={Boolean(state.error)}
+        errorId={state.error ? "login-error" : undefined}
       />
 
-      {state.error ? (
-        <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n" role="alert">
-          {t(state.error)}
-        </p>
-      ) : null}
-
-      <SubmitButton
-        label={t("auth.login.submit")}
-        pendingLabel={t("common.loading")}
-        isPending={isPending}
-      />
       {showForgotPassword ? (
-        <Link href="/forgot-password" className="text-center text-ui text-brand underline">
+        <Link href="/forgot-password" className="inline-flex min-h-[44px] items-center self-start text-ui font-semibold text-brand hover:underline">
           {t("auth.login.forgotPassword")}
         </Link>
       ) : null}
+      <SubmitButton label={t("auth.login.submit")} pendingLabel={t("common.loading")} isPending={isPending} />
     </form>
   );
 }

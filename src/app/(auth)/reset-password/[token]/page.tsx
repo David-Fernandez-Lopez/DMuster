@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import AuthAlert from "@/components/auth/AuthAlert";
+import AuthCard from "@/components/auth/AuthCard";
+import AuthHeader from "@/components/auth/AuthHeader";
 import ResetPasswordForm from "@/components/auth/ResetPasswordForm";
 import { getServerTranslation } from "@/i18n/server";
 import { isMailConfigured } from "@/lib/env";
@@ -27,22 +30,20 @@ export default async function ResetPasswordPage({
   const valid = await isResetTokenValid(token);
 
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-center font-display text-section font-semibold text-ink">
-        {t("passwordReset.reset.title")}
-      </h2>
-      {valid ? (
-        <ResetPasswordForm token={token} />
-      ) : (
-        <div className="flex flex-col gap-4">
-          <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n" role="alert">
-            {t("passwordReset.errors.invalidToken")}
-          </p>
-          <Link href="/forgot-password" className="text-center text-ui text-brand underline">
-            {t("passwordReset.reset.requestAnother")}
-          </Link>
-        </div>
-      )}
-    </div>
+    <>
+      <AuthHeader title={t("common.appName")} motto={t("auth.motto")} />
+      <AuthCard title={t("passwordReset.reset.title")}>
+        {valid ? (
+          <ResetPasswordForm token={token} />
+        ) : (
+          <>
+            <AuthAlert>{t("passwordReset.errors.invalidToken")}</AuthAlert>
+            <Link href="/forgot-password" className="inline-flex min-h-[44px] items-center justify-center text-ui font-semibold text-brand hover:underline">
+              {t("passwordReset.reset.requestAnother")}
+            </Link>
+          </>
+        )}
+      </AuthCard>
+    </>
   );
 }

@@ -1,33 +1,14 @@
-import { getServerTranslation } from "@/i18n/server";
-import Logo from "@/components/ui/Logo";
-
 /**
- * Layout for the authentication pages (login, invitation accept). Centers a
- * branded card on the parchment background, mobile-first.
+ * Layout of the access screens (login, recovery, invitation): a centred column on the page ground, mobile-first. Each page
+ * brings its own header and card.
  *
  * @param {{ children: React.ReactNode }} props
- * @returns {Promise<JSX.Element>}
+ * @returns {JSX.Element}
  */
-export default async function AuthLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  const { t } = await getServerTranslation();
-
+export default function AuthLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center p-6">
-      <div className="w-full max-w-form">
-        <div className="mx-auto w-full max-w-md">
-          <div className="mb-8 flex flex-col items-center gap-3">
-            <Logo className="h-10 w-10" />
-            <h1 className="font-display text-title font-semibold tracking-wide text-ink">
-              {t("common.appName")}
-            </h1>
-          </div>
-          <div className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6">
-            {children}
-          </div>
-        </div>
-      </div>
+    <main className="flex flex-1 flex-col items-center justify-center px-4 py-8">
+      <div className="flex w-full max-w-md flex-col gap-4">{children}</div>
     </main>
   );
 }

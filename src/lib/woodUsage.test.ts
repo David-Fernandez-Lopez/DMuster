@@ -14,6 +14,8 @@ const MAY_USE_WOOD = [
   "components/calendar/", // the calendar frame (RW-20)
   "app/(app)/availability/page.tsx", // the screen header (RW-22)
   "app/(app)/sessions/page.tsx", // the screen header (RW-23)
+  "components/auth/AuthHeader.tsx", // the access screens' header (RW-27)
+  "app/(auth)/invite/[token]/page.tsx", // the invitation's table card (RW-27)
   "app/(app)/profile/page.tsx", // the screen header (RW-26)
   "app/(app)/holidays/page.tsx", // the screen header (RW-25)
   "app/(app)/campaigns/(list)/page.tsx", // the screen header (RW-24)

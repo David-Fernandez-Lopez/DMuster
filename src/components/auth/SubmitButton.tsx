@@ -23,6 +23,7 @@ export default function SubmitButton({
       variant="primary"
       type="submit"
       disabled={isPending}
+      className="w-full"
     >
       {isPending ? pendingLabel : label}
     </Button>

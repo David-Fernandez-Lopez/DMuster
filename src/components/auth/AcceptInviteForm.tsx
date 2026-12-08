@@ -1,12 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { acceptInvitation } from "@/app/(auth)/actions";
+import AuthAlert from "@/components/auth/AuthAlert";
 import AuthField from "@/components/auth/AuthField";
 import SubmitButton from "@/components/auth/SubmitButton";
-import type { AuthFormState } from "@/lib/validation/auth";
+import { PASSWORD_MIN_LENGTH, type AuthFormState } from "@/lib/validation/auth";
 
 const INITIAL_STATE: AuthFormState = {};
 
@@ -15,6 +16,9 @@ interface AcceptInviteFormProps {
   token: string;
   /** The invitation's fixed email, shown read-only and never submitted. */
   email: string;
+  /** Whether accepting also joins a campaign, and as a player. */
+  joins: boolean;
+  asPlayer: boolean;
 }
 
 /**
@@ -26,14 +30,28 @@ interface AcceptInviteFormProps {
  * @param {AcceptInviteFormProps} props - The invitation's token and fixed email.
  * @returns {JSX.Element} The accept form.
  */
-export default function AcceptInviteForm({ token, email }: AcceptInviteFormProps) {
+export default function AcceptInviteForm({ token, email, joins, asPlayer }: AcceptInviteFormProps) {
   const { t } = useTranslation();
   const [state, formAction, isPending] = useActionState(acceptInvitation, INITIAL_STATE);
+
+  const [name, setName] = useState("");
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="token" value={token} />
 
+      <AuthField
+        id="name"
+        name="name"
+        type="text"
+        label={t("invitations.accept.nameLabel")}
+        hint={t("invitations.accept.nameHint")}
+        autoComplete="name"
+        required
+        value={name}
+        onChange={setName}
+        errorKey={state.fieldErrors?.name}
+      />
       <AuthField
         id="email"
         name="emailDisplay"
@@ -43,19 +61,11 @@ export default function AcceptInviteForm({ token, email }: AcceptInviteFormProps
         readOnly
       />
       <AuthField
-        id="name"
-        name="name"
-        type="text"
-        label={t("invitations.accept.nameLabel")}
-        autoComplete="name"
-        required
-        errorKey={state.fieldErrors?.name}
-      />
-      <AuthField
         id="password"
         name="password"
         type="password"
         label={t("invitations.accept.passwordLabel")}
+        hint={t("auth.passwordHint", { count: PASSWORD_MIN_LENGTH })}
         autoComplete="new-password"
         required
         errorKey={state.fieldErrors?.password}
@@ -71,16 +81,15 @@ export default function AcceptInviteForm({ token, email }: AcceptInviteFormProps
       />
 
       {state.error ? (
-        <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n" role="alert">
-          {t(state.error)}
-        </p>
+        <AuthAlert>{t(state.error)}</AuthAlert>
       ) : null}
 
       <SubmitButton
-        label={t("invitations.accept.submit")}
+        label={t(joins ? "invitations.accept.join" : "invitations.accept.submit")}
         pendingLabel={t("common.loading")}
         isPending={isPending}
       />
+      {asPlayer ? <p className="text-center text-help text-ink-muted">{t("invitations.accept.characterLater")}</p> : null}
     </form>
   );
 }

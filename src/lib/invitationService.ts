@@ -224,9 +224,19 @@ export async function revokeInvitation(
 /** What the public accept page needs to render, for a token that resolved to a row. */
 export type InvitationForToken = {
   email: string;
-  campaign: { id: string; name: string; tag: string } | null;
+  campaign: {
+    id: string;
+    name: string;
+    tag: string;
+    colorSlot: number;
+    systemName: string | null;
+    /** Members who are not DMs. */
+    playerCount: number;
+  } | null;
   role: CampaignRole | null;
   status: InvitationStatus;
+  /** Who sent it. Empty unless the invitation is still pending. */
+  inviterName: string;
 };
 
 /** Result of resolving a raw token. `error` holds an i18n key on failure. */
@@ -251,21 +261,48 @@ export async function getInvitationForToken(
   const tokenHash = hashInvitationToken(rawToken);
   const invitation = await prisma.invitation.findUnique({
     where: { tokenHash },
-    select: INVITATION_ROW_SELECT,
+    select: {
+      ...INVITATION_ROW_SELECT,
+      invitedBy: { select: { name: true } },
+      campaign: {
+        select: {
+          id: true,
+          name: true,
+          tag: true,
+          colorSlot: true,
+          system: { select: { name: true } },
+          players: { select: { role: true } },
+        },
+      },
+    },
   });
 
   if (!invitation) {
     return { ok: false, error: "invitations.errors.invalid" };
   }
 
-  const now = new Date();
+  const status = invitationStatus(invitation, new Date());
+  // A dead link says why it is dead and nothing about the table or who sent it.
+  const live = status === "pending";
+  const { campaign } = invitation;
   return {
     ok: true,
     invitation: {
       email: invitation.email,
-      campaign: invitation.campaign,
+      campaign:
+        live && campaign
+          ? {
+              id: campaign.id,
+              name: campaign.name,
+              tag: campaign.tag,
+              colorSlot: campaign.colorSlot,
+              systemName: campaign.system?.name ?? null,
+              playerCount: campaign.players.filter((player) => player.role !== "DM").length,
+            }
+          : null,
       role: invitation.role,
-      status: invitationStatus(invitation, now),
+      status,
+      inviterName: live ? invitation.invitedBy.name : "",
     },
   };
 }

@@ -550,23 +550,26 @@
       "password": "Password",
       "submit": "Sign in",
       "errors": {
-        "invalidCredentials": "Incorrect email or password."
+        "invalidCredentials": "That email and password don't match. Try again."
       },
-      "forgotPassword": "Forgot your password?"
+      "forgotPassword": "Forgot your password?",
+      "noAccount": "No account? DMuster is invite-only: ask your DM."
     },
     "errors": {
-      "required": "This field is required.",
-      "invalidEmail": "Enter a valid email address.",
-      "nameRequired": "Name is required.",
-      "nameTooLong": "Name is too long.",
-      "passwordTooShort": "Password must be at least 8 characters.",
+      "required": "This one is missing.",
+      "invalidEmail": "That email doesn't look complete. Check it.",
+      "nameRequired": "Tell us your name.",
+      "nameTooLong": "That name is very long. Try a shorter one.",
+      "passwordTooShort": "A little longer: at least 8 characters.",
       "passwordTooLong": "Password is too long: the hash only takes the first 72 bytes into account.",
-      "passwordMismatch": "Passwords do not match.",
+      "passwordMismatch": "The two passwords don't match. Type them again.",
       "emailTooLong": "That email address is too long.",
       "nameInvalidCharacters": "Names may only contain letters, digits, spaces and basic punctuation.",
       "emailTaken": "An account with this email already exists.",
-      "unknown": "Something went wrong. Please try again."
-    }
+      "unknown": "Something went wrong on our side. Try again."
+    },
+    "motto": "May the table find you.",
+    "passwordHint": "At least {{count}} characters."
   },
   "invitations": {
     "title": "Invitations",
@@ -590,16 +593,22 @@
     },
     "accept": {
       "title": "Accept invitation",
-      "subtitle": "Set a password to finish creating your DMuster account.",
-      "joiningCampaign": "You'll join the {{campaign}} campaign.",
       "emailLabel": "Email",
-      "nameLabel": "Name",
+      "nameLabel": "Your name",
       "passwordLabel": "Password",
       "confirmPasswordLabel": "Repeat password",
       "submit": "Create account",
       "signedIn": "You're signed in as {{name}}.",
       "signOut": "Sign out to accept",
-      "backToLogin": "Back to login"
+      "backToLogin": "Back to login",
+      "invitesToTable": "{{name}} invites you to their table",
+      "invitesToApp": "{{name}} invites you to DMuster",
+      "playersAtTable_one": "{{count}} player already at the table",
+      "playersAtTable_other": "{{count}} players already at the table",
+      "createTitle": "Create your account",
+      "nameHint": "This is how the rest of the table will see you.",
+      "join": "Join the table",
+      "characterLater": "You can create your character afterwards."
     },
     "errors": {
       "unauthorized": "You must log in.",

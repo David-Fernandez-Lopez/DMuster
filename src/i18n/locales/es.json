@@ -550,23 +550,26 @@
       "password": "Contraseña",
       "submit": "Entrar",
       "errors": {
-        "invalidCredentials": "Correo o contraseña incorrectos."
+        "invalidCredentials": "Ese correo y esa contraseña no coinciden. Prueba otra vez."
       },
-      "forgotPassword": "¿Has olvidado la contraseña?"
+      "forgotPassword": "¿Has olvidado tu contraseña?",
+      "noAccount": "¿Sin cuenta? DMuster es solo por invitación: pídesela a tu máster."
     },
     "errors": {
-      "required": "Este campo es obligatorio.",
-      "invalidEmail": "Introduce un correo electrónico válido.",
-      "nameRequired": "El nombre es obligatorio.",
-      "nameTooLong": "El nombre es demasiado largo.",
-      "passwordTooShort": "La contraseña debe tener al menos 8 caracteres.",
+      "required": "Nos falta este dato.",
+      "invalidEmail": "Ese correo no parece completo. Revísalo.",
+      "nameRequired": "Dinos cómo te llamas.",
+      "nameTooLong": "Ese nombre es muy largo. Prueba con uno más corto.",
+      "passwordTooShort": "Un poco más larga: al menos 8 caracteres.",
       "passwordTooLong": "La contraseña es demasiado larga: el cifrado solo tiene en cuenta los primeros 72 bytes.",
-      "passwordMismatch": "Las contraseñas no coinciden.",
+      "passwordMismatch": "Las dos contraseñas no coinciden. Escríbelas otra vez.",
       "emailTooLong": "El correo electrónico es demasiado largo.",
       "nameInvalidCharacters": "El nombre solo puede llevar letras, números, espacios y signos de puntuación básicos.",
       "emailTaken": "Ya existe una cuenta con este correo.",
-      "unknown": "Algo ha ido mal. Inténtalo de nuevo."
-    }
+      "unknown": "Algo ha fallado por nuestra parte. Inténtalo de nuevo."
+    },
+    "motto": "Que la mesa os encuentre.",
+    "passwordHint": "Al menos {{count}} caracteres."
   },
   "invitations": {
     "title": "Invitaciones",
@@ -590,16 +593,22 @@
     },
     "accept": {
       "title": "Aceptar invitación",
-      "subtitle": "Crea tu contraseña para completar tu cuenta en DMuster.",
-      "joiningCampaign": "Te unirás a la campaña {{campaign}}.",
       "emailLabel": "Correo electrónico",
-      "nameLabel": "Nombre",
+      "nameLabel": "Tu nombre",
       "passwordLabel": "Contraseña",
       "confirmPasswordLabel": "Repite la contraseña",
       "submit": "Crear cuenta",
       "signedIn": "Has iniciado sesión como {{name}}.",
       "signOut": "Cerrar sesión para aceptar",
-      "backToLogin": "Volver a iniciar sesión"
+      "backToLogin": "Volver a iniciar sesión",
+      "invitesToTable": "{{name}} te invita a su mesa",
+      "invitesToApp": "{{name}} te invita a DMuster",
+      "playersAtTable_one": "{{count}} jugador ya en la mesa",
+      "playersAtTable_other": "{{count}} jugadores ya en la mesa",
+      "createTitle": "Crea tu cuenta",
+      "nameHint": "Así te verá el resto de la mesa.",
+      "join": "Unirme a la mesa",
+      "characterLater": "Después podrás crear tu personaje."
     },
     "errors": {
       "unauthorized": "Debes iniciar sesión.",

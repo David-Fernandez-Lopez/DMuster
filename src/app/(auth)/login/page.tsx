@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 
+import AuthCard from "@/components/auth/AuthCard";
+import AuthHeader from "@/components/auth/AuthHeader";
 import LoginForm from "@/components/auth/LoginForm";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
@@ -35,11 +37,13 @@ export default async function LoginPage({
   const { t } = await getServerTranslation();
 
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-center font-display text-section font-semibold text-ink">
-        {t("auth.login.title")}
-      </h2>
-      <LoginForm showForgotPassword={isMailConfigured} passwordWasReset={reset === "1"} />
-    </div>
+    <>
+      <AuthHeader title={t("common.appName")} motto={t("auth.motto")} />
+      <AuthCard>
+        <h2 className="sr-only">{t("auth.login.title")}</h2>
+        <LoginForm showForgotPassword={isMailConfigured} passwordWasReset={reset === "1"} />
+      </AuthCard>
+      <p className="text-center text-help text-ground-ink">{t("auth.login.noAccount")}</p>
+    </>
   );
 }
