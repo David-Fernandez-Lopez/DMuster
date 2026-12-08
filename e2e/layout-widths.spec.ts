@@ -24,7 +24,7 @@ async function mainWidth(page: Page): Promise<number> {
 const EXPECTED: Record<string, keyof typeof WIDTHS> = {
   "/": "wide",
   "/availability": "list",
-  "/sessions": "list",
+  "/sessions": "wide",
   "/campaigns": "wide",
   "/statistics/group": "wide",
   "/statistics/me": "wide",

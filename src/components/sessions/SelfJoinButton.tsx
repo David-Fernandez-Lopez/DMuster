@@ -11,6 +11,8 @@ interface SelfJoinButtonProps {
   sessionId: string;
   /** The signed-in user, who is the one joining (and the one an Undo removes). */
   viewerId: string;
+  /** `secondary` where it is one of many on the screen («Próximas partidas»). */
+  variant?: "primary" | "secondary";
 }
 
 /**
@@ -25,7 +27,7 @@ interface SelfJoinButtonProps {
  * @param {SelfJoinButtonProps} props
  * @returns {JSX.Element}
  */
-export default function SelfJoinButton({ sessionId, viewerId }: SelfJoinButtonProps) {
+export default function SelfJoinButton({ sessionId, viewerId, variant = "primary" }: SelfJoinButtonProps) {
   const { t } = useTranslation();
   const toast = useToast();
   const router = useRouter();
@@ -76,7 +78,7 @@ export default function SelfJoinButton({ sessionId, viewerId }: SelfJoinButtonPr
   return (
     <div className="flex flex-col gap-1">
       <Button
-        variant="primary"
+        variant={variant}
         onClick={handleClick}
         disabled={isPending}
         className="w-full"

@@ -71,6 +71,8 @@ export type SessionMemberDto = {
    * it out, so an absent value means "not computed", not "free".
    */
   busyIn?: BusySession | null;
+  /** Their active character's name, when known. Only "Próximas partidas" fills it. */
+  character?: string | null;
 };
 
 /**
@@ -93,6 +95,8 @@ export type ConfirmedSessionDetailDto = ConfirmedSessionDto & {
 
 /** A session on the "Próximas partidas" page: the detail DTO plus the full campaign roster. */
 export type UpcomingSessionDto = ConfirmedSessionDetailDto & {
+  /** The campaign's role system, if it has one. */
+  systemName: string | null;
   /** Whether the requesting user is a DM of this session's campaign. */
   viewerIsDm: boolean;
   /**
@@ -322,6 +326,7 @@ export async function listUpcomingSessions(
           name: true,
           tag: true,
           colorSlot: true,
+          system: { select: { name: true } },
           players: {
             select: { userId: true, role: true, user: { select: { name: true } } },
           },
@@ -355,6 +360,12 @@ export async function listUpcomingSessions(
     },
     select: { userId: true, date: true, status: true },
   });
+  const characters = await prisma.character.findMany({
+    where: { campaignId: { in: sessions.map((session) => session.campaignId) }, status: "ACTIVE" },
+    select: { campaignId: true, userId: true, name: true },
+  });
+  const characterByPair = new Map(characters.map((c) => [`${c.campaignId}|${c.userId}`, c.name]));
+
   const statusByDateUser = new Map<string, PlayerStatusValue>();
   for (const row of availabilityRows) {
     statusByDateUser.set(`${toIsoDate(row.date)}|${row.userId}`, row.status);
@@ -387,6 +398,7 @@ export async function listUpcomingSessions(
       name: nameByUser.get(memberId) ?? "",
       isDm: roleByUser.get(memberId) === CampaignRole.DM,
       status: statusByDateUser.get(`${dateIso}|${memberId}`) ?? null,
+      character: characterByPair.get(`${session.campaignId}|${memberId}`) ?? null,
     });
 
     const attendees = [...attendeeIdSet]
@@ -413,6 +425,7 @@ export async function listUpcomingSessions(
       campaignName: session.campaign.name,
       campaignTag: session.campaign.tag,
       campaignColorSlot: session.campaign.colorSlot,
+      systemName: session.campaign.system?.name ?? null,
       date: dateIso,
       startTime: session.startTime,
       durationMinutes: session.durationMinutes,
