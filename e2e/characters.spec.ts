@@ -32,8 +32,6 @@ async function expectNoBlockingViolations(page: Page, include?: string): Promise
  */
 async function academiaCard(page: Page) {
   await page.goto("/campaigns");
-  const section = page.getByRole("button", { name: /Como jugador/ });
-  if ((await section.getAttribute("aria-expanded")) === "false") await section.click();
   await page.locator("main").getByRole("link", { name: "Academia", exact: true }).first().click();
   const card = page.getByRole("region", { name: "Tu personaje" });
   await expect(card).toBeVisible({ timeout: 90_000 });
@@ -141,7 +139,8 @@ test.describe.serial("characters", () => {
       const card = page.getByRole("listitem").filter({ hasText: "Academia" }).first();
       await expect(card.getByText("Tu personaje")).toBeHidden();
 
-      await card.getByRole("link", { name: "Jugadores" }).click();
+      await card.getByRole("button", { name: "Más acciones de Academia" }).click();
+      await page.getByRole("menuitem", { name: "Jugadores" }).click();
       const ana = page.getByRole("listitem").filter({ hasText: "Ana" });
       // The players page compiles on its first visit in the dev server.
       await expect(ana.getByText("Velo", { exact: true })).toBeVisible({ timeout: 90_000 });

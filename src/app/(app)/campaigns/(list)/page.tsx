@@ -1,66 +1,20 @@
-import type { TFunction } from "i18next";
 import { redirect } from "next/navigation";
 
 import CampaignCard from "@/components/campaigns/CampaignCard";
 import CampaignSection from "@/components/campaigns/CampaignSection";
+import ButtonLink from "@/components/ui/ButtonLink";
+import EmptyState from "@/components/ui/EmptyState";
+import Icon from "@/components/ui/Icon";
+import WoodHeader from "@/components/ui/WoodHeader";
 import { CampaignRole } from "@/generated/prisma/enums";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
-import {
-  type CampaignWithRole,
-  listCampaignsForUser,
-} from "@/lib/campaignService";
-import { listCharactersOfUser, type CharacterRow } from "@/lib/characterService";
-import ButtonLink from "@/components/ui/ButtonLink";
-import EmptyState from "@/components/ui/EmptyState";
+import { listCampaignCards, type CampaignCardData } from "@/lib/campaignListService";
 
 /**
- * Renders a group's body: the list of campaign cards, or a muted hint when the
- * group is empty (keeps the two desktop columns aligned).
- *
- * @param {CampaignWithRole[]} campaigns - Campaigns in this group.
- * @param {string} emptyHint - Translated hint shown when the group is empty.
- * @param {string} viewerId - Id of the signed-in user, forwarded to each card.
- * @param {TFunction} t - Server-side translation function.
- * @param {CharacterRow[]} characters - The viewer's characters, for the player cards.
- * @returns {JSX.Element} The list or the empty hint.
- */
-function renderGroupBody(
-  campaigns: CampaignWithRole[],
-  emptyHint: string,
-  viewerId: string,
-  t: TFunction,
-  characters: CharacterRow[],
-) {
-  if (campaigns.length === 0) {
-    return <p className="text-ui text-ground-ink">{emptyHint}</p>;
-  }
-
-  return (
-    <ul className="flex flex-col gap-3">
-      {campaigns.map((campaign) => (
-        <CampaignCard
-          key={campaign.id}
-          campaign={campaign}
-          viewerId={viewerId}
-          t={t}
-          characterName={
-            campaign.role === CampaignRole.PLAYER
-              ? (characters.find((c) => c.campaignId === campaign.id && c.status === "ACTIVE")?.name ?? null)
-              : undefined
-          }
-        />
-      ))}
-    </ul>
-  );
-}
-
-/**
- * Campaigns list page. Shows the campaigns the session user belongs to, split
- * into groups — where they are DM, where they are a player and the archived ones.
- * On desktop the groups are columns (a third one for the archived, when there are any); on mobile they are collapsible accordions (DM
- * open, player collapsed). Reads directly through the service layer; mutations
- * go through the API.
+ * «Mis campañas» (RW-24): the campaigns the viewer runs, then the ones they play, each as a grid of cards, and the archived
+ * ones folded at the end. «Nueva campaña» is the main action: under the header on a phone, inside it from `md`. Reads
+ * through the service layer; mutations go through the API.
  *
  * @returns {Promise<JSX.Element>}
  */
@@ -70,36 +24,31 @@ export default async function CampaignsPage() {
     redirect("/login");
   }
 
-  const { t } = await getServerTranslation();
-  const [campaigns, characters] = await Promise.all([
-    listCampaignsForUser(session.user.id),
-    listCharactersOfUser(session.user.id),
-  ]);
+  const { t, i18n } = await getServerTranslation();
+  const { today, cards } = await listCampaignCards(session.user.id);
+  const live = cards.filter((card) => card.archivedAt === null);
+  const groups: { key: string; cards: CampaignCardData[]; foldable?: boolean }[] = [
+    { key: "dm", cards: live.filter((card) => card.role === CampaignRole.DM) },
+    { key: "player", cards: live.filter((card) => card.role === CampaignRole.PLAYER) },
+    { key: "archived", cards: cards.filter((card) => card.archivedAt !== null), foldable: true },
+  ];
 
-  const activeCampaigns = campaigns.filter((c) => c.archivedAt === null);
-  const archivedCampaigns = campaigns.filter((c) => c.archivedAt !== null);
-  const dmCampaigns = activeCampaigns.filter((c) => c.role === CampaignRole.DM);
-  const playerCampaigns = activeCampaigns.filter(
-    (c) => c.role === CampaignRole.PLAYER,
+  const newCampaign = (className: string) => (
+    <ButtonLink variant="primary" href="/campaigns/new" className={className}>
+      <Icon name="plus" className="h-4 w-4" />
+      {t("campaigns.new")}
+    </ButtonLink>
   );
 
   return (
-    <main className="mx-auto w-full max-w-wide flex-1 px-6 py-8">
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="font-display text-title font-semibold text-ground-ink">
-          {t("campaigns.title")}
-        </h1>
-        <ButtonLink
-          variant="primary"
-          href="/campaigns/new"
-          className="shrink-0"
-        >
-          {t("campaigns.new")}
-        </ButtonLink>
+    <main className="mx-auto w-full max-w-wide flex-1 px-4 py-6">
+      <div className="relative">
+        <WoodHeader as="h1" wrap rune="gebo" title={t("campaigns.title")} className="rounded-[var(--radius-card)]" />
+        {cards.length > 0 ? newCampaign("mt-3 w-full md:absolute md:top-1/2 md:right-16 md:mt-0 md:w-auto md:-translate-y-1/2") : null}
       </div>
 
-      {campaigns.length === 0 ? (
-        <div className="mt-8">
+      {cards.length === 0 ? (
+        <div className="mt-6">
           <EmptyState
             illustration="scroll"
             title={t("campaigns.empty")}
@@ -108,52 +57,28 @@ export default async function CampaignsPage() {
           />
         </div>
       ) : (
-        <div
-          className={`mt-6 flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-6 md:items-start ${
-            archivedCampaigns.length > 0 ? "lg:grid-cols-3" : ""
-          }`}
-        >
-          <CampaignSection
-            title={t("campaigns.groups.dm")}
-            count={dmCampaigns.length}
-            defaultOpen
-          >
-            {renderGroupBody(
-              dmCampaigns,
-              t("campaigns.groups.dmEmpty"),
-              session.user.id,
-              t,
-              characters,
-            )}
-          </CampaignSection>
-          <CampaignSection
-            title={t("campaigns.groups.player")}
-            count={playerCampaigns.length}
-            defaultOpen={false}
-          >
-            {renderGroupBody(
-              playerCampaigns,
-              t("campaigns.groups.playerEmpty"),
-              session.user.id,
-              t,
-              characters,
-            )}
-          </CampaignSection>
-          {archivedCampaigns.length > 0 ? (
-            <CampaignSection
-              title={t("campaigns.groups.archived")}
-              count={archivedCampaigns.length}
-              defaultOpen={false}
-            >
-              {renderGroupBody(
-                archivedCampaigns,
-                t("campaigns.groups.archivedEmpty"),
-                session.user.id,
-                t,
-                characters,
-              )}
-            </CampaignSection>
-          ) : null}
+        <div className="mt-6 flex flex-col gap-6">
+          {groups
+            .filter((group) => group.cards.length > 0)
+            .map((group) => (
+              <CampaignSection
+                key={group.key}
+                title={t(`campaigns.groups.${group.key}`)}
+                count={group.cards.length}
+                foldable={group.foldable}
+              >
+                {group.cards.map((card) => (
+                  <CampaignCard
+                    key={card.id}
+                    campaign={card}
+                    viewerId={session.user.id}
+                    today={today}
+                    locale={i18n.language}
+                    t={t}
+                  />
+                ))}
+              </CampaignSection>
+            ))}
         </div>
       )}
     </main>

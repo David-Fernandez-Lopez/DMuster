@@ -101,7 +101,8 @@ test.describe("the screens", () => {
 
   test("the players page lists each person as a compact row with their character under their name", async ({ page }) => {
     await page.goto("/campaigns");
-    await page.getByRole("listitem").filter({ hasText: "Academia" }).first().getByRole("link", { name: "Jugadores" }).click();
+    await page.getByRole("button", { name: "Más acciones de Academia" }).click();
+    await page.getByRole("menuitem", { name: "Jugadores" }).click();
     const rows = page.getByRole("listitem").filter({ has: page.getByRole("button", { name: /Acciones sobre/ }) });
     await expect(rows.first()).toBeVisible({ timeout: 90_000 });
     expect(await rows.count()).toBeGreaterThan(3);

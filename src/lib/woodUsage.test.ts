@@ -14,6 +14,7 @@ const MAY_USE_WOOD = [
   "components/calendar/", // the calendar frame (RW-20)
   "app/(app)/availability/page.tsx", // the screen header (RW-22)
   "app/(app)/sessions/page.tsx", // the screen header (RW-23)
+  "app/(app)/campaigns/(list)/page.tsx", // the screen header (RW-24)
   "app/dev/", // the showcase
 ];
 

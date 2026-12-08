@@ -163,10 +163,8 @@
     "groups": {
       "dm": "As DM",
       "player": "As player",
-      "dmEmpty": "You're not running any campaigns yet.",
-      "playerEmpty": "You're not playing in any campaign yet.",
       "archived": "Archived",
-      "archivedEmpty": "You have no archived campaigns."
+      "fold": "Fold"
     },
     "role": {
       "DM": "DM",
@@ -319,7 +317,15 @@
       "minimum": "minimum {{count}}"
     },
     "card": {
-      "yourCharacter": "Your character: {{name}}"
+      "noCharacter": "no character",
+      "noDate": "No date",
+      "running": "in progress",
+      "viableDays_one": "{{count}} viable day",
+      "viableDays_other": "{{count}} viable days",
+      "players_one": "{{count}} player",
+      "players_other": "{{count}} players",
+      "played_one": "{{count}} game",
+      "played_other": "{{count}} games"
     },
     "newHint": "You will be its DM. You can invite your table next.",
     "danger": {

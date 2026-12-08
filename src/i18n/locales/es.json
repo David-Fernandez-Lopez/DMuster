@@ -163,10 +163,8 @@
     "groups": {
       "dm": "Como máster",
       "player": "Como jugador",
-      "dmEmpty": "No diriges ninguna campaña todavía.",
-      "playerEmpty": "No juegas en ninguna campaña todavía.",
       "archived": "Archivadas",
-      "archivedEmpty": "No tienes campañas archivadas."
+      "fold": "Plegar"
     },
     "role": {
       "DM": "Máster",
@@ -319,7 +317,15 @@
       "minimum": "mínimo {{count}}"
     },
     "card": {
-      "yourCharacter": "Tu personaje: {{name}}"
+      "noCharacter": "sin personaje",
+      "noDate": "Sin fecha",
+      "running": "en curso",
+      "viableDays_one": "{{count}} día viable",
+      "viableDays_other": "{{count}} días viables",
+      "players_one": "{{count}} jugador",
+      "players_other": "{{count}} jugadores",
+      "played_one": "{{count}} partida",
+      "played_other": "{{count}} partidas"
     },
     "newHint": "Serás su máster. Después podrás invitar a tu mesa.",
     "danger": {

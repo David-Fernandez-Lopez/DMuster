@@ -1,6 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 
 interface CampaignSectionProps {
@@ -8,56 +11,56 @@ interface CampaignSectionProps {
   title: string;
   /** Number of campaigns in the group, shown next to the title. */
   count: number;
-  /** Initial open state on mobile (desktop is always expanded). */
-  defaultOpen: boolean;
-  /** The `<ul>` of campaign cards, or the empty-group hint. */
+  /** The archived group: starts folded and can be folded again. */
+  foldable?: boolean;
+  /** The campaign cards, as `<li>`s. */
   children: React.ReactNode;
 }
 
 /**
- * One campaign group (e.g. "As DM" / "As player"). On mobile it is a collapsible
- * accordion driven by local state; from the `md` breakpoint up the content is
- * always shown and the header stops acting as a toggle, so the two groups sit
- * side by side as columns. The children are server-rendered cards passed
- * through untouched.
+ * One group of «Mis campañas» (RW-24): a heading with its count over a grid of cards, one to three columns. The archived
+ * group starts as a dashed «Archivadas (n)» row and, once opened, gets a rule and a «Plegar» button.
  *
- * @param {CampaignSectionProps} props - Title, count, initial state, children.
- * @returns {JSX.Element} The collapsible/column section.
+ * @param {CampaignSectionProps} props
+ * @returns {JSX.Element}
  */
-export default function CampaignSection({
-  title,
-  count,
-  defaultOpen,
-  children,
-}: CampaignSectionProps) {
-  const [open, setOpen] = useState(defaultOpen);
+export default function CampaignSection({ title, count, foldable = false, children }: CampaignSectionProps) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(!foldable);
   const contentId = useId();
 
   return (
     <section>
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        aria-expanded={open}
-        aria-controls={contentId}
-        className="flex min-h-[44px] w-full items-center gap-2 text-left md:pointer-events-none md:cursor-default"
-      >
-        <h2 className="font-display text-section font-semibold text-ink">{title}</h2>
-        <span className="text-ui font-semibold text-ink-muted">{count}</span>
-        <Icon
-          name="chevron-down"
-          className={`ml-auto h-5 w-5 text-ink-muted transition-transform md:hidden ${
-            open ? "rotate-180" : ""
-          }`}
-        />
-      </button>
-
-      <div
-        id={contentId}
-        className={`mt-3 ${open ? "block" : "hidden"} md:block`}
-      >
-        {children}
-      </div>
+      {!open ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-expanded={false}
+          className="flex min-h-[56px] w-full items-center justify-between gap-2 rounded-[var(--radius-card)] border border-dashed border-border px-4 text-ui font-semibold text-ground-ink hover:border-brand"
+        >
+          {title} ({count})
+          <Icon name="chevron-down" className="h-5 w-5" />
+        </button>
+      ) : (
+        <>
+          <div className="flex min-h-[44px] items-center gap-3">
+            <h2 className="font-display text-section font-semibold text-ground-ink">
+              {title} <span className="text-ui font-semibold">{count}</span>
+            </h2>
+            {foldable ? (
+              <>
+                <span aria-hidden="true" className="flex-1 border-t-[1px] border-border" />
+                <Button variant="secondary" onClick={() => setOpen(false)} aria-expanded aria-controls={contentId}>
+                  {t("campaigns.groups.fold")}
+                </Button>
+              </>
+            ) : null}
+          </div>
+          <ul id={contentId} className="mt-2 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {children}
+          </ul>
+        </>
+      )}
     </section>
   );
 }

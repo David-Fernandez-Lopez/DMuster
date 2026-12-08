@@ -55,7 +55,9 @@ test.describe("as Paola (DM)", () => {
     await expect(items.last()).toHaveText("Eliminar campaña");
     await expect(items.first()).toBeFocused();
     await page.keyboard.press("ArrowDown");
-    await expect(items.first()).toBeFocused(); // a single entry wraps onto itself
+    await expect(items.nth(1)).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect(items.first()).toBeFocused();
     await page.keyboard.press("End");
     await expect(items.last()).toBeFocused();
 
@@ -190,8 +192,6 @@ test.describe("as Ana (player)", () => {
 
   test("leaving a campaign is a ⋯ menu entry with its own dialog", async ({ page }) => {
     await page.goto("/campaigns");
-    const section = page.getByRole("button", { name: /Como jugador/ });
-    if ((await section.getAttribute("aria-expanded")) === "false") await section.click();
     const trigger = page.getByRole("button", { name: /^Más acciones de/ }).first();
     await trigger.click();
     await page.getByRole("menuitem", { name: "Salir de la campaña" }).click();
