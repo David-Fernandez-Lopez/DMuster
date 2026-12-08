@@ -49,7 +49,7 @@ const GENERIC = {
  * Icons of our own, drawn on a 24 × 24 grid for what carries meaning in DMuster: the five
  * answers (each with its own silhouette, so the states never depend on colour), critical and
  * fumble, the confirmed-game seal, and retired and fallen characters. Paths are the design
- * set's (docs/rework/design/icons), kept verbatim.
+ * set's (docs/rework/design/icons), kept verbatim except the seal.
  */
 const OWN = {
   "status-s": <path d="M4.5 12.5l5 5L19.5 7" />,
@@ -73,13 +73,8 @@ const OWN = {
   "status-none": <circle cx="12" cy="12" r="8" strokeDasharray="3 3" />,
   crit: <path d="M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4L12 21.5l-2.4-7.1L2.5 12l7.1-2.4z" fill="currentColor" />,
   fumble: <path d="M14 2L4.5 13.5h6.3L9 22l10.5-12.6h-6.6z" />,
-  seal: (
-    <>
-      <circle cx="12" cy="12" r="9.2" />
-      <circle cx="12" cy="12" r="5.2" />
-      <path d="M12 6.8v10.4M6.8 12h10.4" strokeWidth="1.4" />
-    </>
-  ),
+  // The rune fehu. The design set drew a ringed cross here, too close to the "Celtic cross" far-right groups use.
+  seal: <path d="M9 3v18M9 7.5l6.5-4M9 13l6.5-4" />,
   retired: (
     <>
       <path d="M6 4.5h10a3 3 0 0 1 3 3V19H9a3 3 0 0 1-3-3zM6 4.5a2.2 2.2 0 0 0 0 4.4h3" />

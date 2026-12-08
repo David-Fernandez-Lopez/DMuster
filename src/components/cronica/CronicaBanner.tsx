@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useTranslation } from "react-i18next";
 
 import { closeCronicaBanner } from "@/app/(app)/cronica-actions";
+import ButtonLink from "@/components/ui/ButtonLink";
 import Icon from "@/components/ui/Icon";
 
 /**
@@ -67,7 +67,7 @@ export default function CronicaBanner() {
   return (
     <section
       aria-label={t("cronica.entry.region")}
-      className="relative mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[var(--radius-card)] border-2 border-brand bg-bg-elevated py-4 pl-4 pr-14 text-ink"
+      className="relative flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[var(--radius-card)] border-2 border-brand bg-bg-elevated py-4 pl-4 pr-14 text-ink"
     >
       <Seal />
       <div className="min-w-0 flex-1 basis-40">
@@ -78,9 +78,9 @@ export default function CronicaBanner() {
           </p>
         ) : null}
       </div>
-      <Link href="/cronica/2026" className="btn btn-primary min-h-[44px] px-4 text-ui font-semibold">
+      <ButtonLink variant="primary" href="/cronica/2026">
         {t("cronica.entry.open")}
-      </Link>
+      </ButtonLink>
       <button
         type="button"
         onClick={dismiss}

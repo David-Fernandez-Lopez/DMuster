@@ -12,10 +12,10 @@ const STATUS_STYLE: Record<
   ResponseStatus | "NONE",
   { className: string; labelKey: string; icon: StatusKind }
 > = {
-  YES: { className: "bg-s-soft text-s", labelKey: "date.status.yes", icon: "S" },
-  ONLINE: { className: "bg-o-soft text-o", labelKey: "date.status.online", icon: "O" },
-  MAYBE: { className: "bg-t-soft text-t", labelKey: "date.status.maybe", icon: "T" },
-  NO: { className: "bg-n-soft text-n", labelKey: "date.status.no", icon: "N" },
+  YES: { className: "bg-s-soft text-ink", labelKey: "date.status.yes", icon: "S" },
+  ONLINE: { className: "bg-o-soft text-ink", labelKey: "date.status.online", icon: "O" },
+  MAYBE: { className: "bg-t-soft text-ink", labelKey: "date.status.maybe", icon: "T" },
+  NO: { className: "bg-n-soft text-ink", labelKey: "date.status.no", icon: "N" },
   NONE: {
     className: "border border-border bg-bg text-ink-muted",
     labelKey: "date.status.none",
@@ -49,7 +49,7 @@ export default function StatusPill({ status, busyIn }: StatusPillProps) {
 
   if (busyIn) {
     return (
-      <span title={busyIn.campaignName} className={`${PILL_CLASS} bg-b-soft text-b`}>
+      <span title={busyIn.campaignName} className={`${PILL_CLASS} bg-b-soft text-ink`}>
         <StatusIcon kind="B" className="h-3 w-3" />
         {t("date.status.busy", { tag: busyIn.campaignTag })}
       </span>

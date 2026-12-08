@@ -1,13 +1,13 @@
 import { redirect } from "next/navigation";
 
 import CalendarBoard from "@/components/calendar/CalendarBoard";
-import CronicaBanner from "@/components/cronica/CronicaBanner";
 import MonthNav from "@/components/calendar/MonthNav";
-import StatusIcon from "@/components/status/StatusIcon";
+import SummaryStrip from "@/components/calendar/SummaryStrip";
 import { getServerTranslation } from "@/i18n/server";
-import { getUserAvailability } from "@/lib/availabilityService";
+import { getPendingDayCount, getUserAvailability } from "@/lib/availabilityService";
 import { auth } from "@/lib/auth";
 import { getCalendarViability } from "@/lib/calendarService";
+import { listUpcomingSessions } from "@/lib/confirmedSessionService";
 import { getCronicaEntry } from "@/lib/cronica/entryService";
 import { isValidIsoMonth, monthGridDays } from "@/lib/date";
 import { todayIso } from "@/lib/today";
@@ -49,7 +49,12 @@ export default async function CalendarPage({
     getUserAvailability(session.user.id, rangeStart, rangeEnd),
   ]);
   const holidayDates = holidays.map((holiday) => holiday.date);
-  const entry = await getCronicaEntry(session.user.id);
+  const [entry, upcoming, pending] = await Promise.all([
+    getCronicaEntry(session.user.id),
+    listUpcomingSessions(session.user.id),
+    getPendingDayCount(session.user.id),
+  ]);
+  const next = upcoming.find((s) => s.attendees.some((a) => a.userId === session.user.id)) ?? null;
   const { campaigns, masters, byDate, foreignSessionsByDate } = await getCalendarViability(
     session.user.id,
     rangeStart,
@@ -59,35 +64,9 @@ export default async function CalendarPage({
 
   return (
     <main className="mx-auto w-full max-w-wide flex-1 px-4 py-6">
-      <h1 className="text-center font-display text-title font-semibold text-ground-ink">
-        {t("calendar.title")}
-      </h1>
+      <h1 className="sr-only">{t("calendar.title")}</h1>
 
-      {entry.banner ? <CronicaBanner /> : null}
-
-      <div className="dm-floating-pill mx-auto mt-4 flex w-fit max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2 text-ui">
-        <span className="flex items-center gap-1.5">
-          <StatusIcon kind="S" className="h-3.5 w-3.5 text-s" />
-          {t("calendar.legend.yes")}
-        </span>
-        <span className="flex items-center gap-1.5">
-          <StatusIcon kind="O" className="h-3.5 w-3.5 text-o" />
-          {t("calendar.legend.online")}
-        </span>
-        <span className="flex items-center gap-1.5">
-          <StatusIcon kind="N" className="h-3.5 w-3.5 text-n" />
-          {t("calendar.legend.no")}
-        </span>
-        <span className="flex items-center gap-1.5">
-          <StatusIcon kind="T" className="h-3.5 w-3.5 text-t" />
-          {t("calendar.legend.maybe")}
-        </span>
-        <span className="flex items-center gap-1.5">
-          <StatusIcon kind="B" className="h-3.5 w-3.5 text-b" />
-          {t("calendar.legend.busy")}
-        </span>
-        <span className="italic">{t("calendar.legend.note")}</span>
-      </div>
+      <SummaryStrip next={next} pending={pending} cronica={entry.banner} today={todayIso()} />
 
       <CalendarBoard
         key={month}
@@ -105,17 +84,12 @@ export default async function CalendarPage({
       >
         <MonthNav
           month={month}
-          currentMonth={currentMonth}
           locale={locale}
           prevLabel={t("calendar.prevMonth")}
           nextLabel={t("calendar.nextMonth")}
           todayLabel={t("calendar.today")}
         />
       </CalendarBoard>
-
-      <p className="mt-4 text-center text-ui text-ground-ink md:hidden">
-        {t("calendar.help")}
-      </p>
     </main>
   );
 }
