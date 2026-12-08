@@ -72,7 +72,7 @@ value or note.
   both (the date still cannot be in the future). The time is the wall time of the roll and stays on
   the roll's own date: a roll at 00:21 is dated that day, not moved to the previous session's day.
 - **Arcs** (`CampaignArc`) group a campaign's entries ("Arco 1"). Numbered automatically (highest + 1,
-  under the campaign row lock), optionally named, managed by DMs from the log («Gestionar arcos»). Deleting an arc
+  under the campaign row lock), optionally named, managed by DMs in "Editar campaña". Deleting an arc
   keeps its entries without an arc (`SetNull`); the other arcs are not renumbered.
 - **Validation:** the player must belong to the campaign, an edited date cannot be in the future (today is
   fine), and the arc and session, if given, must belong to the same campaign. Editing keeps the
@@ -288,11 +288,11 @@ and `/forgot-password` / `/reset-password/*` return 404).
   (`Campaign.colorSlot`), never an index computed from the creation order. A single campaign's sheet (`Mis campañas`) uses that
   campaign's colour in all its bars; the answer splits (S/O/T/N donuts) keep the state colours. Answer lead time uses
   `Availability.updatedAt`, so it is shown as approximate (≈). Metrics that point at people or that the yearly wrap will reuse are **hidden on the web, not deleted**: the busiest month, the attendance % ranking, the best month per person, the group's confirmation lead time and each member's "days with No" stay in `metrics.ts` (texts under `statistics.hidden.*`); the cancellation causes are only sent to the campaign's DMs (`getCampaignStats` returns `causes: null` to everyone else). Spec: `design/design_handoff_estadisticas/`
-- **Críticos y pifias (RW-18)**: one component (`DiceEventsView`) for `/rolls` and a campaign's tab. **La mesa** (`TableCards`, rules in `rollsSummary.ts`): a card per selectable member, alphabetical by character or player and never by score, counting the rolls of their
-  active character **plus those with no character**, with «Le sonríe» / «Le traiciona» (most frequent skill or attribute); retired and fallen characters get their own line underneath, linking to their rolls (`?characterId=`). `/rolls` shows one table per campaign.
-  **Tiradas** (`RollList`): newest first and paged, a compact list on a phone and a table with the arc and a ⋯ (edit, delete with Undo) from `md`; pressing a roll opens its detail. Filters by campaign, player, type and arc stay in the URL (in a panel on a phone,
-  in line from `md`, each also a removable chip). **«Anotar»** is the one main action (floating on a phone); each card's counts are «+» buttons that open the form with that player and kind. The form asks who → what → skill (the player's most used first), its button
-  naming the roll («Anotar crítico de Shallan»); date and time stay automatic. DMs manage the arcs from the log («Gestionar arcos», a panel; deleting one confirms). **Colour never travels alone**: `DiceKindPill` uses the `crit` / `fumble` tokens, with a star and a
+- **Críticos y pifias (RW-18)**: a campaign's tab (`/campaigns/[id]/rolls`, `DiceEventsView`). There is **no global log**: `/rolls` only redirects to `/campaigns` and the navigation bar has no entry for it. **La mesa** (`TableCards`, rules in `rollsSummary.ts`): a card per selectable member, alphabetical by character or player and never by score, counting the rolls of their
+  active character **plus those with no character**, with «Le sonríe» / «Le traiciona» (most frequent skill or attribute); retired and fallen characters get their own line underneath, linking to their rolls (`?characterId=`).
+  **Tiradas** (`RollList`): newest first, ten to a page, a compact list on a phone and a table with the arc and a ⋯ (edit, delete with Undo) from `md`; pressing a roll opens its detail. A long label is cut with «…» in its pill; the detail panel is titled with the entry and carries the hand-written text (a Lore, a Personalizado) as its subtitle, in full. Filters by player, type and arc stay in the URL (in a panel on a phone,
+  in line from `md`) and are cleared by choosing «Todos»: no chips, except for the retired or fallen character one, which has no select. There is **no «Anotar» button**: each card's counts are «+» buttons that open the form with that player and kind, and that is how a roll is logged. The form asks who → what → skill (the player's most used first), its button
+  naming the roll («Anotar crítico de Shallan»); date and time stay automatic. Arcs are managed in Ajustes (deleting one confirms). **Colour never travels alone**: `DiceKindPill` uses the `crit` / `fumble` tokens, with a star and a
   solid edge for a critical and a bolt, a dashed edge and hatching for a fumble.
 - **Crónica 2026** (`/cronica/2026`, opens 28-12): a yearly chronicle per player (handoff in `docs/cronica/`, local).
   Pure screen logic in `src/lib/cronica/` (ported from the handoff, tested against its reference output); the year is
@@ -380,9 +380,9 @@ and `/forgot-password` / `/reset-password/*` return 404).
   our four illustrations: rune, dice, map, scroll; a chronicler's phrase and one action or your own controls) and `Skeleton` / `SkeletonGroup` (`motion-safe` pulse, announced once). The pieces
   they replaced are gone and `uiKit.test.ts` checks that each is imported by a real screen.
 - **Wooden navigation bar (RW-14)** (`src/components/nav/`): `NavBar` (server) is a `WoodBar` inside a sticky `z-10` wrapper, over the `Panel` overlay's `z-[5]`. **From `xl` (1280 px)**
-  five destinations (Calendario, Próximas partidas, Mi disponibilidad, Campañas, Críticos y pifias; `NavLinks`, one line each, 44 px, `wood-muted`; the current one takes the
+  four destinations (Calendario, Próximas partidas, Mi disponibilidad, Campañas; `NavLinks`, one line each, 44 px, `wood-muted`; the current one takes the
   `[aria-current="page"]` pill of `globals.css`) sit in a row and the logo is `BrandMark`. **The ☰ (`NavMenu`, `MenuToggleIcon`) is at every width**, at the right end, with a wooden
-  dropdown: Estadísticas (not used often enough for the bar), Gestionar festivos (only for a DM of some campaign), Perfil and logout; below `xl` it also lists the five main
+  dropdown: Estadísticas (not used often enough for the bar), Gestionar festivos (only for a DM of some campaign), Perfil and logout; below `xl` it also lists the four main
   destinations. Below `xl` its button carries the counter. The counter
   (`PendingBadge`, amber `t-fill` with `on-status`, `99+` cap, words for screen readers: «N días por responder», also in the ☰'s name) is `getPendingDayCount`
   (`availabilityService.ts`): the same list `/availability` builds, so it **is** the Pendientes tab; answering a day calls `router.refresh()` so it follows. **The runes**
@@ -391,9 +391,9 @@ and `/forgot-password` / `/reset-password/*` return 404).
   and never with `prefers-reduced-motion`, which keeps dagaz still (`brandMark.test.ts` pins all of it). Wood is structure only: the bar and its panel, never buttons or cards.
 - **Campaign detail (RW-15)** (`/campaigns/[id]`): the layout shows «← Campañas», `CampaignHeader` (wood: badge, name, «system · DM(s) · N players», built by `campaignSubtitle`, and `ArchivedSeal`) and
   route `Tabs`: **Resumen**, **Jugadores** (any member; a DM of a live campaign manages, everyone else reads; see below), **Críticos y pifias** and **Ajustes** (DMs only,
-  404 for the rest: form, archive). `/edit` redirects to `/settings`. The layout is not re-run between tabs, so **each page checks the viewer itself**; non-members get 404. The page is
-  `max-w-wide` and the tab content fills it: from `lg`, Jugadores is a card per person two to a row, all the same height, with the DM's marked by a brand tint and a thicker edge (`CompactRow highlight`) and Ajustes two columns (details | archive). In Mis campañas the archived ones get a third column. **An archived campaign is read-only in the interface only** (the API is unchanged): no player, character or settings
-  controls (Ajustes keeps only «Desarchivar»), and its log offers no logging, editing or deleting anywhere, `/rolls` included (`DiceEventCampaignContext.archived`).
+  404 for the rest: form, arcs, archive). `/edit` redirects to `/settings`. The layout is not re-run between tabs, so **each page checks the viewer itself**; non-members get 404. The page is
+  `max-w-wide` and the tab content fills it: from `lg`, Jugadores is a card per person two to a row, all the same height, with the DM's marked by a brand tint and a thicker edge (`CompactRow highlight`) and Ajustes two columns (details | arcs, archive). In Mis campañas the archived ones get a third column. **An archived campaign is read-only in the interface only** (the API is unchanged): no player, character or settings
+  controls (Ajustes keeps only «Desarchivar»), and its log offers no logging, editing or deleting anywhere (`DiceEventCampaignContext.archived`).
 - **Campaign summary (RW-16)** (`campaigns/[id]/page.tsx`, data in `campaignSummaryService`, rules in `campaignSummary.ts`): **Próxima partida** (seal, date, start – end, «En N días», who plays / said no / has not answered) or, with no date,
   the viable days **from today to the end of next month** (six, then «y N más»), each linking to its month; **Tu personaje** (players); **La campaña** (description and figures: games, hours, then average attendance and rhythm for the DM or your own
   attendance for a player, and «Ver estadísticas»); and from `lg` **En la mesa** (DM first, optional tags, the requirements line). **One main action at most** (`primaryAction`): add players (DM, empty table), «Apuntarme» (whoever can still join), «Ver días

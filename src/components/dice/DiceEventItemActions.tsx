@@ -80,7 +80,7 @@ export default function DiceEventItemActions({
       </div>
       {editing ? (
         <DiceEventFormModal
-          campaigns={[campaign]}
+          campaign={campaign}
           viewerId={viewerId}
           today={today}
           event={event}

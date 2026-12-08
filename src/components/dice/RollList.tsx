@@ -7,20 +7,17 @@ import DiceEventFormModal, { type DiceEventFormValues } from "@/components/dice/
 import DiceEventItemActions from "@/components/dice/DiceEventItemActions";
 import DiceKindPill from "@/components/dice/DiceKindPill";
 import { useDeleteRoll } from "@/components/dice/useDeleteRoll";
-import CampaignBadge from "@/components/ui/CampaignBadge";
 import CharacterName from "@/components/ui/CharacterName";
 import Menu from "@/components/ui/Menu";
 import Panel from "@/components/ui/Panel";
 import { useHiddenIds } from "@/components/ui/toast/ToastProvider";
 import { toUtcDate } from "@/lib/date";
 import type { DiceEventCampaignContext, DiceEventRow } from "@/lib/diceEventService";
-import { skillLabel } from "@/lib/diceSkillLabel";
+import { skillLabel, skillName } from "@/lib/diceSkillLabel";
 
 interface RollListProps {
   rows: DiceEventRow[];
-  campaigns: DiceEventCampaignContext[];
-  /** The log spans several campaigns: each roll names its own. */
-  showCampaign: boolean;
+  campaign: DiceEventCampaignContext;
   viewerId: string;
   /** "YYYY-MM-DD" of today. */
   today: string;
@@ -50,7 +47,7 @@ const valuesOf = (row: DiceEventRow): DiceEventFormValues => ({
  * @param {RollListProps} props
  * @returns {JSX.Element}
  */
-export default function RollList({ rows, campaigns, showCampaign, viewerId, today }: RollListProps) {
+export default function RollList({ rows, campaign, viewerId, today }: RollListProps) {
   const { t, i18n } = useTranslation();
   const hidden = useHiddenIds();
   const deleteRoll = useDeleteRoll();
@@ -72,8 +69,7 @@ export default function RollList({ rows, campaigns, showCampaign, viewerId, toda
       : arc.name
         ? t("diceEvents.arcLabelNamed", { number: arc.number, name: arc.name })
         : t("diceEvents.arcLabel", { number: arc.number });
-  const campaignOf = (row: DiceEventRow) => campaigns.find((c) => c.id === row.campaignId)!;
-  const isDm = (row: DiceEventRow) => campaignOf(row).members.find((m) => m.userId === row.userId)?.role === "DM";
+  const isDm = (row: DiceEventRow) => campaign.members.find((m) => m.userId === row.userId)?.role === "DM";
   const who = (row: DiceEventRow) => (
     <CharacterName
       context="table"
@@ -111,23 +107,21 @@ export default function RollList({ rows, campaigns, showCampaign, viewerId, toda
                   {row.time}
                 </time>
                 <span className="flex min-w-0 items-center gap-2 text-ui">
-                  {showCampaign ? (
-                    <CampaignBadge tag={row.campaignTag} colorSlot={row.campaignColorSlot} labelled />
-                  ) : null}
                   {who(row)}
                 </span>
-                <span className="flex min-w-0 justify-end md:justify-start">
+                {/* Capped, so a long detail is cut with «…» instead of covering the name; the detail panel has it in full. */}
+                <span className="flex min-w-0 max-w-36 justify-end md:max-w-64 md:justify-start">
                   <DiceKindPill
                     kind={row.kind}
                     onClick={() => setOpen({ row, edit: false })}
                     aria-label={`${t(`diceEvents.kind.${row.kind}`)}: ${skillLabel(row.skill, row.detail, i18n.language)}`}
                   >
-                    <span className="truncate">{skillLabel(row.skill, row.detail, i18n.language)}</span>
+                    <span className="min-w-0 truncate">{skillLabel(row.skill, row.detail, i18n.language)}</span>
                   </DiceKindPill>
                 </span>
                 <span className="hidden truncate text-help text-ink-muted md:block">{arcName(row.arc)}</span>
                 <span className="hidden md:block">
-                  {campaignOf(row).archived ? null : (
+                  {campaign.archived ? null : (
                     <Menu
                       label={t("menu.roll", { name: row.character?.name ?? row.userName })}
                       items={[
@@ -144,7 +138,11 @@ export default function RollList({ rows, campaigns, showCampaign, viewerId, toda
       </div>
 
       {shown && !open.edit ? (
-        <Panel title={skillLabel(shown.skill, shown.detail, i18n.language)} onClose={() => setOpen(null)}>
+        <Panel
+          title={skillName(shown.skill, i18n.language)}
+          subtitle={shown.detail ?? undefined}
+          onClose={() => setOpen(null)}
+        >
           <DiceKindPill kind={shown.kind}>{t(`diceEvents.kind.${shown.kind}`)}</DiceKindPill>
           <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-ui">
             {(
@@ -152,7 +150,6 @@ export default function RollList({ rows, campaigns, showCampaign, viewerId, toda
                 [t("diceEvents.form.player"), who(shown)],
                 [t("diceEvents.cell.type"), t(`diceEvents.categoryOne.${shown.skill.category}`)],
                 [t("diceEvents.cell.when"), [day(shown.date), shown.time].filter(Boolean).join(" · ")],
-                [t("diceEvents.form.campaign"), showCampaign ? shown.campaignName : null],
                 [t("diceEvents.form.arc"), arcName(shown.arc)],
                 [t("diceEvents.cell.loggedBy"), shown.createdByName],
                 [t("diceEvents.cell.originalText"), shown.originalText],
@@ -169,7 +166,7 @@ export default function RollList({ rows, campaigns, showCampaign, viewerId, toda
           </dl>
           <DiceEventItemActions
             event={valuesOf(shown)}
-            campaign={campaignOf(shown)}
+            campaign={campaign}
             viewerId={viewerId}
             today={today}
             onEdit={() => setOpen({ row: shown, edit: true })}
@@ -180,7 +177,7 @@ export default function RollList({ rows, campaigns, showCampaign, viewerId, toda
 
       {shown && open.edit ? (
         <DiceEventFormModal
-          campaigns={[campaignOf(shown)]}
+          campaign={campaign}
           viewerId={viewerId}
           today={today}
           event={valuesOf(shown)}

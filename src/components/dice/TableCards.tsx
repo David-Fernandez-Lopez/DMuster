@@ -39,15 +39,16 @@ export default function TableCards({ campaign, cards, viewerId, today }: TableCa
           const heading = card.characterName ?? card.name;
           const under = card.characterName ? card.name : t(card.isDm ? "characters.npc" : "characters.noneOther");
           return (
-            <li key={card.userId} className="min-w-0 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-3">
+            <li key={card.userId} className="min-w-0 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-2 sm:p-3">
               <p className="truncate font-display text-card font-semibold text-ink">{heading}</p>
               <p className="truncate text-help text-ink-muted">{under}</p>
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              {/* Always side by side: two equal columns, whatever the numbers inside. */}
+              <div className="mt-2 grid grid-cols-2 gap-1">
                 {(["CRITICAL", "FUMBLE"] as const).map((kind) => {
                   const count = kind === "CRITICAL" ? card.critical : card.fumble;
                   const kindName = t(`diceEvents.kind.${kind}`);
                   return campaign.archived ? (
-                    <DiceKindPill key={kind} kind={kind}>
+                    <DiceKindPill key={kind} kind={kind} className="min-w-0 justify-center !px-1">
                       <span className="sr-only">{kindName}: </span>
                       {count}
                     </DiceKindPill>
@@ -55,6 +56,7 @@ export default function TableCards({ campaign, cards, viewerId, today }: TableCa
                     <DiceKindPill
                       key={kind}
                       kind={kind}
+                      className="min-w-0 justify-center !gap-0.5 !px-0 tabular-nums"
                       onClick={() => setAdding({ userId: card.userId, kind })}
                       aria-label={t("diceEvents.table.addFor", { count, kind: kindName.toLowerCase(), name: heading })}
                     >
@@ -83,7 +85,7 @@ export default function TableCards({ campaign, cards, viewerId, today }: TableCa
       </ul>
       {adding ? (
         <DiceEventFormModal
-          campaigns={[campaign]}
+          campaign={campaign}
           viewerId={viewerId}
           today={today}
           initialUserId={adding.userId}

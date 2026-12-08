@@ -205,8 +205,8 @@ function toRow(row: Prisma.DiceEventGetPayload<{ select: typeof ROW_SELECT }>): 
 
 /**
  * Lists the log entries the viewer may see: those of any campaign they belong
- * to (any member sees everything in their campaigns). Used by the global
- * `/rolls` page and, with `campaignId`, by a campaign's tab. A `campaignId` the
+ * to (any member sees everything in their campaigns). A campaign's log passes
+ * its `campaignId`; one the
  * viewer does not belong to simply matches nothing. Newest first.
  *
  * @param {string} viewerId - Id of the signed-in user.

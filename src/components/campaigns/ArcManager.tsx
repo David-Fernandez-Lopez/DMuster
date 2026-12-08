@@ -16,7 +16,7 @@ interface ArcManagerProps {
 }
 
 /**
- * DM controls (in the log's «Gestionar arcos» panel) for a campaign's arcs: add the next one, rename one, or delete
+ * DM card (in the campaign's Ajustes) to manage its arcs: add the next one, rename one, or delete
  * one (its log entries stay, without an arc). Each action goes through the arcs
  * API and refreshes the server-rendered page; a failure shows the translated
  * error under the card.
@@ -73,8 +73,9 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
     "min-h-[44px] min-w-0 flex-1 rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ink outline-none focus:border-brand";
 
   return (
-    <div>
-      <p className="text-ui text-ink-muted">{t("arcs.description")}</p>
+    <section className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
+      <h2 className="font-display text-section font-semibold text-ink">{t("arcs.title")}</h2>
+      <p className="mt-1 text-ui text-ink-muted">{t("arcs.description")}</p>
 
       {arcs.length === 0 ? <p className="mt-4 text-ui text-ink-muted">{t("arcs.empty")}</p> : null}
 
@@ -165,6 +166,6 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
         pending={removal.pending}
         error={removal.error}
       />
-    </div>
+    </section>
   );
 }

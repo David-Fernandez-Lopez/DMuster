@@ -47,7 +47,7 @@ export default function WoodHeader({
       {avatar}
       <div className="min-w-0 flex-1">
         <Heading id={titleId} className={`dm-wood-text font-display text-name text-wood-ink ${wrap ? "break-words" : "truncate"}`}>{title}</Heading>
-        {subtitle ? <p className="text-help text-wood-muted">{subtitle}</p> : null}
+        {subtitle ? <p className="text-help text-wood-muted [overflow-wrap:anywhere]">{subtitle}</p> : null}
       </div>
       {rune ? <Rune name={rune} size={28} /> : null}
       {actions}

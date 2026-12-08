@@ -27,12 +27,5 @@ export default async function CampaignRollsPage({ params, searchParams }: Campai
     notFound();
   }
 
-  return (
-    <DiceEventsView
-      viewerId={session.user.id}
-      searchParams={await searchParams}
-      basePath={`/campaigns/${id}/rolls`}
-      scopedCampaignId={id}
-    />
-  );
+  return <DiceEventsView viewerId={session.user.id} searchParams={await searchParams} campaignId={id} />;
 }

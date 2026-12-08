@@ -18,7 +18,6 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "statistics": "Statistics",
-    "rolls": "Crits & fumbles",
     "pendingDays_one": "{{count}} day to answer",
     "pendingDays_other": "{{count}} days to answer",
     "primary": "Main navigation"
@@ -718,11 +717,8 @@
   },
   "diceEvents": {
     "title": "Crits & fumbles",
-    "scope": "The group's log of critical hits and fumbles. Any member of a campaign can add, fix or delete its entries.",
-    "add": "Log one",
     "edit": "Edit",
     "delete": "Delete",
-    "noCampaigns": "You don't belong to any campaign yet.",
     "total": "Entries: {{count}}",
     "createdBy": "Logged by {{name}}",
     "kind": {
@@ -734,7 +730,6 @@
     "form": {
       "createTitle": "Log a roll",
       "editTitle": "Edit entry",
-      "campaign": "Campaign",
       "player": "Player",
       "kind": "Type",
       "skill": "Skill or condition",
@@ -757,7 +752,6 @@
     },
     "filters": {
       "title": "Filters",
-      "campaign": "Campaign",
       "player": "Player",
       "kind": "Type",
       "arc": "Arc",
@@ -794,7 +788,7 @@
       "dmHidden": "This campaign does not log the DM's crits and fumbles."
     },
     "emptyTitle": "No crits or fumbles yet",
-    "emptyText": "Log the first roll and it will show up here.",
+    "emptyText": "Tap a count under “The table” and the first roll will show up here.",
     "emptyFilteredTitle": "Nothing with these filters",
     "emptyFilteredText": "No entry matches. Try removing a filter.",
     "cell": {
@@ -830,7 +824,8 @@
       "left": {
         "FALLEN": "{{name}} ({{player}}, fallen) left {{criticals}} and {{fumbles}}.",
         "RETIRED": "{{name}} ({{player}}, retired) left {{criticals}} and {{fumbles}}."
-      }
+      },
+      "hint": "Tap a count to log a roll"
     }
   },
   "arcs": {
@@ -852,7 +847,6 @@
       "validation": "Check the form fields.",
       "nameTooLong": "The name is too long."
     },
-    "manage": "Manage arcs",
     "confirmTitle": "Delete arc {{number}}?"
   },
   "characters": {

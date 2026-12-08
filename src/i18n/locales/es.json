@@ -18,7 +18,6 @@
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "statistics": "Estadísticas",
-    "rolls": "Críticos y pifias",
     "pendingDays_one": "{{count}} día por responder",
     "pendingDays_other": "{{count}} días por responder",
     "primary": "Navegación principal"
@@ -718,11 +717,8 @@
   },
   "diceEvents": {
     "title": "Críticos y pifias",
-    "scope": "Registro de los críticos y pifias del grupo. Cualquier miembro de una campaña puede anotar, corregir o borrar sus entradas.",
-    "add": "Anotar",
     "edit": "Editar",
     "delete": "Eliminar",
-    "noCampaigns": "Todavía no perteneces a ninguna campaña.",
     "total": "Entradas: {{count}}",
     "createdBy": "Anotado por {{name}}",
     "kind": {
@@ -734,7 +730,6 @@
     "form": {
       "createTitle": "Anotar tirada",
       "editTitle": "Editar entrada",
-      "campaign": "Campaña",
       "player": "Jugador",
       "kind": "Tipo",
       "skill": "Habilidad o condición",
@@ -757,7 +752,6 @@
     },
     "filters": {
       "title": "Filtros",
-      "campaign": "Campaña",
       "player": "Jugador",
       "kind": "Tipo",
       "arc": "Arco",
@@ -794,7 +788,7 @@
       "dmHidden": "Esta campaña no registra los críticos y pifias del máster."
     },
     "emptyTitle": "Aún no hay críticos ni pifias",
-    "emptyText": "Anota la primera tirada y aparecerá aquí.",
+    "emptyText": "Pulsa un contador de «La mesa» y la primera tirada aparecerá aquí.",
     "emptyFilteredTitle": "Nada con estos filtros",
     "emptyFilteredText": "Ninguna entrada coincide. Prueba a quitar algún filtro.",
     "cell": {
@@ -830,7 +824,8 @@
       "left": {
         "FALLEN": "{{name}} ({{player}}, caído) dejó {{criticals}} y {{fumbles}}.",
         "RETIRED": "{{name}} ({{player}}, retirado) dejó {{criticals}} y {{fumbles}}."
-      }
+      },
+      "hint": "Pulsa un contador para anotar"
     }
   },
   "arcs": {
@@ -852,7 +847,6 @@
       "validation": "Revisa los campos del formulario.",
       "nameTooLong": "El nombre es demasiado largo."
     },
-    "manage": "Gestionar arcos",
     "confirmTitle": "¿Eliminar el arco {{number}}?"
   },
   "characters": {

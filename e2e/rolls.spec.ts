@@ -1,9 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Page } from "@playwright/test";
 
+import { campaignPath } from "./campaigns";
 import { storageStatePath } from "./env";
 
-// RW-18 · the critical and fumble log: «La mesa», the rolls, «Anotar» and the arcs. Academia hides its DM's rolls, has one
+// RW-18 · a campaign's critical and fumble log: «La mesa», the rolls and «Anotar». Academia hides its DM's rolls, has one
 // arc and a fallen character (David's Kaladin).
 test.setTimeout(240_000); // pages compile on first visit in the dev server
 
@@ -15,29 +16,63 @@ test.setTimeout(240_000); // pages compile on first visit in the dev server
  * @returns {Promise<void>}
  */
 async function openLog(page: Page, name: string): Promise<void> {
-  await page.goto("/campaigns");
-  // The groups only fold on a phone (on desktop their heading is not clickable).
-  const section = page.getByRole("button", { name: /Como jugador/ });
-  if (page.viewportSize()!.width < 768 && (await section.getAttribute("aria-expanded")) === "false") await section.click();
-  const href = await page.locator("main").getByRole("link", { name, exact: true }).first().getAttribute("href");
-  await page.goto(`${href}/rolls`);
+  await page.goto(`${await campaignPath(page, name)}/rolls`);
   await expect(page.getByRole("heading", { name: "Tiradas" })).toBeVisible({ timeout: 90_000 });
 }
 
 const rows = (page: Page) => page.locator("[data-roll-list] > li");
-const table = (page: Page) => page.locator("main section[aria-label='Academia']");
+const table = (page: Page) => page.locator("main section[aria-label='La mesa']");
 /** How far the page can be scrolled sideways. */
 const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
 test.describe("on a phone", () => {
   test.use({ storageState: storageStatePath("paola"), viewport: { width: 390, height: 844 } });
 
-  test("neither page scrolls sideways", async ({ page }) => {
+  test("nothing scrolls sideways and each card keeps its two counts side by side", async ({ page }) => {
     await openLog(page, "Academia");
     expect(await overflow(page)).toBe(0);
-    await page.goto("/rolls");
-    await expect(page.getByRole("heading", { name: "Tiradas" })).toBeVisible({ timeout: 90_000 });
+    for (const width of [360, 390, 800, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const card of await table(page).getByRole("listitem").all()) {
+        const [critical, fumble] = await card.getByRole("button").all();
+        // Whatever the number inside: try a four-digit one.
+        await critical.evaluate((el) => (el.childNodes[1].textContent = "9999"));
+        expect((await fumble.boundingBox())!.y).toBe((await critical.boundingBox())!.y);
+        expect(await critical.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+      }
+    }
+  });
+
+  test("a long hand-written text is cut in the list and read in full in the roll's detail", async ({ page }) => {
+    const text = "A".repeat(40);
+    await openLog(page, "Academia");
+    await table(page).getByRole("button", { name: /^Anotar pifia de Lift/ }).click();
+    const panel = page.getByRole("dialog");
+    await panel.getByRole("combobox", { name: "Habilidad o condición" }).fill("Personalizado");
+    await panel.locator('[role="option"]').filter({ hasText: "Personalizado" }).first().click();
+    await panel.getByRole("textbox").last().fill(text);
+    await panel.getByRole("button", { name: "Anotar pifia de Lift" }).click();
+    await expect(panel).toBeHidden({ timeout: 90_000 });
+
+    const row = rows(page).filter({ hasText: text });
+    const pill = row.getByRole("button", { name: new RegExp(text) });
+    const name = row.getByText("Adri", { exact: true });
+    const nameBox = (await name.boundingBox())!;
+    expect((await pill.boundingBox())!.x).toBeGreaterThanOrEqual(nameBox.x + nameBox.width);
     expect(await overflow(page)).toBe(0);
+
+    await pill.click();
+    await expect(panel.getByRole("heading", { name: "Personalizado", exact: true })).toBeVisible();
+    await expect(panel.getByText(text, { exact: true })).toBeVisible();
+    expect(await panel.getByText(text, { exact: true }).evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Deshacer" }).click();
+    await expect(row).toHaveCount(0, { timeout: 30_000 });
+  });
+
+  test("the old global address lands on the campaigns", async ({ page }) => {
+    await page.goto("/rolls");
+    await expect(page).toHaveURL(/\/campaigns$/, { timeout: 90_000 });
   });
 
   test("«+» opens the form with who and what chosen, suggests their most used skill and can be undone", async ({ page }) => {
@@ -57,7 +92,7 @@ test.describe("on a phone", () => {
     await expect(rows(page)).toHaveCount(before, { timeout: 30_000 });
   });
 
-  test("the filters open in a panel and leave a chip that removes them", async ({ page }) => {
+  test("the filters open in a panel and «Todos» clears them, with no chips", async ({ page }) => {
     await openLog(page, "Academia");
     const all = await rows(page).count();
     await page.getByRole("button", { name: "Filtros", exact: true }).click();
@@ -65,7 +100,10 @@ test.describe("on a phone", () => {
     await expect(rows(page)).not.toHaveCount(all, { timeout: 60_000 });
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: "Filtros (1)" })).toBeVisible();
-    await page.getByRole("button", { name: "Quitar filtro: Pifia" }).click();
+    await expect(page.getByRole("button", { name: /^Quitar filtro/ })).toHaveCount(0);
+    await page.getByRole("button", { name: "Filtros (1)" }).click();
+    await page.getByRole("dialog").getByLabel("Tipo").selectOption("");
+    await page.keyboard.press("Escape");
     await expect(rows(page)).toHaveCount(all, { timeout: 60_000 });
   });
 
@@ -98,33 +136,33 @@ test.describe("on a phone", () => {
 test.describe("as the DM on desktop", () => {
   test.use({ storageState: storageStatePath("paola"), viewport: { width: 1280, height: 900 } });
 
-  test("has the table with its ⋯, one main action, the arcs panel and no card of their own", async ({ page }) => {
+  test("has the table with its ⋯, no other add button, no card of their own, and the arcs in Ajustes", async ({ page }) => {
     await openLog(page, "Academia");
-    await expect(page.locator("main .dm-btn-primary")).toHaveCount(1);
+    await expect(page.getByRole("button", { name: "Anotar", exact: true })).toHaveCount(0);
     await expect(rows(page).first().getByRole("button", { name: /^Acciones de la tirada/ })).toBeVisible();
     await expect(table(page).getByRole("listitem").filter({ hasText: "Paola" })).toHaveCount(0); // showDmRolls off
+    await expect(page.getByRole("button", { name: "Gestionar arcos" })).toHaveCount(0);
 
-    await page.getByRole("button", { name: "Gestionar arcos" }).click();
-    const panel = page.getByRole("dialog");
-    await expect(panel.getByRole("textbox").first()).toHaveValue("El examen");
-    await expect(panel.getByRole("textbox").last()).toHaveAttribute("placeholder", "Arco 2");
-    await panel.getByRole("button", { name: "Eliminar" }).click();
+    await page.goto(page.url().replace(/rolls$/, "settings"));
+    const arcs = page.locator("main section").filter({ has: page.getByRole("heading", { name: "Arcos" }) });
+    await expect(arcs.getByRole("textbox").first()).toHaveValue("El examen", { timeout: 90_000 });
+    await expect(arcs.getByRole("textbox").last()).toHaveAttribute("placeholder", "Arco 2");
+    await arcs.getByRole("button", { name: "Eliminar" }).click();
     await expect(page.getByRole("dialog", { name: "¿Eliminar el arco 1?" })).toBeVisible();
     await page.keyboard.press("Escape");
   });
 
   test("a campaign that shows the DM's rolls gives them a card", async ({ page }) => {
     await openLog(page, "Verkko");
-    await expect(page.locator("main section[aria-label='Verkko'] li").filter({ hasText: "Sergio" })).toHaveCount(1);
+    await expect(table(page).getByRole("listitem").filter({ hasText: "Sergio" })).toHaveCount(1);
   });
 });
 
 test.describe("as a player", () => {
   test.use({ storageState: storageStatePath("ana"), viewport: { width: 1280, height: 900 } });
 
-  test("logs but does not manage arcs", async ({ page }) => {
+  test("can log", async ({ page }) => {
     await openLog(page, "Academia");
-    await expect(page.getByRole("button", { name: "Anotar", exact: true })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Gestionar arcos" })).toHaveCount(0);
+    await expect(table(page).getByRole("button", { name: /^Anotar crítico de/ }).first()).toBeVisible();
   });
 });

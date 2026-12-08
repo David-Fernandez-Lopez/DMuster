@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Locator, type Page } from "@playwright/test";
 
+import { campaignPath } from "./campaigns";
 import { storageStatePath } from "./env";
 
 // RW-12 · the Undo toast (answers, rolls) and the panel (a bottom sheet on a phone, centred on desktop).
@@ -100,11 +101,11 @@ test.describe("the Undo toast for rolls", () => {
     test.use({ storageState: storageStatePath("ana"), viewport: { width: 1280, height: 900 } });
 
     test("a new roll can be taken back, and is gone after a reload", async ({ page }) => {
-      await page.goto("/rolls");
+      await page.goto(`${await campaignPath(page, "Academia")}/rolls`);
       const items = page.locator("[data-roll-list] > li");
       const before = await items.count();
 
-      await page.getByRole("button", { name: "Anotar", exact: true }).first().click();
+      await page.getByRole("button", { name: /^Anotar crítico de/ }).first().click();
       const panel = page.getByRole("dialog");
       await expect(panel).toBeVisible();
       await panel.getByLabel("Habilidad o condición").click();
@@ -131,7 +132,7 @@ test.describe("the Undo toast for rolls", () => {
     test.use({ storageState: storageStatePath("paola"), viewport: { width: 1280, height: 900 } });
 
     test("the entry hides at once, Undo brings it back, and without Undo it is deleted when the toast ends", async ({ page }) => {
-      await page.goto("/rolls");
+      await page.goto(`${await campaignPath(page, "Academia")}/rolls`);
       const items = page.locator("[data-roll-list] > li");
       const before = await items.count();
       expect(before).toBeGreaterThan(1);
