@@ -15,6 +15,8 @@ interface SegmentedControlProps {
   /** The group's accessible name. */
   label: string;
   options: SegmentedOption[];
+  /** Takes the whole width, with equal segments (a form field). Not for links. */
+  fill?: boolean;
   /** The chosen option's value. */
   value: string;
   /** Buttons: called with the value of the one pressed. */
@@ -37,7 +39,7 @@ const BASE =
  * @param {SegmentedControlProps} props
  * @returns {JSX.Element}
  */
-export default function SegmentedControl({ label, options, value, onChange, name, disabled = false }: SegmentedControlProps) {
+export default function SegmentedControl({ label, options, value, onChange, name, disabled = false, fill = false }: SegmentedControlProps) {
   const isLinks = options.every((option) => option.href);
   const shell = "inline-flex overflow-hidden rounded-[var(--radius-control)] border border-border bg-bg-elevated";
 
@@ -76,7 +78,7 @@ export default function SegmentedControl({ label, options, value, onChange, name
   }
 
   return (
-    <div role="group" aria-label={label} className={shell}>
+    <div role="group" aria-label={label} className={fill ? `${shell} w-full` : shell}>
       {options.map((option) => (
         <button
           key={option.value}
@@ -86,7 +88,7 @@ export default function SegmentedControl({ label, options, value, onChange, name
           aria-pressed={option.value === value}
           disabled={disabled}
           onClick={name ? undefined : () => onChange?.(option.value)}
-          className={`${BASE} ${tone(option.value === value)}`}
+          className={`${BASE} ${tone(option.value === value)} ${fill ? "flex-1 justify-center" : ""}`}
         >
           {inside(option.value === value, option.label)}
         </button>

@@ -3,9 +3,9 @@ import { z } from "zod";
 
 import { auth } from "@/lib/auth";
 import { isDmOfAnyCampaign } from "@/lib/authz";
-import { addHoliday, listHolidays } from "@/lib/holidayService";
+import { addHoliday, addHolidayRange, listHolidays } from "@/lib/holidayService";
 import { firstFieldErrors } from "@/lib/validation/auth";
-import { holidaySchema } from "@/lib/validation/holiday";
+import { holidayRangeSchema, holidaySchema } from "@/lib/validation/holiday";
 
 /**
  * GET /api/holidays — lists every holiday (id + calendar day), oldest first.
@@ -42,6 +42,7 @@ export async function GET(): Promise<NextResponse> {
  * A Friday, weekend or malformed date fails validation; a duplicate date is
  * 400. The validation error collapses to the specific field key so the
  * single-field form shows `invalidDate` / `regularPlayDay` directly.
+ * A `{ from, to }` body adds the Monday–Thursday days of that range instead.
  *
  * @param {Request} request - The incoming request with the JSON body.
  * @returns {Promise<NextResponse>} 201, 400, 401, 403, or 500.
@@ -63,6 +64,20 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   const body = await request.json().catch(() => null);
+
+  if (body && typeof body === "object" && "from" in body) {
+    const range = holidayRangeSchema.safeParse(body);
+    if (!range.success) {
+      return NextResponse.json({ error: range.error.issues[0].message }, { status: 400 });
+    }
+    const added = await addHolidayRange(range.data.from, range.data.to, session.user.id);
+    if (!added.ok) {
+      const status = added.error === "holidays.errors.duplicate" ? 400 : 500;
+      return NextResponse.json({ error: added.error }, { status });
+    }
+    return NextResponse.json({ data: { added: added.added } }, { status: 201 });
+  }
+
   const parsed = holidaySchema.safeParse(body);
   if (!parsed.success) {
     const fieldErrors = firstFieldErrors(z.flattenError(parsed.error).fieldErrors);
