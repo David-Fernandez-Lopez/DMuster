@@ -174,7 +174,7 @@ test.describe("as Ana (player)", () => {
 
   test("closing every session asks first, and Escape keeps the session", async ({ page }) => {
     await page.goto("/profile");
-    const trigger = page.getByRole("button", { name: "Cerrar todas", exact: true });
+    const trigger = page.getByRole("button", { name: "Cerrar todas…", exact: true });
     await trigger.click();
 
     const dialog = page.getByRole("dialog", { name: "¿Cerrar todas las sesiones?" });

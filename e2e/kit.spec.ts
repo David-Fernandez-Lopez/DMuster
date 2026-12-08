@@ -128,16 +128,16 @@ test.describe("the profile selectors", () => {
     const pressed = (group: string, option: string) =>
       page.getByRole("group", { name: group }).getByRole("button", { name: option, exact: true });
 
-    await pressed("Tema", "Claro").click();
-    await expect(pressed("Tema", "Claro")).toHaveAttribute("aria-pressed", "true");
+    await pressed("Tema", "Pergamino").click();
+    await expect(pressed("Tema", "Pergamino")).toHaveAttribute("aria-pressed", "true");
     await page.reload();
-    await expect(pressed("Tema", "Claro")).toHaveAttribute("aria-pressed", "true");
-    await pressed("Tema", "Oscuro").click();
-    await expect(pressed("Tema", "Oscuro")).toHaveAttribute("aria-pressed", "true");
+    await expect(pressed("Tema", "Pergamino")).toHaveAttribute("aria-pressed", "true");
+    await pressed("Tema", "Bosque").click();
+    await expect(pressed("Tema", "Bosque")).toHaveAttribute("aria-pressed", "true");
 
-    await pressed("Idioma", "EN").click();
-    await expect(pressed("Language", "EN")).toHaveAttribute("aria-pressed", "true", { timeout: 60_000 });
-    await pressed("Language", "ES").click();
-    await expect(pressed("Idioma", "ES")).toHaveAttribute("aria-pressed", "true", { timeout: 60_000 });
+    await pressed("Idioma", "English").click();
+    await expect(pressed("Language", "English")).toHaveAttribute("aria-pressed", "true", { timeout: 60_000 });
+    await pressed("Language", "Español").click();
+    await expect(pressed("Idioma", "Español")).toHaveAttribute("aria-pressed", "true", { timeout: 60_000 });
   });
 });

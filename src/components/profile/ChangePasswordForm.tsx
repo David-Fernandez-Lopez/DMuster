@@ -32,22 +32,15 @@ export default function ChangePasswordForm() {
   ];
 
   return (
-    <div className="py-3">
-      <div className="flex items-center justify-between gap-4">
-        <span className="font-medium text-ink">{t("profile.password.label")}</span>
-        {open ? null : (
-          <Button
-            variant="secondary"
-            onClick={() => setOpen(true)}
-            className="shrink-0"
-          >
-            {t("profile.password.change")}
-          </Button>
-        )}
-      </div>
+    <div>
+      {open ? null : (
+        <Button variant="secondary" onClick={() => setOpen(true)} className="w-full">
+          {t("profile.password.submit")}
+        </Button>
+      )}
 
       {open ? (
-        <form action={formAction} className="mt-3 flex flex-col gap-3">
+        <form action={formAction} className="flex flex-col gap-3">
           <p className="text-ui text-ink-muted">{t("profile.password.hint")}</p>
 
           {fields.map((field) => (
@@ -58,7 +51,7 @@ export default function ChangePasswordForm() {
                 name={field.name}
                 autoComplete={field.autoComplete}
                 required
-                className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg-elevated px-3 text-ink"
+                className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ink"
               />
               {state.fieldErrors?.[field.name] ? (
                 <span className="text-ui text-n" role="alert">

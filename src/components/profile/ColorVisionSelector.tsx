@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { updateColorVision } from "@/app/(app)/profile/actions";
 import { COLOR_VISIONS, isColorVision, type ColorVision } from "@/lib/colorVision";
+import { COLOR_VISION_SAMPLES } from "@/lib/colorVisionSamples";
 
-/** The select's value for "regular colours" (no palette). */
+/** The radio's value for "regular colours" (no palette). */
 const OFF = "off";
 
 /**
- * Settings row with a select for the colour-blind palette: off, or the vision
+ * Radio rows for the colour-blind palette, each with a sample of its five state colours (RW-26): off, or the vision
  * type it is tuned for (protanopia, deuteranopia, tritanopia, or "all" when the
  * user does not know). The repaint is optimistic: an effect stamps (or removes)
  * `data-color-vision` on <html>, and the choice is persisted to
@@ -26,7 +27,6 @@ export default function ColorVisionSelector({
   initialValue: ColorVision | null;
 }) {
   const { t } = useTranslation();
-  const selectId = useId();
   const [value, setValue] = useState<ColorVision | null>(initialValue);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,7 +41,7 @@ export default function ColorVisionSelector({
   /**
    * Applies a pick: repaints at once, persists, and reverts on failure.
    *
-   * @param {string} raw - The raw `<option>` value the user picked.
+   * @param {string} raw - The radio value the user picked.
    * @returns {void}
    */
   function handleChange(raw: string): void {
@@ -63,34 +63,40 @@ export default function ColorVisionSelector({
   }
 
   return (
-    <div className="py-3">
-      <div className="flex items-center justify-between gap-4">
-        <div className="min-w-0">
-          <label htmlFor={selectId} className="font-medium text-ink">
-            {t("profile.colorVision.label")}
+    <fieldset className="flex min-w-0 flex-col gap-2">
+      <legend className="mb-1 text-ui font-semibold text-ink">{t("profile.colorVision.label")}</legend>
+      {([OFF, ...COLOR_VISIONS] as const).map((option) => {
+        const checked = (value ?? OFF) === option;
+        return (
+          <label
+            key={option}
+            className={`flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[var(--radius-control)] border px-3 ${
+              checked ? "border-brand bg-brand-soft" : "border-border bg-bg"
+            }`}
+          >
+            <input
+              type="radio"
+              name="colorVision"
+              value={option}
+              checked={checked}
+              onChange={() => handleChange(option)}
+              className="h-4 w-4 shrink-0 accent-[var(--color-brand)]"
+            />
+            <span className="min-w-0 flex-1 text-ui text-ink">{t(`profile.colorVision.${option}`)}</span>
+            <span aria-hidden="true" className="flex shrink-0 gap-0.5">
+              {COLOR_VISION_SAMPLES[option].map((color, index) => (
+                <span key={index} data-swatch className="h-4 w-4 rounded-[var(--radius-cell)]" style={{ backgroundColor: color }} />
+              ))}
+            </span>
           </label>
-          <p className="text-ui text-ink-muted">{t("profile.colorVision.description")}</p>
-        </div>
-        <select
-          id={selectId}
-          value={value ?? OFF}
-          onChange={(event) => handleChange(event.target.value)}
-          className="min-h-[44px] max-w-[55%] shrink-0 rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ink"
-        >
-          <option value={OFF}>{t("profile.colorVision.off")}</option>
-          {COLOR_VISIONS.map((option) => (
-            <option key={option} value={option}>
-              {t(`profile.colorVision.${option}`)}
-            </option>
-          ))}
-        </select>
-      </div>
+        );
+      })}
 
       {error ? (
-        <p className="mt-2 text-ui text-n" role="alert">
+        <p className="text-ui text-n" role="alert">
           {t(error)}
         </p>
       ) : null}
-    </div>
+    </fieldset>
   );
 }

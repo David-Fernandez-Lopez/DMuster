@@ -21,7 +21,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 export type InvitationDto = {
   id: string;
   email: string;
-  campaign: { id: string; name: string; tag: string } | null;
+  campaign: { id: string; name: string; tag: string; colorSlot: number } | null;
   role: CampaignRole | null;
   status: InvitationStatus;
   /** ISO instant the invitation stops being acceptable. */
@@ -40,7 +40,7 @@ type InvitationRow = {
   acceptedAt: Date | null;
   revokedAt: Date | null;
   createdAt: Date;
-  campaign: { id: string; name: string; tag: string } | null;
+  campaign: { id: string; name: string; tag: string; colorSlot: number } | null;
 };
 
 /**
@@ -74,7 +74,7 @@ const INVITATION_ROW_SELECT = {
   acceptedAt: true,
   revokedAt: true,
   createdAt: true,
-  campaign: { select: { id: true, name: true, tag: true } },
+  campaign: { select: { id: true, name: true, tag: true, colorSlot: true } },
 } as const;
 
 /** Result of creating an invitation. `error` holds an i18n key on failure. */
