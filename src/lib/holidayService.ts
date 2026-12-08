@@ -1,5 +1,6 @@
 import { Prisma } from "@/generated/prisma/client";
 import { toIsoDate, toUtcDate } from "@/lib/date";
+import { weekdaysIn } from "@/lib/holidayRange";
 import { prisma } from "@/lib/prisma";
 import { todayIso } from "@/lib/today";
 
@@ -15,6 +16,9 @@ export type HolidayDto = {
   /** The holiday's calendar day, "YYYY-MM-DD". */
   date: string;
 };
+
+/** A holiday with who added it, for the management screen. */
+export type HolidayWithAuthor = HolidayDto & { createdById: string; authorName: string };
 
 /** Result of a holiday mutation. `error` holds an i18n key on failure. */
 export type HolidayMutationResult =
@@ -37,6 +41,52 @@ export async function listHolidays(): Promise<HolidayDto[]> {
     id: holiday.id,
     date: toIsoDate(holiday.date),
   }));
+}
+
+/**
+ * Every holiday with its author, oldest first.
+ *
+ * @returns {Promise<HolidayWithAuthor[]>}
+ */
+export async function listHolidaysWithAuthor(): Promise<HolidayWithAuthor[]> {
+  const holidays = await prisma.holiday.findMany({
+    select: { id: true, date: true, createdById: true, createdBy: { select: { name: true } } },
+    orderBy: { date: "asc" },
+  });
+
+  return holidays.map((holiday) => ({
+    id: holiday.id,
+    date: toIsoDate(holiday.date),
+    createdById: holiday.createdById,
+    authorName: holiday.createdBy.name,
+  }));
+}
+
+/**
+ * Adds every Monday–Thursday day of a range as a holiday in one statement, skipping the ones that already are. The range
+ * must already be Zod-validated.
+ *
+ * @param {string} from - First day.
+ * @param {string} to - Last day.
+ * @param {string} userId - Id of the DM adding them.
+ * @returns {Promise<{ ok: true; added: number } | { ok: false; error: string }>} How many were added, or
+ *   `holidays.errors.duplicate` when they all existed.
+ */
+export async function addHolidayRange(
+  from: string,
+  to: string,
+  userId: string,
+): Promise<{ ok: true; added: number } | { ok: false; error: string }> {
+  try {
+    const { count } = await prisma.holiday.createMany({
+      data: weekdaysIn(from, to).map((date) => ({ date: toUtcDate(date), createdById: userId })),
+      skipDuplicates: true,
+    });
+    return count > 0 ? { ok: true, added: count } : { ok: false, error: "holidays.errors.duplicate" };
+  } catch (error) {
+    console.error("[HOLIDAYS/ADD_RANGE] Failed to add holidays:", error);
+    return { ok: false, error: "holidays.errors.unknown" };
+  }
 }
 
 /**

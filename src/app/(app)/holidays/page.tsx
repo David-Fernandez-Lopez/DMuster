@@ -1,30 +1,22 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import AddHolidayForm from "@/components/holidays/AddHolidayForm";
 import RemoveHolidayButton from "@/components/holidays/RemoveHolidayButton";
+import CompactRow from "@/components/ui/CompactRow";
+import EmptyState from "@/components/ui/EmptyState";
+import FoldedSection from "@/components/ui/FoldedSection";
+import WoodHeader from "@/components/ui/WoodHeader";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
 import { isDmOfAnyCampaign } from "@/lib/authz";
-import { groupByYear, toUtcDate } from "@/lib/date";
-import { countAnswersByDate, listHolidays } from "@/lib/holidayService";
-import Icon from "@/components/ui/Icon";
-import CompactRow from "@/components/ui/CompactRow";
-import EmptyState from "@/components/ui/EmptyState";
+import { toUtcDate } from "@/lib/date";
+import { countAnswersByDate, listHolidaysWithAuthor, type HolidayWithAuthor } from "@/lib/holidayService";
+import { todayIso } from "@/lib/today";
 
 /**
- * Holidays management page. Restricted to a user who is DM of at least one
- * campaign (no global admin role — CLAUDE.md §4): anonymous users go to
- * `/login`, and authenticated non-DMs are redirected home. This mirrors the API
- * guard as defense-in-depth — the mutations still return 401/403 regardless.
- *
- * Shows a form to add a holiday at the top, then the extra weekday holidays
- * (Fridays and weekends are eligible automatically and are never listed)
- * grouped into one section per year — a grid on desktop, a single column on
- * mobile — each with its localized date (the year lives in the section
- * heading) and a remove control. Reads go straight through the service layer;
- * mutations go through the API. Reached from the "Gestionar festivos" link in
- * the calendar header (shown only to DMs).
+ * Holidays management page (RW-25), for a user who is DM of at least one campaign (no global admin role): anonymous users go
+ * to `/login`, other users home, mirroring the API guard. The add form, then the upcoming extra weekdays as compact rows
+ * with who added each, and the past ones folded, newest first. Fridays and weekends are playable anyway and never listed.
  *
  * @returns {Promise<JSX.Element>}
  */
@@ -39,71 +31,89 @@ export default async function HolidaysPage() {
   }
 
   const { t, locale } = await getServerTranslation();
-  const holidays = await listHolidays();
+  const holidays = await listHolidaysWithAuthor();
   const answerCounts = await countAnswersByDate(holidays.map((holiday) => holiday.date));
+  const today = todayIso();
+  const upcoming = holidays.filter((holiday) => holiday.date >= today);
+  const past = holidays.filter((holiday) => holiday.date < today).reverse();
 
-  // Dates are stored at UTC midnight, so format them in UTC to keep the
-  // rendered calendar day from shifting in negative-offset timezones. No year:
-  // each date sits under its year's heading.
-  const dateFormatter = new Intl.DateTimeFormat(locale, {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    timeZone: "UTC",
-  });
+  // Dates are stored at UTC midnight, so format them in UTC: the calendar day must not shift.
+  const format = (date: string, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(toUtcDate(date));
+
+  const list = (items: HolidayWithAuthor[]) => (
+    <ul className="rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4">
+      {items.map((holiday) => {
+        const otherYear = holiday.date.slice(0, 4) !== today.slice(0, 4);
+        return (
+          <CompactRow
+            key={holiday.id}
+            leading={
+              <span className="w-20 shrink-0">
+                <span className="block text-ui font-bold text-ink">
+                  {format(holiday.date, { day: "numeric", month: "short" }).replace(/\./g, "")}
+                </span>
+                <span className="block text-help text-ink-muted">{format(holiday.date, { weekday: "long" })}</span>
+              </span>
+            }
+            title={
+              <span className="text-ui font-normal">
+                {holiday.createdById === session.user.id
+                  ? t("holidays.addedByYou")
+                  : t("holidays.addedBy", { name: holiday.authorName })}
+              </span>
+            }
+            subtitle={otherYear ? holiday.date.slice(0, 4) : undefined}
+            action={
+              <RemoveHolidayButton
+                holidayId={holiday.id}
+                dateLabel={format(holiday.date, {
+                  weekday: "long",
+                  day: "numeric",
+                  month: "long",
+                  ...(otherYear ? { year: "numeric" } : {}),
+                })}
+                answerCount={answerCounts[holiday.date] ?? 0}
+              />
+            }
+          />
+        );
+      })}
+    </ul>
+  );
 
   return (
-    <main className="mx-auto w-full max-w-list flex-1 px-6 py-8">
-      <Link
-        href="/"
-        className="inline-flex items-center gap-1 text-ui font-semibold text-brand hover:underline"
-      >
-        <Icon name="arrow-left" />
-        {t("common.back")}
-      </Link>
+    <main className="mx-auto w-full max-w-list flex-1 px-4 py-6">
+      <WoodHeader
+        as="h1"
+        wrap
+        rune="jera"
+        title={t("holidays.title")}
+        subtitle={t("holidays.scope")}
+        className="rounded-[var(--radius-card)]"
+      />
 
-      <h1 className="mt-4 font-display text-title font-semibold text-ground-ink">
-        {t("holidays.title")}
-      </h1>
-
-      {/* Nothing on this screen used to say the list is shared. Every campaign
-          in the instance plays by it, and any DM can edit it, so a change here
-          is never only the editor's own. */}
-      <p className="mt-2 text-ui text-ground-ink">{t("holidays.scope")}</p>
-
-      <AddHolidayForm />
+      <div className="mt-4">
+        <AddHolidayForm holidayDates={holidays.map((holiday) => holiday.date)} />
+      </div>
 
       {holidays.length === 0 ? (
-        <div className="mt-8">
+        <div className="mt-6">
           <EmptyState illustration="scroll" title={t("holidays.empty")} />
         </div>
       ) : (
-        <div className="mt-8 flex flex-col gap-6">
-          {groupByYear(holidays).map((group) => (
-            <section key={group.year} aria-labelledby={`year-${group.year}`}>
-              <h2
-                id={`year-${group.year}`}
-                className="font-display text-section font-semibold text-ground-ink"
-              >
-                {group.year}
-              </h2>
-              <ul className="mt-3 rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4">
-                {group.items.map((holiday) => (
-                  <CompactRow
-                    key={holiday.id}
-                    title={<span className="first-letter:uppercase">{dateFormatter.format(toUtcDate(holiday.date))}</span>}
-                    action={
-                      <RemoveHolidayButton
-                        holidayId={holiday.id}
-                        dateLabel={dateFormatter.format(toUtcDate(holiday.date))}
-                        answerCount={answerCounts[holiday.date] ?? 0}
-                      />
-                    }
-                  />
-                ))}
-              </ul>
-            </section>
-          ))}
+        <div className="mt-6 flex flex-col gap-4">
+          <section aria-labelledby="holidays-upcoming">
+            <h2 id="holidays-upcoming" className="mb-2 font-display text-section font-semibold text-ground-ink">
+              {t("holidays.upcoming")}
+            </h2>
+            {upcoming.length > 0 ? list(upcoming) : <p className="text-ui text-ground-ink">{t("holidays.noUpcoming")}</p>}
+          </section>
+          {past.length > 0 ? (
+            <FoldedSection title={t("holidays.past")} count={past.length}>
+              {list(past)}
+            </FoldedSection>
+          ) : null}
         </div>
       )}
     </main>

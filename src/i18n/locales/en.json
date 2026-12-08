@@ -6,7 +6,8 @@
     "cancel": "Cancel",
     "back": "Back",
     "continue": "Continue",
-    "close": "Close"
+    "close": "Close",
+    "fold": "Fold"
   },
   "nav": {
     "calendar": "Calendar",
@@ -163,8 +164,7 @@
     "groups": {
       "dm": "As DM",
       "player": "As player",
-      "archived": "Archived",
-      "fold": "Fold"
+      "archived": "Archived"
     },
     "role": {
       "DM": "DM",
@@ -358,7 +358,7 @@
     "add": "Add holiday",
     "empty": "No holidays configured yet.",
     "dateLabel": "Date",
-    "scope": "Holidays are shared across the whole instance: any DM can edit them, and every change affects all campaigns.",
+    "scope": "Shared by every campaign.",
     "errors": {
       "invalidDate": "Enter a valid date.",
       "regularPlayDay": "Fridays and weekends are already playable; add Monday to Thursday dates only.",
@@ -367,7 +367,31 @@
       "hasSessions": "A session is confirmed that day. Cancel it before removing the holiday.",
       "forbidden": "Only a DM can manage holidays.",
       "unauthorized": "You must log in.",
-      "unknown": "Something went wrong. Please try again."
+      "unknown": "Something went wrong. Please try again.",
+      "rangeOrder": "“To” cannot be before “From”.",
+      "rangeTooLong": "At most {{count}} days at once.",
+      "noWeekday": "That range has no Monday to Thursday: they are all playable already."
+    },
+    "mode": {
+      "label": "How many days",
+      "day": "One day",
+      "range": "Several days"
+    },
+    "from": "From",
+    "to": "To",
+    "name": "Name",
+    "addDays_one": "Add {{count}} day",
+    "addDays_other": "Add {{count}} days",
+    "upcoming": "Upcoming",
+    "noUpcoming": "No holidays ahead.",
+    "past": "Earlier",
+    "addedBy": "Added by {{name}}",
+    "addedByYou": "Added by you",
+    "range": {
+      "adds_one": "{{days}} becomes playable.",
+      "adds_other": "These become playable: {{days}}.",
+      "nothing": "There are no new days to add.",
+      "playDays": "Fridays, Saturdays and Sundays already are."
     }
   },
   "sessions": {

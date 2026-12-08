@@ -6,7 +6,8 @@
     "cancel": "Cancelar",
     "back": "Volver",
     "continue": "Continuar",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "fold": "Plegar"
   },
   "nav": {
     "calendar": "Calendario",
@@ -163,8 +164,7 @@
     "groups": {
       "dm": "Como máster",
       "player": "Como jugador",
-      "archived": "Archivadas",
-      "fold": "Plegar"
+      "archived": "Archivadas"
     },
     "role": {
       "DM": "Máster",
@@ -358,7 +358,7 @@
     "add": "Añadir festivo",
     "empty": "Aún no hay festivos configurados.",
     "dateLabel": "Fecha",
-    "scope": "Los festivos son comunes a toda la instancia: cualquier máster puede editarlos, y cada cambio afecta a todas las campañas.",
+    "scope": "Comunes a todas las campañas.",
     "errors": {
       "invalidDate": "Introduce una fecha válida.",
       "regularPlayDay": "Los viernes y fines de semana ya son jugables; añade solo días de lunes a jueves.",
@@ -367,7 +367,31 @@
       "hasSessions": "Hay una partida confirmada ese día. Cancélala antes de quitar el festivo.",
       "forbidden": "Solo un máster puede gestionar los festivos.",
       "unauthorized": "Debes iniciar sesión.",
-      "unknown": "Algo ha ido mal. Inténtalo de nuevo."
+      "unknown": "Algo ha ido mal. Inténtalo de nuevo.",
+      "rangeOrder": "«Hasta» no puede ser anterior a «Desde».",
+      "rangeTooLong": "Como mucho {{count}} días de una vez.",
+      "noWeekday": "En ese rango no hay días de lunes a jueves: ya son todos jugables."
+    },
+    "mode": {
+      "label": "Cuántos días",
+      "day": "Un día",
+      "range": "Varios días"
+    },
+    "from": "Desde",
+    "to": "Hasta",
+    "name": "Nombre",
+    "addDays_one": "Añadir {{count}} día",
+    "addDays_other": "Añadir {{count}} días",
+    "upcoming": "Próximos",
+    "noUpcoming": "No hay festivos por venir.",
+    "past": "Anteriores",
+    "addedBy": "Añadido por {{name}}",
+    "addedByYou": "Añadido por ti",
+    "range": {
+      "adds_one": "El {{days}} pasa a ser jugable.",
+      "adds_other": "Pasan a ser jugables: {{days}}.",
+      "nothing": "No hay días nuevos que añadir.",
+      "playDays": "Los viernes, sábados y domingos ya lo son."
     }
   },
   "sessions": {

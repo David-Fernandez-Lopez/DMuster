@@ -459,20 +459,3 @@ export function groupDaysByMonth(
     days: group.items,
   }));
 }
-
-/**
- * Groups items dated "YYYY-MM-DD", ascending, into consecutive runs sharing the
- * same year, preserving order and the original objects. Used by the holidays
- * screen to render one section per year.
- *
- * @param {T[]} items - Items with a `date` ("YYYY-MM-DD"), ascending by date.
- * @returns {{ year: string; items: T[] }[]} One group per year ("YYYY"), in
- *   the order years first appear.
- */
-export function groupByYear<T extends { date: string }>(
-  items: T[],
-): { year: string; items: T[] }[] {
-  return groupConsecutive(items, (item) => item.date.slice(0, 4)).map(
-    (group) => ({ year: group.key, items: group.items }),
-  );
-}
