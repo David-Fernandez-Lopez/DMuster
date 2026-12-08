@@ -109,22 +109,20 @@ export default function ThemeSelector({
   }
 
   return (
-    <div className="py-3">
-      <div className="flex items-center justify-between gap-4">
-        <span className="font-medium text-ink">{t("profile.theme.label")}</span>
-        <SegmentedControl
-          label={t("profile.theme.label")}
-          value={active}
-          onChange={(value) => handleSelect(value as (typeof THEMES)[number])}
-          options={THEMES.map((option) => ({ value: option, label: t(`profile.theme.${option}`) }))}
-        />
-      </div>
+    <div className="flex flex-col gap-1">
+      <span className="text-ui font-semibold text-ink">{t("profile.theme.label")}</span>
+      <SegmentedControl
+        fill
+        label={t("profile.theme.label")}
+        value={active}
+        onChange={(value) => handleSelect(value as (typeof THEMES)[number])}
+        options={[...THEMES]
+          .sort((a) => (a === "dark" ? -1 : 1))
+          .map((option) => ({ value: option, label: t(`profile.theme.${option}`) }))}
+      />
 
       {error ? (
-        <p
-          className="mt-2 rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n"
-          role="alert"
-        >
+        <p className="text-ui text-n" role="alert">
           {t(error)}
         </p>
       ) : null}

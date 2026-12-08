@@ -471,29 +471,26 @@
     "title": "Profile",
     "language": {
       "label": "Language",
-      "es": "ES",
-      "en": "EN"
+      "es": "Español",
+      "en": "English"
     },
     "colorVision": {
       "label": "Colour-blind mode",
-      "description": "A colour palette adapted to your type of colour blindness.",
       "off": "Off",
-      "protan": "Protanopia (red)",
-      "deutan": "Deuteranopia (green)",
-      "tritan": "Tritanopia (blue)",
-      "all": "I don't know / all"
+      "protan": "Protanopia",
+      "deutan": "Deuteranopia",
+      "tritan": "Tritanopia",
+      "all": "I don't know"
     },
     "theme": {
       "label": "Theme",
-      "light": "Light",
-      "dark": "Dark"
+      "light": "Parchment",
+      "dark": "Forest"
     },
     "security": {
       "title": "Security"
     },
     "password": {
-      "label": "Password",
-      "change": "Change",
       "hint": "Changing it ends all your sessions, including this device's. You will need to sign in again.",
       "current": "Current password",
       "new": "New password",
@@ -501,16 +498,16 @@
       "submit": "Change password"
     },
     "sessions": {
-      "label": "Open sessions",
-      "hint": "Close them all if you think someone else has access to your account.",
-      "closeAll": "Close all"
+      "open_one": "{{count}} open session.",
+      "open_other": "{{count}} open sessions.",
+      "closeAll": "Close all…"
     },
     "calendarFeed": {
       "title": "Calendar",
-      "description": "Subscribe your calendar (Google, Apple, Outlook…) to a personal link and your confirmed sessions show up without connecting any account. New or changed sessions appear when your calendar app refreshes the subscription.",
+      "description": "See your confirmed sessions in Google, Apple or Outlook.",
       "generate": "Generate calendar link",
       "urlLabel": "Your subscription link",
-      "copy": "Copy",
+      "copy": "Copy link",
       "copied": "Copied",
       "copyManual": "Select the link and copy it by hand.",
       "open": "Open in my calendar app",
@@ -532,7 +529,11 @@
       "invalidTheme": "Invalid theme.",
       "invalidColorVision": "Invalid value.",
       "updateFailed": "Could not save the change. Please try again."
-    }
+    },
+    "preferences": "Preferences",
+    "index": "Profile sections",
+    "campaigns_one": "{{count}} campaign",
+    "campaigns_other": "{{count}} campaigns"
   },
   "calendarFeed": {
     "name": "DMuster: my sessions",
@@ -614,7 +615,13 @@
       "revoked": "This invitation link has been revoked.",
       "issuerNoLongerDm": "Whoever invited you is no longer a DM of that campaign. Ask a current DM for a new link.",
       "unknown": "Something went wrong. Please try again."
-    }
+    },
+    "withoutCampaign": "No campaign",
+    "pending": "Pending",
+    "acceptedGroup": "Accepted",
+    "closed": "Expired and revoked",
+    "expiresToday": "Expires today",
+    "expiresTomorrow": "Expires tomorrow"
   },
   "passwordReset": {
     "backToLogin": "Back to sign in",

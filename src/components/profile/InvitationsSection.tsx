@@ -6,9 +6,11 @@ import { useTranslation } from "react-i18next";
 
 import InvitationMenu from "@/components/profile/InvitationMenu";
 import { useCopyToClipboard } from "@/components/useCopyToClipboard";
-import type { InvitationStatus } from "@/lib/invitation";
+import { groupInvitations } from "@/lib/invitation";
 import type { InvitationDto } from "@/lib/invitationService";
 import Button from "@/components/ui/Button";
+import CampaignBadge from "@/components/ui/CampaignBadge";
+import FoldedSection from "@/components/ui/FoldedSection";
 
 /** A campaign the current user is DM of, offered in the campaign picker. */
 type DmCampaignOption = { id: string; name: string; tag: string };
@@ -20,14 +22,6 @@ interface InvitationsSectionProps {
   dmCampaigns: DmCampaignOption[];
 }
 
-/** Viability-token tint per derived status, matching the S/N/T palette. */
-const STATUS_TINT: Record<InvitationStatus, string> = {
-  pending: "bg-t-soft text-t",
-  accepted: "bg-s-soft text-s",
-  revoked: "bg-bg text-ink-muted",
-  expired: "bg-bg text-ink-muted",
-};
-
 /** What a create/regenerate POST to `/api/invitations` resolves to. */
 type CreateOutcome = { ok: true; url: string } | { ok: false; error: string };
 
@@ -37,8 +31,8 @@ type CreateOutcome = { ok: true; url: string } | { ok: false; error: string };
  * single-use link, optionally scoped to one of the user's DM campaigns and a
  * role in it; the link is shown exactly once, with a copy button (falling
  * back to select-to-copy when the Clipboard API is unavailable, e.g. plain
- * HTTP on a LAN address). Below, every invitation this user has sent, with
- * its derived status, a ⋯ menu for a still-pending one —
+ * HTTP on a LAN address). Below, the pending invitations first, then the accepted
+ * ones and the expired or revoked ones, folded (RW-26). A pending one has a ⋯ menu —
  * "Regenerate link" and "Revoke" (only the hash is stored, so re-showing an old link is
  * impossible by design; regenerating revokes it and creates a fresh one).
  *
@@ -165,6 +159,42 @@ export default function InvitationsSection({
     }
   }
 
+  const groups = groupInvitations(invitations);
+
+  /** One invitation: address, campaign or «Sin campaña», and what state it is in. */
+  const row = (invitation: InvitationDto) => (
+    <li key={invitation.id} className="flex items-center gap-2 border-t-[1px] border-border py-3 first:border-t-0">
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-ui font-semibold text-ink">{invitation.email}</p>
+        <p className="mt-1 flex flex-wrap items-center gap-2 text-help text-ink-muted">
+          {invitation.campaign ? (
+            <CampaignBadge tag={invitation.campaign.tag} colorSlot={invitation.campaign.colorSlot} shape="pill" />
+          ) : (
+            <span>{t("invitations.withoutCampaign")}</span>
+          )}
+          {invitation.role === "DM" ? <span>{t("campaigns.role.DM")}</span> : null}
+          <span>
+            {invitation.status !== "pending"
+              ? t(`invitations.status.${invitation.status}`)
+              : invitation.daysLeft <= 0
+                ? t("invitations.expiresToday")
+                : invitation.daysLeft === 1
+                  ? t("invitations.expiresTomorrow")
+                  : t("invitations.expiresIn", { count: invitation.daysLeft })}
+          </span>
+        </p>
+      </div>
+      {invitation.status === "pending" ? (
+        <InvitationMenu
+          invitationId={invitation.id}
+          email={invitation.email}
+          onRegenerate={() => handleRegenerate(invitation)}
+          regenerating={regeneratingId === invitation.id}
+        />
+      ) : null}
+    </li>
+  );
+
   /** Copies the one-time link, or selects it for a manual copy (see `useCopyToClipboard`). */
   async function handleCopy() {
     if (readyLink) {
@@ -173,15 +203,12 @@ export default function InvitationsSection({
   }
 
   return (
-    <section className="mt-6 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-6">
-      <h2 className="font-display text-section font-semibold text-ink">
-        {t("invitations.title")}
-      </h2>
-      <p className="mt-1 text-ui text-ink-muted">{t("invitations.help")}</p>
+    <div className="flex flex-col gap-3">
+      <p className="text-ui text-ink-muted">{t("invitations.help")}</p>
 
       <form
         onSubmit={handleCreate}
-        className="mt-4 flex flex-col gap-3 rounded-[var(--radius-control)] border border-border p-4"
+        className="flex flex-col gap-3 rounded-[var(--radius-control)] border border-border p-3"
       >
         <div className="flex flex-col gap-1.5">
           <label htmlFor={emailInputId} className="text-ui font-medium text-ink">
@@ -249,7 +276,7 @@ export default function InvitationsSection({
       </form>
 
       {readyLink ? (
-        <div className="mt-4 rounded-[var(--radius-control)] border border-brand bg-brand-soft p-4">
+        <div className="rounded-[var(--radius-control)] border border-brand bg-brand-soft p-3">
           <p className="text-ui font-semibold text-ink">{t("invitations.showOnce")}</p>
           <div className="mt-2 flex gap-2">
             <input
@@ -258,7 +285,7 @@ export default function InvitationsSection({
               readOnly
               value={readyLink}
               onFocus={(event) => event.currentTarget.select()}
-              className="min-h-[44px] flex-1 truncate rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ui text-ink"
+              className="min-h-[44px] min-w-0 flex-1 truncate rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ui text-ink"
             />
             <Button
               variant="secondary"
@@ -274,54 +301,25 @@ export default function InvitationsSection({
         </div>
       ) : null}
 
-      <div className="mt-6">
-        {invitations.length === 0 ? (
-          <p className="text-ui text-ink-muted">{t("invitations.empty")}</p>
-        ) : (
-          <ul className="flex flex-col gap-3">
-            {invitations.map((invitation) => (
-              <li
-                key={invitation.id}
-                className="rounded-[var(--radius-control)] border border-border p-3"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <p className="min-w-0 truncate text-ui font-semibold text-ink">
-                    {invitation.email}
-                  </p>
-                  <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-help font-semibold ${STATUS_TINT[invitation.status]}`}
-                  >
-                    {t(`invitations.status.${invitation.status}`)}
-                  </span>
-                </div>
-
-                {invitation.campaign ? (
-                  <p className="mt-1 text-help text-ink-muted">
-                    {invitation.campaign.tag} ·{" "}
-                    {t(`campaigns.role.${invitation.role ?? "PLAYER"}`)}
-                  </p>
-                ) : null}
-
-                {invitation.status === "pending" ? (
-                  <>
-                    <p className="mt-1 text-help text-ink-muted">
-                      {t("invitations.expiresIn", { count: invitation.daysLeft })}
-                    </p>
-                    <div className="mt-2 flex justify-end">
-                      <InvitationMenu
-                        invitationId={invitation.id}
-                        email={invitation.email}
-                        onRegenerate={() => handleRegenerate(invitation)}
-                        regenerating={regeneratingId === invitation.id}
-                      />
-                    </div>
-                  </>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </section>
+      {invitations.length === 0 ? <p className="text-ui text-ink-muted">{t("invitations.empty")}</p> : null}
+      {groups.pending.length > 0 ? (
+        <div>
+          <h3 className="text-label font-bold uppercase text-ink-muted">
+            {t("invitations.pending")} · {groups.pending.length}
+          </h3>
+          <ul>{groups.pending.map(row)}</ul>
+        </div>
+      ) : null}
+      {groups.accepted.length > 0 ? (
+        <FoldedSection onCard title={t("invitations.acceptedGroup")} count={groups.accepted.length}>
+          <ul>{groups.accepted.map(row)}</ul>
+        </FoldedSection>
+      ) : null}
+      {groups.closed.length > 0 ? (
+        <FoldedSection onCard title={t("invitations.closed")} count={groups.closed.length}>
+          <ul>{groups.closed.map(row)}</ul>
+        </FoldedSection>
+      ) : null}
+    </div>
   );
 }

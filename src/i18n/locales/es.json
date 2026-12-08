@@ -471,29 +471,26 @@
     "title": "Perfil",
     "language": {
       "label": "Idioma",
-      "es": "ES",
-      "en": "EN"
+      "es": "Español",
+      "en": "English"
     },
     "colorVision": {
       "label": "Modo daltónico",
-      "description": "Paleta de colores adaptada a tu tipo de daltonismo.",
       "off": "Desactivado",
-      "protan": "Protanopía (rojo)",
-      "deutan": "Deuteranopía (verde)",
-      "tritan": "Tritanopía (azul)",
-      "all": "No lo sé / todos"
+      "protan": "Protanopía",
+      "deutan": "Deuteranopía",
+      "tritan": "Tritanopía",
+      "all": "No lo sé"
     },
     "theme": {
       "label": "Tema",
-      "light": "Claro",
-      "dark": "Oscuro"
+      "light": "Pergamino",
+      "dark": "Bosque"
     },
     "security": {
       "title": "Seguridad"
     },
     "password": {
-      "label": "Contraseña",
-      "change": "Cambiar",
       "hint": "Al cambiarla se cerrarán todas tus sesiones, también la de este dispositivo. Tendrás que volver a entrar.",
       "current": "Contraseña actual",
       "new": "Contraseña nueva",
@@ -501,19 +498,19 @@
       "submit": "Cambiar contraseña"
     },
     "sessions": {
-      "label": "Sesiones abiertas",
-      "hint": "Ciérralas todas si crees que alguien más tiene acceso a tu cuenta.",
-      "closeAll": "Cerrar todas"
+      "open_one": "{{count}} sesión abierta.",
+      "open_other": "{{count}} sesiones abiertas.",
+      "closeAll": "Cerrar todas…"
     },
     "calendarFeed": {
       "title": "Calendario",
-      "description": "Suscribe tu calendario (Google, Apple, Outlook…) a un enlace personal y verás tus partidas confirmadas sin conectar ninguna cuenta. Las partidas nuevas o cambiadas aparecen cuando tu aplicación de calendario actualiza la suscripción.",
+      "description": "Ve tus partidas confirmadas en Google, Apple u Outlook.",
       "generate": "Generar enlace de calendario",
       "urlLabel": "Tu enlace de suscripción",
-      "copy": "Copiar",
+      "copy": "Copiar enlace",
       "copied": "Copiado",
       "copyManual": "Selecciona el enlace y cópialo a mano.",
-      "open": "Abrir en mi aplicación de calendario",
+      "open": "Abrir en mi app de calendario",
       "secretHint": "Quien tenga este enlace puede ver tus partidas. No lo compartas.",
       "howTo": {
         "title": "Cómo suscribirte",
@@ -532,7 +529,11 @@
       "wrongPassword": "La contraseña actual no es correcta.",
       "samePassword": "La contraseña nueva debe ser distinta de la actual.",
       "updateFailed": "No se ha podido guardar el cambio. Inténtalo de nuevo."
-    }
+    },
+    "preferences": "Preferencias",
+    "index": "Secciones del perfil",
+    "campaigns_one": "{{count}} campaña",
+    "campaigns_other": "{{count}} campañas"
   },
   "calendarFeed": {
     "name": "DMuster: mis partidas",
@@ -614,7 +615,13 @@
       "revoked": "Este enlace de invitación ha sido revocado.",
       "issuerNoLongerDm": "Quien te invitó ya no es máster de esa campaña. Pide un enlace nuevo a un máster actual.",
       "unknown": "Algo ha ido mal. Inténtalo de nuevo."
-    }
+    },
+    "withoutCampaign": "Sin campaña",
+    "pending": "Pendientes",
+    "acceptedGroup": "Aceptadas",
+    "closed": "Caducadas y revocadas",
+    "expiresToday": "Caduca hoy",
+    "expiresTomorrow": "Caduca mañana"
   },
   "passwordReset": {
     "backToLogin": "Volver a iniciar sesión",

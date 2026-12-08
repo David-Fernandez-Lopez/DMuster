@@ -27,25 +27,21 @@ export default function LocaleSelector() {
   const active = i18n.resolvedLanguage ?? i18n.language;
 
   return (
-    <div className="py-3">
-      <div className="flex items-center justify-between gap-4">
-        <span className="font-medium text-ink">{t("profile.language.label")}</span>
-        <form action={formAction}>
-          <SegmentedControl
-            label={t("profile.language.label")}
-            name="locale"
-            value={active}
-            disabled={isPending}
-            options={LOCALES.map((locale) => ({ value: locale, label: t(`profile.language.${locale}`) }))}
-          />
-        </form>
-      </div>
+    <div className="flex flex-col gap-1">
+      <span className="text-ui font-semibold text-ink">{t("profile.language.label")}</span>
+      <form action={formAction}>
+        <SegmentedControl
+          fill
+          label={t("profile.language.label")}
+          name="locale"
+          value={active}
+          disabled={isPending}
+          options={LOCALES.map((locale) => ({ value: locale, label: t(`profile.language.${locale}`) }))}
+        />
+      </form>
 
       {state.error ? (
-        <p
-          className="mt-2 rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n"
-          role="alert"
-        >
+        <p className="text-ui text-n" role="alert">
           {t(state.error)}
         </p>
       ) : null}

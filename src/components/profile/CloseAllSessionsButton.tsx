@@ -20,20 +20,18 @@ import ConfirmDialog from "@/components/ui/ConfirmDialog";
  * The confirmation exists because the current device goes with the rest — this
  * ends the session running the page.
  *
+ * @param {{ sessionCount: number }} props - Sessions still open, this one included.
  * @returns {JSX.Element} The close-all-sessions row.
  */
-export default function CloseAllSessionsButton() {
+export default function CloseAllSessionsButton({ sessionCount }: { sessionCount: number }) {
   const { t } = useTranslation();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   return (
-    <div className="py-3">
-      <div className="flex items-center justify-between gap-4">
-        <div className="min-w-0">
-          <p className="font-medium text-ink">{t("profile.sessions.label")}</p>
-          <p className="mt-1 text-ui text-ink-muted">{t("profile.sessions.hint")}</p>
-        </div>
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="min-w-0 flex-1 text-ui text-ink-muted">{t("profile.sessions.open", { count: sessionCount })}</p>
         <Button variant="danger" onClick={() => setDialogOpen(true)} className="shrink-0">
           {t("profile.sessions.closeAll")}
         </Button>

@@ -81,3 +81,17 @@ export function invitationStatus(
   }
   return "pending";
 }
+
+/**
+ * Splits invitations into the ones still waiting, the accepted ones and the dead ones (expired or revoked), keeping order.
+ *
+ * @param {T[]} invitations - Invitations with their derived status.
+ * @returns {{ pending: T[]; accepted: T[]; closed: T[] }}
+ */
+export function groupInvitations<T extends { status: InvitationStatus }>(invitations: T[]) {
+  return {
+    pending: invitations.filter((invitation) => invitation.status === "pending"),
+    accepted: invitations.filter((invitation) => invitation.status === "accepted"),
+    closed: invitations.filter((invitation) => invitation.status === "expired" || invitation.status === "revoked"),
+  };
+}

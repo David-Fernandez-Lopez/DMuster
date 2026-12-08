@@ -228,6 +228,16 @@ export type EndSessionsResult =
   | { ok: false; error: string };
 
 /**
+ * How many sessions of the account are still valid, for the profile's «Cerrar todas…».
+ *
+ * @param {string} userId - The account.
+ * @returns {Promise<number>}
+ */
+export async function countSessions(userId: string): Promise<number> {
+  return prisma.session.count({ where: { userId, expires: { gt: new Date() } } });
+}
+
+/**
  * Deletes every session row belonging to a user, signing them out of every
  * device at once — the one they are using included.
  *

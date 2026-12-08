@@ -11,10 +11,9 @@ import Menu from "@/components/ui/Menu";
 import { buttonClass } from "@/components/ui/buttonClass";
 
 /**
- * Settings row for the personal calendar subscription link. Without a link it
- * offers to generate one; with one it shows the URL to copy, a `webcal://`
- * shortcut for apps that handle it, and a two-step "generate a new link" that
- * revokes the old one.
+ * The calendar card's body. Without a link it offers to generate one; with one the main action opens it in the calendar app
+ * (`webcal://`), then «Copiar enlace» and a ⋯ whose "generate a new link" asks first, since it revokes the old one. The
+ * address itself appears only when it must be copied by hand.
  *
  * @param {{ initialUrl: string | null }} props - The user's current feed URL, or null if none yet.
  * @returns {JSX.Element} The calendar-feed row.
@@ -55,41 +54,21 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
   }
 
   return (
-    <div className="py-3">
-      <p className="font-medium text-ink">{t("profile.calendarFeed.title")}</p>
-      <p className="mt-1 text-ui text-ink-muted">{t("profile.calendarFeed.description")}</p>
+    <div className="flex flex-col gap-3">
+      <p className="text-ui text-ink">{t("profile.calendarFeed.description")}</p>
 
       {url === null ? (
-        <Button
-          variant="secondary"
-          disabled={isPending}
-          onClick={() => run(createCalendarFeed)}
-          className="mt-3"
-        >
+        <Button variant="primary" disabled={isPending} onClick={() => run(createCalendarFeed)} className="w-full">
           {t("profile.calendarFeed.generate")}
         </Button>
       ) : (
-        <div className="mt-3 flex flex-col gap-3">
-          <label htmlFor={inputId} className="text-ui font-medium text-ink">
-            {t("profile.calendarFeed.urlLabel")}
-          </label>
+        <>
+          <a href={url.replace(/^https?:\/\//, "webcal://")} className={`${buttonClass("primary")} w-full`}>
+            {t("profile.calendarFeed.open")}
+          </a>
           <div className="flex items-center gap-2">
-            <input
-              id={inputId}
-              ref={inputRef}
-              readOnly
-              value={url}
-              onFocus={(event) => event.currentTarget.select()}
-              className="min-h-[44px] min-w-0 flex-1 rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ui text-ink"
-            />
-            <Button
-              variant="secondary"
-              onClick={() => copy(url)}
-              className="shrink-0"
-            >
-              {copyState === "copied"
-                ? t("profile.calendarFeed.copied")
-                : t("profile.calendarFeed.copy")}
+            <Button variant="secondary" onClick={() => copy(url)} className="flex-1">
+              {copyState === "copied" ? t("profile.calendarFeed.copied") : t("profile.calendarFeed.copy")}
             </Button>
             <Menu
               label={t("menu.feed")}
@@ -106,31 +85,39 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
               className="shrink-0"
             />
           </div>
-          {copyState === "manual" ? (
-            <p role="status" className="text-ui text-ink-muted">
-              {t("profile.calendarFeed.copyManual")}
-            </p>
-          ) : null}
-          <p className="text-ui text-ink-muted">{t("profile.calendarFeed.secretHint")}</p>
-
-          <a
-            href={url.replace(/^https?:\/\//, "webcal://")}
-            className={buttonClass("secondary")}
-          >
-            {t("profile.calendarFeed.open")}
-          </a>
+          {/* The address is only shown when it has to be copied by hand; it stays mounted so it can be selected. */}
+          <div className={copyState === "manual" ? "flex flex-col gap-1" : "sr-only"}>
+            <label htmlFor={inputId} className="text-ui font-semibold text-ink">
+              {t("profile.calendarFeed.urlLabel")}
+            </label>
+            <input
+              id={inputId}
+              ref={inputRef}
+              readOnly
+              tabIndex={copyState === "manual" ? 0 : -1}
+              value={url}
+              onFocus={(event) => event.currentTarget.select()}
+              className="min-h-[44px] w-full min-w-0 rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ui text-ink"
+            />
+            {copyState === "manual" ? (
+              <p role="status" className="text-ui text-ink-muted">
+                {t("profile.calendarFeed.copyManual")}
+              </p>
+            ) : null}
+          </div>
 
           <details className="text-ui text-ink-muted">
-            <summary className="cursor-pointer font-medium text-ink">
+            <summary className="flex min-h-[44px] cursor-pointer items-center font-semibold text-brand">
               {t("profile.calendarFeed.howTo.title")}
             </summary>
-            <ul className="mt-2 list-disc space-y-1 pl-5">
+            <p className="mb-2 text-ink">{t("profile.calendarFeed.secretHint")}</p>
+            <ul className="list-disc space-y-1 pl-5">
               <li>{t("profile.calendarFeed.howTo.google")}</li>
               <li>{t("profile.calendarFeed.howTo.apple")}</li>
               <li>{t("profile.calendarFeed.howTo.outlook")}</li>
             </ul>
           </details>
-        </div>
+        </>
       )}
 
       <ConfirmDialog
@@ -145,7 +132,7 @@ export default function CalendarFeedSection({ initialUrl }: { initialUrl: string
       />
 
       {errorKey && !confirmingRegenerate ? (
-        <p role="alert" className="mt-3 text-ui text-n">
+        <p role="alert" className="text-ui text-n">
           {t(errorKey)}
         </p>
       ) : null}
