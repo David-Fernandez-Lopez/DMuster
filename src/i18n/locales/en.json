@@ -18,7 +18,6 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "statistics": "Statistics",
-    "rolls": "Crits & fumbles",
     "pendingDays_one": "{{count}} day to answer",
     "pendingDays_other": "{{count}} days to answer",
     "primary": "Main navigation"
@@ -718,12 +717,8 @@
   },
   "diceEvents": {
     "title": "Crits & fumbles",
-    "scope": "The group's log of critical hits and fumbles. Any member of a campaign can add, fix or delete its entries.",
-    "add": "Log one",
-    "addFor": "Log a {{kind}} for {{player}}",
     "edit": "Edit",
     "delete": "Delete",
-    "noCampaigns": "You don't belong to any campaign yet.",
     "total": "Entries: {{count}}",
     "createdBy": "Logged by {{name}}",
     "kind": {
@@ -733,9 +728,8 @@
     "arcLabel": "Arc {{number}}",
     "arcLabelNamed": "Arc {{number}}: {{name}}",
     "form": {
-      "createTitle": "Log a crit or fumble",
+      "createTitle": "Log a roll",
       "editTitle": "Edit entry",
-      "campaign": "Campaign",
       "player": "Player",
       "kind": "Type",
       "skill": "Skill or condition",
@@ -744,20 +738,28 @@
       "time": "Time (optional)",
       "arc": "Arc",
       "noArc": "No arc",
-      "submit": "Save",
+      "submit": "Save changes",
       "skillPlaceholder": "Search or pick…",
       "skillNoResults": "No results",
       "detail": "Detail (optional)",
-      "detailRequired": "Detail"
+      "detailRequired": "Detail",
+      "who": "Who rolled?",
+      "what": "What came up?",
+      "submitCritical": "Log {{name}}'s critical",
+      "submitFumble": "Log {{name}}'s fumble",
+      "mostUsed": "{{name}}'s most used",
+      "now": "Today"
     },
     "filters": {
       "title": "Filters",
-      "campaign": "Campaign",
       "player": "Player",
       "kind": "Type",
       "arc": "Arc",
       "all": "All",
-      "clear": "Clear filters"
+      "clear": "Clear filters",
+      "buttonCount": "Filters ({{total}})",
+      "remove": "Remove filter: {{label}}",
+      "unknown": "Filter"
     },
     "pagination": {
       "previous": "Previous",
@@ -786,20 +788,17 @@
       "dmHidden": "This campaign does not log the DM's crits and fumbles."
     },
     "emptyTitle": "No crits or fumbles yet",
-    "emptyText": "Log the first roll and it will show up here.",
+    "emptyText": "Tap a count under “The table” and the first roll will show up here.",
     "emptyFilteredTitle": "Nothing with these filters",
     "emptyFilteredText": "No entry matches. Try removing a filter.",
-    "view": {
-      "label": "View",
-      "table": "Table",
-      "list": "List"
-    },
     "cell": {
       "when": "Date",
       "loggedBy": "Logged by",
       "type": "Type",
       "note": "Note",
-      "originalText": "Original text"
+      "originalText": "Original text",
+      "who": "Character",
+      "roll": "Roll"
     },
     "noSystem": "This campaign has no role system yet, so there are no skills to choose from. A DM can set it in \"Edit campaign\".",
     "noSystemAction": "Edit campaign",
@@ -813,19 +812,32 @@
       "ATTRIBUTE": "Attribute",
       "CONDITION": "Condition"
     },
-    "noPlayers": "There is nobody to log for: this campaign does not show the DM's crits and fumbles and has no other members. A DM can turn it on in \"Edit campaign\"."
+    "noPlayers": "There is nobody to log for: this campaign does not show the DM's crits and fumbles and has no other members. A DM can turn it on in \"Edit campaign\".",
+    "rolls": "Rolls",
+    "table": {
+      "title": "The table",
+      "smiles": "Smiles on them",
+      "betrays": "Betrays them",
+      "nothingYet": "nothing yet",
+      "addFor": "Log {{name}}'s {{kind}} (has {{count}})",
+      "see": "See",
+      "left": {
+        "FALLEN": "{{name}} ({{player}}, fallen) left {{criticals}} and {{fumbles}}.",
+        "RETIRED": "{{name}} ({{player}}, retired) left {{criticals}} and {{fumbles}}."
+      },
+      "hint": "Tap a count to log a roll"
+    }
   },
   "arcs": {
     "title": "Arcs",
     "description": "Group the campaign's crits and fumbles into arcs. Deleting an arc keeps its entries, without an arc.",
     "empty": "This campaign has no arcs yet.",
     "add": "Add arc",
-    "namePlaceholder": "Name (optional)",
     "nameLabel": "Arc name",
     "save": "Save name",
     "entries": "Entries: {{count}}",
     "delete": "Delete",
-    "confirmDelete": "Delete this arc? Its entries are kept, without an arc.",
+    "confirmDelete": "Its entries are kept, without an arc.",
     "confirmYes": "Yes, delete",
     "errors": {
       "unauthorized": "You must sign in.",
@@ -834,7 +846,8 @@
       "unknown": "Something went wrong. Please try again.",
       "validation": "Check the form fields.",
       "nameTooLong": "The name is too long."
-    }
+    },
+    "confirmTitle": "Delete arc {{number}}?"
   },
   "characters": {
     "yourCharacter": "Your character",
@@ -1279,7 +1292,8 @@
     "session": "Session actions",
     "force": "Day actions",
     "feed": "More actions for the link",
-    "character": "Actions for {{name}}"
+    "character": "Actions for {{name}}",
+    "roll": "Actions for {{name}}'s roll"
   },
   "toast": {
     "undo": "Undo",

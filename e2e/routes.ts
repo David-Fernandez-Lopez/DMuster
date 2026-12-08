@@ -4,7 +4,6 @@ export const APP_ROUTES = [
   "/availability",
   "/sessions",
   "/campaigns",
-  "/rolls",
   "/statistics/group",
   "/statistics/me",
   "/profile",

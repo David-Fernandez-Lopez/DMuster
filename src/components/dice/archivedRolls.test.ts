@@ -8,6 +8,8 @@ import DiceEventItemActions from "./DiceEventItemActions";
 jest.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {} }) }));
 jest.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: "es" } }) }));
 jest.mock("./DiceEventFormModal", () => () => null);
+jest.mock("./useDeleteRoll", () => ({ useDeleteRoll: () => () => {} }));
+jest.mock("@/components/ui/toast/ToastProvider", () => ({ useHiddenIds: () => new Set() }));
 
 /** Renders the actions of one entry of a campaign that is or is not archived. */
 const render = (archived: boolean) =>

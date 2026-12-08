@@ -111,7 +111,7 @@ export default function KitShowcasePage() {
 
       <section aria-label="Estados vacíos" className="grid gap-4 sm:grid-cols-2">
         <EmptyState illustration="rune" title="Nada pendiente" text="Todo respondido. La piedra guarda silencio." />
-        <EmptyState illustration="dice" title="Ningún dado ha rodado" text="Cuando alguien saque un crítico, quedará escrito." action={{ label: "Ver el registro", href: "/rolls" }} />
+        <EmptyState illustration="dice" title="Ningún dado ha rodado" text="Cuando alguien saque un crítico, quedará escrito." action={{ label: "Ver el registro", href: "/campaigns" }} />
         <EmptyState illustration="map" title="El mapa está en blanco" text="Aún no hay partidas en el camino." />
         <EmptyState illustration="scroll" title="El pergamino espera" text="Todavía no hay nada escrito." />
       </section>

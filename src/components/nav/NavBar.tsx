@@ -16,7 +16,7 @@ import { isDmOfAnyCampaign } from "@/lib/authz";
  * who is signed in, whether they are a DM of some campaign (Gestionar festivos only shows to them) and how many days «Mi disponibilidad»
  * still asks them to answer; all interactivity lives in its children.
  *
- * From `xl` (1280 px) it shows five destinations in a row with the counter on «Mi disponibilidad», and the logo turns now and then
+ * From `xl` (1280 px) it shows four destinations in a row with the counter on «Mi disponibilidad», and the logo turns now and then
  * (`BrandMark`). The ☰ (`NavMenu`, which turns) is there at every width: below `xl` it holds every destination and carries the counter;
  * from `xl` only Estadísticas, Gestionar festivos, Perfil and logout. It sticks to the top at `z-10`, over the `Panel` overlay's `z-[5]`.
  *
@@ -36,7 +36,6 @@ export default async function NavBar() {
     { href: "/sessions", label: t("nav.sessions") },
     { href: "/availability", label: t("nav.availability"), badge: pending, badgeLabel: pendingLabel },
     { href: "/campaigns", label: t("nav.campaigns") },
-    { href: "/rolls", label: t("nav.rolls") },
   ];
 
   // Not used often enough for a place in the bar: they live in the ☰ at every width.

@@ -19,6 +19,9 @@ interface SkillComboboxProps {
   onChange: (skillId: string) => void;
   /** UI language, to show and match names in it. */
   locale: string;
+  /** An entry to offer first, with `suggestedHint` next to it (the player's most used). */
+  suggestedId?: string;
+  suggestedHint?: string;
 }
 
 /**
@@ -32,7 +35,15 @@ interface SkillComboboxProps {
  * @param {SkillComboboxProps} props
  * @returns {JSX.Element}
  */
-export default function SkillCombobox({ id, options, value, onChange, locale }: SkillComboboxProps) {
+export default function SkillCombobox({
+  id,
+  options,
+  value,
+  onChange,
+  locale,
+  suggestedId,
+  suggestedHint,
+}: SkillComboboxProps) {
   const { t } = useTranslation();
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -42,7 +53,18 @@ export default function SkillCombobox({ id, options, value, onChange, locale }: 
 
   const chosen = options.find((option) => option.id === value);
   const chosenName = chosen ? skillName(chosen, locale) : "";
-  const groups = useMemo(() => filterSkillGroups(options, query), [options, query]);
+  // The suggested entry, if it matches what is typed, leaves its group and goes first in its own.
+  const groups = useMemo(() => {
+    const matching = filterSkillGroups(options, query);
+    const suggested = matching.flatMap((group) => group.entries).find((entry) => entry.id === suggestedId);
+    if (!suggested) return matching;
+    return [
+      { category: suggested.category, suggested: true, entries: [suggested] },
+      ...matching
+        .map((group) => ({ ...group, suggested: false, entries: group.entries.filter((entry) => entry !== suggested) }))
+        .filter((group) => group.entries.length > 0),
+    ];
+  }, [options, query, suggestedId]);
   const flat = groups.flatMap((group) => group.entries);
 
   /** Closes the panel and drops whatever was typed without picking. */
@@ -164,11 +186,12 @@ export default function SkillCombobox({ id, options, value, onChange, locale }: 
         >
           {groups.length > 0 ? (
             groups.map((group) => (
-              <div key={group.category} role="group" aria-label={t(`diceEvents.category.${group.category}`)}>
-                <p
-                  aria-hidden="true"
-                  className="px-2 pb-1 pt-2 text-label font-bold uppercase text-ink-muted"
-                >
+              <div
+                key={"suggested" in group && group.suggested ? "suggested" : group.category}
+                role="group"
+                aria-label={t(`diceEvents.category.${group.category}`)}
+              >
+                <p aria-hidden="true" className="px-2 pb-1 pt-2 text-label font-bold uppercase text-ink-muted">
                   {t(`diceEvents.category.${group.category}`)}
                 </p>
                 {group.entries.map((entry) => {
@@ -188,6 +211,9 @@ export default function SkillCombobox({ id, options, value, onChange, locale }: 
                       }`}
                     >
                       <span className="min-w-0 flex-1 truncate">{skillName(entry, locale)}</span>
+                      {entry.id === suggestedId && suggestedHint ? (
+                        <span className="shrink-0 text-help font-normal text-ink-muted">{suggestedHint}</span>
+                      ) : null}
                       {selected ? (
                         <Icon name="check" className="text-brand" />
                       ) : null}

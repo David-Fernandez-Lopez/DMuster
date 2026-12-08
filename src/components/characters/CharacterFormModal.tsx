@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import Panel from "@/components/ui/Panel";
-import DiceKindBadge from "@/components/dice/DiceKindBadge";
+import DiceKindPill from "@/components/dice/DiceKindPill";
 import type { UnassignedEntryCount } from "@/lib/characterService";
 import {
   CHARACTER_CONCEPT_MAX_LENGTH,
@@ -288,10 +288,10 @@ export default function CharacterFormModal({
             </label>
             <div className="mt-2 flex flex-wrap gap-2 pl-8">
               {unassigned.critical > 0 ? (
-                <DiceKindBadge kind="CRITICAL" label={t("characters.criticals", { count: unassigned.critical })} />
+                <DiceKindPill kind="CRITICAL">{t("characters.criticals", { count: unassigned.critical })}</DiceKindPill>
               ) : null}
               {unassigned.fumble > 0 ? (
-                <DiceKindBadge kind="FUMBLE" label={t("characters.fumbles", { count: unassigned.fumble })} />
+                <DiceKindPill kind="FUMBLE">{t("characters.fumbles", { count: unassigned.fumble })}</DiceKindPill>
               ) : null}
             </div>
             <p className="mt-2 pl-8 text-ui text-ink-muted">

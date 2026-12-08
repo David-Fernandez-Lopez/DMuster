@@ -88,6 +88,8 @@ export const diceEventFilterSchema = z.object({
   userId: z.string().trim().min(1).optional(),
   kind: z.enum(["CRITICAL", "FUMBLE"]).optional(),
   arcId: z.string().trim().min(1).optional(),
+  /** Only a given character's rolls (a retired or fallen one, from its line under «La mesa»). */
+  characterId: z.string().trim().min(1).optional(),
   page: z.coerce.number().int().min(1).catch(1).default(1),
   pageSize: z.coerce
     .number()

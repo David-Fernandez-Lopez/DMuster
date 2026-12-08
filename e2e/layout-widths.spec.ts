@@ -26,7 +26,6 @@ const EXPECTED: Record<string, keyof typeof WIDTHS> = {
   "/availability": "list",
   "/sessions": "list",
   "/campaigns": "wide",
-  "/rolls": "wide",
   "/statistics/group": "wide",
   "/statistics/me": "wide",
   "/profile": "list",

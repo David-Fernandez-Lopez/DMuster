@@ -18,7 +18,6 @@
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
     "statistics": "Estadísticas",
-    "rolls": "Críticos y pifias",
     "pendingDays_one": "{{count}} día por responder",
     "pendingDays_other": "{{count}} días por responder",
     "primary": "Navegación principal"
@@ -718,12 +717,8 @@
   },
   "diceEvents": {
     "title": "Críticos y pifias",
-    "scope": "Registro de los críticos y pifias del grupo. Cualquier miembro de una campaña puede anotar, corregir o borrar sus entradas.",
-    "add": "Anotar",
-    "addFor": "Anotar {{kind}} de {{player}}",
     "edit": "Editar",
     "delete": "Eliminar",
-    "noCampaigns": "Todavía no perteneces a ninguna campaña.",
     "total": "Entradas: {{count}}",
     "createdBy": "Anotado por {{name}}",
     "kind": {
@@ -733,9 +728,8 @@
     "arcLabel": "Arco {{number}}",
     "arcLabelNamed": "Arco {{number}}: {{name}}",
     "form": {
-      "createTitle": "Anotar crítico o pifia",
+      "createTitle": "Anotar tirada",
       "editTitle": "Editar entrada",
-      "campaign": "Campaña",
       "player": "Jugador",
       "kind": "Tipo",
       "skill": "Habilidad o condición",
@@ -744,20 +738,28 @@
       "time": "Hora (opcional)",
       "arc": "Arco",
       "noArc": "Sin arco",
-      "submit": "Guardar",
+      "submit": "Guardar cambios",
       "skillPlaceholder": "Busca o elige…",
       "skillNoResults": "Sin resultados",
       "detail": "Detalle (opcional)",
-      "detailRequired": "Detalle"
+      "detailRequired": "Detalle",
+      "who": "¿Quién tiró?",
+      "what": "¿Qué salió?",
+      "submitCritical": "Anotar crítico de {{name}}",
+      "submitFumble": "Anotar pifia de {{name}}",
+      "mostUsed": "la más usada de {{name}}",
+      "now": "Hoy"
     },
     "filters": {
       "title": "Filtros",
-      "campaign": "Campaña",
       "player": "Jugador",
       "kind": "Tipo",
       "arc": "Arco",
       "all": "Todos",
-      "clear": "Quitar filtros"
+      "clear": "Quitar filtros",
+      "buttonCount": "Filtros ({{total}})",
+      "remove": "Quitar filtro: {{label}}",
+      "unknown": "Filtro"
     },
     "pagination": {
       "previous": "Anterior",
@@ -786,20 +788,17 @@
       "dmHidden": "Esta campaña no registra los críticos y pifias del máster."
     },
     "emptyTitle": "Aún no hay críticos ni pifias",
-    "emptyText": "Anota la primera tirada y aparecerá aquí.",
+    "emptyText": "Pulsa un contador de «La mesa» y la primera tirada aparecerá aquí.",
     "emptyFilteredTitle": "Nada con estos filtros",
     "emptyFilteredText": "Ninguna entrada coincide. Prueba a quitar algún filtro.",
-    "view": {
-      "label": "Vista",
-      "table": "Tabla",
-      "list": "Lista"
-    },
     "cell": {
       "when": "Fecha",
       "loggedBy": "Anotado por",
       "type": "Tipo",
       "note": "Nota",
-      "originalText": "Texto original"
+      "originalText": "Texto original",
+      "who": "Personaje",
+      "roll": "Tirada"
     },
     "noSystem": "Esta campaña aún no tiene sistema de rol, así que no hay habilidades entre las que elegir. Un máster puede asignarlo en «Editar campaña».",
     "noSystemAction": "Editar campaña",
@@ -813,19 +812,32 @@
       "ATTRIBUTE": "Atributo",
       "CONDITION": "Condición"
     },
-    "noPlayers": "No hay jugadores a quienes anotar: esta campaña no muestra los críticos y pifias del máster y no tiene más miembros. Un máster puede activarlo en «Editar campaña»."
+    "noPlayers": "No hay jugadores a quienes anotar: esta campaña no muestra los críticos y pifias del máster y no tiene más miembros. Un máster puede activarlo en «Editar campaña».",
+    "rolls": "Tiradas",
+    "table": {
+      "title": "La mesa",
+      "smiles": "Le sonríe",
+      "betrays": "Le traiciona",
+      "nothingYet": "aún nada",
+      "addFor": "Anotar {{kind}} de {{name}} (lleva {{count}})",
+      "see": "Ver",
+      "left": {
+        "FALLEN": "{{name}} ({{player}}, caído) dejó {{criticals}} y {{fumbles}}.",
+        "RETIRED": "{{name}} ({{player}}, retirado) dejó {{criticals}} y {{fumbles}}."
+      },
+      "hint": "Pulsa un contador para anotar"
+    }
   },
   "arcs": {
     "title": "Arcos",
     "description": "Agrupa los críticos y pifias de la campaña por arcos. Al borrar un arco, sus entradas se conservan sin arco.",
     "empty": "Esta campaña aún no tiene arcos.",
     "add": "Añadir arco",
-    "namePlaceholder": "Nombre (opcional)",
     "nameLabel": "Nombre del arco",
     "save": "Guardar nombre",
     "entries": "Entradas: {{count}}",
     "delete": "Eliminar",
-    "confirmDelete": "¿Eliminar este arco? Sus entradas se conservan sin arco.",
+    "confirmDelete": "Sus entradas se conservan sin arco.",
     "confirmYes": "Sí, eliminar",
     "errors": {
       "unauthorized": "Debes iniciar sesión.",
@@ -834,7 +846,8 @@
       "unknown": "Algo ha ido mal. Inténtalo de nuevo.",
       "validation": "Revisa los campos del formulario.",
       "nameTooLong": "El nombre es demasiado largo."
-    }
+    },
+    "confirmTitle": "¿Eliminar el arco {{number}}?"
   },
   "characters": {
     "yourCharacter": "Tu personaje",
@@ -1279,7 +1292,8 @@
     "session": "Acciones de la partida",
     "force": "Acciones del día",
     "feed": "Más acciones del enlace",
-    "character": "Acciones de {{name}}"
+    "character": "Acciones de {{name}}",
+    "roll": "Acciones de la tirada de {{name}}"
   },
   "toast": {
     "undo": "Deshacer",

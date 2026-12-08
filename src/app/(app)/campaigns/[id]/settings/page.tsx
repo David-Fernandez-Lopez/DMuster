@@ -79,6 +79,7 @@ export default async function CampaignSettingsPage({
 
       {/* The sections bring their own top margin for a single column; here the gap spaces them. */}
       <div className="flex min-w-0 flex-col gap-6 [&>*]:mt-0">
+        {/* The key resets the name fields when the arcs change. */}
         <ArcManager key={arcs.map((arc) => `${arc.id}:${arc.name}`).join("|")} campaignId={campaign.id} arcs={arcs} />
         <div>{archiveControl}</div>
       </div>

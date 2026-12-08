@@ -40,12 +40,12 @@ test.describe("desktop", () => {
     test.describe(`${width} px`, () => {
       test.use({ viewport: { width, height: 800 }, storageState: storageStatePath("paola") });
 
-      test("five links on one line each and the ☰ at the right end", async ({ page }) => {
+      test("four links on one line each and the ☰ at the right end", async ({ page }) => {
         await page.goto("/");
         const bar = page.locator("header.dm-wood");
         await expect(bar).toBeVisible();
         const links = page.getByRole("navigation", { name: "Navegación principal" }).getByRole("link");
-        await expect(links).toHaveCount(5);
+        await expect(links).toHaveCount(4);
         for (const link of await links.all()) {
           expect((await link.boundingBox())!.height).toBeLessThanOrEqual(48); // one line, 44 px
         }

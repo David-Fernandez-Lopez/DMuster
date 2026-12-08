@@ -7,6 +7,8 @@ import { useTranslation } from "react-i18next";
 import type { CampaignArcRow } from "@/lib/campaignArcService";
 import { ARC_NAME_MAX_LENGTH } from "@/lib/validation/diceEvent";
 import Button from "@/components/ui/Button";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
+import { useConfirmAction } from "@/components/ui/useConfirmAction";
 
 interface ArcManagerProps {
   campaignId: string;
@@ -14,7 +16,7 @@ interface ArcManagerProps {
 }
 
 /**
- * DM card to manage a campaign's arcs: add the next one, rename one, or delete
+ * DM card (in the campaign's Ajustes) to manage its arcs: add the next one, rename one, or delete
  * one (its log entries stay, without an arc). Each action goes through the arcs
  * API and refreshes the server-rendered page; a failure shows the translated
  * error under the card.
@@ -29,7 +31,8 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
   const [names, setNames] = useState<Record<string, string>>(
     Object.fromEntries(arcs.map((arc) => [arc.id, arc.name ?? ""])),
   );
-  const [confirmingId, setConfirmingId] = useState<string | null>(null);
+  const [removing, setRemoving] = useState<CampaignArcRow | null>(null);
+  const removal = useConfirmAction("arcs.errors.unknown");
   const [isPending, setIsPending] = useState(false);
   const [errorKey, setErrorKey] = useState<string | null>(null);
 
@@ -70,7 +73,7 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
     "min-h-[44px] min-w-0 flex-1 rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ink outline-none focus:border-brand";
 
   return (
-    <section className="mt-8 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
+    <section className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
       <h2 className="font-display text-section font-semibold text-ink">{t("arcs.title")}</h2>
       <p className="mt-1 text-ui text-ink-muted">{t("arcs.description")}</p>
 
@@ -87,7 +90,7 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
               <input
                 type="text"
                 aria-label={t("arcs.nameLabel")}
-                placeholder={t("arcs.namePlaceholder")}
+                placeholder={t("diceEvents.arcLabel", { number: arc.number })}
                 maxLength={ARC_NAME_MAX_LENGTH}
                 value={names[arc.id] ?? ""}
                 onChange={(e) => setNames((prev) => ({ ...prev, [arc.id]: e.target.value }))}
@@ -104,39 +107,16 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
                 {t("arcs.save")}
               </Button>
             </div>
-            {confirmingId === arc.id ? (
-              <div className="flex flex-col gap-2">
-                <p className="text-ui text-ink">{t("arcs.confirmDelete")}</p>
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant="dangerSolid"
-                    disabled={isPending}
-                    onClick={async () => {
-                      if (await call(`/api/campaigns/${campaignId}/arcs/${arc.id}`, "DELETE")) {
-                        setConfirmingId(null);
-                      }
-                    }}
-                  >
-                    {isPending ? t("common.loading") : t("arcs.confirmYes")}
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    disabled={isPending}
-                    onClick={() => setConfirmingId(null)}
-                  >
-                    {t("common.cancel")}
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <Button
-                variant="danger"
-                onClick={() => setConfirmingId(arc.id)}
-                className="self-start"
-              >
-                {t("arcs.delete")}
-              </Button>
-            )}
+            <Button
+              variant="danger"
+              onClick={() => {
+                setRemoving(arc);
+                removal.openDialog();
+              }}
+              className="self-start"
+            >
+              {t("arcs.delete")}
+            </Button>
           </li>
         ))}
       </ul>
@@ -153,7 +133,7 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
         <input
           type="text"
           aria-label={t("arcs.nameLabel")}
-          placeholder={t("arcs.namePlaceholder")}
+          placeholder={t("diceEvents.arcLabel", { number: (arcs.at(-1)?.number ?? 0) + 1 })}
           maxLength={ARC_NAME_MAX_LENGTH}
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
@@ -174,6 +154,18 @@ export default function ArcManager({ campaignId, arcs }: ArcManagerProps) {
           {t(errorKey)}
         </p>
       ) : null}
+      <ConfirmDialog
+        open={removal.open}
+        title={t("arcs.confirmTitle", { number: removing?.number ?? 0 })}
+        impact={t("arcs.confirmDelete")}
+        confirmLabel={t("arcs.confirmYes")}
+        onConfirm={() =>
+          void removal.run(() => fetch(`/api/campaigns/${campaignId}/arcs/${removing?.id}`, { method: "DELETE" }))
+        }
+        onCancel={removal.close}
+        pending={removal.pending}
+        error={removal.error}
+      />
     </section>
   );
 }

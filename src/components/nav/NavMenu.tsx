@@ -23,7 +23,7 @@ interface NavMenuProps {
 
 /**
  * The ☰ button and its wooden dropdown panel (RW-14), at every width. Below `xl` it holds every destination and its button carries
- * the pending counter, in its name too («Abrir menú, 12 días por responder»); from `xl` the five main destinations sit in the bar, so the
+ * the pending counter, in its name too («Abrir menú, 12 días por responder»); from `xl` the four main destinations sit in the bar, so the
  * panel holds only the rest (Estadísticas, Festivos, Perfil, logout) and the button has no counter. Its glyph turns with the rune
  * cycle (`MenuToggleIcon`). A black line separates the options and logout is in red. Closing is wired for Escape, an outside click and tapping a destination; focus moves into the panel on
  * open and back to the button on close.

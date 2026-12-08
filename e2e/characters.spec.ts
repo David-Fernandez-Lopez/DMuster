@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Page } from "@playwright/test";
 
+import { campaignPath } from "./campaigns";
 import { storageStatePath } from "./env";
 
 // RW-04: the whole character flow on a phone (390 px), as the player herself,
@@ -93,12 +94,11 @@ test.describe.serial("characters", () => {
         .getByRole("navigation", { name: "Secciones de la campaña" })
         .getByRole("link", { name: "Críticos y pifias" })
         .click();
-      await page.getByRole("link", { name: "Lista" }).click();
-
-      const anaRows = page.getByRole("listitem").filter({ hasText: "Ana" });
+      const rows = page.locator("[data-roll-list] > li");
+      const anaRows = rows.filter({ hasText: "Ana" });
       await expect(anaRows.first().getByText("Shallan", { exact: true })).toBeVisible();
       // David's rolls belong to his fallen Kaladin, not to his current Teft.
-      await expect(page.getByRole("listitem").filter({ hasText: "David" }).first().getByText("Kaladin")).toBeVisible();
+      await expect(rows.filter({ hasText: "David" }).first().getByText("Kaladin")).toBeVisible();
     });
 
     test("changes character: Shallan falls, Velo takes over, the history stays", async ({ page }) => {
@@ -123,15 +123,13 @@ test.describe.serial("characters", () => {
     });
 
     test("the log form offers «Añadir personaje» only where she has none", async ({ page }) => {
-      await page.goto("/rolls");
-      await page.getByRole("button", { name: "Anotar" }).first().click();
       const dialog = page.getByRole("dialog");
-      const campaign = dialog.getByLabel("Campaña");
-
-      await campaign.selectOption({ label: "Academia" });
-      await expect(dialog.getByRole("button", { name: "Añadir personaje" })).toBeHidden();
-      await campaign.selectOption({ label: "Vampiro" });
-      await expect(dialog.getByRole("button", { name: "Añadir personaje" })).toBeVisible();
+      for (const [name, offered] of [["Academia", false], ["Vampiro", true]] as const) {
+        await page.goto(`${await campaignPath(page, name)}/rolls`);
+        await page.getByRole("button", { name: /^Anotar crítico de (Ana|Velo|Shallan)/ }).click();
+        await expect(dialog.getByRole("radio", { name: /Ana|Velo|Shallan/ })).toBeChecked({ timeout: 90_000 });
+        await expect(dialog.getByRole("button", { name: "Añadir personaje" })).toHaveCount(offered ? 1 : 0);
+      }
     });
   });
 
