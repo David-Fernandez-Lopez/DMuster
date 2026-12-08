@@ -1,12 +1,9 @@
-
 import { addMonths, toUtcDate } from "@/lib/date";
 import ButtonLink from "@/components/ui/ButtonLink";
 
 type MonthNavProps = {
   /** The visible month, "YYYY-MM". */
   month: string;
-  /** The current (today's) month, "YYYY-MM", to gate the "today" shortcut. */
-  currentMonth: string;
   /** Active locale for the month/year label. */
   locale: string;
   /** Accessible label for the previous-month arrow. */
@@ -18,46 +15,26 @@ type MonthNavProps = {
 };
 
 /**
- * Month selector: `‹ Mes Año ›` with a shortcut back to the current month.
- * Navigation is via the `?month=YYYY-MM` search param (SSR, shareable). The
- * "today" shortcut links to `/` with no param so the page falls back to the
- * current month; it is simply omitted while already on that month. On mobile
- * the arrows row spans the full width (matching the calendar grid) with the
- * arrows hugging the edges and "Hoy" centered below; from `sm` up it collapses
- * back into a single compact, centered row.
+ * Month selector on the calendar's wooden frame: `‹ Mes Año ›` and, from `md`, «Hoy» beside it (a phone has it with the other
+ * controls). Navigation is via the `?month=YYYY-MM` search param (SSR, shareable).
  *
  * @param {MonthNavProps} props
  * @returns {JSX.Element}
  */
-export default function MonthNav({
-  month,
-  currentMonth,
-  locale,
-  prevLabel,
-  nextLabel,
-  todayLabel,
-}: MonthNavProps) {
-  const monthLabel = new Intl.DateTimeFormat(locale, {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(toUtcDate(`${month}-01`));
-  const capitalizedLabel = monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1);
+export default function MonthNav({ month, locale, prevLabel, nextLabel, todayLabel }: MonthNavProps) {
+  const date = toUtcDate(`${month}-01`);
+  const name = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" }).format(date);
 
   return (
-    <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-      <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:justify-center">
-        <ButtonLink variant="icon" icon="chevron-left" label={prevLabel} href={`/?month=${addMonths(month, -1)}`} />
-        <span className="min-w-[10rem] text-center font-display text-card font-semibold text-ground-ink">
-          {capitalizedLabel}
-        </span>
-        <ButtonLink variant="icon" icon="chevron-right" label={nextLabel} href={`/?month=${addMonths(month, 1)}`} />
-      </div>
-      {month !== currentMonth ? (
-        <ButtonLink variant="secondary" href="/">
-          {todayLabel}
-        </ButtonLink>
-      ) : null}
+    <div className="flex w-full items-center justify-between gap-1 md:w-auto md:justify-start md:gap-3">
+      <ButtonLink variant="icon" icon="chevron-left" label={prevLabel} href={`/?month=${addMonths(month, -1)}`} />
+      <p className="dm-wood-text min-w-0 text-center md:min-w-[11rem] font-display text-section font-semibold text-wood-ink">
+        {name.charAt(0).toUpperCase() + name.slice(1)} <span className="text-card text-wood-muted">{month.slice(0, 4)}</span>
+      </p>
+      <ButtonLink variant="icon" icon="chevron-right" label={nextLabel} href={`/?month=${addMonths(month, 1)}`} />
+      <ButtonLink variant="secondary" href="/" className="max-md:hidden">
+        {todayLabel}
+      </ButtonLink>
     </div>
   );
 }

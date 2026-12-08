@@ -12,6 +12,8 @@ interface CampaignBadgeProps {
   size?: "sm" | "md" | "lg";
   /** A state icon after the tag (pill) or on the ring (circle's corner is not used: pills only). */
   status?: StatusKind;
+  /** The pill takes its state's soft fill and edge, so the state reads at a glance (the calendar). */
+  tinted?: boolean;
   /**
    * Makes the tag a real label for assistive technology. By default the badge is decorative because the
    * campaign's name is always next to it; in a chart row the tag is the only label.
@@ -20,6 +22,16 @@ interface CampaignBadgeProps {
   /** Layout utilities only (margins, `shrink-0`). */
   className?: string;
 }
+
+/** Soft fill, edge and icon colour of a tinted pill; «T» is dashed, like a day still to answer. */
+const TINT: Record<StatusKind, { pill: string; icon: string }> = {
+  S: { pill: "bg-s-soft border-[color:var(--color-s)]", icon: "text-s" },
+  O: { pill: "bg-o-soft border-[color:var(--color-o)]", icon: "text-o" },
+  T: { pill: "bg-t-soft border-dashed border-[color:var(--color-t)]", icon: "text-t" },
+  N: { pill: "bg-n-soft border-[color:var(--color-n)]", icon: "text-n" },
+  B: { pill: "bg-b-soft border-[color:var(--color-b)]", icon: "text-b" },
+  NONE: { pill: "border-dashed border-border bg-bg-elevated", icon: "text-ink-muted" },
+};
 
 const CIRCLE_SIZE = { md: "h-10 w-10 text-help", sm: "h-7 w-7 text-label", lg: "h-24 w-24 text-title" } as const;
 const PILL_SIZE = { md: "gap-1.5 px-2.5 py-0.5 text-help", sm: "gap-1 px-2 py-px text-label", lg: "gap-1.5 px-2.5 py-0.5 text-help" } as const;
@@ -39,6 +51,7 @@ export default function CampaignBadge({
   shape = "pill",
   size = "md",
   status,
+  tinted = false,
   labelled = false,
   className = "",
 }: CampaignBadgeProps) {
@@ -56,10 +69,12 @@ export default function CampaignBadge({
     );
   }
 
+  const tint = tinted && status ? TINT[status] : null;
+
   return (
     <span
       {...a11y}
-      className={`inline-flex shrink-0 items-center rounded-full border border-border bg-bg-elevated font-extrabold uppercase text-ink ${PILL_SIZE[size]} ${className}`}
+      className={`${tint ? tint.pill : "border-border bg-bg-elevated"} inline-flex shrink-0 items-center rounded-full border font-extrabold uppercase text-ink ${PILL_SIZE[size]} ${className}`}
     >
       <span
         aria-hidden="true"
@@ -67,7 +82,7 @@ export default function CampaignBadge({
         className="h-2 w-2 shrink-0 rounded-full"
       />
       {tag}
-      {status ? <StatusIcon kind={status} className="h-3 w-3" /> : null}
+      {status ? <StatusIcon kind={status} className={`h-3 w-3 ${tint?.icon ?? ""}`} /> : null}
     </span>
   );
 }

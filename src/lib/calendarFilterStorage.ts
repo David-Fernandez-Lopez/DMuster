@@ -17,10 +17,24 @@ const STORAGE_KEY = "dmuster.calendarFilters.v1";
 
 /**
  * The five viability tiers, the fixed universe of the availability filter.
- * Stored filters keep exclusions, so a tier added later (like `O` or `B`) shows
- * by default for anyone with a saved selection.
  */
 export const ALL_VIABILITIES: readonly Viability[] = ["S", "O", "T", "N", "B"];
+
+/**
+ * The tiers shown until the user says otherwise (RW-20): all but «No», so a master sees at a glance which days are still
+ * open (T) or taken (B). Unlike the other dimensions, what is stored is the *shown* list.
+ */
+export const DEFAULT_VIABILITIES: readonly Viability[] = ["S", "O", "T", "B"];
+
+/**
+ * Whether the viability filter is untouched.
+ *
+ * @param {ReadonlySet<Viability>} viabilities - The shown tiers.
+ * @returns {boolean}
+ */
+export function isDefaultViabilities(viabilities: ReadonlySet<Viability>): boolean {
+  return viabilities.size === DEFAULT_VIABILITIES.length && DEFAULT_VIABILITIES.every((tier) => viabilities.has(tier));
+}
 
 /** The active (shown) selection for each filter dimension. */
 export type CalendarFilterSelection = {
@@ -35,7 +49,8 @@ export type CalendarFilterSelection = {
 type StoredExclusions = {
   campaigns: string[];
   masters: string[];
-  viabilities: string[];
+  /** The tiers shown; absent while it is the default. */
+  shownViabilities?: string[];
   /** True only when the user turned other campaigns' sessions off. */
   hideForeignSessions: boolean;
 };
@@ -109,7 +124,6 @@ function parseExclusions(raw: string | null): StoredExclusions {
   const empty: StoredExclusions = {
     campaigns: [],
     masters: [],
-    viabilities: [],
     hideForeignSessions: false,
   };
   if (!raw) {
@@ -120,7 +134,7 @@ function parseExclusions(raw: string | null): StoredExclusions {
     return {
       campaigns: Array.isArray(parsed.campaigns) ? parsed.campaigns : [],
       masters: Array.isArray(parsed.masters) ? parsed.masters : [],
-      viabilities: Array.isArray(parsed.viabilities) ? parsed.viabilities : [],
+      shownViabilities: Array.isArray(parsed.shownViabilities) ? parsed.shownViabilities : undefined,
       hideForeignSessions: parsed.hideForeignSessions === true,
     };
   } catch {
@@ -145,14 +159,14 @@ export function parseStoredSelection(
   const excluded = parseExclusions(raw);
   const excludedCampaigns = new Set(excluded.campaigns);
   const excludedMasters = new Set(excluded.masters);
-  const excludedViabilities = new Set(excluded.viabilities);
+  const shown = new Set(excluded.shownViabilities ?? DEFAULT_VIABILITIES);
   return {
     campaignIds: new Set(
       allCampaignIds.filter((id) => !excludedCampaigns.has(id)),
     ),
     masterIds: new Set(allMasterIds.filter((id) => !excludedMasters.has(id))),
     viabilities: new Set(
-      ALL_VIABILITIES.filter((tier) => !excludedViabilities.has(tier)),
+      ALL_VIABILITIES.filter((tier) => shown.has(tier)),
     ),
     showForeignSessions: !excluded.hideForeignSessions,
   };
@@ -177,9 +191,9 @@ export function writeStoredSelection(
   const exclusions: StoredExclusions = {
     campaigns: allCampaignIds.filter((id) => !selection.campaignIds.has(id)),
     masters: allMasterIds.filter((id) => !selection.masterIds.has(id)),
-    viabilities: ALL_VIABILITIES.filter(
-      (tier) => !selection.viabilities.has(tier),
-    ),
+    shownViabilities: isDefaultViabilities(selection.viabilities)
+      ? undefined
+      : ALL_VIABILITIES.filter((tier) => selection.viabilities.has(tier)),
     hideForeignSessions: !selection.showForeignSessions,
   };
   try {

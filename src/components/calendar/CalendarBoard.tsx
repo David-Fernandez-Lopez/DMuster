@@ -1,15 +1,21 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 
+import type { ResponseStatus as AnswerStatus } from "@/components/availability/AvailabilityToggle";
 import CalendarFilters from "@/components/calendar/CalendarFilters";
 import CalendarGrid from "@/components/calendar/CalendarGrid";
+import CalendarLegend from "@/components/calendar/CalendarLegend";
+import CalendarList from "@/components/calendar/CalendarList";
+import DayAvailabilityModal from "@/components/calendar/DayAvailabilityModal";
 import Panel from "@/components/ui/Panel";
 import {
-  ALL_VIABILITIES,
+  DEFAULT_VIABILITIES,
   getServerFiltersSnapshot,
   getStoredFiltersSnapshot,
+  isDefaultViabilities,
   parseStoredSelection,
   subscribeCalendarFilters,
   writeStoredSelection,
@@ -22,6 +28,18 @@ import type {
 } from "@/lib/calendarService";
 import type { ResponseStatus, Viability } from "@/lib/viability";
 import Button from "@/components/ui/Button";
+import ButtonLink from "@/components/ui/ButtonLink";
+import SegmentedControl from "@/components/ui/SegmentedControl";
+import WoodFrame from "@/components/ui/WoodFrame";
+import { dayChips, groupListDays } from "@/lib/calendarView";
+import { monthDays } from "@/lib/date";
+import {
+  getCalendarViewSnapshot,
+  getServerCalendarViewSnapshot,
+  subscribeCalendarView,
+  writeCalendarView,
+  type CalendarViewName,
+} from "@/lib/calendarViewStorage";
 
 type CalendarBoardProps = {
   /** The visible month, "YYYY-MM". */
@@ -46,25 +64,18 @@ type CalendarBoardProps = {
   foreignSessionsByDate: Record<string, ForeignSessionDto[]>;
   /** The logged-in user's id, threaded down to the day modal for DM checks. */
   currentUserId: string;
-  /** The server-rendered month selector, placed between the "Filtros" trigger and the grid. */
+  /** The server-rendered month selector, on the wooden frame. */
   children: React.ReactNode;
 };
 
 /**
- * Owns the calendar's multi-dimension filter state shared by the "Filtros"
- * trigger (rendered above the month selector) and `CalendarGrid` (below it),
- * with the server-rendered `MonthNav` passed in as `children` so it can sit
- * between them without becoming a client component itself.
+ * The calendar (RW-20): the wooden frame with the month, Lista / Mes and «Filtros», and under it the chosen view and the day's
+ * panel. With no stored choice the server renders both views and CSS shows the list on a phone and the month from `md`.
  *
- * Three dimensions narrow which per-campaign chips the grid shows — campaigns,
- * masters (DMs) and viability tiers — each with the convention "all selected =
- * off", plus a toggle (on by default) for the muted chips of other campaigns'
- * sessions, which those three dimensions never touch. The selection is persisted to `localStorage` and read through
- * `useSyncExternalStore` (see `calendarFilterStorage`), so it survives both a
- * reload and the per-month remount (`key={month}`) without a hydration mismatch
- * or a set-state-in-effect: the server snapshot is the "all shown" default and
- * the client snapshot hydrates the stored selection. The trigger is shown
- * whenever the user has at least one campaign.
+ * Filters (campaigns, masters, viability tiers and other campaigns' sessions) are kept in `localStorage` and read through
+ * `useSyncExternalStore`; untouched, only the viable tiers show. The current month's list starts today, with the earlier days
+ * behind a button. A live `responses` map keeps a reopened day fresh, and after an answer the server data is refreshed. The
+ * page remounts this per month (`key={month}`).
  *
  * @param {CalendarBoardProps} props
  * @returns {JSX.Element}
@@ -84,7 +95,13 @@ export default function CalendarBoard({
   children,
 }: CalendarBoardProps) {
   const { t } = useTranslation();
+  const router = useRouter();
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [responses, setResponses] = useState(initialResponses);
+  const [showPast, setShowPast] = useState(false);
+  const view = useSyncExternalStore(subscribeCalendarView, getCalendarViewSnapshot, getServerCalendarViewSnapshot);
+  const holidaySet = useMemo(() => new Set(holidays), [holidays]);
 
   const allCampaignIds = useMemo(
     () => campaigns.map((campaign) => campaign.id),
@@ -148,7 +165,7 @@ export default function CalendarBoard({
     persist({
       campaignIds: new Set(allCampaignIds),
       masterIds: new Set(allMasterIds),
-      viabilities: new Set(ALL_VIABILITIES),
+      viabilities: new Set(DEFAULT_VIABILITIES),
       showForeignSessions: true,
     });
   }
@@ -158,41 +175,137 @@ export default function CalendarBoard({
   const activeDimensions =
     (activeCampaignIds.size !== allCampaignIds.length ? 1 : 0) +
     (activeMasterIds.size !== allMasterIds.length ? 1 : 0) +
-    (activeViabilities.size !== ALL_VIABILITIES.length ? 1 : 0) +
+    (isDefaultViabilities(activeViabilities) ? 0 : 1) +
     (showForeignSessions ? 0 : 1);
+
+  const filters = { campaignIds: activeCampaignIds, masterIds: activeMasterIds, viabilities: activeViabilities };
+  const chipsOf = (iso: string) => dayChips(viabilityByDate[iso] ?? [], filters, allMasterIds.length);
+  const foreignOf = (iso: string) => (showForeignSessions ? (foreignSessionsByDate[iso] ?? []) : []);
+
+  /** What a list row says of a day with nothing to show. */
+  function emptyLine(): string {
+    if (campaigns.length === 0) return "";
+    return t(activeDimensions > 0 ? "calendar.list.nothingFiltered" : "calendar.list.none");
+  }
+
+  /** Keeps the answers map fresh after the panel saves, then re-reads the viability. */
+  function handlePersisted(date: string, status: AnswerStatus) {
+    setResponses((current) => {
+      const next = { ...current };
+      if (status === null) delete next[date];
+      else next[date] = status;
+      return next;
+    });
+    router.refresh();
+  }
+
+  const current = month === today.slice(0, 7);
+  const inMonth = monthDays(month);
+  const listed = current && !showPast ? inMonth.filter((iso) => iso >= today) : inMonth;
+  const hasPast = current && groupListDays(inMonth.filter((iso) => iso < today), holidaySet).length > 0;
+
+  const segmented = (
+    <SegmentedControl
+      label={t("calendar.view.label")}
+      value={view ?? ""}
+      onChange={(value) => writeCalendarView(value as CalendarViewName)}
+      options={[
+        { value: "list", label: t("calendar.view.list") },
+        { value: "month", label: t("calendar.view.month") },
+      ]}
+    />
+  );
+  const filterButton =
+    campaigns.length > 0 ? (
+      <Button variant={activeDimensions > 0 ? "primary" : "secondary"} onClick={() => setFiltersOpen(true)}>
+        {t("calendar.filter.button")}
+        {activeDimensions > 0 ? ` (${activeDimensions})` : ""}
+      </Button>
+    ) : null;
+
+  /* Until the choice is known (server render) the width decides which one is seen. */
+  const monthOnly = view === null ? "hidden md:block" : "";
+  const listOnly = view === null ? "md:hidden" : "";
 
   return (
     <>
-      {campaigns.length > 0 ? (
-        <div className="mt-4 flex justify-center">
-          <Button variant={activeDimensions > 0 ? "primary" : "secondary"} onClick={() => setFiltersOpen(true)}>
-            {t("calendar.filter.button")}
-            {activeDimensions > 0 ? ` (${activeDimensions})` : ""}
-          </Button>
+      <WoodFrame
+        className="!p-2 md:!p-5"
+        header={
+          <>
+            {children}
+            {/* On a phone, under the month and above the days: «Hoy» and «Filtros» on one line, Lista / Mes on the next. */}
+            <div className="flex items-center gap-2 max-md:w-full max-md:flex-col md:ml-auto">
+              <div className="grid w-full grid-cols-2 gap-2 md:hidden">
+                <ButtonLink variant="secondary" href="/" className="w-full">
+                  {t("calendar.today")}
+                </ButtonLink>
+                {filterButton ? <span className="flex min-w-0 [&>*]:w-full">{filterButton}</span> : null}
+              </div>
+              <div className="flex max-md:w-full max-md:[&>*]:w-full max-md:[&_button]:flex-1 max-md:[&_button]:justify-center">
+                {segmented}
+              </div>
+              <span className="flex max-md:hidden">{filterButton}</span>
+            </div>
+          </>
+        }
+        footer={
+          view === "list" ? undefined : (
+            <span className={`contents ${view === null ? "max-md:hidden" : ""}`}>
+              <CalendarLegend note={t("calendar.legend.monthNote")} />
+            </span>
+          )
+        }
+      >
+        {view !== "list" ? (
+          <div className={monthOnly}>
+            <CalendarGrid
+              month={month}
+              days={days}
+              holidays={holidaySet}
+              today={today}
+              locale={locale}
+              chipsOf={chipsOf}
+              foreignOf={foreignOf}
+              onSelect={setSelected}
+            />
+          </div>
+        ) : null}
+      </WoodFrame>
+
+      {view !== "month" ? (
+        <div className={`mt-3 flex flex-col gap-4 ${listOnly}`}>
+          <div className="dm-floating-pill flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-help">
+            <CalendarLegend note={t("calendar.legend.listNote")} />
+          </div>
+          {hasPast ? (
+            <Button variant="secondary" onClick={() => setShowPast((shown) => !shown)} className="self-center">
+              {t(showPast ? "calendar.list.hidePast" : "calendar.list.showPast")}
+            </Button>
+          ) : null}
+          <CalendarList
+            groups={groupListDays(listed, holidaySet)}
+            locale={locale}
+            responses={responses}
+            chipsOf={chipsOf}
+            foreignOf={foreignOf}
+            emptyLine={emptyLine}
+            onSelect={setSelected}
+          />
         </div>
       ) : null}
 
-      <div className="mt-6">{children}</div>
-
-      <div className="mt-4">
-        <CalendarGrid
-          month={month}
-          days={days}
-          holidays={holidays}
-          today={today}
-          locale={locale}
-          initialResponses={initialResponses}
-          campaigns={campaigns}
-          masters={masters}
-          viabilityByDate={viabilityByDate}
-          foreignSessionsByDate={foreignSessionsByDate}
-          activeCampaignIds={activeCampaignIds}
-          activeMasterIds={activeMasterIds}
-          activeViabilities={activeViabilities}
-          showForeignSessions={showForeignSessions}
+      {selected !== null ? (
+        <DayAvailabilityModal
+          date={selected}
+          initialStatus={responses[selected] ?? null}
+          detail={viabilityByDate[selected] ?? []}
+          foreignSessions={foreignSessionsByDate[selected] ?? []}
           currentUserId={currentUserId}
+          onPersisted={handlePersisted}
+          onClose={() => setSelected(null)}
         />
-      </div>
+      ) : null}
 
       {filtersOpen ? (
         <Panel

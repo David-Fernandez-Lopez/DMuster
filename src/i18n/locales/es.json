@@ -24,17 +24,17 @@
   },
   "calendar": {
     "title": "Calendario de sesiones",
-    "help": "Toca un día para responder.",
     "prevMonth": "Mes anterior",
     "nextMonth": "Mes siguiente",
     "today": "Hoy",
     "legend": {
-      "note": "Solo viernes, fines de semana y festivos",
-      "yes": "Sí",
-      "online": "Sí (Online)",
-      "no": "No",
-      "maybe": "Tal vez",
-      "busy": "Ocupado"
+      "session": "Partida",
+      "viable": "Viable",
+      "online": "Con alguien online",
+      "busy": "Ocupado = ya juega otra partida",
+      "listNote": "Tu respuesta, a la derecha.",
+      "monthNote": "«No» no se muestra; el detalle, al tocar el día.",
+      "maybe": "Tal vez o sin responder"
     },
     "viability": {
       "S": "Sí",
@@ -47,7 +47,6 @@
       "required": "Imprescindibles: {{players}}",
       "minPlayers": "Mínimo de jugadores: {{count}}"
     },
-    "moreChips": "+{{count}}",
     "filter": {
       "button": "Filtros",
       "title": "Filtros",
@@ -65,7 +64,29 @@
     "otherSessions": {
       "title": "Otras partidas este día",
       "players": "Juegan: {{players}}"
-    }
+    },
+    "holiday": "Festivo",
+    "sessionOf": "Partida de {{name}}, {{time}}",
+    "view": {
+      "label": "Vista del calendario",
+      "list": "Lista",
+      "month": "Mes"
+    },
+    "summary": {
+      "next": "Tu próxima partida:"
+    },
+    "list": {
+      "weekend": "Fin de semana · {{range}}",
+      "holiday": "Festivo · {{range}}",
+      "none": "Nadie puede",
+      "nothingFiltered": "Nada con estos filtros",
+      "showPast": "Ver días anteriores",
+      "hidePast": "Ocultar días anteriores",
+      "yourAnswer": "Tu respuesta: {{answer}}",
+      "unanswered": "Sin responder"
+    },
+    "moreCampaigns_one": "y {{count}} campaña más",
+    "moreCampaigns_other": "y {{count}} campañas más"
   },
   "date": {
     "status": {

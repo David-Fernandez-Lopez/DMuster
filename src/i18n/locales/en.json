@@ -24,17 +24,17 @@
   },
   "calendar": {
     "title": "Session calendar",
-    "help": "Tap a day to respond.",
     "prevMonth": "Previous month",
     "nextMonth": "Next month",
     "today": "Today",
     "legend": {
-      "note": "Fridays, weekends and holidays only",
-      "yes": "Yes",
-      "online": "Yes (Online)",
-      "no": "No",
-      "maybe": "Maybe",
-      "busy": "Busy"
+      "session": "Session",
+      "viable": "Viable",
+      "online": "With someone online",
+      "busy": "Busy = already playing another session",
+      "listNote": "Your answer is on the right.",
+      "monthNote": "«No» is not shown; tap a day for the detail.",
+      "maybe": "Maybe or unanswered"
     },
     "viability": {
       "S": "Yes",
@@ -47,7 +47,6 @@
       "required": "Required: {{players}}",
       "minPlayers": "Minimum players: {{count}}"
     },
-    "moreChips": "+{{count}}",
     "filter": {
       "button": "Filters",
       "title": "Filters",
@@ -65,7 +64,29 @@
     "otherSessions": {
       "title": "Other sessions this day",
       "players": "Playing: {{players}}"
-    }
+    },
+    "holiday": "Holiday",
+    "sessionOf": "{{name}} session, {{time}}",
+    "view": {
+      "label": "Calendar view",
+      "list": "List",
+      "month": "Month"
+    },
+    "summary": {
+      "next": "Your next session:"
+    },
+    "list": {
+      "weekend": "Weekend · {{range}}",
+      "holiday": "Holiday · {{range}}",
+      "none": "Nobody can",
+      "nothingFiltered": "Nothing with these filters",
+      "showPast": "Show earlier days",
+      "hidePast": "Hide earlier days",
+      "yourAnswer": "Your answer: {{answer}}",
+      "unanswered": "Not answered"
+    },
+    "moreCampaigns_one": "and {{count}} more campaign",
+    "moreCampaigns_other": "and {{count}} more campaigns"
   },
   "date": {
     "status": {
