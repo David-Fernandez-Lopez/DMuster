@@ -43,9 +43,8 @@ test.describe("page widths", () => {
 
   test("a campaign's own pages are wide, and their tab content fills them in two columns", async ({ page }) => {
     await page.goto("/campaigns");
-    const card = page.getByRole("listitem").filter({ hasText: "Academia" }).first();
-    const href = async (name: string) => (await card.getByRole("link", { name }).first().getAttribute("href")) ?? "";
-    const [players, settings, rolls] = [await href("Jugadores"), await href("Ajustes"), await href("Críticos y pifias")];
+    const base = await page.locator("main").getByRole("link", { name: "Academia", exact: true }).getAttribute("href");
+    const [players, settings, rolls] = [`${base}/players`, `${base}/settings`, `${base}/rolls`];
     // How many columns the content's blocks stand in: the number of distinct left edges.
     const columns = (selector: string) =>
       page

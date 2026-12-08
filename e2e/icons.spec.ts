@@ -50,8 +50,8 @@ for (const colorScheme of ["dark", "light"] as const) {
       await expectNamed(page);
 
       await page.goto("/campaigns");
-      const card = page.getByRole("listitem").filter({ hasText: "Academia" }).first();
-      await page.goto((await card.getByRole("link", { name: "Jugadores" }).first().getAttribute("href")) ?? "/campaigns");
+      const academia = await page.locator("main").getByRole("link", { name: "Academia", exact: true }).getAttribute("href");
+      await page.goto(`${academia}/players`);
       await expectNamed(page);
     });
   });

@@ -9,7 +9,6 @@ import type { Page } from "@playwright/test";
  */
 export async function campaignPath(page: Page, name: string): Promise<string> {
   await page.goto("/campaigns");
-  // `getAttribute` does not need the link to be visible: a folded group on a phone still has it.
   const link = page.locator("main a").filter({ hasText: new RegExp(`^${name}$`) }).first();
   return (await link.getAttribute("href"))!;
 }
