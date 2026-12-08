@@ -6,8 +6,8 @@ import { useTranslation } from "react-i18next";
 
 import StatusPill from "@/components/date/StatusPill";
 import type { SessionMemberDto } from "@/lib/confirmedSessionService";
-import Icon from "@/components/ui/Icon";
 import { useToast } from "@/components/ui/toast/ToastProvider";
+import Button from "@/components/ui/Button";
 import Avatar from "@/components/ui/Avatar";
 
 /** One member of a session's campaign, with whether they currently attend it. */
@@ -63,18 +63,17 @@ function AttendeeRow({ member, action }: AttendeeRowProps) {
       ) : null}
       <StatusPill status={member.status} busyIn={member.busyIn} />
       {action ? (
-        <button
-          type="button"
+        <Button
+          variant="icon"
+          icon={action.icon}
+          label={`${action.label} ${member.name}`}
           onClick={action.onClick}
           disabled={action.pending || action.disabled}
           title={action.hint}
-          aria-label={`${action.label} ${member.name}`}
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border text-ui font-semibold text-ink-muted transition-colors hover:border-brand hover:text-brand disabled:opacity-60"
-        >
-          <Icon name={action.icon} className="h-3.5 w-3.5" />
-        </button>
+          className="shrink-0"
+        />
       ) : (
-        <span aria-hidden="true" className="h-6 w-6 shrink-0" />
+        <span aria-hidden="true" className="h-11 w-11 shrink-0" />
       )}
     </div>
   );

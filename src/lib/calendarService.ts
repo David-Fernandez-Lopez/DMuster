@@ -48,6 +48,10 @@ export type PlayerDayStatus = {
    * Always `false` for DMs.
    */
   isOptional: boolean;
+  /** Set for a player who comes and goes (never for DMs): their tag says «Siempre opcional». */
+  alwaysOptional: boolean;
+  /** The name of their active character in this campaign, if any. */
+  character: string | null;
   status: PlayerStatusValue;
   /**
    * The other campaign whose active session this member already attends that
@@ -192,6 +196,11 @@ export async function getCalendarViability(
     orderBy: { name: "asc" },
   });
   const requirementWindows = await loadRequirementWindows(campaigns);
+  const activeCharacters = await prisma.character.findMany({
+    where: { campaignId: { in: campaigns.map((campaign) => campaign.id) }, status: "ACTIVE" },
+    select: { campaignId: true, userId: true, name: true },
+  });
+  const characterNames = new Map(activeCharacters.map((c) => [`${c.campaignId}:${c.userId}`, c.name]));
 
   // Every distinct member across the user's campaigns — the availability rows we
   // need. A single `in` query avoids one lookup per campaign or per day.
@@ -274,6 +283,8 @@ export async function getCalendarViability(
             name: player.user.name,
             isDm,
             isOptional: !isDm && isOptionalOn(player, requirementsApply),
+            alwaysOptional: !isDm && player.alwaysOptional,
+            character: characterNames.get(`${campaign.id}:${player.userId}`) ?? null,
             status: dayStatuses?.get(player.userId) ?? null,
             busyIn: findBusySession(busyIndex, player.userId, campaign.id),
           };

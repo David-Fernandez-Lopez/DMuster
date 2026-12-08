@@ -3,60 +3,30 @@
 import { useTranslation } from "react-i18next";
 
 import StatusPill from "@/components/date/StatusPill";
-import type { PlayerStatusValue } from "@/lib/calendarService";
-import type { BusySession } from "@/lib/sessionConflict";
-import Avatar from "@/components/ui/Avatar";
-
-interface PlayerStatusRowProps {
-  /** The member's display name. */
-  name: string;
-  /** Whether the member is a DM of the campaign (shows the "Máster" badge). */
-  isDm: boolean;
-  /** Whether the campaign's requirements make this player optional (shows "Opcional"). */
-  isOptional?: boolean;
-  /** The member's stored response, or `null` when unanswered. */
-  status: PlayerStatusValue;
-  /** The other campaign's session the member already attends that day, if any. */
-  busyIn?: BusySession | null;
-}
+import type { PlayerDayStatus } from "@/lib/calendarService";
 
 /**
- * One member's row inside a campaign viability card: an avatar initial, the
- * member's name, a "Máster" badge for DMs or a muted "Opcional" one for players
- * the campaign's requirements do not need (roadmap #25), and a status pill (Sí / Sí (Online) /
- * Tal vez / No / Sin responder, or "Juega en AC" when they already play another
- * campaign's session that day). Pending members (no stored response) render the
- * neutral "Sin responder" pill.
+ * One member's row inside a campaign card of the day's panel (RW-21): the player first, their character beside them (or
+ * «sin personaje»; a DM reads «Máster»), a tag for someone the session can do without («Opcional», «Siempre opcional») and
+ * their answer for the day, or «Juega en AC».
  *
- * @param {PlayerStatusRowProps} props
+ * @param {object} props - Component props.
+ * @param {PlayerDayStatus} props.player - The member's day.
  * @returns {JSX.Element}
  */
-export default function PlayerStatusRow({
-  name,
-  isDm,
-  isOptional = false,
-  status,
-  busyIn,
-}: PlayerStatusRowProps) {
+export default function PlayerStatusRow({ player }: { player: PlayerDayStatus }) {
   const { t } = useTranslation();
+  const role = player.isDm ? t("date.dmBadge") : (player.character ?? t("calendar.panel.noCharacter"));
+  const tag = !player.isOptional ? null : t(player.alwaysOptional ? "calendar.panel.alwaysOptional" : "date.optionalBadge");
 
   return (
-    <div className="flex items-center gap-2 py-1.5">
-      <Avatar name={name} size="sm" />
-      <span className="min-w-0 flex-1 truncate text-help text-ink">{name}</span>
-      {isDm ? (
-        <span className="shrink-0 rounded-[var(--radius-control)] bg-brand-soft px-1.5 py-0.5 text-label font-semibold uppercase tracking-wide text-brand">
-          {t("date.dmBadge")}
-        </span>
-      ) : isOptional ? (
-        <span className="shrink-0 rounded-[var(--radius-control)] border border-border px-1.5 py-0.5 text-label font-semibold uppercase tracking-wide text-ink-muted">
-          {t("date.optionalBadge")}
-        </span>
-      ) : null}
-      <StatusPill status={status} busyIn={busyIn} />
-      {/* Mirrors the card summary's chevron (h-4 w-4 + gap-2) so status pills
-          line up under the viability badge. */}
-      <span aria-hidden="true" className="h-4 w-4 shrink-0" />
+    <div className="flex min-h-[44px] items-center gap-2 py-1.5">
+      <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-1.5">
+        <span className="text-ui font-bold text-ink">{player.name}</span>
+        <span className="text-help text-ink-muted">· {role}</span>
+        {tag ? <span className="text-label font-bold uppercase text-ink-muted">{tag}</span> : null}
+      </span>
+      <StatusPill status={player.status} busyIn={player.busyIn} />
     </div>
   );
 }

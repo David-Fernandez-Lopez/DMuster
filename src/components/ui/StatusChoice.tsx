@@ -54,10 +54,10 @@ export default function StatusChoice({
       disabled={disabled}
       aria-pressed={pressed}
       aria-label={label}
-      className={`dm-btn dm-status dm-status-${status.toLowerCase()} gap-1 py-1 @sm:gap-1.5 ${LAYOUT[layout]} ${className}`.trim()}
+      className={`dm-btn dm-status dm-status-${status.toLowerCase()} gap-1 px-1 py-1 @sm:gap-1.5 ${LAYOUT[layout]} ${className}`.trim()}
     >
       <StatusIcon kind={status} className="h-4 w-4" />
-      <span>{shortLabel}</span>
+      <span className="whitespace-nowrap">{shortLabel}</span>
       {mark && pressed ? <Icon name="check" /> : null}
     </button>
   );
