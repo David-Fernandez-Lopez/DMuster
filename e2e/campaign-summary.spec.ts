@@ -74,8 +74,8 @@ test.describe("a player and the next session", () => {
     const dmPage = await dm.newPage();
     await dmPage.goto("/sessions");
     const card = dmPage.getByRole("listitem").filter({ hasText: "Academia" }).first();
-    const row = card.locator("div.flex.items-center").filter({ hasText: /^A?Ana/ }).last();
-    await row.getByRole("button", { name: /Quitar/ }).click();
+    await card.getByRole("button", { name: "Ver quién falta" }).click();
+    await dmPage.getByRole("dialog").getByRole("button", { name: "Quitar Ana" }).click();
     await expect(dmPage.getByRole("status").filter({ hasText: "quitado" })).toBeVisible({ timeout: 60_000 });
     await dm.close();
 

@@ -419,7 +419,23 @@
       "campaignArchived": "This campaign is archived: unarchive it to confirm sessions."
     },
     "cancelCause": "Whose plans changed? (optional)",
-    "cancelCauseNone": "No one in particular / other reason"
+    "cancelCauseNone": "No one in particular / other reason",
+    "inProgress": "In progress",
+    "youAreDm": "you're the DM",
+    "masters": "DM: {{names}}",
+    "see": "See",
+    "seeCampaign": "See the campaign {{name}}",
+    "playing": "Playing {{count}}:",
+    "dmMark": "DM",
+    "whoIsMissing": "See who's missing",
+    "leave": "Leave session",
+    "answerToJoin": "Answer Yes or Online to join.",
+    "mark": {
+      "O": "online",
+      "T": "maybe",
+      "N": "no",
+      "NONE": "no answer"
+    }
   },
   "profile": {
     "title": "Profile",
@@ -1356,6 +1372,11 @@
       "title": "Make {{name}} a player?",
       "impact": "They will no longer be able to manage the campaign.",
       "action": "Make player"
+    },
+    "leaveSession": {
+      "title": "Leave the session?",
+      "impact": "Your answer for that day is not Yes or Online: you'll have to change it to join again.",
+      "action": "Leave session"
     }
   },
   "menu": {
@@ -1378,7 +1399,8 @@
     "rollLogged": "Logged: {{kind}} · {{skill}}",
     "rollDeleted": "Roll deleted",
     "undoFailed": "Could not undo.",
-    "deleteFailed": "Could not delete the roll."
+    "deleteFailed": "Could not delete the roll.",
+    "left": "You left the session."
   },
   "stepper": {
     "of": "{{value}} of {{total}}",

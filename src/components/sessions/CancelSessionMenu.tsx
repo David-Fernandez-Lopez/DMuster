@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
-import Menu from "@/components/ui/Menu";
+import Menu, { type MenuItem } from "@/components/ui/Menu";
 import { useConfirmAction } from "@/components/ui/useConfirmAction";
 import { toUtcDate } from "@/lib/date";
 
@@ -16,6 +16,8 @@ interface CancelSessionMenuProps {
   attendeeCount: number;
   /** Campaign members offered as the optional "whose plans changed" cause. */
   members: { userId: string; name: string }[];
+  /** Other entries of the menu, above the destructive one. */
+  extraItems?: MenuItem[];
   /** Layout utilities for the ⋯ trigger. */
   className?: string;
 }
@@ -37,6 +39,7 @@ export default function CancelSessionMenu({
   date,
   attendeeCount,
   members,
+  extraItems = [],
   className,
 }: CancelSessionMenuProps) {
   const { t, i18n } = useTranslation();
@@ -54,7 +57,10 @@ export default function CancelSessionMenu({
     <>
       <Menu
         label={t("menu.session")}
-        items={[{ label: t("confirm.cancelSession.action"), destructive: true, onSelect: action.openDialog }]}
+        items={[
+          ...extraItems,
+          { label: t("confirm.cancelSession.action"), destructive: true, onSelect: action.openDialog },
+        ]}
         className={className}
       />
       <ConfirmDialog

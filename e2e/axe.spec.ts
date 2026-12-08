@@ -11,8 +11,6 @@ import { APP_ROUTES, PUBLIC_ROUTES } from "./routes";
  * the pills, RW-35 for the final pass). RW-06 retired the Pergamino `ink-muted` ones. Never add an entry to make a new regression pass.
  */
 const KNOWN_VIOLATIONS: { scheme: Scheme; route: string; rule: string; fixedBy: string }[] = [
-  // Pergamino: the S pill (green text on soft green) is 2.69:1; the rebuilt pills use ink text (RW-10, RW-13).
-  { scheme: "light", route: "/sessions", rule: "color-contrast", fixedBy: "RW-10, RW-13" },
 ];
 
 type Scheme = "dark" | "light";

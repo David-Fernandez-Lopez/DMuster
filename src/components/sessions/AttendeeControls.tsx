@@ -81,7 +81,7 @@ function AttendeeRow({ member, action }: AttendeeRowProps) {
 
 /**
  * The attendee list of a confirmed session (roadmap #22): a "Juegan: N"
- * header, one row per attending member with a "−" remove button (DM only),
+ * header, one row per attending member with a "−" remove button (DM only, never on the only master signed up),
  * then — when the campaign has non-attending members — a
  * "No juegan" section with a "+" add button (DM only) per row — disabled, with
  * a tooltip, for a member the calendar already knows plays another campaign's
@@ -113,6 +113,8 @@ export default function AttendeeControls({
 
   const attending = members.filter((member) => member.isAttending);
   const notAttending = members.filter((member) => !member.isAttending);
+  // A session keeps a master: the only one signed up has no «−» (the server refuses it too).
+  const onlyDmId = attending.filter((member) => member.isDm).length === 1 ? attending.find((member) => member.isDm)!.userId : null;
 
   /**
    * Adds or removes one member, clearing/reporting the shared inline error.
@@ -196,7 +198,7 @@ export default function AttendeeControls({
             key={member.userId}
             member={member}
             action={
-              viewerIsDm
+              viewerIsDm && member.userId !== onlyDmId
                 ? {
                     icon: "minus",
                     label: t("sessions.removeAttendee"),

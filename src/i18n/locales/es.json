@@ -419,7 +419,23 @@
       "campaignArchived": "Esta campaña está archivada: desarchívala para confirmar partidas."
     },
     "cancelCause": "¿A quién le surgió algo? (opcional)",
-    "cancelCauseNone": "Nadie en concreto / otro motivo"
+    "cancelCauseNone": "Nadie en concreto / otro motivo",
+    "inProgress": "En curso",
+    "youAreDm": "eres máster",
+    "masters": "Máster: {{names}}",
+    "see": "Ver",
+    "seeCampaign": "Ver la campaña {{name}}",
+    "playing": "Juegan {{count}}:",
+    "dmMark": "máster",
+    "whoIsMissing": "Ver quién falta",
+    "leave": "Desapuntarme",
+    "answerToJoin": "Responde Sí u Online para apuntarte.",
+    "mark": {
+      "O": "online",
+      "T": "tal vez",
+      "N": "no",
+      "NONE": "sin responder"
+    }
   },
   "profile": {
     "title": "Perfil",
@@ -1356,6 +1372,11 @@
       "title": "¿Pasar a {{name}} a jugador?",
       "impact": "Dejará de poder gestionar la campaña.",
       "action": "Hacer jugador"
+    },
+    "leaveSession": {
+      "title": "¿Desapuntarte de la partida?",
+      "impact": "Tu respuesta para ese día no es Sí ni Online: para volver a apuntarte tendrás que cambiarla.",
+      "action": "Desapuntarme"
     }
   },
   "menu": {
@@ -1378,7 +1399,8 @@
     "rollLogged": "Anotado: {{kind}} · {{skill}}",
     "rollDeleted": "Tirada borrada",
     "undoFailed": "No se pudo deshacer.",
-    "deleteFailed": "No se pudo borrar la tirada."
+    "deleteFailed": "No se pudo borrar la tirada.",
+    "left": "Te has desapuntado."
   },
   "stepper": {
     "of": "{{value}} de {{total}}",
