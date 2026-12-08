@@ -12,6 +12,7 @@ const MAY_USE_WOOD = [
   "components/campaigns/CampaignHeader.tsx", // a campaign's header (RW-15)
   "app/(app)/campaigns/new/page.tsx", // the new campaign screen header (RW-19)
   "components/calendar/", // the calendar frame (RW-20)
+  "app/(app)/availability/page.tsx", // the screen header (RW-22)
   "app/dev/", // the showcase
 ];
 

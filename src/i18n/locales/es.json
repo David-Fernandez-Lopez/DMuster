@@ -123,21 +123,19 @@
   },
   "availability": {
     "title": "Mi disponibilidad",
-    "help": "Marca los viernes, fines de semana y festivos en los que puedes jugar. Tu respuesta se aplica a todas tus campañas.",
+    "help": "Tu respuesta vale para todas tus campañas.",
     "filter": {
-      "pending": "Pendientes",
+      "pending": "Pendientes ({{count}})",
       "all": "Todas"
     },
     "yes": "Sí",
     "online": "Sí (Online)",
     "maybe": "Tal vez",
     "no": "No",
-    "affects": "Afecta a: {{tags}}",
     "allDone": "¡Todo respondido! No te quedan días pendientes.",
     "horizon": {
       "label": "Mostrar",
-      "option": "{{count}} meses",
-      "default": "{{count}} meses (por defecto)"
+      "option": "{{count}} meses"
     },
     "errors": {
       "invalidDate": "Introduce una fecha válida.",
@@ -151,7 +149,11 @@
       "online": "Online",
       "maybe": "Tal vez",
       "no": "No"
-    }
+    },
+    "answered": "Respondido",
+    "playing": "Ya juegas {{tags}}",
+    "leftToast_one": "{{day}}: {{answer}}. Queda {{count}}.",
+    "leftToast_other": "{{day}}: {{answer}}. Quedan {{count}}."
   },
   "campaigns": {
     "title": "Mis campañas",

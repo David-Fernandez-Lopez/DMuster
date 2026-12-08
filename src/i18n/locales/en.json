@@ -123,21 +123,19 @@
   },
   "availability": {
     "title": "My availability",
-    "help": "Mark the Fridays, weekends and holidays you can play. Your answer applies to all your campaigns.",
+    "help": "Your answer counts for all your campaigns.",
     "filter": {
-      "pending": "Pending",
+      "pending": "Pending ({{count}})",
       "all": "All"
     },
     "yes": "Yes",
     "online": "Yes (Online)",
     "maybe": "Maybe",
     "no": "No",
-    "affects": "Affects: {{tags}}",
     "allDone": "All done! No pending days left.",
     "horizon": {
       "label": "Show",
-      "option": "{{count}} months",
-      "default": "{{count}} months (default)"
+      "option": "{{count}} months"
     },
     "errors": {
       "invalidDate": "Enter a valid date.",
@@ -151,7 +149,11 @@
       "online": "Online",
       "maybe": "Maybe",
       "no": "No"
-    }
+    },
+    "answered": "Answered",
+    "playing": "Already playing {{tags}}",
+    "leftToast_one": "{{day}}: {{answer}}. {{count}} left.",
+    "leftToast_other": "{{day}}: {{answer}}. {{count}} left."
   },
   "campaigns": {
     "title": "My campaigns",

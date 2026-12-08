@@ -513,6 +513,41 @@ body {
   .dm-status[aria-pressed="false"] {
     --ink: var(--color-ink-muted);
   }
+  /* Not chosen (RW-22): the ring and the icon keep the state's colour, so four of them do not read as one grey strip;
+     the word is bold and muted. The fill is what marks the chosen one. */
+  .dm-status[aria-pressed="false"] {
+    font-weight: 700;
+  }
+  .dm-status-s[aria-pressed="false"] {
+    --ring: var(--color-s);
+  }
+  .dm-status-s[aria-pressed="false"] svg {
+    color: var(--color-s);
+  }
+  .dm-status-o[aria-pressed="false"] {
+    --ring: var(--color-o);
+  }
+  .dm-status-o[aria-pressed="false"] svg {
+    color: var(--color-o);
+  }
+  .dm-status-t[aria-pressed="false"] {
+    --ring: var(--color-t);
+  }
+  .dm-status-t[aria-pressed="false"] svg {
+    color: var(--color-t);
+  }
+  .dm-status-n[aria-pressed="false"] {
+    --ring: var(--color-n);
+  }
+  .dm-status-n[aria-pressed="false"] svg {
+    color: var(--color-n);
+  }
+  .dm-status-b[aria-pressed="false"] {
+    --ring: var(--color-b);
+  }
+  .dm-status-b[aria-pressed="false"] svg {
+    color: var(--color-b);
+  }
 }
 
 /*
@@ -730,5 +765,31 @@ body {
     .dm-toast {
       animation: dm-fade-in 150ms ease-out;
     }
+  }
+}
+
+/*
+ * An answered row of «Mi disponibilidad» on its way out (RW-22): it says «Respondido» for a moment and then folds up.
+ * `LEAVING_MS` in AvailabilityList is the pause plus the fold. Under reduced motion it just goes.
+ */
+.dm-row {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.dm-row[data-leaving] {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dm-row[data-leaving] {
+    animation: dm-row-out 250ms ease-in 450ms forwards;
+  }
+  .dm-row[data-leaving] > div {
+    overflow: hidden;
+  }
+}
+@keyframes dm-row-out {
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
   }
 }

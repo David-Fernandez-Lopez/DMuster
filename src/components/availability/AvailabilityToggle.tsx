@@ -41,6 +41,10 @@ interface AvailabilityToggleProps {
    * without a server roundtrip.
    */
   onPersisted?: (date: string, status: ResponseStatus) => void;
+  /** `stack` keeps the word under the icon (the rows of «Mi disponibilidad»); `auto` decides by width. */
+  layout?: "auto" | "stack";
+  /** A different Undo toast for an answer, given its short word; `null` keeps the usual one. */
+  toastMessage?: (answer: string) => string | null;
 }
 
 /**
@@ -64,6 +68,8 @@ export default function AvailabilityToggle({
   date,
   initialStatus,
   onPersisted,
+  layout = "auto",
+  toastMessage,
 }: AvailabilityToggleProps) {
   const { t, i18n } = useTranslation();
   const toast = useToast();
@@ -125,7 +131,7 @@ export default function AvailabilityToggle({
     const option = OPTIONS.find((candidate) => candidate.value === target);
     toast.show({
       message: option
-        ? t("toast.answered", { answer: t(option.labelKey), date: dateLabel })
+        ? toastMessage?.(t(option.shortKey)) ?? t("toast.answered", { answer: t(option.labelKey), date: dateLabel })
         : t("toast.cleared", { date: dateLabel }),
       undoFailedMessage: t("toast.undoFailed"),
       onUndo: async () => {
@@ -151,6 +157,7 @@ export default function AvailabilityToggle({
             shortLabel={t(option.shortKey)}
             disabled={isPending}
             onPress={() => handleSelect(option.value)}
+            layout={layout}
           />
         ))}
       </div>

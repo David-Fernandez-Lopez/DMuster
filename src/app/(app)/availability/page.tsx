@@ -5,18 +5,19 @@ import { getServerTranslation } from "@/i18n/server";
 import { getUserAvailability } from "@/lib/availabilityService";
 import { auth } from "@/lib/auth";
 import { availabilityDays } from "@/lib/availabilityHorizon";
-import { listCampaignsForUser } from "@/lib/campaignService";
+import { listUpcomingSessions } from "@/lib/confirmedSessionService";
+import WoodHeader from "@/components/ui/WoodHeader";
 import { todayIso } from "@/lib/today";
 import { listHolidays } from "@/lib/holidayService";
 import { getUserAvailabilityHorizon } from "@/lib/userService";
 
 /**
  * "Mi disponibilidad" page (`/availability`) — the primary flow for a player to
- * respond Sí/Tal vez/No on upcoming eligible days, grouped by month. Lists the
+ * respond Sí/Tal vez/No on upcoming eligible days, one row each, grouped by weekend or holiday (RW-22). Lists the
  * default window (at least MIN_DAYS eligible days within WINDOW_DAYS, through
  * the end of the last day's month), widened to the user's saved horizon when
- * that reaches further (see `availabilityDays`). Each day shows the campaigns
- * it affects and a Sí/Tal vez/No toggle. The response is global per day (it
+ * that reaches further (see `availabilityDays`). A day only says what changes
+ * the answer: the session the player already attends then. The response is global per day (it
  * applies to every campaign the player belongs to). Requires an authenticated
  * session.
  *
@@ -31,9 +32,9 @@ export default async function AvailabilityPage() {
   const { t } = await getServerTranslation();
 
   const start = todayIso();
-  const [holidays, campaigns, horizon] = await Promise.all([
+  const [holidays, upcoming, horizon] = await Promise.all([
     listHolidays(),
-    listCampaignsForUser(session.user.id),
+    listUpcomingSessions(session.user.id),
     getUserAvailabilityHorizon(session.user.id),
   ]);
 
@@ -44,14 +45,23 @@ export default async function AvailabilityPage() {
     start,
     days.at(-1) ?? start,
   );
-  const tags = campaigns.map((campaign) => campaign.tag);
+  const playing: Record<string, string[]> = {};
+  for (const upcomingSession of upcoming) {
+    if (upcomingSession.attendees.some((attendee) => attendee.userId === session.user.id)) {
+      (playing[upcomingSession.date] ??= []).push(upcomingSession.campaignTag);
+    }
+  }
 
   return (
-    <main className="mx-auto w-full max-w-list flex-1 px-6 py-8">
-      <h1 className="font-display text-title font-semibold text-ground-ink">
-        {t("availability.title")}
-      </h1>
-      <p className="mt-2 text-ui text-ground-ink">{t("availability.help")}</p>
+    <main className="mx-auto w-full max-w-list flex-1 px-4 py-6">
+      <WoodHeader
+        as="h1"
+        wrap
+        rune="ingwaz"
+        title={t("availability.title")}
+        subtitle={t("availability.help")}
+        className="rounded-[var(--radius-card)]"
+      />
 
       {/* Keyed by horizon: the list seeds its answers once, at mount, so a
           wider range must remount it to take in the new days' answers. */}
@@ -59,7 +69,8 @@ export default async function AvailabilityPage() {
         key={horizon}
         days={days}
         initialResponses={responses}
-        tags={tags}
+        holidays={[...holidaySet]}
+        playing={playing}
         horizon={horizon}
       />
     </main>
