@@ -81,7 +81,8 @@ test.describe("a player and the next session", () => {
 
     await page.goto("/availability");
     await page.getByRole("button", { name: "Todas", exact: true }).click();
-    const answer = page.getByRole("listitem").filter({ hasText: new RegExp(day, "i") }).getByRole("button", { name: "Sí", exact: true });
+    const dayOfMonth = /\d+/.exec(day)![0].padStart(2, "0");
+    const answer = page.locator(`main li[data-day$="-${dayOfMonth}"]`).first().getByRole("button", { name: "Sí", exact: true });
     if ((await answer.getAttribute("aria-pressed")) !== "true") await answer.click();
     await expect(answer).toHaveAttribute("aria-pressed", "true");
 

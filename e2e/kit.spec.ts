@@ -72,7 +72,7 @@ test.describe("the showcase", () => {
     const all = page.getByRole("button", { name: "Todas", exact: true });
     await all.click();
     await expect(all).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("button", { name: "Pendientes", exact: true })).toHaveAttribute("aria-pressed", "false");
+    await expect(page.getByRole("button", { name: /^Pendientes/ })).toHaveAttribute("aria-pressed", "false");
   });
 });
 

@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 
+import DayGroupHeading from "@/components/calendar/DayGroupHeading";
 import DayContent, { PILL_GRID } from "@/components/calendar/DayContent";
 import StatusIcon, { STATUS_TEXT_CLASS } from "@/components/status/StatusIcon";
-import Rune from "@/components/ui/Rune";
 import type { ForeignSessionDto } from "@/lib/calendarService";
 import type { DayChips, DayGroup } from "@/lib/calendarView";
 import { toUtcDate } from "@/lib/date";
@@ -31,24 +31,13 @@ type CalendarListProps = {
 export default function CalendarList({ groups, locale, responses, chipsOf, foreignOf, emptyLine, onSelect }: CalendarListProps) {
   const { t } = useTranslation();
   const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" });
-  const range = format({ day: "numeric", month: "short" });
   const weekday = format({ weekday: "short" });
 
   return (
     <div data-calendar-list className="flex flex-col gap-4">
-      {groups.map((group) => {
-        const first = toUtcDate(group.days[0]);
-        const last = toUtcDate(group.days[group.days.length - 1]);
-        const title = t(`calendar.list.${group.kind}`, {
-          range: group.days.length > 1 ? range.formatRange(first, last) : range.format(first),
-        });
-        return (
+      {groups.map((group) => (
           <section key={group.days[0]}>
-            <h2 className="flex items-center gap-2 text-label font-extrabold uppercase text-ground-ink">
-              <Rune name="gebo" size={14} tone="plain" />
-              {title}
-              <span aria-hidden="true" className="h-px flex-1 bg-border" />
-            </h2>
+            <DayGroupHeading group={group} locale={locale} />
             <ul className="mt-2 rounded-[var(--radius-card)] border border-border bg-bg-elevated px-3">
               {group.days.map((iso) => {
                 const day = chipsOf(iso);
@@ -102,8 +91,7 @@ export default function CalendarList({ groups, locale, responses, chipsOf, forei
               })}
             </ul>
           </section>
-        );
-      })}
+      ))}
     </div>
   );
 }

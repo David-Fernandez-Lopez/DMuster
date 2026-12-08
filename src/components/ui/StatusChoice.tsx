@@ -22,7 +22,7 @@ interface StatusChoiceProps {
 
 const LAYOUT = {
   auto: "flex-col @sm:flex-row",
-  stack: "flex-col",
+  stack: "flex-col text-help",
   row: "flex-row",
 } as const;
 

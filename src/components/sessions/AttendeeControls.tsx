@@ -82,7 +82,7 @@ function AttendeeRow({ member, action }: AttendeeRowProps) {
 /**
  * The attendee list of a confirmed session (roadmap #22): a "Juegan: N"
  * header, one row per attending member with a "−" remove button (DM only),
- * then — when the campaign has non-attending members — a greyed-out
+ * then — when the campaign has non-attending members — a
  * "No juegan" section with a "+" add button (DM only) per row — disabled, with
  * a tooltip, for a member the calendar already knows plays another campaign's
  * session that day. A shared inline error surfaces any other blocked
@@ -214,7 +214,7 @@ export default function AttendeeControls({
           <p className="mt-1 text-help font-semibold uppercase tracking-wide text-ink-muted">
             {t("sessions.notAttending")}
           </p>
-          <div className="flex flex-col opacity-50">
+          <div className="flex flex-col">
             {notAttending.map((member) => (
               <AttendeeRow
                 key={member.userId}

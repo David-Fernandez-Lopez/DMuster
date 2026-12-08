@@ -7,7 +7,6 @@ import { updateAvailabilityHorizon } from "@/app/(app)/availability/actions";
 import {
   AVAILABILITY_HORIZON_OPTIONS,
   type AvailabilityHorizon,
-  DEFAULT_AVAILABILITY_HORIZON,
   isAvailabilityHorizon,
 } from "@/lib/availabilityHorizon";
 
@@ -68,7 +67,7 @@ export default function HorizonSelector({
   return (
     <div>
       <div className="flex items-center gap-2">
-        <label htmlFor={selectId} className="text-ui font-medium text-ink">
+        <label htmlFor={selectId} className="sr-only">
           {t("availability.horizon.label")}
         </label>
         <select
@@ -76,13 +75,11 @@ export default function HorizonSelector({
           value={horizon}
           disabled={isPending}
           onChange={(event) => handleChange(event.target.value)}
-          className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg px-3 text-ink disabled:opacity-60"
+          className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg px-2 text-ui text-ink disabled:opacity-60"
         >
           {AVAILABILITY_HORIZON_OPTIONS.map((months) => (
             <option key={months} value={months}>
-              {months === DEFAULT_AVAILABILITY_HORIZON
-                ? t("availability.horizon.default", { count: months })
-                : t("availability.horizon.option", { count: months })}
+              {t("availability.horizon.option", { count: months })}
             </option>
           ))}
         </select>

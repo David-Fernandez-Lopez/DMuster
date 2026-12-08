@@ -35,7 +35,7 @@ test.describe("the answer buttons", () => {
 
   for (const colorScheme of ["dark", "light"] as const) {
     for (const width of [360, 1280]) {
-      test(`${colorScheme}, ${width} px: fill with dark text, pressed, 44 px, the word beside or under the icon by room`, async ({ page }) => {
+      test(`${colorScheme}, ${width} px: fill with dark text, pressed, 44 px, the word under the icon`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await page.emulateMedia({ colorScheme });
         await page.goto("/availability");
@@ -53,13 +53,8 @@ test.describe("the answer buttons", () => {
           expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(43.5);
           await expect(button).toHaveAttribute("aria-pressed", "false");
         }
-        // The word goes under the icon when its container is narrower than 24 rem (a phone, or one of the
-        // three cards of a desktop row) and beside it when there is room (the day modal, a wide card).
-        const [direction, room] = await buttons[1].evaluate((el) => [
-          getComputedStyle(el).flexDirection,
-          el.parentElement!.getBoundingClientRect().width,
-        ]);
-        expect(direction).toBe(room >= 384 ? "row" : "column");
+        // The rows of «Mi disponibilidad» always put the word under the icon (RW-22).
+        expect(await buttons[1].evaluate((el) => getComputedStyle(el).flexDirection)).toBe("column");
 
         for (const button of buttons) {
           await button.click();
