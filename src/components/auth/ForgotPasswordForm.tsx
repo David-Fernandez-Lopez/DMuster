@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { requestPasswordReset } from "@/app/(auth)/actions";
+import AuthAlert from "@/components/auth/AuthAlert";
 import AuthField from "@/components/auth/AuthField";
 import SubmitButton from "@/components/auth/SubmitButton";
 import type { AuthFormState } from "@/lib/validation/auth";
@@ -24,10 +25,8 @@ export default function ForgotPasswordForm() {
   if (state.sent) {
     return (
       <div className="flex flex-col gap-4">
-        <p className="rounded-[var(--radius-control)] bg-s-soft px-3 py-2 text-ui text-s" role="status">
-          {t("passwordReset.forgot.sent")}
-        </p>
-        <Link href="/login" className="text-center text-ui text-brand underline">
+        <AuthAlert tone="success">{t("passwordReset.forgot.sent")}</AuthAlert>
+        <Link href="/login" className="inline-flex min-h-[44px] items-center justify-center text-ui font-semibold text-brand hover:underline">
           {t("passwordReset.backToLogin")}
         </Link>
       </div>
@@ -48,9 +47,7 @@ export default function ForgotPasswordForm() {
       />
 
       {state.error ? (
-        <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n" role="alert">
-          {t(state.error)}
-        </p>
+        <AuthAlert>{t(state.error)}</AuthAlert>
       ) : null}
 
       <SubmitButton
@@ -58,7 +55,7 @@ export default function ForgotPasswordForm() {
         pendingLabel={t("common.loading")}
         isPending={isPending}
       />
-      <Link href="/login" className="text-center text-ui text-brand underline">
+      <Link href="/login" className="inline-flex min-h-[44px] items-center justify-center text-ui font-semibold text-brand hover:underline">
         {t("passwordReset.backToLogin")}
       </Link>
     </form>

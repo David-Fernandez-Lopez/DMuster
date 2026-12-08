@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 
+import AuthCard from "@/components/auth/AuthCard";
+import AuthHeader from "@/components/auth/AuthHeader";
 import ForgotPasswordForm from "@/components/auth/ForgotPasswordForm";
 import { getServerTranslation } from "@/i18n/server";
 import { isMailConfigured } from "@/lib/env";
@@ -17,11 +19,11 @@ export default async function ForgotPasswordPage() {
   const { t } = await getServerTranslation();
 
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-center font-display text-section font-semibold text-ink">
-        {t("passwordReset.forgot.title")}
-      </h2>
-      <ForgotPasswordForm />
-    </div>
+    <>
+      <AuthHeader title={t("common.appName")} motto={t("auth.motto")} />
+      <AuthCard title={t("passwordReset.forgot.title")}>
+        <ForgotPasswordForm />
+      </AuthCard>
+    </>
   );
 }

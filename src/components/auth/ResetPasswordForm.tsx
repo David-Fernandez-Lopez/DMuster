@@ -4,9 +4,10 @@ import { useActionState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { resetPassword } from "@/app/(auth)/actions";
+import AuthAlert from "@/components/auth/AuthAlert";
 import AuthField from "@/components/auth/AuthField";
 import SubmitButton from "@/components/auth/SubmitButton";
-import type { AuthFormState } from "@/lib/validation/auth";
+import { PASSWORD_MIN_LENGTH, type AuthFormState } from "@/lib/validation/auth";
 
 const INITIAL_STATE: AuthFormState = {};
 
@@ -29,6 +30,7 @@ export default function ResetPasswordForm({ token }: { token: string }) {
         name="password"
         type="password"
         label={t("passwordReset.reset.password")}
+        hint={t("auth.passwordHint", { count: PASSWORD_MIN_LENGTH })}
         autoComplete="new-password"
         required
         errorKey={state.fieldErrors?.password}
@@ -44,9 +46,7 @@ export default function ResetPasswordForm({ token }: { token: string }) {
       />
 
       {state.error ? (
-        <p className="rounded-[var(--radius-control)] bg-n-soft px-3 py-2 text-ui text-n" role="alert">
-          {t(state.error)}
-        </p>
+        <AuthAlert>{t(state.error)}</AuthAlert>
       ) : null}
 
       <SubmitButton
