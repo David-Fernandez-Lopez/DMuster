@@ -130,24 +130,28 @@
     },
     "form": {
       "name": "Name",
-      "tag": "Tag (2 letters)",
-      "description": "Description (optional)",
-      "submitCreate": "Create campaign",
+      "tag": "Tag",
+      "description": "Description",
+      "submitCreate": "Create and add players",
       "submitSave": "Save changes",
       "color": "Colour",
-      "colorHelp": "Identifies the campaign in charts and labels. It cannot repeat.",
+      "colorHelp": "Dimmed colours are already used by another campaign.",
       "colorTaken": "Used by {{tag}}",
       "colorOption": "Colour {{number}}",
-      "system": "Role system",
+      "system": "Game system",
       "noSystem": "No system",
-      "systemHint": "Sets which skills and conditions the crit & fumble log offers. It cannot be changed once the campaign has entries.",
-      "showDmRolls": "Show the DM's crits and fumbles",
-      "showDmRollsHint": "Off by default. When unchecked, the DM does not appear in the log's table, list, filters or form, and no entries can be logged for them. Existing ones are kept and come back when it is turned on."
+      "systemHint": "Decides which skills show up when logging. Without a system you cannot log criticals and fumbles until you pick one.",
+      "showDmRolls": "Show the DM's rolls",
+      "showDmRollsHint": "Off by default. When unchecked, the DM does not appear in the log's table, list, filters or form, and no entries can be logged for them. Existing ones are kept and come back when it is turned on.",
+      "tagHelp": "Tag suggested from the name; you can change it.",
+      "chooseSystem": "Choose a system…",
+      "systemLockedHelp": "Locked: there are rolls logged already.",
+      "descriptionPlaceholder": "A sentence or two for your table.",
+      "showDmRollsShort": "Their criticals and fumbles as NPCs.",
+      "saved": "Changes saved"
     },
     "actions": {
       "players": "Players",
-      "archive": "Archive",
-      "unarchive": "Unarchive",
       "rolls": "Crits & fumbles"
     },
     "players": {
@@ -209,7 +213,8 @@
       "colorTaken": "Another campaign already uses that colour.",
       "colorInvalid": "Pick a valid colour.",
       "systemLocked": "The role system cannot be changed: the campaign already has crits or fumbles logged.",
-      "systemInvalid": "The chosen role system does not exist."
+      "systemInvalid": "The chosen role system does not exist.",
+      "systemRequired": "Choose a system, or “No system”."
     },
     "archivedBadge": "Archived",
     "back": "Campaigns",
@@ -271,6 +276,30 @@
     },
     "card": {
       "yourCharacter": "Your character: {{name}}"
+    },
+    "newHint": "You will be its DM. You can invite your table next.",
+    "danger": {
+      "title": "Danger zone",
+      "archive": {
+        "title": "Archive campaign",
+        "text": "It becomes read-only and keeps its history.",
+        "button": "Archive…"
+      },
+      "unarchive": {
+        "title": "Unarchive campaign",
+        "text": "It takes changes and sessions again.",
+        "button": "Unarchive"
+      },
+      "delete": {
+        "title": "Delete campaign",
+        "text": "Erases its sessions and rolls. This cannot be undone.",
+        "button": "Delete…"
+      },
+      "leave": {
+        "title": "Leave campaign",
+        "text": "The other DMs stay in charge.",
+        "button": "Leave…"
+      }
     }
   },
   "holidays": {

@@ -4,8 +4,9 @@ import { redirect } from "next/navigation";
 import CampaignForm from "@/components/campaigns/CampaignForm";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
-import { listSystemOptions } from "@/lib/campaignService";
+import { listSystemOptions, listUsedColorSlots } from "@/lib/campaignService";
 import Icon from "@/components/ui/Icon";
+import WoodHeader from "@/components/ui/WoodHeader";
 
 /**
  * New campaign page. Any authenticated user may create a campaign (becoming its
@@ -19,7 +20,11 @@ export default async function NewCampaignPage() {
     redirect("/login");
   }
 
-  const [{ t }, systems] = await Promise.all([getServerTranslation(), listSystemOptions()]);
+  const [{ t }, systems, usedColorSlots] = await Promise.all([
+    getServerTranslation(),
+    listSystemOptions(),
+    listUsedColorSlots(),
+  ]);
 
   return (
     <main className="mx-auto w-full max-w-form flex-1 px-6 py-8">
@@ -28,14 +33,21 @@ export default async function NewCampaignPage() {
         className="inline-flex items-center gap-1 text-ui font-semibold text-brand hover:underline"
       >
         <Icon name="arrow-left" />
-        {t("common.back")}
+        {t("campaigns.title")}
       </Link>
 
-      <h1 className="mt-4 mb-6 font-display text-title font-semibold text-ground-ink">
-        {t("campaigns.new")}
-      </h1>
+      <div className="mt-3">
+        <WoodHeader
+          as="h1"
+          title={t("campaigns.new")}
+          subtitle={t("campaigns.newHint")}
+          className="rounded-[var(--radius-card)]"
+        />
+      </div>
 
-      <CampaignForm systems={systems} />
+      <div className="mt-4 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4 sm:p-6">
+        <CampaignForm systems={systems} usedColorSlots={usedColorSlots} />
+      </div>
     </main>
   );
 }

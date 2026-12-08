@@ -46,7 +46,7 @@ for (const colorScheme of ["dark", "light"] as const) {
 
     test("a form page and a campaign's players page (back link, add player)", async ({ page }) => {
       await page.goto("/campaigns/new");
-      await expect(page.getByRole("link", { name: "Volver" })).toBeVisible();
+      await expect(page.getByRole("link", { name: "Mis campañas" })).toBeVisible();
       await expectNamed(page);
 
       await page.goto("/campaigns");

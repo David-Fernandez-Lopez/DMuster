@@ -175,15 +175,30 @@ export async function listUsedColorSlots(
 }
 
 /**
+ * What the Ajustes tab needs beyond the campaign itself (RW-19): whether anything has been logged (the role system is then
+ * locked) and how many DMs it has (a lone one cannot leave).
+ *
+ * @param {string} campaignId - The campaign.
+ * @returns {Promise<{ hasEntries: boolean; dmCount: number }>}
+ */
+export async function getSettingsFacts(campaignId: string): Promise<{ hasEntries: boolean; dmCount: number }> {
+  const [entries, dmCount] = await Promise.all([
+    prisma.diceEvent.count({ where: { campaignId } }),
+    prisma.campaignPlayer.count({ where: { campaignId, role: CampaignRole.DM } }),
+  ]);
+  return { hasEntries: entries > 0, dmCount };
+}
+
+/**
  * Creates a campaign and, atomically in the same write, the creator's DM
  * membership. `createdById` records ownership for audit; management rights come
- * from the DM membership row (CLAUDE.md §4). The campaign gets the first colour
- * slot no other campaign uses.
+ * from the DM membership row (CLAUDE.md §4). The campaign gets the colour slot
+ * asked for, which no other campaign may hold, or else the first free one.
  *
  * @param {string} userId - Id of the creating user (becomes DM).
  * @param {CampaignInput} input - Already Zod-validated campaign payload.
  * @returns {Promise<CampaignMutationResult>} Success with the new id, or an
- *   error key (`campaigns.errors.systemInvalid` / `unknown`).
+ *   error key (`campaigns.errors.systemInvalid` / `colorTaken` / `unknown`).
  */
 export async function createCampaign(
   userId: string,
@@ -195,13 +210,16 @@ export async function createCampaign(
     }
 
     const campaign = await prisma.$transaction(async (tx) => {
-      const taken = await tx.campaign.findMany({ select: { colorSlot: true } });
+      const taken = (await tx.campaign.findMany({ select: { colorSlot: true } })).map((row) => row.colorSlot);
+      if (input.colorSlot !== undefined && taken.includes(input.colorSlot)) {
+        return null;
+      }
       return tx.campaign.create({
         data: {
           name: input.name,
           tag: input.tag,
           description: input.description ?? null,
-          colorSlot: nextFreeSlot(taken.map((row) => row.colorSlot)),
+          colorSlot: input.colorSlot ?? nextFreeSlot(taken),
           systemId: input.systemId ?? null,
           showDmRolls: input.showDmRolls ?? false,
           createdById: userId,
@@ -210,6 +228,10 @@ export async function createCampaign(
         select: { id: true },
       });
     });
+
+    if (!campaign) {
+      return { ok: false, error: "campaigns.errors.colorTaken" };
+    }
 
     return { ok: true, campaignId: campaign.id };
   } catch (error) {

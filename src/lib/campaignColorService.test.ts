@@ -69,6 +69,30 @@ describe("createCampaign colour", () => {
   });
 });
 
+describe("createCampaign with a chosen colour", () => {
+  const input = { name: "Nueva", tag: "NU", description: null, colorSlot: 5 };
+
+  it("uses it when it is free", async () => {
+    tx.campaign.findMany.mockResolvedValue([{ colorSlot: 0 }]);
+    tx.campaign.create.mockResolvedValue({ id: "c3" });
+
+    await createCampaign("u1", input);
+
+    expect(tx.campaign.create).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ colorSlot: 5 }) }),
+    );
+  });
+
+  it("refuses one another campaign holds and creates nothing", async () => {
+    tx.campaign.findMany.mockResolvedValue([{ colorSlot: 5 }]);
+
+    const result = await createCampaign("u1", input);
+
+    expect(result).toEqual({ ok: false, error: "campaigns.errors.colorTaken" });
+    expect(tx.campaign.create).not.toHaveBeenCalled();
+  });
+});
+
 describe("updateCampaign colour", () => {
   const base = { name: "Academia", tag: "AC", description: null };
 

@@ -8,8 +8,8 @@ interface CampaignBadgeProps {
   colorSlot: number;
   /** `circle`: the 40 px avatar of a header. `pill`: a chip for text, lists, legends and cells. */
   shape?: "circle" | "pill";
-  /** `md` (default) or `sm` (28 px circle, smaller chip). */
-  size?: "sm" | "md";
+  /** `md` (default), `sm` (28 px circle, smaller chip) or `lg` (the 96 px preview of the campaign form; circle only). */
+  size?: "sm" | "md" | "lg";
   /** A state icon after the tag (pill) or on the ring (circle's corner is not used: pills only). */
   status?: StatusKind;
   /**
@@ -21,8 +21,8 @@ interface CampaignBadgeProps {
   className?: string;
 }
 
-const CIRCLE_SIZE = { md: "h-10 w-10 text-help", sm: "h-7 w-7 text-label" } as const;
-const PILL_SIZE = { md: "gap-1.5 px-2.5 py-0.5 text-help", sm: "gap-1 px-2 py-px text-label" } as const;
+const CIRCLE_SIZE = { md: "h-10 w-10 text-help", sm: "h-7 w-7 text-label", lg: "h-24 w-24 text-title" } as const;
+const PILL_SIZE = { md: "gap-1.5 px-2.5 py-0.5 text-help", sm: "gap-1 px-2 py-px text-label", lg: "gap-1.5 px-2.5 py-0.5 text-help" } as const;
 
 /**
  * A campaign's tag in the campaign's own colour, so the same campaign looks the same everywhere (RW-13). Two shapes:

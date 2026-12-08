@@ -40,7 +40,7 @@ export async function GET(): Promise<NextResponse> {
  * responds 201 `{ data: { id } }` on success.
  *
  * @param {Request} request - The incoming request with the JSON body.
- * @returns {Promise<NextResponse>} 201, 400, 401, or 500.
+ * @returns {Promise<NextResponse>} 201, 400, 401, 409 (colour taken), or 500.
  */
 export async function POST(request: Request): Promise<NextResponse> {
   const session = await auth();
@@ -65,7 +65,8 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   const result = await createCampaign(session.user.id, parsed.data);
   if (!result.ok) {
-    const status = result.error === "campaigns.errors.systemInvalid" ? 400 : 500;
+    const status =
+      result.error === "campaigns.errors.systemInvalid" ? 400 : result.error === "campaigns.errors.colorTaken" ? 409 : 500;
     return NextResponse.json({ error: result.error }, { status });
   }
 

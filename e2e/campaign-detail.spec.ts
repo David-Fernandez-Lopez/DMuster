@@ -70,7 +70,7 @@ test.describe("as a DM", () => {
   test("an archived campaign shows the seal and is read-only everywhere", async ({ page }) => {
     const base = await openCampaign(page, "Vampiro");
     await page.goto(`${base}/settings`);
-    await page.getByRole("button", { name: "Archivar", exact: true }).click();
+    await page.getByRole("button", { name: "Archivar…" }).click();
     await page.getByRole("dialog").getByRole("button", { name: "Archivar campaña" }).click();
     const unarchive = page.getByRole("button", { name: "Desarchivar" });
     await expect(page.getByText("es de solo lectura")).toBeVisible({ timeout: 90_000 });
