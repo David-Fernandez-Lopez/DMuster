@@ -143,8 +143,8 @@ tritanopia (one player is colour-blind), and every colour keeps 3:1 contrast aga
 (falling back to the shared table, which `all` and no mode keep), and `campaignColorVision.test.ts`
 re-checks distances and contrast from the stylesheet. Slots from 12 up fall back to a generated colour
 without that guarantee. A new
-campaign gets the smallest slot no other campaign uses; a DM can change it in "Editar campaña", but
-never to one another campaign holds (`campaigns.errors.colorTaken`; uniqueness is enforced by the
+campaign comes with the smallest slot no other campaign uses preselected; its creator, or later a DM in Ajustes, may pick
+another, but never one another campaign holds (`campaigns.errors.colorTaken`; uniqueness is enforced by the
 services, not the database, so it can become per-group later). The colour tints the campaign's tag
 wherever it appears (`CampaignBadge`) and identifies it in the charts that compare campaigns. It never
 travels alone — the tag or name is always next to it — and it is not used on the calendar cell, where
@@ -391,9 +391,13 @@ and `/forgot-password` / `/reset-password/*` return 404).
   and never with `prefers-reduced-motion`, which keeps dagaz still (`brandMark.test.ts` pins all of it). Wood is structure only: the bar and its panel, never buttons or cards.
 - **Campaign detail (RW-15)** (`/campaigns/[id]`): the layout shows «← Campañas», `CampaignHeader` (wood: badge, name, «system · DM(s) · N players», built by `campaignSubtitle`, and `ArchivedSeal`) and
   route `Tabs`: **Resumen**, **Jugadores** (any member; a DM of a live campaign manages, everyone else reads; see below), **Críticos y pifias** and **Ajustes** (DMs only,
-  404 for the rest: form, arcs, archive). `/edit` redirects to `/settings`. The layout is not re-run between tabs, so **each page checks the viewer itself**; non-members get 404. The page is
-  `max-w-wide` and the tab content fills it: from `lg`, Jugadores is a card per person two to a row, all the same height, with the DM's marked by a brand tint and a thicker edge (`CompactRow highlight`) and Ajustes two columns (details | arcs, archive). In Mis campañas the archived ones get a third column. **An archived campaign is read-only in the interface only** (the API is unchanged): no player, character or settings
-  controls (Ajustes keeps only «Desarchivar»), and its log offers no logging, editing or deleting anywhere (`DiceEventCampaignContext.archived`).
+  404 for the rest: form, arcs, danger zone). `/edit` redirects to `/settings`. The layout is not re-run between tabs, so **each page checks the viewer itself**; non-members get 404. The page is
+  `max-w-wide` and the tab content fills it: from `lg`, Jugadores is a card per person two to a row, all the same height, with the DM's marked by a brand tint and a thicker edge (`CompactRow highlight`) and Ajustes two columns (details | arcs, danger zone). In Mis campañas the archived ones get a third column. **An archived campaign is read-only in the interface only** (the API is unchanged): no player, character or settings
+  controls (Ajustes keeps only the danger zone), and its log offers no logging, editing or deleting anywhere (`DiceEventCampaignContext.archived`).
+- **Campaign form and danger zone (RW-19)**: one `CampaignForm` creates (`/campaigns/new`, wooden header) and edits (Ajustes), with a large preview of the badge. When creating, the tag is suggested from the name (`suggestTag`, `campaignTag.ts`) until
+  typed by hand, the first free colour comes chosen (taken ones are dimmed and show their holder's tag) and a system **or «Sin sistema»** must be chosen (the form's rule; the API still accepts none). With entries logged the system is a locked, read-only
+  field. `colorTaken` and the system errors show by their field. Creating goes to `…/players?invite=1`, with the invite panel open; saving an edit stays on Ajustes with a «Cambios guardados» toast. `DangerZone` (Ajustes): archive / unarchive, delete and,
+  **only when there is another DM**, leave; delete and leave end on `/campaigns`.
 - **Campaign summary (RW-16)** (`campaigns/[id]/page.tsx`, data in `campaignSummaryService`, rules in `campaignSummary.ts`): **Próxima partida** (seal, date, start – end, «En N días», who plays / said no / has not answered) or, with no date,
   the viable days **from today to the end of next month** (six, then «y N más»), each linking to its month; **Tu personaje** (players); **La campaña** (description and figures: games, hours, then average attendance and rhythm for the DM or your own
   attendance for a player, and «Ver estadísticas»); and from `lg` **En la mesa** (DM first, optional tags, the requirements line). **One main action at most** (`primaryAction`): add players (DM, empty table), «Apuntarme» (whoever can still join), «Ver días

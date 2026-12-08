@@ -10,6 +10,7 @@ const MAY_USE_WOOD = [
   "components/ui/Panel.tsx", // the header of every panel (RW-12)
   "components/nav/", // the navigation bar (RW-14)
   "components/campaigns/CampaignHeader.tsx", // a campaign's header (RW-15)
+  "app/(app)/campaigns/new/page.tsx", // the new campaign screen header (RW-19)
   "components/calendar/", // the calendar frame (RW-20)
   "app/dev/", // the showcase
 ];

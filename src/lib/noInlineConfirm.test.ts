@@ -42,7 +42,7 @@ describe("destructive actions", () => {
     const listed = [
       "components/campaigns/ArcManager.tsx",
       "components/campaigns/CampaignMenu.tsx",
-      "components/campaigns/ArchiveCampaignButton.tsx",
+      "components/campaigns/DangerZone.tsx",
       "components/campaigns/PlayerMenu.tsx",
       "components/holidays/RemoveHolidayButton.tsx",
       "components/profile/InvitationMenu.tsx",

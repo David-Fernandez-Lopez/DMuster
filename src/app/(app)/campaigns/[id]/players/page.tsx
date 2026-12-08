@@ -18,7 +18,11 @@ import Avatar from "@/components/ui/Avatar";
 import CharacterName from "@/components/ui/CharacterName";
 import CompactRow from "@/components/ui/CompactRow";
 
-type CampaignPlayersPageProps = { params: Promise<{ id: string }> };
+type CampaignPlayersPageProps = {
+  params: Promise<{ id: string }>;
+  /** `?invite=1` opens the invite panel (a just-created campaign, RW-19). */
+  searchParams: Promise<{ invite?: string }>;
+};
 
 /**
  * The campaign's Jugadores tab (RW-15, RW-17). Any member may open it; non-members (and unknown ids) get the not-found page.
@@ -33,6 +37,7 @@ type CampaignPlayersPageProps = { params: Promise<{ id: string }> };
  */
 export default async function CampaignPlayersPage({
   params,
+  searchParams,
 }: CampaignPlayersPageProps) {
   const session = await auth();
   if (!session?.user) {
@@ -128,7 +133,7 @@ export default async function CampaignPlayersPage({
 
       {canManage ? (
         <div className="lg:mx-auto lg:w-full lg:max-w-md">
-          <InvitePlayers campaignId={id} candidates={assignableUsers} />
+          <InvitePlayers campaignId={id} candidates={assignableUsers} initialOpen={(await searchParams).invite === "1"} />
         </div>
       ) : null}
     </div>

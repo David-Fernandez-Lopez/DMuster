@@ -1,20 +1,20 @@
 import { notFound, redirect } from "next/navigation";
 
 import ArcManager from "@/components/campaigns/ArcManager";
-import ArchiveCampaignButton from "@/components/campaigns/ArchiveCampaignButton";
 import CampaignForm from "@/components/campaigns/CampaignForm";
+import DangerZone from "@/components/campaigns/DangerZone";
 import { CampaignRole } from "@/generated/prisma/enums";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
 import { listCampaignArcs } from "@/lib/campaignArcService";
-import { getCampaignForUser, listSystemOptions, listUsedColorSlots } from "@/lib/campaignService";
+import { getCampaignForUser, getSettingsFacts, listSystemOptions, listUsedColorSlots } from "@/lib/campaignService";
 
 type CampaignSettingsPageProps = { params: Promise<{ id: string }> };
 
 /**
  * The campaign's Ajustes tab (RW-15), for its DMs only: anyone else gets the not-found page (the API still answers 403
- * regardless). Holds the campaign's details, the arcs and
- * archiving, in two columns on a wide screen. An archived campaign is read-only, so all that is left is unarchiving it.
+ * regardless). Holds the campaign's details, the arcs and the
+ * danger zone, in two columns on a wide screen. An archived campaign is read-only, so all that is left is the danger zone.
  *
  * @param {CampaignSettingsPageProps} props - Route props with the async `params`.
  * @returns {Promise<JSX.Element>}
@@ -33,14 +33,15 @@ export default async function CampaignSettingsPage({
     notFound();
   }
 
-  const archiveControl = (
-    <div className="rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4">
-      <ArchiveCampaignButton
-        campaignId={campaign.id}
-        campaignName={campaign.name}
-        archived={campaign.archivedAt !== null}
-      />
-    </div>
+  const facts = await getSettingsFacts(campaign.id);
+  const dangerZone = (
+    <DangerZone
+      campaignId={campaign.id}
+      campaignName={campaign.name}
+      archived={campaign.archivedAt !== null}
+      viewerId={session.user.id}
+      canLeave={facts.dmCount > 1}
+    />
   );
 
   if (campaign.archivedAt !== null) {
@@ -48,7 +49,7 @@ export default async function CampaignSettingsPage({
     return (
       <div className="flex max-w-form flex-col gap-3" data-tab-content>
         <p className="text-ui text-ground-ink">{t("campaigns.archivedReadOnly")}</p>
-        {archiveControl}
+        {dangerZone}
       </div>
     );
   }
@@ -74,6 +75,7 @@ export default async function CampaignSettingsPage({
           }}
           usedColorSlots={usedColorSlots}
           systems={systems}
+          systemLocked={facts.hasEntries}
         />
       </div>
 
@@ -81,7 +83,7 @@ export default async function CampaignSettingsPage({
       <div className="flex min-w-0 flex-col gap-6 [&>*]:mt-0">
         {/* The key resets the name fields when the arcs change. */}
         <ArcManager key={arcs.map((arc) => `${arc.id}:${arc.name}`).join("|")} campaignId={campaign.id} arcs={arcs} />
-        <div>{archiveControl}</div>
+        {dangerZone}
       </div>
     </div>
   );

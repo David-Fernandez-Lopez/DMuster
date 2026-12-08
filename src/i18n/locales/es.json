@@ -130,24 +130,28 @@
     },
     "form": {
       "name": "Nombre",
-      "tag": "Etiqueta (2 letras)",
-      "description": "Descripción (opcional)",
-      "submitCreate": "Crear campaña",
+      "tag": "Etiqueta",
+      "description": "Descripción",
+      "submitCreate": "Crear y añadir jugadores",
       "submitSave": "Guardar cambios",
       "color": "Color",
-      "colorHelp": "Identifica la campaña en gráficas y etiquetas. No puede repetirse.",
+      "colorHelp": "Los atenuados ya los usa otra campaña.",
       "colorTaken": "En uso por {{tag}}",
       "colorOption": "Color {{number}}",
-      "system": "Sistema de rol",
+      "system": "Sistema de juego",
       "noSystem": "Sin sistema",
-      "systemHint": "Define qué habilidades y condiciones ofrece el registro de críticos y pifias. No se puede cambiar cuando la campaña ya tiene entradas.",
-      "showDmRolls": "Mostrar los críticos y pifias del máster",
-      "showDmRollsHint": "Desactivado por defecto. Si no se marca, el máster no aparece en la tabla, la lista, los filtros ni el formulario del registro, y no se le pueden anotar entradas. Las que existan se conservan y reaparecen al activarlo."
+      "systemHint": "Decide qué habilidades salen al anotar. Sin sistema no podrás anotar críticos y pifias hasta elegir uno.",
+      "showDmRolls": "Mostrar las tiradas del máster",
+      "showDmRollsHint": "Desactivado por defecto. Si no se marca, el máster no aparece en la tabla, la lista, los filtros ni el formulario del registro, y no se le pueden anotar entradas. Las que existan se conservan y reaparecen al activarlo.",
+      "tagHelp": "Etiqueta sugerida a partir del nombre; puedes cambiarla.",
+      "chooseSystem": "Elige un sistema…",
+      "systemLockedHelp": "Bloqueado: ya hay tiradas anotadas.",
+      "descriptionPlaceholder": "Una o dos frases para tu mesa.",
+      "showDmRollsShort": "Sus críticos y pifias de PNJ.",
+      "saved": "Cambios guardados"
     },
     "actions": {
       "players": "Jugadores",
-      "archive": "Archivar",
-      "unarchive": "Desarchivar",
       "rolls": "Críticos y pifias"
     },
     "players": {
@@ -209,7 +213,8 @@
       "colorTaken": "Ese color ya lo usa otra campaña.",
       "colorInvalid": "Elige un color válido.",
       "systemLocked": "No se puede cambiar el sistema de rol: la campaña ya tiene críticos o pifias anotados.",
-      "systemInvalid": "El sistema de rol elegido no existe."
+      "systemInvalid": "El sistema de rol elegido no existe.",
+      "systemRequired": "Elige un sistema, o «Sin sistema»."
     },
     "archivedBadge": "Archivada",
     "back": "Campañas",
@@ -271,6 +276,30 @@
     },
     "card": {
       "yourCharacter": "Tu personaje: {{name}}"
+    },
+    "newHint": "Serás su máster. Después podrás invitar a tu mesa.",
+    "danger": {
+      "title": "Zona de peligro",
+      "archive": {
+        "title": "Archivar campaña",
+        "text": "Queda en solo lectura, con su historia.",
+        "button": "Archivar…"
+      },
+      "unarchive": {
+        "title": "Desarchivar campaña",
+        "text": "Vuelve a admitir cambios y partidas.",
+        "button": "Desarchivar"
+      },
+      "delete": {
+        "title": "Eliminar campaña",
+        "text": "Borra partidas y tiradas. No se puede deshacer.",
+        "button": "Eliminar…"
+      },
+      "leave": {
+        "title": "Salir de la campaña",
+        "text": "Los demás másteres seguirán al mando.",
+        "button": "Salir…"
+      }
     }
   },
   "holidays": {

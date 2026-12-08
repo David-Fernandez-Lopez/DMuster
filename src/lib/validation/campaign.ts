@@ -40,8 +40,8 @@ export const campaignSchema = z.object({
     })
     .transform((value) => (value === "" ? null : value))
     .nullish(),
-  // Palette slot (src/lib/campaignColor.ts). Only the edit form sends it; a new
-  // campaign always gets the first free one.
+  // Palette slot (src/lib/campaignColor.ts), never one another campaign holds.
+  // Omitted: a new campaign gets the first free one, an edit keeps its own.
   colorSlot: z
     .number({ error: "campaigns.errors.colorInvalid" })
     .int({ error: "campaigns.errors.colorInvalid" })
