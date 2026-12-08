@@ -43,10 +43,6 @@
       "T": "Tal vez",
       "B": "Ocupado"
     },
-    "requirements": {
-      "required": "Imprescindibles: {{players}}",
-      "minPlayers": "Mínimo de jugadores: {{count}}"
-    },
     "filter": {
       "button": "Filtros",
       "title": "Filtros",
@@ -86,7 +82,32 @@
       "unanswered": "Sin responder"
     },
     "moreCampaigns_one": "y {{count}} campaña más",
-    "moreCampaigns_other": "y {{count}} campañas más"
+    "moreCampaigns_other": "y {{count}} campañas más",
+    "panel": {
+      "yourAnswer": "Tu respuesta · vale para todas tus campañas",
+      "noCharacter": "sin personaje",
+      "alwaysOptional": "Siempre opcional",
+      "seeCampaign": "Ver campaña",
+      "manageAttendees": "Gestionar asistentes",
+      "seeAttendees": "Ver asistentes",
+      "busyNote": "Ocupado: ya juega otra partida ese día.",
+      "others_one": "Otras campañas ({{count}}) · no viables u ocupadas",
+      "others_other": "Otras campañas ({{count}}) · no viables u ocupadas",
+      "viable_zero": "ninguna campaña viable",
+      "viable_one": "{{count}} campaña viable",
+      "viable_other": "{{count}} campañas viables",
+      "confirmed_zero": "ninguna confirmada",
+      "confirmed_one": "{{count}} confirmada",
+      "confirmed_other": "{{count}} confirmadas",
+      "state": {
+        "S": "Viable",
+        "O": "Online",
+        "T": "Tal vez",
+        "N": "No",
+        "B": "Ocupado"
+      },
+      "need": "Eres máster · necesitas {{required}} de {{total}}"
+    }
   },
   "date": {
     "status": {

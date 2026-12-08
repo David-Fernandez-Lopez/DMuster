@@ -43,10 +43,6 @@
       "T": "Maybe",
       "B": "Busy"
     },
-    "requirements": {
-      "required": "Required: {{players}}",
-      "minPlayers": "Minimum players: {{count}}"
-    },
     "filter": {
       "button": "Filters",
       "title": "Filters",
@@ -86,7 +82,32 @@
       "unanswered": "Not answered"
     },
     "moreCampaigns_one": "and {{count}} more campaign",
-    "moreCampaigns_other": "and {{count}} more campaigns"
+    "moreCampaigns_other": "and {{count}} more campaigns",
+    "panel": {
+      "yourAnswer": "Your answer · counts for all your campaigns",
+      "noCharacter": "no character",
+      "alwaysOptional": "Always optional",
+      "seeCampaign": "See campaign",
+      "manageAttendees": "Manage attendees",
+      "seeAttendees": "See attendees",
+      "busyNote": "Busy: already playing another session that day.",
+      "others_one": "Other campaigns ({{count}}) · not viable or busy",
+      "others_other": "Other campaigns ({{count}}) · not viable or busy",
+      "viable_zero": "no viable campaign",
+      "viable_one": "{{count}} viable campaign",
+      "viable_other": "{{count}} viable campaigns",
+      "confirmed_zero": "none confirmed",
+      "confirmed_one": "{{count}} confirmed",
+      "confirmed_other": "{{count}} confirmed",
+      "state": {
+        "S": "Viable",
+        "O": "Online",
+        "T": "Maybe",
+        "N": "No",
+        "B": "Busy"
+      },
+      "need": "You're the DM · you need {{required}} of {{total}}"
+    }
   },
   "date": {
     "status": {

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import CampaignBadge from "@/components/ui/CampaignBadge";
@@ -13,14 +15,11 @@ import StatusIcon from "@/components/status/StatusIcon";
 import ConfirmSessionForm from "@/components/sessions/ConfirmSessionForm";
 import ForceSessionMenu from "@/components/sessions/ForceSessionMenu";
 import SelfJoinButton from "@/components/sessions/SelfJoinButton";
-import type { CampaignDayViability } from "@/lib/calendarService";
-import { formatSessionTime } from "@/lib/sessionTime";
-import {
-  isAvailableResponse,
-  isViable,
-  type Viability,
-} from "@/lib/viability";
 import Icon from "@/components/ui/Icon";
+import type { CampaignDayViability } from "@/lib/calendarService";
+import { attendanceLine, sessionRange } from "@/lib/campaignSummary";
+import { runsCampaign } from "@/lib/dayPanel";
+import { isAvailableResponse, isViable, type Viability } from "@/lib/viability";
 
 interface CampaignViabilityCardProps {
   /** The selected day, "YYYY-MM-DD" — needed to confirm a new session. */
@@ -29,42 +28,27 @@ interface CampaignViabilityCardProps {
   campaign: CampaignDayViability;
   /** The logged-in user's id, to tell whether they are a DM of this campaign. */
   currentUserId: string;
+  /** Whether it starts unfolded. */
+  defaultOpen?: boolean;
 }
 
-/** Soft-pill classes + label key per viability tier. */
-const VIABILITY_STYLE: Record<Viability, { className: string; labelKey: string }> =
-  {
-    S: { className: "bg-s-soft text-ink", labelKey: "calendar.viability.S" },
-    O: { className: "bg-o-soft text-ink", labelKey: "calendar.viability.O" },
-    N: { className: "bg-n-soft text-ink", labelKey: "calendar.viability.N" },
-    T: { className: "bg-t-soft text-ink", labelKey: "calendar.viability.T" },
-    B: { className: "bg-b-soft text-ink", labelKey: "calendar.viability.B" },
-  };
+/** Soft fill of the state pill; its text stays in ink. */
+const VIABILITY_FILL: Record<Viability, string> = {
+  S: "bg-s-soft",
+  O: "bg-o-soft",
+  N: "bg-n-soft",
+  T: "bg-t-soft",
+  B: "bg-b-soft",
+};
 
 /**
- * A collapsible card for one of the user's campaigns inside the day modal. The
- * summary (always visible) shows the campaign name with its viability badge (Sí /
- * Sí (Online) / No / Tal vez), a checkmark when a session is confirmed, and a
- * chevron.
- * Expanding an **unconfirmed** day reveals the alphabetically ordered member
- * rows with each member's response (`PlayerStatusRow`) — or "Juega en AC" for
- * a member already playing another campaign's session that day — followed by either a
- * DM's confirm action (viable `S`/`O` day) or the master override, "Forzar
- * partida" (non-viable day, roadmap #22, `ForceSessionMenu`). When some
- * players are optional — per the campaign's requirements governing the day
- * (roadmap #25) or for good (roadmap #25.2) — a line above the members names
- * who is required and the minimum number of players, and optional players
- * carry an "Opcional" badge. Expanding a
- * **confirmed** day skips that member list — it would just duplicate the
- * attendee list below — and shows the session block directly: its time
- * summary, the attendee list with add/remove controls for a DM
- * (`AttendeeControls`, roadmap #22, itself showing every member's answer), and
- * then either a DM's edit-time/cancel controls (roadmap #21) or — for a
- * non-attending member who answered Sí or Sí (Online) — "Apuntarme"
- * (`SelfJoinButton`, roadmap #22), with the blocked case explained inline
- * instead of a disabled button. Built on native `<details>/<summary>` so it is
- * collapsed by default, accessible and keyboard-operable with no state. The
- * per-member ordering is decided upstream in `getCalendarViability`.
+ * One of the user's campaigns inside the day's panel (RW-21), on a native `<details>`. The summary has the campaign's badge
+ * and name, for its master «necesitas X de Y», and either the state or, once confirmed, the seal (never both ticks).
+ *
+ * Unconfirmed, it lists the members with their answers and, for a master, «Confirmar partida» on a viable day or «Forzar
+ * partida» in the ⋯ menu otherwise. Confirmed, it shows start and end, the line of who plays, who said No and who has not
+ * answered, a warning if someone playing can no longer make it, the attendee list folded away, and the master's edit and
+ * cancel or the player's «Apuntarme». Every card links to its campaign.
  *
  * @param {CampaignViabilityCardProps} props
  * @returns {JSX.Element}
@@ -73,12 +57,11 @@ export default function CampaignViabilityCard({
   date,
   campaign,
   currentUserId,
+  defaultOpen = false,
 }: CampaignViabilityCardProps) {
   const { t } = useTranslation();
-  const style = VIABILITY_STYLE[campaign.viability];
-  const viewerIsDm =
-    campaign.players.find((player) => player.userId === currentUserId)
-      ?.isDm ?? false;
+  const [open, setOpen] = useState(defaultOpen);
+  const viewerIsDm = runsCampaign(campaign, currentUserId);
   const { confirmedSession } = campaign;
 
   const attendeeIdSet = new Set(
@@ -92,25 +75,18 @@ export default function CampaignViabilityCard({
     (member) => member.isAttending && !isAvailableResponse(member.status),
   );
 
-  // Optional players — for the next session (roadmap #25) or for good
-  // (roadmap #25.2) — and a minimum explain why the day can be viable without
-  // everyone: who is required (only worth naming when someone is optional) and
-  // the minimum number of players.
-  const hasOptionalPlayers = campaign.players.some((player) => player.isOptional);
-  const requirementParts: string[] = [];
-  const requiredNames = campaign.players
-    .filter((player) => !player.isDm && !player.isOptional)
-    .map((player) => player.name);
-  if (hasOptionalPlayers && requiredNames.length > 0) {
-    requirementParts.push(
-      t("calendar.requirements.required", { players: requiredNames.join(", ") }),
-    );
-  }
-  if (campaign.requirements && campaign.requirements.minPlayers !== null) {
-    requirementParts.push(
-      t("calendar.requirements.minPlayers", { count: campaign.requirements.minPlayers }),
-    );
-  }
+  const players = campaign.players.filter((player) => !player.isDm);
+  const hasOptionalPlayers = players.some((player) => player.isOptional);
+  const minPlayers = campaign.requirements?.minPlayers ?? null;
+  const need = [
+    t("calendar.panel.need", {
+      required: players.filter((player) => !player.isOptional).length,
+      total: players.length,
+    }),
+    minPlayers === null ? null : t("campaigns.summary.minimum", { count: minPlayers }),
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   // Who a viable confirmation signs up: everyone who can play and is free.
   // Named only when that leaves someone out, which only optional players or a
@@ -121,46 +97,37 @@ export default function CampaignViabilityCard({
 
   return (
     <details
-      className={`group rounded-[var(--radius-card)] border border-border ${confirmedSession ? "bg-brand-soft" : "bg-bg"}`}
+      data-campaign-card={campaign.campaignId}
+      open={open}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      className={`group/card rounded-[var(--radius-card)] border border-border ${confirmedSession ? "bg-brand-soft" : "bg-bg"}`}
     >
-      <summary className="flex cursor-pointer list-none items-center gap-2 p-3 [&::-webkit-details-marker]:hidden">
-        <CampaignBadge tag={campaign.tag} colorSlot={campaign.colorSlot} />
-        <h3 className="min-w-0 flex-1 truncate font-display text-ui font-semibold text-ink">
-          {campaign.name}
-        </h3>
-        {confirmedSession ? <SessionSeal compact label={t("sessions.confirmed")} /> : null}
-        <span
-          className={`inline-flex shrink-0 items-center gap-1 rounded-[var(--radius-control)] px-2 py-0.5 text-help font-semibold ${style.className}`}
-        >
-          <StatusIcon kind={campaign.viability} className="h-3 w-3" />
-          {t(style.labelKey)}
+      <summary className="flex min-h-[56px] cursor-pointer list-none items-center gap-3 p-3 [&::-webkit-details-marker]:hidden">
+        <CampaignBadge shape="circle" tag={campaign.tag} colorSlot={campaign.colorSlot} />
+        <span className="min-w-0 flex-1">
+          <h3 className="break-words text-ui font-bold text-ink">{campaign.name}</h3>
+          {viewerIsDm && !confirmedSession && players.length > 0 ? (
+            <span className="block text-help text-ink-muted">{need}</span>
+          ) : null}
         </span>
-        <Icon name="chevron-down" className="h-4 w-4 text-ink-muted transition-transform group-open:rotate-180" />
+        {confirmedSession ? (
+          <SessionSeal compact label={t("sessions.confirmed")} />
+        ) : (
+          <span
+            className={`inline-flex shrink-0 items-center gap-1 rounded-[var(--radius-control)] px-2 py-0.5 text-help font-semibold text-ink ${VIABILITY_FILL[campaign.viability]}`}
+          >
+            <StatusIcon kind={campaign.viability} className="h-3 w-3" />
+            {t(`calendar.panel.state.${campaign.viability}`)}
+          </span>
+        )}
+        <Icon name="chevron-down" className="h-4 w-4 shrink-0 text-ink-muted transition-transform group-open/card:rotate-180" />
       </summary>
 
       <div className="flex flex-col gap-3 px-3 pb-3">
-        {!confirmedSession && requirementParts.length > 0 ? (
-          <p className="text-help text-ink-muted">{requirementParts.join(" · ")}</p>
-        ) : null}
-
-        {!confirmedSession ? (
-          <div className="divide-y divide-border">
-            {campaign.players.map((player) => (
-              <PlayerStatusRow
-                key={player.userId}
-                name={player.name}
-                isDm={player.isDm}
-                isOptional={player.isOptional}
-                status={player.status}
-                busyIn={player.busyIn}
-              />
-            ))}
-          </div>
-        ) : null}
-
         {confirmedSession ? (
           <div className="flex flex-col gap-2">
-            <SessionSeal label={t("sessions.confirmed")} time={formatSessionTime(confirmedSession, t)} className="self-start" />
+            <SessionSeal label={t("sessions.confirmed")} time={sessionRange(confirmedSession, t)} className="self-start" />
+            <p className="text-help text-ink">{attendanceLine(attendeeMembers, t)}</p>
 
             {/* Over the people actually playing, not over the whole campaign.
                 Forcing a session is a supported move — the DM picks a subset
@@ -171,18 +138,27 @@ export default function CampaignViabilityCard({
                 read, and then it is not there for the case that matters: an
                 attendee who changed their answer after the session was set. */}
             {unavailableAttendees.length > 0 ? (
-              <p className="text-ui text-n">
+              <p className="flex items-start gap-1.5 text-ui text-ink">
+                <StatusIcon kind="N" className="mt-1 h-4 w-4 shrink-0 text-n" />
                 {t("sessions.warning.noLongerViable", {
                   players: unavailableAttendees.map((member) => member.name).join(", "),
                 })}
               </p>
             ) : null}
 
-            <AttendeeControls
-              sessionId={confirmedSession.id}
-              members={attendeeMembers}
-              viewerIsDm={viewerIsDm}
-            />
+            <details className="group/list rounded-[var(--radius-control)] border border-border bg-bg-elevated px-3">
+              <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 text-ui font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                {t(viewerIsDm ? "calendar.panel.manageAttendees" : "calendar.panel.seeAttendees")}
+                <Icon name="chevron-down" className="h-4 w-4 text-ink-muted transition-transform group-open/list:rotate-180" />
+              </summary>
+              <div className="pb-2">
+                <AttendeeControls
+                  sessionId={confirmedSession.id}
+                  members={attendeeMembers}
+                  viewerIsDm={viewerIsDm}
+                />
+              </div>
+            </details>
 
             {viewerIsDm ? (
               <div className="flex items-start gap-2">
@@ -208,35 +184,53 @@ export default function CampaignViabilityCard({
             ) : confirmedSession.viewerCanSelfJoin ? (
               <SelfJoinButton sessionId={confirmedSession.id} viewerId={currentUserId} />
             ) : confirmedSession.viewerSelfJoinBlockedBy ? (
-              <p className="text-help text-n">
+              <p className="flex items-start gap-1.5 text-help text-ink">
+                <StatusIcon kind="N" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-n" />
                 {t("sessions.selfJoinBlocked", {
                   campaign: confirmedSession.viewerSelfJoinBlockedBy,
                 })}
               </p>
             ) : null}
           </div>
-        ) : viewerIsDm ? (
-          isViable(campaign.viability) ? (
-            <ConfirmSessionForm
-              campaignId={campaign.campaignId}
-              date={date}
-              attendeeNames={
-                confirmableNames.length < campaign.players.length
-                  ? confirmableNames
-                  : undefined
-              }
-            />
-          ) : (
-            <ForceSessionMenu
-              campaignId={campaign.campaignId}
-              date={date}
-              players={campaign.players}
-              currentUserId={currentUserId}
-              viability={campaign.viability}
-              hasRequirements={campaign.requirements !== null || hasOptionalPlayers}
-            />
-          )
-        ) : null}
+        ) : (
+          <>
+            <div className="divide-y divide-border border-t-[1px] border-border">
+              {campaign.players.map((player) => (
+                <PlayerStatusRow key={player.userId} player={player} />
+              ))}
+            </div>
+            {viewerIsDm ? (
+              isViable(campaign.viability) ? (
+                <ConfirmSessionForm
+                  campaignId={campaign.campaignId}
+                  date={date}
+                  attendeeNames={
+                    confirmableNames.length < campaign.players.length
+                      ? confirmableNames
+                      : undefined
+                  }
+                />
+              ) : (
+                <ForceSessionMenu
+                  campaignId={campaign.campaignId}
+                  date={date}
+                  players={campaign.players}
+                  currentUserId={currentUserId}
+                  viability={campaign.viability}
+                  hasRequirements={campaign.requirements !== null || hasOptionalPlayers}
+                />
+              )
+            ) : null}
+          </>
+        )}
+
+        <Link
+          href={`/campaigns/${campaign.campaignId}`}
+          className="inline-flex min-h-[44px] items-center gap-1 self-start text-ui font-semibold text-brand hover:underline"
+        >
+          {t("calendar.panel.seeCampaign")}
+          <Icon name="arrow-right" className="h-4 w-4" />
+        </Link>
       </div>
     </details>
   );
