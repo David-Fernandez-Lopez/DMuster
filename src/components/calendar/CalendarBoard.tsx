@@ -48,6 +48,8 @@ type CalendarBoardProps = {
   days: string[];
   /** Holiday dates as "YYYY-MM-DD" strings, for eligibility. */
   holidays: string[];
+  /** What each named holiday is called, by day (RW-31). */
+  holidayNames: Record<string, string>;
   /** Today's date, "YYYY-MM-DD", for the today ring. */
   today: string;
   /** Active locale for localized weekday headers. */
@@ -84,6 +86,7 @@ export default function CalendarBoard({
   month,
   days,
   holidays,
+  holidayNames,
   today,
   locale,
   initialResponses,
@@ -263,6 +266,7 @@ export default function CalendarBoard({
               month={month}
               days={days}
               holidays={holidaySet}
+              holidayNames={holidayNames}
               today={today}
               locale={locale}
               chipsOf={chipsOf}
@@ -285,6 +289,7 @@ export default function CalendarBoard({
           ) : null}
           <CalendarList
             groups={groupListDays(listed, holidaySet)}
+            holidayNames={holidayNames}
             locale={locale}
             responses={responses}
             chipsOf={chipsOf}

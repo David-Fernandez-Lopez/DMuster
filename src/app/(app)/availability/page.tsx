@@ -70,6 +70,7 @@ export default async function AvailabilityPage() {
         days={days}
         initialResponses={responses}
         holidays={[...holidaySet]}
+        holidayNames={Object.fromEntries(holidays.flatMap((holiday) => (holiday.name ? [[holiday.date, holiday.name]] : [])))}
         playing={playing}
         horizon={horizon}
       />

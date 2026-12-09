@@ -10,8 +10,13 @@ interface RemoveHolidayButtonProps {
   holidayId: string;
   /** The holiday's date as the list shows it, for the question and the button's name. */
   dateLabel: string;
-  /** How many availability answers already exist on that day. */
+  /** How many availability answers already exist on that day (or on every day of the group). */
   answerCount: number;
+  /** Removes just this day (the default) or every day of the range it came with (RW-31). */
+  scope?: "day" | "group";
+  /** For a group: its name, and how many days it has, for the question. */
+  groupName?: string | null;
+  dayCount?: number;
 }
 
 /**
@@ -31,8 +36,12 @@ export default function RemoveHolidayButton({
   holidayId,
   dateLabel,
   answerCount,
+  scope = "day",
+  groupName = null,
+  dayCount = 1,
 }: RemoveHolidayButtonProps) {
   const { t } = useTranslation();
+  const isGroup = scope === "group";
   const action = useConfirmAction("holidays.errors.unknown");
 
   return (
@@ -40,22 +49,30 @@ export default function RemoveHolidayButton({
       <Button
         variant="icon"
         icon="trash"
-        label={`${t("confirm.removeHoliday.action")}: ${dateLabel}`}
+        label={`${isGroup ? t("confirm.removeHolidayGroup.action") : t("confirm.removeHoliday.action")}: ${dateLabel}`}
         onClick={action.openDialog}
         className="shrink-0"
       />
       <ConfirmDialog
         open={action.open}
-        title={t("confirm.removeHoliday.title", { date: dateLabel })}
-        impact={
-          answerCount === 0
-            ? t("confirm.removeHoliday.impactNone")
-            : t("confirm.removeHoliday.impact", { count: answerCount })
+        title={
+          isGroup
+            ? t("confirm.removeHolidayGroup.title", { name: groupName ?? dateLabel, dates: dateLabel })
+            : t("confirm.removeHoliday.title", { date: dateLabel })
         }
-        confirmLabel={t("confirm.removeHoliday.action")}
+        impact={
+          isGroup
+            ? answerCount === 0
+              ? t("confirm.removeHolidayGroup.impactNone", { count: dayCount })
+              : t("confirm.removeHolidayGroup.impact", { count: dayCount, answers: answerCount })
+            : answerCount === 0
+              ? t("confirm.removeHoliday.impactNone")
+              : t("confirm.removeHoliday.impact", { count: answerCount })
+        }
+        confirmLabel={isGroup ? t("confirm.removeHolidayGroup.action") : t("confirm.removeHoliday.action")}
         onConfirm={() =>
           void action.run(() =>
-            fetch(`/api/holidays/${holidayId}`, {
+            fetch(`/api/holidays/${holidayId}${isGroup ? "?scope=group" : ""}`, {
               method: "DELETE",
               headers: { "Content-Type": "application/json" },
             }),

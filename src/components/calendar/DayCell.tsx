@@ -21,6 +21,8 @@ type DayCellProps = {
   /** Whether the day is playable (Friday, weekend or holiday): interactive if so. */
   eligible: boolean;
   holiday: boolean;
+  /** The holiday's name, when it has one: shown on any day, also a Friday to Sunday (RW-31). */
+  holidayName?: string | null;
   today: boolean;
   /** Whether the day belongs to an adjacent month. */
   outOfMonth: boolean;
@@ -37,7 +39,7 @@ type DayCellProps = {
  * @param {DayCellProps} props
  * @returns {JSX.Element}
  */
-export default function DayCell({ iso, eligible, holiday, today, outOfMonth, day, foreign, onSelect }: DayCellProps) {
+export default function DayCell({ iso, eligible, holiday, holidayName = null, today, outOfMonth, day, foreign, onSelect }: DayCellProps) {
   const { t } = useTranslation();
   const className = [
     "flex min-h-[72px] min-w-0 flex-col items-start gap-1 p-0.5 text-left md:min-h-[120px] md:p-2",
@@ -64,8 +66,10 @@ export default function DayCell({ iso, eligible, holiday, today, outOfMonth, day
           </span>
         ) : null}
       </span>
-      {holiday ? (
-        <span className="max-w-full truncate text-label font-bold text-ink-muted">{t("calendar.holiday")}</span>
+      {holiday || holidayName ? (
+        <span data-holiday-name className="max-w-full truncate text-label font-bold text-ink-muted">
+          {holidayName ?? t("calendar.holiday")}
+        </span>
       ) : null}
       {eligible && day.chips.length > 0 ? (
         <span

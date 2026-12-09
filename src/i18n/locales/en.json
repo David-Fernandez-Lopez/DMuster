@@ -361,7 +361,7 @@
     "scope": "Shared by every campaign.",
     "errors": {
       "invalidDate": "Enter a valid date.",
-      "regularPlayDay": "Fridays and weekends are already playable; add Monday to Thursday dates only.",
+      "regularPlayDay": "Fridays and weekends are playable already: give it a name to mark it.",
       "duplicate": "This holiday already exists.",
       "notFound": "Holiday not found.",
       "hasSessions": "A session is confirmed that day. Cancel it before removing the holiday.",
@@ -370,7 +370,9 @@
       "unknown": "Something went wrong. Please try again.",
       "rangeOrder": "“To” cannot be before “From”.",
       "rangeTooLong": "At most {{count}} days at once.",
-      "noWeekday": "That range has no Monday to Thursday: they are all playable already."
+      "noWeekday": "That range has no Monday to Thursday: they are all playable already.",
+      "nameTooLong": "The name can be at most 60 characters.",
+      "invalidName": "The name must be on a single line."
     },
     "mode": {
       "label": "How many days",
@@ -391,8 +393,18 @@
       "adds_one": "{{days}} becomes playable.",
       "adds_other": "These become playable: {{days}}.",
       "nothing": "There are no new days to add.",
-      "playDays": "Fridays, Saturdays and Sundays already are."
-    }
+      "playDays": "Fridays, Saturdays and Sundays already are.",
+      "nameOnly_one": "The {{days}} is playable already: we will only give it the name.",
+      "nameOnly_other": "The {{days}} are playable already: we will only give them the name."
+    },
+    "namePlaceholder": "Midwinter, Harvest Feast…",
+    "needsName": "Fridays, Saturdays and Sundays are playable already. Give it a name if you want to mark it as a holiday.",
+    "unnamed": "No name",
+    "nameOnly": "Name only",
+    "becomesPlayable": "Becomes playable",
+    "seeDays": "See the days",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
   },
   "sessions": {
     "title": "Upcoming sessions",
@@ -1437,6 +1449,12 @@
       "title": "Leave the session?",
       "impact": "Your answer for that day is not Yes or Online: you'll have to change it to join again.",
       "action": "Leave session"
+    },
+    "removeHolidayGroup": {
+      "title": "Remove {{name}} ({{dates}})?",
+      "impactNone": "{{count}} days stop being holidays, and the Monday to Thursday ones stop being playable for every campaign. Nobody has answered those days.",
+      "impact": "{{count}} days stop being holidays, and the Monday to Thursday ones stop being playable for every campaign. {{answers}} answers already exist on them.",
+      "action": "Remove the group"
     }
   },
   "menu": {

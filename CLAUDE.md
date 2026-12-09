@@ -24,7 +24,7 @@ Replaces a manual Google Sheets workflow. Players respond to proposed session da
 | `User` | id, name, email, password (hashed), locale, availabilityHorizonMonths, timestamps |
 | `Campaign` | id, name, tag (2-letter chip label), description, createdById, minPlayers, requirementsSetAt, archivedAt, colorSlot, systemId?, showDmRolls, timestamps |
 | `CampaignPlayer` | campaignId, userId, role (DM/PLAYER), optional, alwaysOptional *(M:N join table)* |
-| `Holiday` | id, date (unique), createdById, createdAt |
+| `Holiday` | id, date (unique), **name?** (VarChar 60), **groupId?** (shared by the days of one range), createdById, createdAt |
 | `Availability` | id, date, userId, status (YES/NO/MAYBE/ONLINE), timestamps — unique per (date, user) |
 | `CampaignArc` | id, campaignId, number, name? — unique per (campaignId, number) |
 | `DiceEvent` | id, campaignId, userId (who rolled), characterId?, kind (CRITICAL/FUMBLE), skillId, detail?, date, time?, arcId?, sessionId?, createdById, importKey? |
@@ -176,7 +176,8 @@ a stored `MAYBE` and a missing response (see below).
 
 A day is eligible (playable / respondable) if it is a **Friday**, a **Saturday**, a **Sunday**,
 or its date is present in the `Holiday` table. Fridays and weekends are always eligible and are
-never stored; `Holiday` only holds the extra Monday–Thursday dates.
+never stored as holidays; `Holiday` holds the extra Monday–Thursday dates. Since RW-31 it may also hold a **named** Friday–Sunday day
+(name only: eligibility is unchanged, and statistics still treat it as a plain Friday, Saturday or Sunday).
 
 ### Viability logic
 
@@ -307,7 +308,7 @@ and `/forgot-password` / `/reset-password/*` return 404).
   (attendees in a panel) and a ⋯ with manage and cancel
 - **Mis campañas (RW-24)** (`campaigns/(list)`, data in `campaignListService`, wording in `campaignCard.ts`): the campaigns you run, then the ones you play, in one to three columns, and «Archivadas (n)» folded at the end. Every card is the same (no description): badge, name, «system · N jugadores» or «system · Máster · your character», and the next session or «Sin fecha» (with the viable days, for a master). The whole card opens the campaign; its only control is the ⋯
   (rolls, players, settings, delete or leave). An archived card is dashed, counts its games and wears the stamp
-- **Festivos (RW-25)** (`/holidays`): a form for one day or a range (`POST /api/holidays` with `{ date }` or `{ from, to }`; a range stores only its Monday–Thursday days, 31 days at most, skipping those already there; rules in `holidayRange.ts`), the upcoming days as compact rows with who added each, and the past ones folded. Names are drawn behind `HOLIDAY_NAMES` until RW-31
+- **Festivos (RW-25, RW-31)** (`/holidays`): a form for one day or a range with an optional **name** (`POST /api/holidays` with `{ date, name? }` or `{ from, to, name? }`; 31 days at most; rules in `holidayRange.ts`: a **named** day or range stores every day, Friday–Sunday ones only to carry the name, an unnamed one only its Monday–Thursday days; a single Friday–Sunday needs a name, `regularPlayDay`; days already there are skipped and keep their name). The days of a range that stores two or more share a `groupId` and show as **one row** («24 – 27 dic · 4 días», name as title, «Sin nombre» if none, who added it) with a trash that removes the group (`DELETE /api/holidays/[id]?scope=group`, all or nothing, refused while a Monday–Thursday of it has an active session) and a folded «Ver los días» list where each day keeps its own trash. Upcoming rows, past ones folded. The name shows in the calendar (cell and list) and in «Mi disponibilidad».
 - **Perfil (RW-26)** (`/profile`): a wooden header (avatar, name, email, campaigns), an index of pills, and the cards Preferencias (language, theme «Bosque / Pergamino», colour-blind mode as radio rows with a sample of each palette, `colorVisionSamples.ts`), Calendario («Abrir en mi app de calendario» first, copy, and ⋯ for a new link), Seguridad (change password; open sessions and «Cerrar todas…») and, for a DM, Invitaciones (pending first; accepted and expired or revoked folded; no «copy» on a row, since only the link's hash is stored)
 - **Access screens (RW-27)** (`app/(auth)/`, `components/auth/`): a wooden header (logo, motto) over one card; errors are a banner or a line under the field, with `role="alert"` and `aria-invalid`. The invitation shows who invites and to which table (only while it is pending: a dead link says nothing else), keeps the email masked and asks the password twice
 - **Críticos y pifias (RW-18)**: a campaign's tab (`/campaigns/[id]/rolls`, `DiceEventsView`). There is **no global log**: `/rolls` only redirects to `/campaigns` and the navigation bar has no entry for it. **La mesa** (`TableCards`, rules in `rollsSummary.ts`): a card per selectable member, alphabetical by character or player and never by score, counting the rolls of their

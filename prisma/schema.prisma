@@ -189,11 +189,16 @@ model CampaignPlayer {
 model Holiday {
   id          String   @id @default(cuid())
   date        DateTime @unique @db.Date
+  // What the day is called ("Navidad"); required to store a Friday to Sunday, which are playable anyway (RW-31).
+  name        String?  @db.VarChar(60)
+  // Shared by the days of one range of two or more stored days, so it shows and goes as one group (RW-31).
+  groupId     String?  @db.VarChar(36)
   createdById String
   createdAt   DateTime @default(now())
 
   createdBy User @relation("HolidayCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
 
+  @@index([groupId])
   @@map("holidays")
 }
 

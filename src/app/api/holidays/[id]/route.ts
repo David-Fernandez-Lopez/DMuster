@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { auth } from "@/lib/auth";
 import { isDmOfAnyCampaign } from "@/lib/authz";
-import { removeHoliday } from "@/lib/holidayService";
+import { removeHoliday, removeHolidayGroup } from "@/lib/holidayService";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -18,12 +18,14 @@ const ERROR_STATUS: Record<string, number> = {
  * 401 → 403 (not DM-of-any) → 404 when the holiday does not exist → 400 when a
  * confirmed session still depends on the date.
  *
- * @param {Request} _request - The incoming request (unused).
+ * With `?scope=group` it removes every day of the range the holiday came with (RW-31), all or nothing.
+ *
+ * @param {Request} request - The incoming request.
  * @param {RouteContext} context - Route context with the async `params`.
  * @returns {Promise<NextResponse>} 200, 400, 401, 403, 404, or 500.
  */
 export async function DELETE(
-  _request: Request,
+  request: Request,
   { params }: RouteContext,
 ): Promise<NextResponse> {
   const session = await auth();
@@ -42,6 +44,14 @@ export async function DELETE(
   }
 
   const { id } = await params;
+
+  if (new URL(request.url).searchParams.get("scope") === "group") {
+    const group = await removeHolidayGroup(id, session.user.id);
+    if (!group.ok) {
+      return NextResponse.json({ error: group.error }, { status: ERROR_STATUS[group.error] ?? 500 });
+    }
+    return NextResponse.json({ data: { id, removed: group.removed } });
+  }
 
   const result = await removeHoliday(id, session.user.id);
   if (!result.ok) {
