@@ -7,6 +7,38 @@ versions follow [SemVer](https://semver.org/).
 > intermediate commits (the merge of RW-01 and the one of CR-07) and never had a matching `package.json` or deployment.
 > After 0.5.0, the next published version is 0.8.0.
 
+## [0.10.0] - 2026-12-09
+
+The **campaign detail and every screen** of the rework (RW-15 to RW-29): the whole app now speaks the same visual language.
+No database migration.
+
+### Added
+
+- **Campaign page** with its own header and tabs: **Resumen** (next session or the viable days, your character, the figures and
+  «Ver estadísticas»), **Jugadores**, **Críticos y pifias** and **Ajustes** (game masters only). The description may be up to 3000
+  characters, and an archived campaign is read-only.
+- **Players tab**: one attendance choice per person (required, optional this time, always optional), the minimum of players and the
+  next-session requirements in a single card, promoting or demoting a game master, and an invite panel.
+- **Critical and fumble log** inside each campaign: a card per member with «Le sonríe» / «Le traiciona», the rolls newest first with
+  filters in the URL, and each card's «+» to log one. There is no global log any more.
+- **Calendar** as a **list** or a **month** (the choice is remembered), with a summary strip (the Crónica, your next session, the days to answer)
+  and filters; the **day panel** puts what needs you first. **Mi disponibilidad** is one row per day, grouped by weekend or holiday.
+- **Próximas partidas** and **Mis campañas** as compact cards, with «Apuntarme» / «Desapuntarme», who is missing and a ⋯ menu.
+- **Festivos**: add a day or a whole range at once, with who added each day. **Perfil**: a wooden header, an index and four cards.
+- **Access screens** in wood, with friendlier errors that mark the field, and an invitation that says who invites you and to which table.
+- **Statistics** with a wooden header, and the campaign's tag inside the monthly bars where it fits.
+- **Installable app**: manifest, icons and theme colour, so DMuster can be added to the home screen on Android and iOS. It still needs the network.
+
+### Changed
+
+- Campaign forms are shared between «Nueva campaña» and «Ajustes», with the danger zone (archive, delete, leave) at the end.
+- Charts that compare campaigns use each campaign's own colour, always next to its tag.
+
+### Fixed
+
+- Confirmation dialogs opened in the top-left corner; they are centred again.
+- Side borders no longer paint the state colours.
+
 ## [0.9.0] - 2026-12-07
 
 The **visual foundations and shared components** of the rework (RW-06 to RW-14): the app looks new from the navigation bar down, and every

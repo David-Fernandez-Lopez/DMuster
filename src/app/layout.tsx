@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cinzel, Manrope } from "next/font/google";
 import { cookies } from "next/headers";
 import "./globals.css";
@@ -24,6 +24,16 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: "DMuster",
   description: "Manage player availability across your tabletop RPG campaigns.",
+  icons: { apple: "/icons/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "DMuster", statusBarStyle: "black" },
+};
+
+/** Browser bar colour: the wood of the navigation bar in each theme (Pergamino light, Bosque dark). */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#6e4f35" },
+    { media: "(prefers-color-scheme: dark)", color: "#2c2519" },
+  ],
 };
 
 /**

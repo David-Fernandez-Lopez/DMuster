@@ -419,6 +419,8 @@ and `/forgot-password` / `/reset-password/*` return 404).
   optional" rule and closes the window when the choice brings back the default). The ⋯ (not on your own row) holds the character actions, **Hacer máster / Hacer jugador** and Quitar. `changeMemberRole` never lets the last DM step down; promoting a player
   **retires their active character**, clears their optional flags and lowers a minimum that no longer fits. «Invitar a la mesa» (the one main action) opens a panel with the registered users not in the campaign. `PUT …/players` takes `{ userId, attendance }` or
   `{ userId, role }`.
+- **Installable (RW-29)**: `src/app/manifest.ts` makes it a PWA (`standalone`, start `/`, walnut `#2c2519` as theme and background, icons 192 / 512 / maskable 512 and the iOS
+  touch icon from `public/icons/`); `viewport.themeColor` follows the theme. `proxy.ts` leaves `/manifest.webmanifest` public. There is **no service worker**: no offline mode, no notifications.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

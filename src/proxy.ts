@@ -72,10 +72,10 @@ export function proxy(request: NextRequest): NextResponse {
 
 export const config = {
   // Run on every path except Auth.js API routes, Next internals, and static
-  // assets (favicon, metadata icons, images). Otherwise the proxy would
+  // assets (favicon, metadata icons, images) and the web app manifest. Otherwise the proxy would
   // redirect an anonymous request for /icon.svg to /login. Protected API
   // routes guard themselves and return 401 directly.
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)).*)",
   ],
 };
