@@ -17,6 +17,7 @@ import CampaignBadge from "@/components/ui/CampaignBadge";
 import Icon from "@/components/ui/Icon";
 import Panel from "@/components/ui/Panel";
 import { relativeDay, sessionRange } from "@/lib/campaignSummary";
+import SessionPlaceLine from "./SessionPlaceLine";
 import type { UpcomingSessionDto } from "@/lib/confirmedSessionService";
 import { toUtcDate } from "@/lib/date";
 import { attendeeMark, isInProgress } from "@/lib/sessionCard";
@@ -108,6 +109,7 @@ export default function SessionCard({ session, viewerId, now }: SessionCardProps
       </div>
 
       <p className="text-ui font-bold text-ink">{sessionRange(session, t)}</p>
+      <SessionPlaceLine session={session} />
 
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-ui text-ink-muted">{t("sessions.playing", { count: playing.length })}</span>

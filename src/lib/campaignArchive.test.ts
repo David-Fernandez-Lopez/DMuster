@@ -102,6 +102,7 @@ describe("confirmSession on an archived campaign", () => {
       dateIso: "2026-10-31",
       startTime: null,
       durationMinutes: null,
+      place: { mode: null, location: null },
       userId: "dm",
     });
 

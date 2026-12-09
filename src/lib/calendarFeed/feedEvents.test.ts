@@ -180,3 +180,21 @@ describe("buildReminderEvent", () => {
     expect(event.description).not.toContain("http");
   });
 });
+
+describe("buildSessionEvent: mode and place (RW-30)", () => {
+  it("carries the place as the event's location and the mode as a line of the description", () => {
+    const event = buildSessionEvent({ ...BASE, mode: "MIXED", location: "Casa de Paola" });
+    expect(event.location).toBe("Casa de Paola");
+    expect(event.description).toContain("Modalidad: Mixta");
+  });
+
+  it("says nothing when neither was given", () => {
+    const event = buildSessionEvent(BASE);
+    expect(event.location).toBeNull();
+    expect(event.description).not.toContain("Modalidad");
+  });
+
+  it("names the mode in English for an English feed", () => {
+    expect(buildSessionEvent({ ...BASE, locale: "en", mode: "IN_PERSON" }).description).toContain("Format: In person");
+  });
+});

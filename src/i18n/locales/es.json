@@ -399,9 +399,7 @@
     "empty": "No hay partidas confirmadas próximamente.",
     "confirm": "Confirmar partida",
     "confirmed": "Partida confirmada",
-    "editTime": "Editar hora",
     "startTime": "Hora de inicio",
-    "duration": "Duración",
     "durationUnit": "min",
     "allDay": "Todo el día",
     "notViable": "No todos han respondido Sí. Puedes forzar la partida y elegir quién juega.",
@@ -446,7 +444,11 @@
       "lastAttendee": "La partida no puede quedarse sin jugadores.",
       "past": "Esa partida ya ha pasado.",
       "invalidCancelCause": "Esa persona no pertenece a la campaña.",
-      "campaignArchived": "Esta campaña está archivada: desarchívala para confirmar partidas."
+      "campaignArchived": "Esta campaña está archivada: desarchívala para confirmar partidas.",
+      "invalidMode": "La modalidad no es válida.",
+      "locationTooLong": "El lugar admite como máximo 120 caracteres.",
+      "invalidLocation": "El lugar debe ir en una sola línea.",
+      "sameEndTime": "La hora de fin debe ser distinta de la de inicio."
     },
     "cancelCause": "¿A quién le surgió algo? (opcional)",
     "cancelCauseNone": "Nadie en concreto / otro motivo",
@@ -465,7 +467,17 @@
       "T": "tal vez",
       "N": "no",
       "NONE": "sin responder"
-    }
+    },
+    "editSession": "Editar partida",
+    "mode": {
+      "label": "Modalidad",
+      "IN_PERSON": "Presencial",
+      "ONLINE": "Online",
+      "MIXED": "Mixta"
+    },
+    "location": "Lugar (opcional)",
+    "locationPlaceholder": "Mithral Hall, la Posada del Pony Pisador, un enlace…",
+    "endTime": "Hora de fin"
   },
   "profile": {
     "title": "Perfil",
@@ -541,7 +553,8 @@
     "eventDescriptionOnline": "Online: {{players}}",
     "eventOnlineSuffix": "(Online)",
     "reminderTitle": "REVISAR CALENDARIO ROL",
-    "reminderDescription": "Tienes días sin responder en {{month}}. Entra en DMuster y completa tu disponibilidad."
+    "reminderDescription": "Tienes días sin responder en {{month}}. Entra en DMuster y completa tu disponibilidad.",
+    "eventMode": "Modalidad: {{mode}}"
   },
   "auth": {
     "login": {

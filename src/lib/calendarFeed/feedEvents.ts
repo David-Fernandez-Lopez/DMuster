@@ -5,6 +5,7 @@
 
 import { createInstance, type TFunction } from "i18next";
 
+import type { SessionMode } from "@/generated/prisma/enums";
 import { type AppLocale, getOptions } from "@/i18n/settings";
 import type { IcsAllDayEvent, IcsEvent } from "@/lib/calendarFeed/ics";
 import { addDays, zonedWallTimeToUtc } from "@/lib/date";
@@ -27,6 +28,10 @@ export type SessionEventInput = {
   durationMinutes: number | null;
   /** Display names of everyone attending, listed in the description. */
   attendeeNames: string[];
+  /** How it is played, when the DM said (RW-30): one line of the description. */
+  mode?: SessionMode | null;
+  /** Where it is played, when the DM said (RW-30): the event's `LOCATION`. */
+  location?: string | null;
   /** The attendees who answered "Sí (Online)" for the day (a subset of `attendeeNames`). */
   onlineAttendeeNames: string[];
   /** When the session row last changed. */
@@ -140,6 +145,9 @@ export function buildSessionEvent(input: SessionEventInput): IcsEvent {
 
   const players = input.attendeeNames.map(escapeMarkup).join(", ");
   const lines = [t("calendarFeed.eventDescription", { players })];
+  if (input.mode) {
+    lines.push(t("calendarFeed.eventMode", { mode: t(`sessions.mode.${input.mode}`) }));
+  }
   if (isOnline) {
     lines.push(
       t("calendarFeed.eventDescriptionOnline", {
@@ -154,6 +162,7 @@ export function buildSessionEvent(input: SessionEventInput): IcsEvent {
       ? `${input.campaignName} ${t("calendarFeed.eventOnlineSuffix")}`
       : input.campaignName,
     description: lines.join("\n"),
+    location: input.location ?? null,
     url: input.appUrl ? `${input.appUrl}/sessions` : null,
     lastModified: input.updatedAt,
   };

@@ -7,6 +7,8 @@ import {
 import { loadRequirementWindows } from "@/lib/campaignRequirementsService";
 import {
   type ActiveSessionRecord,
+  type SessionPlaceInput,
+  ACTIVE_SESSION,
   type ConfirmedSessionDetailDto,
   type ConfirmedSessionDto,
   listActiveSessions,
@@ -63,6 +65,11 @@ export type PlayerDayStatus = {
 
 /** One campaign's viability for one day, with its per-member breakdown. */
 export type CampaignDayViability = {
+  /**
+   * The mode and place of the campaign's latest session that said any, to prefill the next confirmation (RW-30).
+   * `null` when none ever did.
+   */
+  lastPlace: SessionPlaceInput | null;
   campaignId: string;
   name: string;
   tag: string;
@@ -135,6 +142,8 @@ function toForeignSession(session: ActiveSessionRecord): ForeignSessionDto {
     date: session.date,
     startTime: session.startTime,
     durationMinutes: session.durationMinutes,
+    mode: session.mode,
+    location: session.location,
     playerNames: session.attendeeIds
       .map((id) => session.attendeeNames[id])
       .sort((a, b) => a.localeCompare(b)),
@@ -201,6 +210,21 @@ export async function getCalendarViability(
     select: { campaignId: true, userId: true, name: true },
   });
   const characterNames = new Map(activeCharacters.map((c) => [`${c.campaignId}:${c.userId}`, c.name]));
+  // The latest session of each campaign that said how or where it was played: what the next confirmation starts from.
+  const lastPlaces = new Map<string, SessionPlaceInput>(
+    (
+      await prisma.confirmedSession.findMany({
+        where: {
+          campaignId: { in: campaigns.map((campaign) => campaign.id) },
+          ...ACTIVE_SESSION,
+          OR: [{ mode: { not: null } }, { location: { not: null } }],
+        },
+        distinct: ["campaignId"],
+        orderBy: [{ campaignId: "asc" }, { date: "desc" }],
+        select: { campaignId: true, mode: true, location: true },
+      })
+    ).map((s) => [s.campaignId, { mode: s.mode, location: s.location }]),
+  );
 
   // Every distinct member across the user's campaigns — the availability rows we
   // need. A single `in` query avoids one lookup per campaign or per day.
@@ -318,6 +342,8 @@ export async function getCalendarViability(
           date: sessionRecord.date,
           startTime: sessionRecord.startTime,
           durationMinutes: sessionRecord.durationMinutes,
+          mode: sessionRecord.mode,
+          location: sessionRecord.location,
           attendees,
           viewerCanSelfJoin: viewerCanJoin && viewerBusy === null,
           viewerSelfJoinBlockedBy:
@@ -330,6 +356,7 @@ export async function getCalendarViability(
         name: campaign.name,
         tag: campaign.tag,
         colorSlot: campaign.colorSlot,
+        lastPlace: lastPlaces.get(campaign.id) ?? null,
         viability: computeCampaignViability(
           players.map((p) => ({
             availability: resolveMemberAvailability(p.status, p.busyIn !== null),

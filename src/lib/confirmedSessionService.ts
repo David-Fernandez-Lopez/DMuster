@@ -1,5 +1,5 @@
 import { Prisma } from "@/generated/prisma/client";
-import { CampaignRole } from "@/generated/prisma/enums";
+import { CampaignRole, type SessionMode } from "@/generated/prisma/enums";
 import { getCampaignRole } from "@/lib/authz";
 import type { PlayerStatusValue } from "@/lib/calendarService";
 import {
@@ -55,7 +55,14 @@ export type ConfirmedSessionDto = {
   startTime: string | null;
   /** Only meaningful together with `startTime`. */
   durationMinutes: number | null;
+  /** How it is played, when the DM said (RW-30). */
+  mode: SessionMode | null;
+  /** Where it is played (free text, one line), when the DM said (RW-30). */
+  location: string | null;
 };
+
+/** The how-and-where of a session, as the confirm and edit forms send it. */
+export type SessionPlaceInput = { mode: SessionMode | null; location: string | null };
 
 /** One member of a campaign, as shown in a session's attendee list. */
 export type SessionMemberDto = {
@@ -156,6 +163,8 @@ export async function listActiveSessions(
       date: true,
       startTime: true,
       durationMinutes: true,
+      mode: true,
+      location: true,
       campaign: { select: { name: true, tag: true, colorSlot: true } },
       attendees: { select: { userId: true, user: { select: { name: true } } } },
     },
@@ -172,6 +181,8 @@ export async function listActiveSessions(
     date: toIsoDate(session.date),
     startTime: session.startTime,
     durationMinutes: session.durationMinutes,
+    mode: session.mode,
+    location: session.location,
     cancelled: false,
     attendeeIds: session.attendees.map((attendee) => attendee.userId),
     attendeeNames: Object.fromEntries(
@@ -321,6 +332,8 @@ export async function listUpcomingSessions(
       date: true,
       startTime: true,
       durationMinutes: true,
+      mode: true,
+      location: true,
       campaign: {
         select: {
           name: true,
@@ -429,6 +442,8 @@ export async function listUpcomingSessions(
       date: dateIso,
       startTime: session.startTime,
       durationMinutes: session.durationMinutes,
+      mode: session.mode,
+      location: session.location,
       attendees,
       campaignMembers,
       viewerIsDm: roleByUser.get(userId) === CampaignRole.DM,
@@ -462,6 +477,7 @@ export async function listUpcomingSessions(
  * @param {string} input.dateIso - The day being confirmed, "YYYY-MM-DD".
  * @param {string | null} input.startTime - Optional "HH:MM" start time.
  * @param {number | null} input.durationMinutes - Optional duration, minutes.
+ * @param {SessionPlaceInput} input.place - How and where it is played (both optional).
  * @param {string} input.userId - The confirming user (must be a DM of the campaign).
  * @param {string[]} [input.attendeeIds] - Explicit attendee set for a DM
  *   override on a non-viable day; omitted for the #21 frictionless path.
@@ -473,6 +489,7 @@ export async function confirmSession({
   dateIso,
   startTime,
   durationMinutes,
+  place,
   userId,
   attendeeIds,
 }: {
@@ -480,6 +497,7 @@ export async function confirmSession({
   dateIso: string;
   startTime: string | null;
   durationMinutes: number | null;
+  place: SessionPlaceInput;
   userId: string;
   attendeeIds?: string[];
 }): Promise<ConfirmedSessionMutationResult> {
@@ -585,6 +603,8 @@ export async function confirmSession({
           activeDate: date,
           startTime,
           durationMinutes,
+          mode: place.mode,
+          location: place.location,
           confirmedById: userId,
           forced,
         },
@@ -612,6 +632,8 @@ export async function confirmSession({
         date: dateIso,
         startTime,
         durationMinutes,
+        mode: place.mode,
+        location: place.location,
       },
     };
   } catch (error) {
@@ -716,7 +738,7 @@ async function authorizeAttendeeRemoval(
 }
 
 /**
- * Updates an active session's time fields — a full replace, not a partial
+ * Updates an active session's time, mode and place — a full replace, not a partial
  * patch: passing `null` for a field clears it (how a timed session is turned
  * back into an all-day one). Campaign and date are not editable (cancel and
  * confirm again instead). Trusts the caller already authorized via
@@ -726,13 +748,13 @@ async function authorizeAttendeeRemoval(
  *
  * @param {string} id - The session id.
  * @param {{ campaignId: string; campaignName: string; campaignTag: string; campaignColorSlot: number }} authorized - Result of `authorizeSessionMutation`.
- * @param {{ startTime: string | null; durationMinutes: number | null }} input - The new time fields.
+ * @param {{ startTime: string | null; durationMinutes: number | null } & SessionPlaceInput} input - The new fields.
  * @returns {Promise<ConfirmedSessionMutationResult>} The updated session, or an error key.
  */
 export async function updateSession(
   id: string,
   authorized: { campaignId: string; campaignName: string; campaignTag: string; campaignColorSlot: number },
-  input: { startTime: string | null; durationMinutes: number | null },
+  input: { startTime: string | null; durationMinutes: number | null } & SessionPlaceInput,
 ): Promise<ConfirmedSessionMutationResult> {
   try {
     // Conditional on the session still being active, in the write itself. The
@@ -744,7 +766,12 @@ export async function updateSession(
     // was there.
     const changed = await prisma.confirmedSession.updateMany({
       where: { id, ...ACTIVE_SESSION },
-      data: { startTime: input.startTime, durationMinutes: input.durationMinutes },
+      data: {
+        startTime: input.startTime,
+        durationMinutes: input.durationMinutes,
+        mode: input.mode,
+        location: input.location,
+      },
     });
     if (changed.count === 0) {
       return { ok: false, error: "sessions.errors.notFound" };
@@ -752,7 +779,7 @@ export async function updateSession(
 
     const updated = await prisma.confirmedSession.findUniqueOrThrow({
       where: { id },
-      select: { date: true, startTime: true, durationMinutes: true },
+      select: { date: true, startTime: true, durationMinutes: true, mode: true, location: true },
     });
 
     return {
@@ -766,6 +793,8 @@ export async function updateSession(
         date: toIsoDate(updated.date),
         startTime: updated.startTime,
         durationMinutes: updated.durationMinutes,
+        mode: updated.mode,
+        location: updated.location,
       },
     };
   } catch (error) {

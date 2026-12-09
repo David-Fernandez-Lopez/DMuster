@@ -4,6 +4,7 @@ import DayChip from "./DayChip";
 import SelfJoinButton from "@/components/sessions/SelfJoinButton";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Icon from "@/components/ui/Icon";
+import SessionPlaceLine from "@/components/sessions/SessionPlaceLine";
 import { attendanceLine, relativeDay, sessionRange, viableDaysShown, type PrimaryAction } from "@/lib/campaignSummary";
 import type { CampaignSummaryData } from "@/lib/campaignSummaryService";
 import { toUtcDate } from "@/lib/date";
@@ -61,6 +62,7 @@ export default function NextSessionCard({ campaignId, viewerId, action, data, lo
               <span className="block text-ui">{sessionRange(session, t)}</span>
             </p>
           </div>
+          <SessionPlaceLine session={session} className="mt-3 text-ui text-ink" />
           <p className="mt-3 text-ui text-ink-muted">{attendanceLine(members, t)}</p>
         </>
       ) : (

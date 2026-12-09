@@ -20,6 +20,8 @@ type IcsEventBase = {
   uid: string;
   summary: string;
   description: string;
+  /** Where it takes place (`LOCATION`), or null/absent to omit the property. */
+  location?: string | null;
   /** Absolute link shown by clients, or null to omit the `URL` property. */
   url: string | null;
   /** When the event content last changed; drives clients' update detection. */
@@ -143,6 +145,9 @@ function eventLines(event: IcsEvent, dtstamp: string): string[] {
     `SUMMARY:${escapeIcsText(event.summary)}`,
     `DESCRIPTION:${escapeIcsText(event.description)}`,
   );
+  if (event.location) {
+    lines.push(`LOCATION:${escapeIcsText(event.location)}`);
+  }
   if (event.url) {
     lines.push(`URL:${event.url}`);
   }

@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import CampaignBadge from "@/components/ui/CampaignBadge";
 import type { ForeignSessionDto } from "@/lib/calendarService";
+import SessionPlaceLine from "@/components/sessions/SessionPlaceLine";
 import { formatSessionTime } from "@/lib/sessionTime";
 
 interface OtherSessionsListProps {
@@ -54,6 +55,7 @@ export default function OtherSessionsList({ sessions }: OtherSessionsListProps) 
                 {formatSessionTime(session, t)}
               </span>
             </div>
+            <SessionPlaceLine session={session} className="mt-1 text-help text-ink-muted" />
             <p className="mt-1 text-help text-ink-muted">
               {t("calendar.otherSessions.players", {
                 players: session.playerNames.join(", "),
