@@ -11,6 +11,7 @@ import {
   Ellipsis,
   Info,
   Lock,
+  MapPin,
   Menu,
   Minus,
   Pencil,
@@ -43,6 +44,7 @@ const GENERIC = {
   x: X,
   check: Check,
   calendar: Calendar,
+  "map-pin": MapPin,
 } satisfies Record<string, LucideIcon>;
 
 /**

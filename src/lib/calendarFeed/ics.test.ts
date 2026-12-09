@@ -124,3 +124,21 @@ describe("buildIcsCalendar", () => {
     expect(empty.endsWith("END:VCALENDAR\r\n")).toBe(true);
   });
 });
+
+describe("LOCATION (RW-30)", () => {
+  it("writes the place, escaped, when the event has one", () => {
+    const text = buildIcsCalendar({
+      name: "DMuster",
+      events: [{ ...TIMED, location: "Casa de Paola, piso 2; timbre B" }],
+      generatedAt: GENERATED_AT,
+    });
+    expect(text).toContain("LOCATION:Casa de Paola\\, piso 2\\; timbre B\r\n");
+  });
+
+  it("writes nothing when there is no place", () => {
+    for (const location of [undefined, null, ""]) {
+      const text = buildIcsCalendar({ name: "DMuster", events: [{ ...TIMED, location }], generatedAt: GENERATED_AT });
+      expect(text).not.toContain("LOCATION");
+    }
+  });
+});

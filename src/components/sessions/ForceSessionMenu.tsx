@@ -4,6 +4,10 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import SessionTimeFields, { type SessionTimesValue } from "@/components/sessions/SessionTimeFields";
+import { durationBetween } from "@/lib/sessionTimes";
+import SessionPlaceFields, { type SessionPlaceValue } from "@/components/sessions/SessionPlaceFields";
+import type { SessionMode } from "@/generated/prisma/enums";
 import StatusPill from "@/components/date/StatusPill";
 import StatusIcon from "@/components/status/StatusIcon";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
@@ -12,9 +16,6 @@ import Menu from "@/components/ui/Menu";
 import type { PlayerDayStatus } from "@/lib/calendarService";
 import { toUtcDate } from "@/lib/date";
 import { isAvailableResponse, type Viability } from "@/lib/viability";
-
-/** Duration preloaded once a start time is set, per the locked #21/#22 decision. */
-const DEFAULT_DURATION_MINUTES = 240;
 
 interface ForceSessionMenuProps {
   /** The campaign being force-confirmed. */
@@ -33,6 +34,8 @@ interface ForceSessionMenuProps {
    * (roadmap #25.2).
    */
   hasRequirements: boolean;
+  /** What the campaign's latest session said about how and where, to start from (RW-30). */
+  lastPlace?: { mode: SessionMode | null; location: string | null } | null;
 }
 
 /**
@@ -42,8 +45,8 @@ interface ForceSessionMenuProps {
  * the campaign's custom requirements (roadmap #25) govern it — and a ⋯ menu offers «Forzar partida». It
  * opens one `ConfirmDialog` holding everything the old three-step panel did: who is busy elsewhere, who said
  * No and who hasn't answered, the checklist of members (prechecked Sí/Sí (Online)/Tal vez, the confirming
- * DM's own row locked, busy members unchecked and disabled since the server would refuse them as a
- * conflict) and the optional start time + duration. When the confirming DM is the one busy elsewhere the
+ * DM is not listed: they always attend; busy members unchecked and disabled since the server would refuse
+ * them as a conflict), the optional start and end time, and the mode and place. When the confirming DM is the one busy elsewhere the
  * menu is replaced by an explanation: the DM must attend, so no attendee set could pass. Submits
  * `POST /api/sessions` with the chosen `attendeeIds`; a blocked confirmation (e.g. a conflicting campaign)
  * renders its translated, interpolated error inside the dialog.
@@ -58,14 +61,18 @@ export default function ForceSessionMenu({
   currentUserId,
   viability,
   hasRequirements,
+  lastPlace,
 }: ForceSessionMenuProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
 
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [startTime, setStartTime] = useState("");
-  const [durationMinutes, setDurationMinutes] = useState(DEFAULT_DURATION_MINUTES);
+  const [times, setTimes] = useState<SessionTimesValue>({ startTime: "", endTime: "" });
+  const [place, setPlace] = useState<SessionPlaceValue>({
+    mode: lastPlace?.mode ?? null,
+    location: lastPlace?.location ?? "",
+  });
   const [isPending, setIsPending] = useState(false);
   const [errorKey, setErrorKey] = useState<string | null>(null);
   const [errorParams, setErrorParams] = useState<
@@ -126,10 +133,18 @@ export default function ForceSessionMenu({
     setErrorKey(null);
     setErrorParams(undefined);
 
-    const timeFields =
-      startTime === ""
-        ? { startTime: null, durationMinutes: null }
-        : { startTime, durationMinutes };
+    const durationMinutes = times.startTime !== "" && times.endTime !== "" ? durationBetween(times.startTime, times.endTime) : null;
+    if (times.startTime !== "" && times.endTime !== "" && durationMinutes === null) {
+      setIsPending(false);
+      setErrorKey("sessions.errors.sameEndTime");
+      return;
+    }
+    const timeFields = {
+      startTime: times.startTime === "" ? null : times.startTime,
+      durationMinutes,
+      mode: place.mode,
+      location: place.location.trim() === "" ? null : place.location.trim(),
+    };
 
     try {
       const response = await fetch("/api/sessions", {
@@ -235,16 +250,15 @@ export default function ForceSessionMenu({
           {t("sessions.selectAttendees")}
         </p>
         <div className="flex flex-col">
-          {players.map((player) => {
+          {players.filter((player) => player.userId !== currentUserId).map((player) => {
             const isSelected = selected.has(player.userId);
-            const isLocked = player.userId === currentUserId;
             const isBusy = busyIds.has(player.userId);
             return (
               <button
                 key={player.userId}
                 type="button"
                 onClick={() => toggleAttendee(player.userId)}
-                disabled={isLocked || isBusy || isPending}
+                disabled={isBusy || isPending}
                 aria-pressed={isSelected}
                 className={`flex min-h-[44px] w-full items-center gap-2 rounded-[var(--radius-control)] px-2 text-left text-ui text-ink transition-colors hover:bg-brand-soft disabled:cursor-default disabled:hover:bg-transparent ${
                   isBusy ? "opacity-60" : ""
@@ -269,35 +283,14 @@ export default function ForceSessionMenu({
           })}
         </div>
 
-        <label className="flex flex-col gap-1 text-help font-semibold text-ink-muted">
-          {t("sessions.startTime")}
-          <input
-            type="time"
-            value={startTime}
-            onChange={(event) => setStartTime(event.target.value)}
-            className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg px-2 text-ui text-ink"
-          />
-        </label>
+        <SessionTimeFields
+          value={times}
+          onChange={setTimes}
+          disabled={isPending}
+          inputClassName="bg"
+        />
 
-        {startTime !== "" ? (
-          <label className="flex flex-col gap-1 text-help font-semibold text-ink-muted">
-            {t("sessions.duration")}
-            <span className="flex items-center gap-2">
-              <input
-                type="number"
-                min={1}
-                max={1440}
-                step={30}
-                value={durationMinutes}
-                onChange={(event) => setDurationMinutes(Number(event.target.value))}
-                className="min-h-[44px] w-24 rounded-[var(--radius-control)] border border-border bg-bg px-2 text-ui text-ink"
-              />
-              <span className="text-ui font-normal text-ink-muted">
-                {t("sessions.durationUnit")}
-              </span>
-            </span>
-          </label>
-        ) : null}
+        <SessionPlaceFields value={place} onChange={setPlace} disabled={isPending} />
       </ConfirmDialog>
     </div>
   );

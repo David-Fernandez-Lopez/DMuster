@@ -399,9 +399,7 @@
     "empty": "No sessions confirmed yet.",
     "confirm": "Confirm session",
     "confirmed": "Session confirmed",
-    "editTime": "Edit time",
     "startTime": "Start time",
-    "duration": "Duration",
     "durationUnit": "min",
     "allDay": "All day",
     "notViable": "Not everyone answered Yes. You can force the session and choose who plays.",
@@ -446,7 +444,11 @@
       "lastAttendee": "A session can't be left with no players.",
       "past": "That session has already taken place.",
       "invalidCancelCause": "That person is not in the campaign.",
-      "campaignArchived": "This campaign is archived: unarchive it to confirm sessions."
+      "campaignArchived": "This campaign is archived: unarchive it to confirm sessions.",
+      "invalidMode": "That format is not valid.",
+      "locationTooLong": "The place can be at most 120 characters.",
+      "invalidLocation": "The place must be on a single line.",
+      "sameEndTime": "The end time must differ from the start time."
     },
     "cancelCause": "Whose plans changed? (optional)",
     "cancelCauseNone": "No one in particular / other reason",
@@ -465,7 +467,17 @@
       "T": "maybe",
       "N": "no",
       "NONE": "no answer"
-    }
+    },
+    "editSession": "Edit session",
+    "mode": {
+      "label": "Format",
+      "IN_PERSON": "In person",
+      "ONLINE": "Online",
+      "MIXED": "Mixed"
+    },
+    "location": "Place (optional)",
+    "locationPlaceholder": "Mithral Hall, the Prancing Pony, a link…",
+    "endTime": "End time"
   },
   "profile": {
     "title": "Profile",
@@ -541,7 +553,8 @@
     "eventDescriptionOnline": "Online: {{players}}",
     "eventOnlineSuffix": "(Online)",
     "reminderTitle": "REVIEW RPG CALENDAR",
-    "reminderDescription": "You have unanswered days in {{month}}. Open DMuster and fill in your availability."
+    "reminderDescription": "You have unanswered days in {{month}}. Open DMuster and fill in your availability.",
+    "eventMode": "Format: {{mode}}"
   },
   "auth": {
     "login": {

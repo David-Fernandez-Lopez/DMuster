@@ -65,6 +65,7 @@ function confirmPoulard(attendeeIds?: string[]) {
     dateIso: DATE,
     startTime: null,
     durationMinutes: null,
+    place: { mode: null, location: null },
     userId: "ana",
     attendeeIds,
   });

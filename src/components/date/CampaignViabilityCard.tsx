@@ -15,6 +15,7 @@ import StatusIcon from "@/components/status/StatusIcon";
 import ConfirmSessionForm from "@/components/sessions/ConfirmSessionForm";
 import ForceSessionMenu from "@/components/sessions/ForceSessionMenu";
 import SelfJoinButton from "@/components/sessions/SelfJoinButton";
+import SessionPlaceLine from "@/components/sessions/SessionPlaceLine";
 import Icon from "@/components/ui/Icon";
 import type { CampaignDayViability } from "@/lib/calendarService";
 import { attendanceLine, sessionRange } from "@/lib/campaignSummary";
@@ -127,6 +128,7 @@ export default function CampaignViabilityCard({
         {confirmedSession ? (
           <div className="flex flex-col gap-2">
             <SessionSeal label={t("sessions.confirmed")} time={sessionRange(confirmedSession, t)} className="self-start" />
+            <SessionPlaceLine session={confirmedSession} className="text-help text-ink" />
             <p className="text-help text-ink">{attendanceLine(attendeeMembers, t)}</p>
 
             {/* Over the people actually playing, not over the whole campaign.
@@ -170,6 +172,8 @@ export default function CampaignViabilityCard({
                       id: confirmedSession.id,
                       startTime: confirmedSession.startTime,
                       durationMinutes: confirmedSession.durationMinutes,
+                      mode: confirmedSession.mode,
+                      location: confirmedSession.location,
                     }}
                   />
                 </div>
@@ -204,6 +208,7 @@ export default function CampaignViabilityCard({
                 <ConfirmSessionForm
                   campaignId={campaign.campaignId}
                   date={date}
+                  lastPlace={campaign.lastPlace}
                   attendeeNames={
                     confirmableNames.length < campaign.players.length
                       ? confirmableNames
@@ -218,6 +223,7 @@ export default function CampaignViabilityCard({
                   currentUserId={currentUserId}
                   viability={campaign.viability}
                   hasRequirements={campaign.requirements !== null || hasOptionalPlayers}
+                  lastPlace={campaign.lastPlace}
                 />
               )
             ) : null}

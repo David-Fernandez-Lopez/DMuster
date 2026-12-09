@@ -70,6 +70,8 @@ export async function PUT(
         error:
           fieldErrors.startTime ??
           fieldErrors.durationMinutes ??
+          fieldErrors.mode ??
+          fieldErrors.location ??
           "sessions.errors.validation",
         fieldErrors,
       },
@@ -80,6 +82,8 @@ export async function PUT(
   const result = await updateSession(id, authorized, {
     startTime: parsed.data.startTime ?? null,
     durationMinutes: parsed.data.durationMinutes ?? null,
+    mode: parsed.data.mode ?? null,
+    location: parsed.data.location ?? null,
   });
 
   if (!result.ok) {

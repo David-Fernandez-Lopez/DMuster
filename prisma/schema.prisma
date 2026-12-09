@@ -240,6 +240,9 @@ model ConfirmedSession {
   // time (a DM override, roadmap #22). Internal only — statistics/history — a forced
   // session looks identical in the UI.
   forced          Boolean   @default(false)
+  // How it is played and, optionally, where (a house, a bar, a link): free text, one line (RW-30).
+  mode            SessionMode?
+  location        String?   @db.VarChar(120)
 
   confirmedById String
   cancelledAt   DateTime?
@@ -572,6 +575,13 @@ model Character {
 
   @@index([campaignId, userId, status])
   @@map("characters")
+}
+
+/// How a confirmed session is played (RW-30). Optional on the session: older ones say nothing.
+enum SessionMode {
+  IN_PERSON
+  ONLINE
+  MIXED
 }
 
 enum CharacterStatus {

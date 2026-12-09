@@ -4,15 +4,18 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/ui/Button";
-
-/** Duration preloaded once a start time is set, per the locked #21 decision. */
-const DEFAULT_DURATION_MINUTES = 240;
+import SessionTimeFields, { type SessionTimesValue } from "./SessionTimeFields";
+import { durationBetween, endTimeOf } from "@/lib/sessionTimes";
+import SessionPlaceFields, { type SessionPlaceValue } from "./SessionPlaceFields";
+import type { SessionMode } from "@/generated/prisma/enums";
 
 /** An existing session's editable time fields, switching the form to edit mode. */
 type ExistingSession = {
   id: string;
   startTime: string | null;
   durationMinutes: number | null;
+  mode: SessionMode | null;
+  location: string | null;
 };
 
 interface ConfirmSessionFormProps {
@@ -27,13 +30,16 @@ interface ConfirmSessionFormProps {
    * players or a minimum let a day be viable without everyone, roadmap #25).
    */
   attendeeNames?: string[];
+  /** What the campaign's latest session said about how and where, to start from when confirming a new one (RW-30). */
+  lastPlace?: { mode: SessionMode | null; location: string | null } | null;
 }
 
 /**
  * Inline confirm/edit form for a campaign's session on a day. Collapsed, it is
- * a single trigger button ("Confirmar partida", or "Editar hora" in edit
+ * a single trigger button ("Confirmar partida", or "Editar partida" in edit
  * mode); tapping it reveals an optional start time and, once set, a duration
- * field preloaded with 240 minutes. Submits `POST /api/sessions` to confirm a
+ * field preloaded with 240 minutes, then the mode and place (RW-30), which
+ * start from the campaign's last session's when confirming. Submits `POST /api/sessions` to confirm a
  * new session, or `PUT /api/sessions/[id]` to edit an existing one's time —
  * clearing the time field turns a timed session back into an all-day one,
  * since the API treats both fields as a full replace. Refreshes on success so
@@ -50,16 +56,22 @@ export default function ConfirmSessionForm({
   date,
   session,
   attendeeNames,
+  lastPlace,
 }: ConfirmSessionFormProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const isEditMode = session !== undefined;
 
   const [expanded, setExpanded] = useState(false);
-  const [startTime, setStartTime] = useState(session?.startTime ?? "");
-  const [durationMinutes, setDurationMinutes] = useState(
-    session?.durationMinutes ?? DEFAULT_DURATION_MINUTES,
-  );
+  const [times, setTimes] = useState<SessionTimesValue>({
+    startTime: session?.startTime ?? "",
+    endTime: session?.startTime && session.durationMinutes ? endTimeOf(session.startTime, session.durationMinutes) : "",
+  });
+  const initial = session ?? lastPlace ?? null;
+  const [place, setPlace] = useState<SessionPlaceValue>({
+    mode: initial?.mode ?? null,
+    location: initial?.location ?? "",
+  });
   const [isPending, setIsPending] = useState(false);
   const [errorKey, setErrorKey] = useState<string | null>(null);
   const [errorParams, setErrorParams] = useState<
@@ -76,10 +88,18 @@ export default function ConfirmSessionForm({
     setErrorKey(null);
     setErrorParams(undefined);
 
-    const timeFields =
-      startTime === ""
-        ? { startTime: null, durationMinutes: null }
-        : { startTime, durationMinutes };
+    const durationMinutes = times.startTime !== "" && times.endTime !== "" ? durationBetween(times.startTime, times.endTime) : null;
+    if (times.startTime !== "" && times.endTime !== "" && durationMinutes === null) {
+      setIsPending(false);
+      setErrorKey("sessions.errors.sameEndTime");
+      return;
+    }
+    const timeFields = {
+      startTime: times.startTime === "" ? null : times.startTime,
+      durationMinutes,
+      mode: place.mode,
+      location: place.location.trim() === "" ? null : place.location.trim(),
+    };
 
     try {
       const response = isEditMode
@@ -114,7 +134,7 @@ export default function ConfirmSessionForm({
     return (
       <div className="flex flex-col gap-1">
         <Button variant={isEditMode ? "secondary" : "primary"} onClick={() => setExpanded(true)} className="w-full">
-          {t(isEditMode ? "sessions.editTime" : "sessions.confirm")}
+          {t(isEditMode ? "sessions.editSession" : "sessions.confirm")}
         </Button>
         {!isEditMode && attendeeNames ? (
           <p className="text-help text-ink-muted">
@@ -132,35 +152,14 @@ export default function ConfirmSessionForm({
 
   return (
     <div className="flex flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-bg p-3">
-      <label className="flex flex-col gap-1 text-help font-semibold text-ink-muted">
-        {t("sessions.startTime")}
-        <input
-          type="time"
-          value={startTime}
-          onChange={(event) => setStartTime(event.target.value)}
-          className="min-h-[44px] rounded-[var(--radius-control)] border border-border bg-bg-elevated px-2 text-ui text-ink"
-        />
-      </label>
+      <SessionTimeFields
+        value={times}
+        onChange={setTimes}
+        disabled={isPending}
+        inputClassName="bg-bg-elevated"
+      />
 
-      {startTime !== "" ? (
-        <label className="flex flex-col gap-1 text-help font-semibold text-ink-muted">
-          {t("sessions.duration")}
-          <span className="flex items-center gap-2">
-            <input
-              type="number"
-              min={1}
-              max={1440}
-              step={30}
-              value={durationMinutes}
-              onChange={(event) => setDurationMinutes(Number(event.target.value))}
-              className="min-h-[44px] w-24 rounded-[var(--radius-control)] border border-border bg-bg-elevated px-2 text-ui text-ink"
-            />
-            <span className="text-ui font-normal text-ink-muted">
-              {t("sessions.durationUnit")}
-            </span>
-          </span>
-        </label>
-      ) : null}
+      <SessionPlaceFields value={place} onChange={setPlace} disabled={isPending} />
 
       <div className="mt-1 flex items-center gap-2">
         <Button

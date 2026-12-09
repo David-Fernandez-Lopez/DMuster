@@ -70,6 +70,8 @@ export async function POST(request: Request): Promise<NextResponse> {
           fieldErrors.date ??
           fieldErrors.startTime ??
           fieldErrors.durationMinutes ??
+          fieldErrors.mode ??
+          fieldErrors.location ??
           fieldErrors.campaignId ??
           fieldErrors.attendeeIds ??
           "sessions.errors.validation",
@@ -84,6 +86,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     dateIso: parsed.data.date,
     startTime: parsed.data.startTime ?? null,
     durationMinutes: parsed.data.durationMinutes ?? null,
+    place: { mode: parsed.data.mode ?? null, location: parsed.data.location ?? null },
     userId: session.user.id,
     attendeeIds: parsed.data.attendeeIds,
   });

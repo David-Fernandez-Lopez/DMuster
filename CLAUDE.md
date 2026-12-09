@@ -29,6 +29,7 @@ Replaces a manual Google Sheets workflow. Players respond to proposed session da
 | `CampaignArc` | id, campaignId, number, name? — unique per (campaignId, number) |
 | `DiceEvent` | id, campaignId, userId (who rolled), characterId?, kind (CRITICAL/FUMBLE), skillId, detail?, date, time?, arcId?, sessionId?, createdById, importKey? |
 | `Character` | id, campaignId, userId, name, concept?, status (ACTIVE/RETIRED/FALLEN), epitaph?, startedAt, endedAt?, createdById — a player's character in a campaign |
+| `ConfirmedSession` | id, campaignId, date, activeDate, startTime?, durationMinutes?, forced, **mode?** (IN_PERSON/ONLINE/MIXED), **location?** (VarChar 120), confirmedById, cancelledAt?… — a campaign's session on a day |
 | `RoleSystem` | id, key, name, active — a tabletop system (Pathfinder 2e, Vampire…) |
 | `SystemSkill` | id, systemId, key, category (SKILL/ATTRIBUTE/CONDITION), nameEs, nameEn, allowsDetail, requiresDetail, sortOrder, active — one closed-list entry of a system |
 
@@ -104,6 +105,15 @@ value or note.
   an explicit mapping, never automatically, so a typo cannot hide there.
 - **Statistics are out of scope here:** rankings, top skills and charts live in the separate
   statistics branch. This feature only provides the log, its CRUD and the import.
+
+### Where and how a session is played (RW-30)
+
+A confirmed session may say **how** it is played (`ConfirmedSession.mode`: presencial / online / mixta) and **where** (`location`, free text of one
+line, 120 characters at most). Both are optional and empty for every session that predates them. The DM sets them in the confirm form (`SessionPlaceFields`:
+a segmented choice, pressing the chosen one clears it, and a text field; the time is asked as **start and end** (`SessionTimeFields`, an earlier end means the next day) and stored as `durationMinutes`), in «Editar partida» (it replaces «Editar hora»: time, duration, mode and place,
+a full replace) and in the force dialog. A new confirmation **starts from the campaign's latest session that said anything** (`CampaignDayViability.lastPlace`,
+loaded in `getCalendarViability`). `sessionPlace` / `SessionPlaceLine` write it as «Presencial · Casa de Paola» under the time in the day panel, Próximas
+partidas, the campaign's Resumen and «Otras partidas este día». The calendar feed adds `LOCATION` (the place) and a «Modalidad: …» line to the description.
 
 ### Characters
 
