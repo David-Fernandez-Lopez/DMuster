@@ -718,7 +718,6 @@
     "rhythm": {
       "perMonth": "Partidas por mes",
       "highlightHint": "Toca una campaña para destacarla",
-      "highlighting": "Destacando {{name}}",
       "chartLabel": "{{month}}: {{count}}",
       "segmentTitle_one": "{{tag}} · {{name}}: {{count}} partida",
       "segmentTitle_other": "{{tag}} · {{name}}: {{count}} partidas",
@@ -748,7 +747,9 @@
         "SAT": "sábado",
         "SUN": "domingo",
         "HOLIDAY": "festivo"
-      }
+      },
+      "highlighting_one": "Destacando {{name}}: {{count}} partida",
+      "highlighting_other": "Destacando {{name}}: {{count}} partidas"
     },
     "percent": "{{value}} %",
     "status": {
