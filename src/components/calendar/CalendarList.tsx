@@ -12,6 +12,8 @@ const ANSWER: Record<ResponseStatus, Viability> = { YES: "S", ONLINE: "O", MAYBE
 
 type CalendarListProps = {
   groups: DayGroup[];
+  /** What each named holiday is called, by day (RW-31). */
+  holidayNames: Record<string, string>;
   locale: string;
   responses: Record<string, ResponseStatus>;
   chipsOf: (iso: string) => DayChips;
@@ -28,7 +30,7 @@ type CalendarListProps = {
  * @param {CalendarListProps} props
  * @returns {JSX.Element}
  */
-export default function CalendarList({ groups, locale, responses, chipsOf, foreignOf, emptyLine, onSelect }: CalendarListProps) {
+export default function CalendarList({ groups, holidayNames, locale, responses, chipsOf, foreignOf, emptyLine, onSelect }: CalendarListProps) {
   const { t } = useTranslation();
   const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" });
   const weekday = format({ weekday: "short" });
@@ -61,6 +63,9 @@ export default function CalendarList({ groups, locale, responses, chipsOf, forei
                       </span>
                       {/* Seals on their own line, the state pills in columns under them. */}
                       <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                        {holidayNames[iso] ? (
+                          <span data-holiday-name className="text-help font-bold text-ink">{holidayNames[iso]}</span>
+                        ) : null}
                         {nothing ? <span className="text-help text-ink-muted">{emptyLine()}</span> : null}
                         {day.sessions.length + foreign.length > 0 ? (
                           <span className="flex flex-wrap gap-1.5">

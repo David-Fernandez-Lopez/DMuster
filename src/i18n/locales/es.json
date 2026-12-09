@@ -361,7 +361,7 @@
     "scope": "Comunes a todas las campañas.",
     "errors": {
       "invalidDate": "Introduce una fecha válida.",
-      "regularPlayDay": "Los viernes y fines de semana ya son jugables; añade solo días de lunes a jueves.",
+      "regularPlayDay": "Los viernes y fines de semana ya son jugables: ponle un nombre para marcarlo.",
       "duplicate": "Este festivo ya existe.",
       "notFound": "Festivo no encontrado.",
       "hasSessions": "Hay una partida confirmada ese día. Cancélala antes de quitar el festivo.",
@@ -370,7 +370,9 @@
       "unknown": "Algo ha ido mal. Inténtalo de nuevo.",
       "rangeOrder": "«Hasta» no puede ser anterior a «Desde».",
       "rangeTooLong": "Como mucho {{count}} días de una vez.",
-      "noWeekday": "En ese rango no hay días de lunes a jueves: ya son todos jugables."
+      "noWeekday": "En ese rango no hay días de lunes a jueves: ya son todos jugables.",
+      "nameTooLong": "El nombre admite como máximo 60 caracteres.",
+      "invalidName": "El nombre debe ir en una sola línea."
     },
     "mode": {
       "label": "Cuántos días",
@@ -391,8 +393,18 @@
       "adds_one": "El {{days}} pasa a ser jugable.",
       "adds_other": "Pasan a ser jugables: {{days}}.",
       "nothing": "No hay días nuevos que añadir.",
-      "playDays": "Los viernes, sábados y domingos ya lo son."
-    }
+      "playDays": "Los viernes, sábados y domingos ya lo son.",
+      "nameOnly_one": "El {{days}} ya es jugable: solo le pondremos el nombre.",
+      "nameOnly_other": "Del {{days}} ya son jugables: solo les pondremos el nombre."
+    },
+    "namePlaceholder": "Solsticio de Invierno, Fiesta de la Cosecha…",
+    "needsName": "Los viernes, sábados y domingos ya son jugables. Ponle un nombre si quieres marcarlo como festivo.",
+    "unnamed": "Sin nombre",
+    "nameOnly": "Solo nombre",
+    "becomesPlayable": "Pasa a ser jugable",
+    "seeDays": "Ver los días",
+    "days_one": "{{count}} día",
+    "days_other": "{{count}} días"
   },
   "sessions": {
     "title": "Próximas partidas",
@@ -1437,6 +1449,12 @@
       "title": "¿Desapuntarte de la partida?",
       "impact": "Tu respuesta para ese día no es Sí ni Online: para volver a apuntarte tendrás que cambiarla.",
       "action": "Desapuntarme"
+    },
+    "removeHolidayGroup": {
+      "title": "¿Quitar {{name}} ({{dates}})?",
+      "impactNone": "Dejarán de ser festivos {{count}} días y los lunes a jueves dejarán de ser jugables para todas las campañas. Nadie ha respondido esos días.",
+      "impact": "Dejarán de ser festivos {{count}} días y los lunes a jueves dejarán de ser jugables para todas las campañas. Ya hay {{answers}} respuestas en ellos.",
+      "action": "Quitar el grupo"
     }
   },
   "menu": {

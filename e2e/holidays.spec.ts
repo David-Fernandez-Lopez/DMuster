@@ -33,7 +33,7 @@ async function remove(page: Page, days: string[]): Promise<void> {
 }
 
 test("adds a range, only the weekdays, and warns when removing a day someone answered", async ({ page }) => {
-  // Thursday to the next Monday: Thursday and Monday are stored, the weekend is playable anyway.
+  // Thursday to the next Monday: Thursday and Monday are stored, the weekend is playable anyway. Two days make one group.
   const [from, to] = [thursday(8), thursday(8, 4)];
   await open(page);
   await expect(page.getByText("Añadido por ti")).toHaveCount(1);
@@ -48,20 +48,77 @@ test("adds a range, only the weekdays, and warns when removing a day someone ans
     await page.screenshot({ path: "artifacts/shots/rw25/holidays-range.png", fullPage: true });
     const before = await trash(page).count();
     await page.getByRole("button", { name: "Añadir 2 días" }).click();
-    await expect(trash(page)).toHaveCount(before + 2, { timeout: 60_000 });
+    // One row for the range, «2 días», its own trash removes the group.
+    await expect(page.getByRole("button", { name: /^Quitar el grupo:/ })).toHaveCount(1, { timeout: 60_000 });
+    await expect(page.getByText("2 días", { exact: true })).toBeVisible();
 
     await page.request.put(`/api/availability/${from}`, { data: { status: "YES" } });
     await page.reload();
+    await page.getByRole("button", { name: "Ver los días (2)" }).click();
     const longDay = new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(
       new Date(`${from}T00:00:00Z`),
     );
     await page.getByRole("button", { name: `Quitar festivo: ${longDay}` }).click();
     await expect(page.getByRole("dialog")).toContainText("1 jugador ya respondió ese día");
     await page.getByRole("dialog").getByRole("button", { name: "Quitar festivo" }).click();
+    // One day left: it shows on its own again.
     await expect(trash(page)).toHaveCount(before + 1, { timeout: 60_000 });
+    await expect(page.getByRole("button", { name: /^Quitar el grupo:/ })).toHaveCount(0);
   } finally {
     await page.request.delete(`/api/availability/${from}`);
     await remove(page, [from, to]);
+  }
+});
+
+test("a named range stores every day, shows as one group with its name, and goes all at once", async ({ page }) => {
+  // Thursday to Sunday, named: the Thursday becomes playable, Friday to Sunday only get the name.
+  const [from, to] = [thursday(2), thursday(2, 3)];
+  const NAME = "Solsticio de Invierno";
+  await open(page);
+  try {
+    // A Friday on its own needs a name: the form waits, and the API refuses it.
+    await expect(async () => {
+      // Typing before the page hydrates is lost: clear first, so the next fill is a change React sees.
+      await page.getByLabel("Fecha").fill("");
+      await page.getByLabel("Fecha").fill(thursday(2, 1));
+      await expect(page.getByRole("status").filter({ hasText: "Ponle un nombre" })).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await expect(page.getByRole("button", { name: "Añadir festivo" })).toBeDisabled();
+    const refused = await page.request.post("/api/holidays", { data: { date: thursday(2, 1) } });
+    expect(refused.status()).toBe(400);
+    expect((await refused.json()).error).toBe("holidays.errors.regularPlayDay");
+
+    await page.getByRole("button", { name: "Varios días" }).click();
+    await page.getByLabel("Desde").fill(from);
+    await page.getByLabel("Hasta").fill(to);
+    await page.getByLabel("Nombre").fill(NAME);
+    await expect(page.getByRole("status").filter({ hasText: "solo les pondremos el nombre" })).toBeVisible();
+    await page.getByRole("button", { name: "Añadir 4 días" }).click();
+    const row = page.getByRole("listitem").filter({ has: page.getByText(NAME) });
+    await expect(row).toHaveCount(1, { timeout: 60_000 });
+    await expect(row).toContainText("4 días");
+    await expect(row).toContainText("Añadido por ti");
+    await row.getByRole("button", { name: "Ver los días (4)" }).click();
+    await expect(row.getByText("Solo nombre")).toHaveCount(3);
+    await page.screenshot({ path: "artifacts/shots/rw31/holidays-group.png", fullPage: true });
+
+    // The name shows on «Mi disponibilidad» (one per day) and in the calendar's month.
+    await page.goto("/availability");
+    await expect(page.locator("[data-holiday-name]").filter({ hasText: NAME })).toHaveCount(4, { timeout: 90_000 });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`/?month=${from.slice(0, 7)}`);
+    await expect(page.locator("[data-holiday-name]").filter({ hasText: NAME }).first()).toBeVisible({ timeout: 90_000 });
+
+    // One trash removes the whole group.
+    await page.goto("/holidays");
+    await page.getByRole("button", { name: /^Quitar el grupo:/ }).click();
+    const dialog = page.getByRole("dialog", { name: new RegExp(`¿Quitar ${NAME}`) });
+    await expect(dialog).toContainText("4 días");
+    await dialog.getByRole("button", { name: "Quitar el grupo" }).click();
+    await expect(dialog).toBeHidden({ timeout: 90_000 });
+    await expect(page.getByText(NAME)).toHaveCount(0);
+  } finally {
+    await remove(page, [from, thursday(2, 1), thursday(2, 2), to]);
   }
 });
 

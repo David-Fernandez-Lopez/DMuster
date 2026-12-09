@@ -30,17 +30,34 @@ export function weekdaysIn(from: string, to: string): string[] {
 }
 
 /**
- * What adding a range would do: which days become playable (weekdays not already holidays) and whether it also covers days
- * that are playable anyway.
+ * The days of a range that get stored (RW-31). With a name every day is: Friday to Sunday carry only the name, since they
+ * are playable anyway. Without one only Monday to Thursday are, as in RW-25.
+ *
+ * @param {string} from - First day.
+ * @param {string} to - Last day.
+ * @param {boolean} named - Whether the holiday has a name.
+ * @returns {string[]}
+ */
+export function daysToStore(from: string, to: string, named: boolean): string[] {
+  return named ? daysIn(from, to) : weekdaysIn(from, to);
+}
+
+/**
+ * What adding a range would do: which days get stored (the ones not already holidays), which of those become playable (the
+ * Monday to Thursday ones) and whether it also covers days that are playable anyway.
  *
  * @param {string} from - First day.
  * @param {string} to - Last day.
  * @param {ReadonlySet<string>} holidays - The days already stored.
- * @returns {{ toAdd: string[]; coversPlayDays: boolean }}
+ * @param {boolean} [named] - Whether the holiday has a name.
+ * @returns {{ toAdd: string[]; becomePlayable: string[]; nameOnly: string[]; coversPlayDays: boolean }}
  */
-export function rangeSummary(from: string, to: string, holidays: ReadonlySet<string>) {
+export function rangeSummary(from: string, to: string, holidays: ReadonlySet<string>, named = false) {
+  const toAdd = daysToStore(from, to, named).filter((day) => !holidays.has(day));
   return {
-    toAdd: weekdaysIn(from, to).filter((day) => !holidays.has(day)),
+    toAdd,
+    becomePlayable: toAdd.filter((day) => !isRegularPlayDay(day)),
+    nameOnly: toAdd.filter(isRegularPlayDay),
     coversPlayDays: daysIn(from, to).some(isRegularPlayDay),
   };
 }

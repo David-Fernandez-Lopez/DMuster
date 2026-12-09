@@ -9,6 +9,8 @@ type CalendarGridProps = {
   /** Monday-first grid days from `monthGridDays(month)`. */
   days: string[];
   holidays: Set<string>;
+  /** What each named holiday is called, by day (RW-31). */
+  holidayNames: Record<string, string>;
   today: string;
   /** Active locale for the weekday headers. */
   locale: string;
@@ -24,7 +26,8 @@ type CalendarGridProps = {
  * @param {CalendarGridProps} props
  * @returns {JSX.Element}
  */
-export default function CalendarGrid({ month, days, holidays, today, locale, chipsOf, foreignOf, onSelect }: CalendarGridProps) {
+export default function CalendarGrid({ month, days, holidays,
+  holidayNames, today, locale, chipsOf, foreignOf, onSelect }: CalendarGridProps) {
   const weekday = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" });
   const columns = Array.from({ length: 7 }, (_, column) => {
     const wide = column >= 4 || days.some((iso, index) => index % 7 === column && holidays.has(iso));
@@ -48,6 +51,7 @@ export default function CalendarGrid({ month, days, holidays, today, locale, chi
           iso={iso}
           eligible={isEligible(iso, holidays)}
           holiday={holidays.has(iso) && !isRegularPlayDay(iso)}
+          holidayName={holidayNames[iso] ?? null}
           today={iso === today}
           outOfMonth={!iso.startsWith(month)}
           day={chipsOf(iso)}

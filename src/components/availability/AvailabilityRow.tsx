@@ -8,6 +8,8 @@ import { toUtcDate } from "@/lib/date";
 interface AvailabilityRowProps {
   /** The eligible day this row answers, "YYYY-MM-DD". */
   date: string;
+  /** What the day is called, when it is a named holiday (RW-31). */
+  holidayName?: string | null;
   /** Tags of the campaigns whose session that day the user attends. */
   playing: string[];
   /** The user's current stored response for the day, or `null` when pending. */
@@ -26,7 +28,7 @@ interface AvailabilityRowProps {
  * @param {AvailabilityRowProps} props
  * @returns {JSX.Element}
  */
-export default function AvailabilityRow({ date, playing, initialStatus, leaving, onPersisted, toastMessage }: AvailabilityRowProps) {
+export default function AvailabilityRow({ date, holidayName = null, playing, initialStatus, leaving, onPersisted, toastMessage }: AvailabilityRowProps) {
   const { t, i18n } = useTranslation();
   const weekday = new Intl.DateTimeFormat(i18n.language, { weekday: "short", timeZone: "UTC" }).format(toUtcDate(date));
   const label = `${weekday.charAt(0).toUpperCase()}${weekday.slice(1).replace(".", "")} ${Number(date.slice(8))}`;
@@ -40,6 +42,9 @@ export default function AvailabilityRow({ date, playing, initialStatus, leaving,
       <div className="flex min-h-0 flex-col gap-1 py-1.5 @[19rem]:flex-row @[19rem]:items-center @[19rem]:gap-2">
         <div className="shrink-0 @[19rem]:w-[4.5rem]">
           <p className="text-ui font-bold text-ink">{label}</p>
+          {holidayName ? (
+            <p data-holiday-name className="text-label font-bold text-ink-muted">{holidayName}</p>
+          ) : null}
           {leaving ? (
             <p className="text-label font-bold text-ink-muted">{t("availability.answered")}</p>
           ) : playing.length > 0 ? (

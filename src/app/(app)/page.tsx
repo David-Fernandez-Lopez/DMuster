@@ -49,6 +49,7 @@ export default async function CalendarPage({
     getUserAvailability(session.user.id, rangeStart, rangeEnd),
   ]);
   const holidayDates = holidays.map((holiday) => holiday.date);
+  const holidayNames = Object.fromEntries(holidays.flatMap((holiday) => (holiday.name ? [[holiday.date, holiday.name]] : [])));
   const [entry, upcoming, pending] = await Promise.all([
     getCronicaEntry(session.user.id),
     listUpcomingSessions(session.user.id),
@@ -73,6 +74,7 @@ export default async function CalendarPage({
         month={month}
         days={days}
         holidays={holidayDates}
+        holidayNames={holidayNames}
         today={todayIso()}
         locale={locale}
         initialResponses={responses}

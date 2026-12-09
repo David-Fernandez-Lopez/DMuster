@@ -28,6 +28,8 @@ interface AvailabilityListProps {
   initialResponses: Record<string, StoredResponseStatus>;
   /** Holiday dates, to group the days. */
   holidays: string[];
+  /** What each named holiday is called, by day (RW-31). */
+  holidayNames: Record<string, string>;
   /** By day, the tags of the sessions the user attends. */
   playing: Record<string, string[]>;
   /** Months the list covers, as saved on the user's profile. */
@@ -50,7 +52,7 @@ interface AvailabilityListProps {
  * @param {AvailabilityListProps} props
  * @returns {JSX.Element}
  */
-export default function AvailabilityList({ days, initialResponses, holidays, playing, horizon }: AvailabilityListProps) {
+export default function AvailabilityList({ days, initialResponses, holidays, holidayNames, playing, horizon }: AvailabilityListProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const [filter, setFilter] = useState<AvailabilityFilter>("pending");
@@ -155,6 +157,7 @@ export default function AvailabilityList({ days, initialResponses, holidays, pla
                   <AvailabilityRow
                     key={day}
                     date={day}
+                    holidayName={holidayNames[day] ?? null}
                     playing={playing[day] ?? []}
                     initialStatus={responses[day] ?? null}
                     leaving={leaving.has(day)}

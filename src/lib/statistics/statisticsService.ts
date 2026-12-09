@@ -1,5 +1,5 @@
 import { env } from "@/lib/env";
-import { toIsoDate, toIsoDateIn } from "@/lib/date";
+import { isRegularPlayDay, toIsoDate, toIsoDateIn } from "@/lib/date";
 import { listHolidays } from "@/lib/holidayService";
 import { prisma } from "@/lib/prisma";
 import { todayIso } from "@/lib/today";
@@ -110,7 +110,8 @@ export async function loadStatisticsData(): Promise<StatisticsData> {
   ]);
 
   const today = todayIso();
-  const holidays = new Set(holidayList.map((holiday) => holiday.date));
+  // A named Friday to Sunday is playable anyway: for the statistics it stays a Friday, Saturday or Sunday.
+  const holidays = new Set(holidayList.map((holiday) => holiday.date).filter((date) => !isRegularPlayDay(date)));
 
   const memberIds = new Set<string>();
   const names = new Map<string, string>();

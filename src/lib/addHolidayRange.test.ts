@@ -25,4 +25,21 @@ describe("addHolidayRange", () => {
       error: "holidays.errors.duplicate",
     });
   });
+
+  it("with a name stores every day, one name and one group for all", async () => {
+    createMany.mockResolvedValue({ count: 4 });
+    await addHolidayRange("2026-12-24", "2026-12-27", "dm", "Navidad");
+    const { data } = createMany.mock.calls[0][0];
+    expect(data).toHaveLength(4);
+    expect(new Set(data.map((row: { name: string }) => row.name))).toEqual(new Set(["Navidad"]));
+    const groups = new Set(data.map((row: { groupId: string }) => row.groupId));
+    expect(groups.size).toBe(1);
+    expect([...groups][0]).toEqual(expect.any(String));
+  });
+
+  it("gives a range that stores a single day no group", async () => {
+    createMany.mockResolvedValue({ count: 1 });
+    await addHolidayRange("2026-12-24", "2026-12-26", "dm");
+    expect(createMany.mock.calls[0][0].data[0].groupId).toBeNull();
+  });
 });

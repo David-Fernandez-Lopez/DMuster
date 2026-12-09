@@ -42,7 +42,8 @@ export async function GET(): Promise<NextResponse> {
  * A Friday, weekend or malformed date fails validation; a duplicate date is
  * 400. The validation error collapses to the specific field key so the
  * single-field form shows `invalidDate` / `regularPlayDay` directly.
- * A `{ from, to }` body adds the Monday–Thursday days of that range instead.
+ * A `{ from, to }` body adds a range instead. An optional `name` names the day or range; a named one is
+ * the only way to store a Friday to Sunday, and a named range stores every day (RW-31).
  *
  * @param {Request} request - The incoming request with the JSON body.
  * @returns {Promise<NextResponse>} 201, 400, 401, 403, or 500.
@@ -70,7 +71,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     if (!range.success) {
       return NextResponse.json({ error: range.error.issues[0].message }, { status: 400 });
     }
-    const added = await addHolidayRange(range.data.from, range.data.to, session.user.id);
+    const added = await addHolidayRange(range.data.from, range.data.to, session.user.id, range.data.name ?? null);
     if (!added.ok) {
       const status = added.error === "holidays.errors.duplicate" ? 400 : 500;
       return NextResponse.json({ error: added.error }, { status });
@@ -83,14 +84,14 @@ export async function POST(request: Request): Promise<NextResponse> {
     const fieldErrors = firstFieldErrors(z.flattenError(parsed.error).fieldErrors);
     return NextResponse.json(
       {
-        error: fieldErrors.date ?? "holidays.errors.invalidDate",
+        error: fieldErrors.date ?? fieldErrors.name ?? "holidays.errors.invalidDate",
         fieldErrors,
       },
       { status: 400 },
     );
   }
 
-  const result = await addHoliday(parsed.data.date, session.user.id);
+  const result = await addHoliday(parsed.data.date, session.user.id, parsed.data.name ?? null);
   if (!result.ok) {
     const status = result.error === "holidays.errors.duplicate" ? 400 : 500;
     return NextResponse.json({ error: result.error }, { status });
