@@ -718,7 +718,6 @@
     "rhythm": {
       "perMonth": "Sessions per month",
       "highlightHint": "Tap a campaign to highlight it",
-      "highlighting": "Highlighting {{name}}",
       "chartLabel": "{{month}}: {{count}}",
       "segmentTitle_one": "{{tag}} · {{name}}: {{count}} session",
       "segmentTitle_other": "{{tag}} · {{name}}: {{count}} sessions",
@@ -748,7 +747,9 @@
         "SAT": "Saturday",
         "SUN": "Sunday",
         "HOLIDAY": "holidays"
-      }
+      },
+      "highlighting_one": "Highlighting {{name}}: {{count}} session",
+      "highlighting_other": "Highlighting {{name}}: {{count}} sessions"
     },
     "percent": "{{value}}%",
     "status": {

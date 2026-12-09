@@ -146,7 +146,7 @@ export default function ConfirmDialog({
         }
       }}
       onClick={(event) => event.stopPropagation()}
-      className="max-h-[85vh] w-[min(92vw,28rem)] overflow-y-auto rounded-[var(--radius-card)] border border-border bg-bg-elevated p-5 text-ink [font-variant:normal] backdrop:bg-black/60"
+      className="m-auto max-h-[85vh] w-[min(92vw,28rem)] overflow-y-auto rounded-[var(--radius-card)] border border-border bg-bg-elevated p-5 text-ink [font-variant:normal] backdrop:bg-black/60"
     >
       <h2 id={titleId} className="font-display text-card font-semibold text-ink">
         {title}

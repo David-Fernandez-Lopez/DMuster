@@ -100,6 +100,11 @@ test.describe("as Paola (DM)", () => {
 
     const dialog = page.getByRole("dialog", { name: /¿Eliminar Academia/ });
     await expect(dialog).toBeVisible();
+    // Centred in the viewport (Tailwind's reset removes the dialog's auto margin).
+    const box = (await dialog.boundingBox())!;
+    const view = page.viewportSize()!;
+    expect(Math.abs(box.x + box.width / 2 - view.width / 2)).toBeLessThan(2);
+    expect(Math.abs(box.y + box.height / 2 - view.height / 2)).toBeLessThan(2);
     await expect(dialog.getByRole("button", { name: "Cancelar" })).toBeFocused();
     for (let i = 0; i < 5; i += 1) {
       await page.keyboard.press("Tab");

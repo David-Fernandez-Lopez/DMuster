@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
+import EmptyState from "@/components/ui/EmptyState";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
 import { listMyCampaigns } from "@/lib/statistics/statisticsService";
@@ -10,7 +11,7 @@ type CampaignsStatisticsPageProps = {
 
 /**
  * `/statistics/campaigns` lands on the user's first campaign, keeping the
- * period. A user without campaigns sees a short note instead.
+ * period. A user without campaigns sees an empty state instead.
  *
  * @param {CampaignsStatisticsPageProps} props - Route props with the async search params.
  * @returns {Promise<JSX.Element>}
@@ -33,5 +34,11 @@ export default async function CampaignsStatisticsPage({
   }
 
   const { t } = await getServerTranslation();
-  return <p className="text-ui text-ground-ink">{t("statistics.campaign.noCampaigns")}</p>;
+  return (
+    <EmptyState
+      illustration="scroll"
+      title={t("statistics.campaign.noCampaigns")}
+      action={{ label: t("campaigns.new"), href: "/campaigns/new" }}
+    />
+  );
 }

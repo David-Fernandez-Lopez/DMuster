@@ -12,6 +12,9 @@ import StatCard, { CardLabel } from "./StatCard";
 /** Height of the bars area, in px. */
 const BARS_HEIGHT = 116;
 
+/** A segment this tall has room for its campaign's tag. */
+const TAG_MIN_HEIGHT = 18;
+
 /** Axis shows three-letter months up to this many months, initials beyond. */
 const SHORT_AXIS_MAX_MONTHS = 12;
 
@@ -28,7 +31,8 @@ interface MonthlyStackedChartProps {
  * chip, or a bar segment, highlights that campaign (the rest fade to 18%
  * opacity); tapping it again clears the highlight. Each segment is a button
  * that names its campaign and count in a tooltip and to screen readers, so the
- * colour is never the only way to tell campaigns apart. The highlight is local
+ * colour is never the only way to tell campaigns apart; where the segment is big
+ * enough it also shows the campaign's 2-letter tag (RW-28). The highlight is local
  * state, never persisted.
  *
  * @param {MonthlyStackedChartProps} props - Months, scale, legend and campaign data.
@@ -51,7 +55,13 @@ export default function MonthlyStackedChart({
         <CardLabel>{t("statistics.rhythm.perMonth")}</CardLabel>
         <span className="text-label text-ink-muted">
           {highlight
-            ? t("statistics.rhythm.highlighting", { name: campaigns[highlight]?.name })
+            ? t("statistics.rhythm.highlighting", {
+                name: campaigns[highlight]?.name,
+                count: months.reduce(
+                  (sum, month) => sum + (month.segments.find((segment) => segment.campaignId === highlight)?.n ?? 0),
+                  0,
+                ),
+              })
             : t("statistics.rhythm.highlightHint")}
         </span>
       </div>
@@ -65,7 +75,7 @@ export default function MonthlyStackedChart({
               month: monthLabel(month.key, locale),
               count: month.total,
             })}
-            className="flex h-full min-w-0 flex-1 flex-col justify-end"
+            className="@container flex h-full min-w-0 flex-1 flex-col justify-end"
           >
             <div className="mb-0.5 text-center text-label font-bold text-ink-muted">
               {month.total || ""}
@@ -78,6 +88,7 @@ export default function MonthlyStackedChart({
                   name: campaign?.name,
                   count: segment.n,
                 });
+                const height = (segment.n / monthMax) * BARS_HEIGHT;
                 return (
                   <button
                     key={segment.campaignId}
@@ -89,12 +100,23 @@ export default function MonthlyStackedChart({
                       setHighlight(highlight === segment.campaignId ? null : segment.campaignId)
                     }
                     style={{
-                      height: (segment.n / monthMax) * BARS_HEIGHT,
+                      height,
                       background: campaignColor(campaign?.colorSlot ?? 0),
                       opacity: highlight && highlight !== segment.campaignId ? 0.18 : 1,
                     }}
-                    className="block w-full cursor-pointer rounded-[var(--radius-cell)] p-0 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
-                  />
+                    className="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-[var(--radius-cell)] p-0 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                  >
+                    {height >= TAG_MIN_HEIGHT ? (
+                      // Ink on the card's colour, so it reads over any campaign colour in both themes.
+                      <span
+                        data-segment-tag
+                        aria-hidden="true"
+                        className="hidden rounded-[var(--radius-cell)] bg-bg-elevated px-0.5 text-label leading-tight font-bold text-ink @min-[24px]:inline"
+                      >
+                        {campaign?.tag}
+                      </span>
+                    ) : null}
+                  </button>
                 );
               })}
             </div>
