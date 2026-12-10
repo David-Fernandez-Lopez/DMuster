@@ -18,7 +18,7 @@ interface InvitationMenuProps {
 }
 
 /**
- * The ⋯ menu of a pending invitation (RW-11): «Generar enlace nuevo» and «Revocar invitación». Both make
+ * The ⋯ menu of a pending invitation (RW-11): «Reenviar» (a fresh link) and «Cancelar invitación». Both make
  * the current link stop working, so both ask first through a `ConfirmDialog`. Revoking shows a translated
  * failure (e.g. it was just accepted) inside its dialog; regenerating closes its dialog as soon as it is
  * confirmed and the section reports the outcome, since the row itself is replaced on success.

@@ -12,7 +12,6 @@ import ProfileCard from "@/components/profile/ProfileCard";
 import ThemeSelector from "@/components/profile/ThemeSelector";
 import Avatar from "@/components/ui/Avatar";
 import WoodHeader from "@/components/ui/WoodHeader";
-import { CampaignRole } from "@/generated/prisma/enums";
 import { getServerTranslation } from "@/i18n/server";
 import { auth } from "@/lib/auth";
 import { isDmOfAnyCampaign } from "@/lib/authz";
@@ -51,9 +50,6 @@ export default async function ProfilePage() {
     countSessions(session.user.id),
     isDm ? listInvitations(session.user.id) : Promise.resolve([] as InvitationDto[]),
   ]);
-  const dmCampaigns = campaigns
-    .filter((campaign) => campaign.role === CampaignRole.DM && !campaign.archivedAt)
-    .map((campaign) => ({ id: campaign.id, name: campaign.name, tag: campaign.tag }));
   const liveCount = campaigns.filter((campaign) => !campaign.archivedAt).length;
 
   const name = session.user.name ?? "";
@@ -111,7 +107,7 @@ export default async function ProfilePage() {
 
         {isDm ? (
           <ProfileCard id="invitaciones" title={t("invitations.title")}>
-            <InvitationsSection invitations={invitations} dmCampaigns={dmCampaigns} />
+            <InvitationsSection invitations={invitations} />
           </ProfileCard>
         ) : null}
       </div>

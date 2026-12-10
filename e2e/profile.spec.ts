@@ -69,11 +69,11 @@ test("the calendar link and invitations ask before breaking anything", async ({ 
 
   const trigger = `Acciones de la invitación a ${email}`;
   await page.getByRole("button", { name: trigger }).click();
-  await page.getByRole("menuitem", { name: "Revocar invitación" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Revocar invitación" }).click();
+  await page.getByRole("menuitem", { name: "Cancelar invitación", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Cancelar invitación", exact: true }).click();
   await expect(page.getByRole("button", { name: trigger })).toHaveCount(0, { timeout: 60_000 });
-  await page.getByRole("button", { name: /^Caducadas y revocadas/ }).click();
-  await expect(page.getByRole("listitem").filter({ hasText: email })).toContainText("Revocada");
+  await page.getByRole("button", { name: /^Caducadas y canceladas/ }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: email })).toContainText("Cancelada");
 
   await page.getByRole("button", { name: "Cerrar todas…" }).click();
   await expect(page.getByRole("dialog", { name: "¿Cerrar todas las sesiones?" })).toBeVisible();

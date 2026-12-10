@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 
 import AttendanceSelect from "@/components/campaigns/AttendanceSelect";
 import InvitePlayers from "@/components/campaigns/InvitePlayers";
+import InvitationList from "@/components/invitations/InvitationList";
 import PlayerMenu from "@/components/campaigns/PlayerMenu";
 import RequirementsCard from "@/components/campaigns/RequirementsCard";
 import { CampaignRole } from "@/generated/prisma/enums";
@@ -13,6 +14,7 @@ import {
 } from "@/lib/campaignPlayerService";
 import { getCampaignRequirements } from "@/lib/campaignRequirementsService";
 import { getCampaignForUser } from "@/lib/campaignService";
+import { listCampaignInvitations } from "@/lib/invitationService";
 import { countUnassignedEntriesByPlayer, listCharacters, pairKey } from "@/lib/characterService";
 import Avatar from "@/components/ui/Avatar";
 import CharacterName from "@/components/ui/CharacterName";
@@ -29,7 +31,7 @@ type CampaignPlayersPageProps = {
  *
  * «Próxima partida» says who is needed; «En la mesa» lists the members with their active character (organisation screens put
  * the player first; DMs have none, RW-04). A DM of a live campaign also gets the minimum, each player's attendance selector,
- * the ⋯ menu (character, role, remove; not on their own row) and «Invitar a la mesa», the main action. For everyone else, and
+ * the ⋯ menu (character, role, remove; not on their own row), the campaign's «Invitaciones» (RW-33: pending, resend, cancel, who joined) and «Invitar a la mesa», the main action. For everyone else, and
  * for everyone in an archived campaign (which has no next session), it is read-only. The API guards the mutations regardless.
  *
  * @param {CampaignPlayersPageProps} props - Route props with the async `params`.
@@ -53,12 +55,13 @@ export default async function CampaignPlayersPage({
 
   const { t } = await getServerTranslation();
   const archived = campaign.archivedAt !== null;
-  const [members, assignableUsers, characters, unassigned, requirements] = await Promise.all([
+  const [members, assignableUsers, characters, unassigned, requirements, invitationList] = await Promise.all([
     listCampaignMembers(id),
     canManage ? listAssignableUsers(id) : Promise.resolve([]),
     listCharacters(id),
     countUnassignedEntriesByPlayer({ campaignId: id }),
     archived ? Promise.resolve(null) : getCampaignRequirements(id),
+    canManage ? listCampaignInvitations(id, session.user.id) : Promise.resolve(null),
   ]);
   const label = (text: string) => <span className="text-label font-bold uppercase text-ink-muted">{text}</span>;
 
@@ -130,6 +133,18 @@ export default async function CampaignPlayersPage({
           );
         })}
       </ul>
+
+      {invitationList?.ok ? (
+        <section
+          aria-labelledby="campaign-invitations"
+          className="flex flex-col gap-2 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4"
+        >
+          <h2 id="campaign-invitations" className="font-display text-section font-semibold text-ink">
+            {t("invitations.title")}
+          </h2>
+          <InvitationList invitations={invitationList.invitations} showCampaign={false} />
+        </section>
+      ) : null}
 
       {canManage ? (
         <div className="lg:mx-auto lg:w-full lg:max-w-md">

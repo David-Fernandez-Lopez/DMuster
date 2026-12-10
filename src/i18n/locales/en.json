@@ -217,7 +217,10 @@
         "OPTIONAL_ONCE": "Optional this time",
         "ALWAYS_OPTIONAL": "Always optional",
         "REQUIRED_ONCE": "Required this time"
-      }
+      },
+      "inviteExisting": "Already have an account",
+      "inviteByLink": "Invite with a link",
+      "inviteByLinkHelp": "For someone not on DMuster yet: copy the link and send it to them. It expires in 7 days."
     },
     "requirements": {
       "hint": "Optional players never block the day; they only count towards the minimum.",
@@ -624,7 +627,7 @@
     "status": {
       "pending": "Pending",
       "accepted": "Accepted",
-      "revoked": "Revoked",
+      "revoked": "Cancelled",
       "expired": "Expired"
     },
     "accept": {
@@ -659,14 +662,20 @@
       "expired": "This invitation link has expired.",
       "revoked": "This invitation link has been revoked.",
       "issuerNoLongerDm": "Whoever invited you is no longer a DM of that campaign. Ask a current DM for a new link.",
-      "unknown": "Something went wrong. Please try again."
+      "unknown": "Something went wrong. Please try again.",
+      "archived": "An archived campaign takes no invitations."
     },
     "withoutCampaign": "No campaign",
     "pending": "Pending",
     "acceptedGroup": "Accepted",
-    "closed": "Expired and revoked",
+    "closed": "Expired and cancelled",
     "expiresToday": "Expires today",
-    "expiresTomorrow": "Expires tomorrow"
+    "expiresTomorrow": "Expires tomorrow",
+    "profileHelp": "Here you see everything you have sent, and you invite people who have no table yet. To invite someone to a campaign, do it from its Players tab.",
+    "linkLabel": "Invitation link",
+    "acceptedBy": "Accepted · {{name}}",
+    "invitedBy": "Sent by {{name}}",
+    "newLinkTitle": "New link"
   },
   "passwordReset": {
     "backToLogin": "Back to sign in",
@@ -1415,14 +1424,14 @@
       "action": "Remove holiday"
     },
     "revokeInvitation": {
-      "title": "Revoke the invitation to {{email}}?",
+      "title": "Cancel the invitation to {{email}}?",
       "impact": "The link stops working.",
-      "action": "Revoke invitation"
+      "action": "Cancel invitation"
     },
     "regenerateInvitation": {
-      "title": "Generate a new link for {{email}}?",
-      "impact": "The previous one stops working.",
-      "action": "Generate new link"
+      "title": "Resend the invitation to {{email}}?",
+      "impact": "A new link is created and the previous one stops working.",
+      "action": "Resend"
     },
     "cancelSession": {
       "title": "Cancel the session on {{date}}?",
