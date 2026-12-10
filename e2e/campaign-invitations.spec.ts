@@ -121,7 +121,10 @@ test("only a master may create, list, resend or cancel them: the API says so", a
   const campaignId = base.split("/").pop()!;
   const sent = await page.request.post("/api/invitations", { data: { email: "permisos@e2e.test", campaignId, role: "PLAYER" } });
   expect(sent.status()).toBe(201);
-  const invitationId = (await sent.json()).data.invitation.id as string;
+  const created = (await sent.json()).data;
+  // The e2e stack has no SMTP: nothing is emailed and the response says so (RW-34).
+  expect(created.emailSent).toBeNull();
+  const invitationId = created.invitation.id as string;
 
   const ana = await browser.newContext({ storageState: storageStatePath("ana") });
   try {

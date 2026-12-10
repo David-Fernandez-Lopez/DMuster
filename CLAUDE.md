@@ -252,6 +252,7 @@ Rules:
 - **Critical/fumble log**: **any member** of a campaign may add, edit and delete any entry of that campaign, for any member (a player's own or someone else's). Non-members get 404. Only the **arcs** are DM-only (create, rename, delete); any member can read them
 - **Characters**: a player manages their own; a DM of the campaign manages anyone's. DMs cannot have one
 - **Invitations (RW-33)**: any DM of at least one campaign may create one; one **for a campaign** needs DM of *that* campaign (and a live, non-archived one). Whoever may **cancel or resend** an invitation is its sender or a DM of its campaign (`canManageInvitation`); one without a campaign stays with its sender. A campaign's DMs list them (`listCampaignInvitations`); everyone else gets 403 from the API. Resending (`POST /api/invitations/[id]/regenerate`) revokes the pending one and creates a fresh link in one transaction; the link is shown once, since only its hash is stored
+- **Emails (RW-34)**: every message goes through one template (`src/lib/email/emailTemplate.ts`, `renderEmail`): Pergamino's colours written out, a 600 px column of **tables with inline styles only** (no `<style>`, classes, flex, grid or variables: Gmail and Outlook ignore them), a bulletproof button (a coloured table cell), the logo as an `<img>` from `AUTH_URL` next to the wordmark as text, the link repeated as plain text, a footer, and a plain-text part built from the same data; the title is `Cinzel, Georgia, serif` (a web font cannot load there). `buildPasswordResetEmail` and `buildInvitationEmail` (sender's language) sit on it. With SMTP configured, creating or resending an invitation also emails it (`sendInvitationEmail`, never throws); the API answers `emailSent` (`true` / `false` / `null` without SMTP) and the link is always shown to copy. `npm run mail:preview` captures every message in `artifacts/mail/` (Chromium, normal and images-blocked); `npm run mail:test -- you@example.com` sends the real ones through the configured SMTP, to capture Gmail's and Outlook's own preview
 - **Holidays**: any user who is DM of **at least one** campaign may add/remove holidays (extra weekday-eligible dates). There is no global admin role; this reuses the existing DM signal
 - A user may be DM of some campaigns and player in others
 - Data model is designed to support multi-group in the future
@@ -259,7 +260,7 @@ Rules:
 ### Password recovery
 
 Optional, enabled only when `SMTP_HOST` and `SMTP_FROM` are set (otherwise the login link is hidden
-and `/forgot-password` / `/reset-password/*` return 404).
+and `/forgot-password` / `/reset-password/*` return 404). The same SMTP also **emails invitations** (RW-34, below).
 
 - `/forgot-password` takes an email. The answer is **always the same** neutral confirmation; the
   real outcome (`SENT`, `UNKNOWN_EMAIL`, `DISABLED_ACCOUNT`, `RATE_LIMITED`, `SEND_FAILED`) is only

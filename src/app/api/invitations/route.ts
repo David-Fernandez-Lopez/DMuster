@@ -5,6 +5,7 @@ import { CampaignRole } from "@/generated/prisma/enums";
 import { auth } from "@/lib/auth";
 import { isDmOfAnyCampaign } from "@/lib/authz";
 import { createInvitation } from "@/lib/invitationService";
+import { mailInvitation } from "@/lib/invitationMailRoute";
 import { invitationUrl } from "@/lib/invitationUrl";
 import { firstFieldErrors } from "@/lib/validation/auth";
 import { createInvitationSchema } from "@/lib/validation/invitation";
@@ -39,6 +40,9 @@ function createErrorStatus(error: string): number {
  * internal request URL.
  *
  * @param {Request} request - The incoming request with the JSON body.
+ * When SMTP is configured the invitation is also emailed in the shared template (RW-34): `emailSent` says whether it went out
+ * (`null` = no SMTP). A failed email never fails the invitation: the link in the response still works.
+ *
  * @returns {Promise<NextResponse>} 201, 400, 401, 403, or 500.
  */
 export async function POST(request: Request): Promise<NextResponse> {
@@ -89,9 +93,10 @@ export async function POST(request: Request): Promise<NextResponse> {
   }
 
   const url = invitationUrl(result.token, request.url);
+  const emailSent = await mailInvitation(session.user, result.invitation, url);
 
   return NextResponse.json(
-    { data: { invitation: result.invitation, url } },
+    { data: { invitation: result.invitation, url, emailSent } },
     { status: 201 },
   );
 }

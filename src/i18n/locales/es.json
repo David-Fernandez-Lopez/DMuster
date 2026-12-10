@@ -675,7 +675,19 @@
     "linkLabel": "Enlace de invitación",
     "acceptedBy": "Aceptada · {{name}}",
     "invitedBy": "Enviada por {{name}}",
-    "newLinkTitle": "Enlace nuevo"
+    "newLinkTitle": "Enlace nuevo",
+    "email": {
+      "titleTable": "{{inviter}} te invita a su mesa «{{campaign}}»",
+      "titleApp": "{{inviter}} te invita a DMuster",
+      "preheader": "Crea tu cuenta y únete. El enlace caduca en {{days}} días.",
+      "introTable": "{{inviter}} te ha invitado a jugar en «{{campaign}}», en DMuster, donde la mesa se pone de acuerdo para sus partidas. Acepta la invitación para crear tu cuenta y sentarte con ellos.",
+      "introApp": "Te han invitado a DMuster, donde la mesa se pone de acuerdo para sus partidas de rol. Acepta la invitación para crear tu cuenta.",
+      "button": "Aceptar invitación",
+      "expiry": "El enlace caduca en {{days}} días y solo se puede usar una vez.",
+      "ignore": "Si no conoces a quien te invita, ignora este mensaje: no se creará ninguna cuenta."
+    },
+    "emailSent": "Correo enviado a {{email}}.",
+    "emailFailed": "No se pudo enviar el correo: copia el enlace y envíaselo tú."
   },
   "passwordReset": {
     "backToLogin": "Volver a iniciar sesión",
@@ -704,7 +716,9 @@
       "intro": "Hemos recibido una solicitud para restablecer tu contraseña. Usa este enlace para elegir una nueva:",
       "button": "Restablecer contraseña",
       "expiry": "El enlace caduca en {{minutes}} minutos y solo se puede usar una vez.",
-      "ignore": "Si no lo has solicitado tú, ignora este mensaje: tu contraseña no cambiará."
+      "ignore": "Si no lo has solicitado tú, ignora este mensaje: tu contraseña no cambiará.",
+      "preheader": "Elige una contraseña nueva para tu cuenta de DMuster.",
+      "title": "Restablece tu contraseña"
     }
   },
   "statistics": {
@@ -1507,5 +1521,9 @@
   },
   "infoTip": {
     "label": "Más información"
+  },
+  "email": {
+    "footer": "DMuster · el calendario de tu mesa de rol. Recibes este correo porque alguien lo ha pedido con tu dirección; si no lo esperabas, no hace falta que respondas.",
+    "linkFallback": "Si el botón no funciona, copia este enlace en tu navegador:"
   }
 }

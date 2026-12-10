@@ -1,7 +1,12 @@
 import nodemailer, { type Transporter } from "nodemailer";
 
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
+import { LOGO_CID } from "@/lib/email/emailTemplate";
 import { env, isMailConfigured } from "@/lib/env";
 
+let logo: Buffer | null = null;
 let transporter: Transporter | null = null;
 
 /**
@@ -28,7 +33,7 @@ function getTransporter(): Transporter {
 }
 
 /**
- * Sends one email through the configured SMTP relay.
+ * Sends one email through the configured SMTP relay, with the logo attached inline when the HTML refers to it.
  *
  * @param {{ to: string; subject: string; text: string; html: string }} message - Recipient and content.
  * @returns {Promise<void>} Resolves once the relay accepted the message.
@@ -40,5 +45,17 @@ export async function sendMail(message: {
   text: string;
   html: string;
 }): Promise<void> {
-  await getTransporter().sendMail({ from: env.SMTP_FROM, ...message });
+  // A message that references the logo by `cid:` carries the image with it, inline: nothing to load from our server, so it shows
+  // wherever the mail is read, a localhost or LAN deployment included.
+  const attachments = message.html.includes(`cid:${LOGO_CID}`)
+    ? [
+        {
+          filename: "dmuster.png",
+          content: (logo ??= readFileSync(path.join(process.cwd(), "public", "icons", "icon-192.png"))),
+          cid: LOGO_CID,
+          contentDisposition: "inline" as const,
+        },
+      ]
+    : [];
+  await getTransporter().sendMail({ from: env.SMTP_FROM, ...message, attachments });
 }

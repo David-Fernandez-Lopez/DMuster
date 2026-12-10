@@ -30,7 +30,7 @@ export default function InvitationList({ invitations, showCampaign }: Invitation
   const { t } = useTranslation();
   const router = useRouter();
   const [regeneratingId, setRegeneratingId] = useState<string | null>(null);
-  const [newLink, setNewLink] = useState<{ email: string; url: string } | null>(null);
+  const [newLink, setNewLink] = useState<{ email: string; url: string; emailSent: boolean | null } | null>(null);
   const [errorKey, setErrorKey] = useState<string | null>(null);
   const groups = groupInvitations(invitations);
 
@@ -44,7 +44,7 @@ export default function InvitationList({ invitations, showCampaign }: Invitation
       if (!response.ok) {
         setErrorKey(body?.error ?? "invitations.errors.unknown");
       } else {
-        setNewLink({ email: invitation.email, url: body.data.url as string });
+        setNewLink({ email: invitation.email, url: body.data.url as string, emailSent: body.data.emailSent ?? null });
       }
       router.refresh();
     } catch (error) {
@@ -122,7 +122,7 @@ export default function InvitationList({ invitations, showCampaign }: Invitation
       ) : null}
       {newLink ? (
         <Panel title={t("invitations.newLinkTitle")} subtitle={newLink.email} onClose={() => setNewLink(null)}>
-          <InvitationLinkBox link={newLink.url} />
+          <InvitationLinkBox link={newLink.url} email={newLink.email} emailSent={newLink.emailSent} />
         </Panel>
       ) : null}
     </div>

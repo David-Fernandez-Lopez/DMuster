@@ -31,7 +31,7 @@ export default function CreateInvitationForm({ campaignId }: CreateInvitationFor
   const [role, setRole] = useState<"PLAYER" | "DM">("PLAYER");
   const [pending, setPending] = useState(false);
   const [errorKey, setErrorKey] = useState<string | null>(null);
-  const [link, setLink] = useState<string | null>(null);
+  const [link, setLink] = useState<{ url: string; email: string; emailSent: boolean | null } | null>(null);
 
   /** Posts the invitation; shows the link on success, the reason otherwise. */
   async function submit(event: React.FormEvent) {
@@ -49,7 +49,7 @@ export default function CreateInvitationForm({ campaignId }: CreateInvitationFor
         setErrorKey(body?.error ?? "invitations.errors.unknown");
         return;
       }
-      setLink(body.data.url as string);
+      setLink({ url: body.data.url as string, email, emailSent: body.data.emailSent ?? null });
       setEmail("");
       setRole("PLAYER");
       router.refresh();
@@ -98,7 +98,7 @@ export default function CreateInvitationForm({ campaignId }: CreateInvitationFor
           </p>
         ) : null}
       </form>
-      {link ? <InvitationLinkBox link={link} /> : null}
+      {link ? <InvitationLinkBox link={link.url} email={link.email} emailSent={link.emailSent} /> : null}
     </div>
   );
 }
