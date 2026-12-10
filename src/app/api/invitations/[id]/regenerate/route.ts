@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { auth } from "@/lib/auth";
 import { regenerateInvitation } from "@/lib/invitationService";
+import { mailInvitation } from "@/lib/invitationMailRoute";
 import { invitationUrl } from "@/lib/invitationUrl";
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -18,7 +19,7 @@ const ERROR_STATUS: Record<string, number> = {
  * POST /api/invitations/[id]/regenerate — resends an invitation as a fresh link (RW-33): the old one stops working and a new one
  * is created for the same email, campaign and role. Allowed to its inviter and to any DM of its campaign, checked here through
  * the service. Ladder: 401 → 404 (missing) → 403 (not allowed) → 400 (accepted, archived, email now registered). The one-time
- * link comes back only in this response.
+ * link comes back only in this response, and with SMTP the fresh link is emailed too (`emailSent`, RW-34).
  *
  * @param {Request} request - The incoming request.
  * @param {RouteContext} context - Route context with the async `params`.
@@ -36,8 +37,11 @@ export async function POST(request: Request, { params }: RouteContext): Promise<
     return NextResponse.json({ error: result.error }, { status: ERROR_STATUS[result.error] ?? 500 });
   }
 
+  const url = invitationUrl(result.token, request.url);
+  const emailSent = await mailInvitation(session.user, result.invitation, url);
+
   return NextResponse.json(
-    { data: { invitation: result.invitation, url: invitationUrl(result.token, request.url) } },
+    { data: { invitation: result.invitation, url, emailSent } },
     { status: 201 },
   );
 }

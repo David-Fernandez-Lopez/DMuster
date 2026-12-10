@@ -10,10 +10,20 @@ import { useCopyToClipboard } from "@/components/useCopyToClipboard";
  * A one-time invitation link with its «Copiar» button (RW-33, taken from the profile's section). The link is shown once, since
  * only its hash is stored; where the Clipboard API is missing (plain HTTP on a LAN address) the text is selected for a manual copy.
  *
- * @param {{ link: string }} props - The raw invitation URL.
+ * @param {{ link: string; email?: string; emailSent?: boolean | null }} props - The raw invitation URL and whether it was emailed.
  * @returns {JSX.Element}
  */
-export default function InvitationLinkBox({ link }: { link: string }) {
+export default function InvitationLinkBox({
+  link,
+  email,
+  emailSent = null,
+}: {
+  link: string;
+  /** Who it was emailed to, for the line saying so. */
+  email?: string;
+  /** `true` the email went out, `false` it failed, `null` SMTP is not configured (RW-34). */
+  emailSent?: boolean | null;
+}) {
   const { t } = useTranslation();
   const { copyState, inputRef, copy, reset } = useCopyToClipboard();
 
@@ -37,6 +47,12 @@ export default function InvitationLinkBox({ link }: { link: string }) {
           {copyState === "copied" ? t("invitations.copied") : t("invitations.copy")}
         </Button>
       </div>
+      {emailSent === true ? (
+        <p role="status" className="mt-2 text-help text-ink">{t("invitations.emailSent", { email })}</p>
+      ) : null}
+      {emailSent === false ? (
+        <p role="alert" className="mt-2 text-help text-ink">{t("invitations.emailFailed")}</p>
+      ) : null}
       {copyState === "manual" ? <p className="mt-2 text-help text-ink-muted">{t("invitations.copyManual")}</p> : null}
     </div>
   );

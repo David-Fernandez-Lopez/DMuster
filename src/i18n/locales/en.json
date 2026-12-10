@@ -675,7 +675,19 @@
     "linkLabel": "Invitation link",
     "acceptedBy": "Accepted · {{name}}",
     "invitedBy": "Sent by {{name}}",
-    "newLinkTitle": "New link"
+    "newLinkTitle": "New link",
+    "email": {
+      "titleTable": "{{inviter}} invites you to their table «{{campaign}}»",
+      "titleApp": "{{inviter}} invites you to DMuster",
+      "preheader": "Create your account and join. The link expires in {{days}} days.",
+      "introTable": "{{inviter}} has invited you to play in «{{campaign}}» on DMuster, where the table agrees on its sessions. Accept the invitation to create your account and take a seat.",
+      "introApp": "You have been invited to DMuster, where a tabletop group agrees on its sessions. Accept the invitation to create your account.",
+      "button": "Accept invitation",
+      "expiry": "The link expires in {{days}} days and can only be used once.",
+      "ignore": "If you do not know who is inviting you, ignore this message: no account will be created."
+    },
+    "emailSent": "Email sent to {{email}}.",
+    "emailFailed": "The email could not be sent: copy the link and send it yourself."
   },
   "passwordReset": {
     "backToLogin": "Back to sign in",
@@ -704,7 +716,9 @@
       "intro": "We received a request to reset your password. Use this link to choose a new one:",
       "button": "Reset password",
       "expiry": "The link expires in {{minutes}} minutes and can only be used once.",
-      "ignore": "If you didn't request this, ignore this message: your password won't change."
+      "ignore": "If you didn't request this, ignore this message: your password won't change.",
+      "preheader": "Choose a new password for your DMuster account.",
+      "title": "Reset your password"
     }
   },
   "statistics": {
@@ -1507,5 +1521,9 @@
   },
   "infoTip": {
     "label": "More information"
+  },
+  "email": {
+    "footer": "DMuster · your tabletop group's calendar. You are receiving this because someone asked for it with your address; if you did not expect it, there is no need to reply.",
+    "linkFallback": "If the button does not work, copy this link into your browser:"
   }
 }
