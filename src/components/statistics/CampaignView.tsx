@@ -291,7 +291,7 @@ export default function CampaignView({
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {stats.causes.map((cause) => (
-                        <PersonChip key={cause.userId} name={userName(cause.userId)} count={cause.n} />
+                        <PersonChip key={cause.userId} name={userName(cause.userId)} initials={directory.initials[cause.userId]} count={cause.n} />
                       ))}
                     </div>
                   </>
@@ -324,6 +324,7 @@ export default function CampaignView({
                           <PersonChip
                             key={joiner.userId}
                             name={userName(joiner.userId)}
+                            initials={directory.initials[joiner.userId]}
                             count={joiner.n}
                           />
                         ))}

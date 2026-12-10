@@ -10,6 +10,7 @@ declare module "next-auth" {
     user: {
       id: string;
       locale: Locale;
+      initials: string | null;
       theme: Theme | null;
       colorVision: ColorVision | null;
     } & DefaultSession["user"];
@@ -27,6 +28,7 @@ declare module "@auth/core/adapters" {
   /** The adapter-loaded user carries the persisted locale and theme. */
   interface AdapterUser {
     locale: Locale;
+    initials: string | null;
     theme: Theme | null;
     colorVision: ColorVision | null;
   }

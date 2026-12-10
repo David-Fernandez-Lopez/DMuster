@@ -18,6 +18,8 @@ const FOREIGN_KEY_VIOLATION = "P2003";
 export type CampaignMember = {
   userId: string;
   name: string;
+  /** The letters the person chose for their avatar, or `null` for the name's first letter (RW-32). */
+  initials: string | null;
   role: CampaignRole;
   /** Whether the player is optional for good (roadmap #25.2); always `false` for DMs. */
   alwaysOptional: boolean;
@@ -50,7 +52,7 @@ export async function listCampaignMembers(
     select: {
       role: true,
       alwaysOptional: true,
-      user: { select: { id: true, name: true } },
+      user: { select: { id: true, name: true, initials: true } },
     },
     orderBy: { user: { name: "asc" } },
   });
@@ -58,6 +60,7 @@ export async function listCampaignMembers(
   return memberships.map((membership) => ({
     userId: membership.user.id,
     name: membership.user.name,
+    initials: membership.user.initials,
     role: membership.role,
     alwaysOptional: membership.role === CampaignRole.PLAYER && membership.alwaysOptional,
   }));

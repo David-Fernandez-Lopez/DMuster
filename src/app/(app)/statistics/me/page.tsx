@@ -37,6 +37,7 @@ export default async function MeStatisticsPage({ searchParams }: MeStatisticsPag
       stats={stats}
       directory={directory}
       name={session.user.name ?? ""}
+      initials={session.user.initials}
       t={t}
       locale={locale}
       periodLabel={periodLabel}

@@ -552,12 +552,23 @@
       "samePassword": "The new password must differ from the current one.",
       "invalidTheme": "Invalid theme.",
       "invalidColorVision": "Invalid value.",
-      "updateFailed": "Could not save the change. Please try again."
+      "updateFailed": "Could not save the change. Please try again.",
+      "initialsInvalid": "Use only one or two letters.",
+      "unknown": "Could not save. Please try again."
     },
     "preferences": "Preferences",
     "index": "Profile sections",
     "campaigns_one": "{{count}} campaign",
-    "campaigns_other": "{{count}} campaigns"
+    "campaigns_other": "{{count}} campaigns",
+    "identity": {
+      "edit": "Edit name and initials",
+      "title": "Your name",
+      "name": "Name",
+      "initials": "Initials",
+      "initialsHelp": "One or two letters. Empty: the first letter of your name.",
+      "save": "Save",
+      "saved": "Changes saved"
+    }
   },
   "calendarFeed": {
     "name": "DMuster: my sessions",

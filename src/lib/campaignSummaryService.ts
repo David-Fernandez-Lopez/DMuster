@@ -115,6 +115,7 @@ export async function getCampaignSummary(
       .map((member) => ({
         userId: member.userId,
         name: member.name,
+        initials: member.initials,
         isDm: member.role === CampaignRole.DM,
         alwaysOptional: member.alwaysOptional,
         optional: optional.has(member.userId),

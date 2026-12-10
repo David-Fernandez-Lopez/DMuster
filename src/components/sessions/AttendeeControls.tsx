@@ -54,7 +54,7 @@ function AttendeeRow({ member, action }: AttendeeRowProps) {
 
   return (
     <div className="flex items-center gap-2 py-1.5">
-      <Avatar name={member.name} size="sm" />
+      <Avatar name={member.name} initials={member.initials} size="sm" />
       <span className="min-w-0 flex-1 truncate text-help text-ink">{member.name}</span>
       {member.isDm ? (
         <span className="shrink-0 rounded-[var(--radius-control)] bg-brand-soft px-1.5 py-0.5 text-label font-semibold uppercase tracking-wide text-brand">

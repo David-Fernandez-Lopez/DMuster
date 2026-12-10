@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { fitsPasswordLimit, PASSWORD_MIN_LENGTH } from "@/lib/validation/auth";
+import { displayNameField } from "@/lib/validation/invitation";
 
 /**
  * State returned by the profile server actions to the client form.
@@ -38,3 +39,20 @@ export const changePasswordSchema = z
   });
 
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+
+/**
+ * Payload for editing who you are (RW-32): the display name and the avatar's one or two letters. Blank initials mean "use the
+ * first letter of the name" and are stored as `null`; the letters are stored uppercase.
+ */
+export const profileIdentitySchema = z.object({
+  name: displayNameField,
+  initials: z
+    .string()
+    .trim()
+    .regex(/^\p{L}{0,2}$/u, { error: "profile.errors.initialsInvalid" })
+    .transform((value) => (value === "" ? null : value.toUpperCase()))
+    .nullish()
+    .transform((value) => value ?? null),
+});
+
+export type ProfileIdentityInput = z.infer<typeof profileIdentitySchema>;

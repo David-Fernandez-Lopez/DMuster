@@ -44,7 +44,7 @@ export default function TableCard({ campaignId, canManage, table, requirements, 
         {table.map((member) => (
           <CompactRow
             key={member.userId}
-            leading={<Avatar name={member.name} size="md" />}
+            leading={<Avatar name={member.name} initials={member.initials} size="md" />}
             title={
               <CharacterName context="organisation" playerName={member.name} character={member.character} isDm={member.isDm} />
             }

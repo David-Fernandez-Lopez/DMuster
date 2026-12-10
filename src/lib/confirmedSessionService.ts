@@ -68,6 +68,8 @@ export type SessionPlaceInput = { mode: SessionMode | null; location: string | n
 export type SessionMemberDto = {
   userId: string;
   name: string;
+  /** The letters the person chose for their avatar, if any (RW-32). */
+  initials?: string | null;
   /** Whether this member is a DM of the session's campaign. */
   isDm: boolean;
   /** The member's stored response for the session's day, or `null` if unanswered. */
@@ -341,7 +343,7 @@ export async function listUpcomingSessions(
           colorSlot: true,
           system: { select: { name: true } },
           players: {
-            select: { userId: true, role: true, user: { select: { name: true } } },
+            select: { userId: true, role: true, user: { select: { name: true, initials: true } } },
           },
         },
       },
@@ -404,11 +406,15 @@ export async function listUpcomingSessions(
     const nameByUser = new Map(
       session.campaign.players.map((player) => [player.userId, player.user.name]),
     );
+    const initialsByUser = new Map(
+      session.campaign.players.map((player) => [player.userId, player.user.initials]),
+    );
     const attendeeIdSet = new Set(session.attendees.map((attendee) => attendee.userId));
 
     const toMember = (memberId: string): SessionMemberDto => ({
       userId: memberId,
       name: nameByUser.get(memberId) ?? "",
+      initials: initialsByUser.get(memberId) ?? null,
       isDm: roleByUser.get(memberId) === CampaignRole.DM,
       status: statusByDateUser.get(`${dateIso}|${memberId}`) ?? null,
       character: characterByPair.get(`${session.campaignId}|${memberId}`) ?? null,

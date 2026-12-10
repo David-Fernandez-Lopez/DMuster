@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import CalendarFeedSection from "@/components/profile/CalendarFeedSection";
 import ChangePasswordForm from "@/components/profile/ChangePasswordForm";
 import CloseAllSessionsButton from "@/components/profile/CloseAllSessionsButton";
+import EditIdentityButton from "@/components/profile/EditIdentityButton";
 import ColorVisionSelector from "@/components/profile/ColorVisionSelector";
 import InvitationsSection from "@/components/profile/InvitationsSection";
 import LocaleSelector from "@/components/profile/LocaleSelector";
@@ -70,7 +71,8 @@ export default async function ProfilePage() {
         wrap
         title={name}
         subtitle={`${session.user.email} · ${t("profile.campaigns", { count: liveCount })}`}
-        avatar={<Avatar name={name} size="lg" />}
+        avatar={<Avatar name={name} initials={session.user.initials} size="lg" />}
+        actions={<EditIdentityButton name={name} initials={session.user.initials} />}
         className="rounded-[var(--radius-card)]"
       />
 

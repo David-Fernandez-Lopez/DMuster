@@ -95,7 +95,7 @@ export default async function CampaignPlayersPage({
               key={member.userId}
               highlight={!isPlayer}
               // On the tinted DM row the avatar takes the card colour, or it would melt into the tint.
-              leading={<Avatar name={member.name} size="md" className={isPlayer ? "" : "bg-bg-elevated!"} />}
+              leading={<Avatar name={member.name} initials={member.initials} size="md" className={isPlayer ? "" : "bg-bg-elevated!"} />}
               title={
                 <CharacterName context="organisation" playerName={member.name} character={active} isDm={!isPlayer} />
               }

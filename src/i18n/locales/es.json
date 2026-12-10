@@ -552,12 +552,23 @@
       "invalidColorVision": "Valor no válido.",
       "wrongPassword": "La contraseña actual no es correcta.",
       "samePassword": "La contraseña nueva debe ser distinta de la actual.",
-      "updateFailed": "No se ha podido guardar el cambio. Inténtalo de nuevo."
+      "updateFailed": "No se ha podido guardar el cambio. Inténtalo de nuevo.",
+      "initialsInvalid": "Usa solo una o dos letras.",
+      "unknown": "No se ha podido guardar. Inténtalo de nuevo."
     },
     "preferences": "Preferencias",
     "index": "Secciones del perfil",
     "campaigns_one": "{{count}} campaña",
-    "campaigns_other": "{{count}} campañas"
+    "campaigns_other": "{{count}} campañas",
+    "identity": {
+      "edit": "Editar nombre e iniciales",
+      "title": "Tu nombre",
+      "name": "Nombre",
+      "initials": "Iniciales",
+      "initialsHelp": "Una o dos letras. Vacío: la inicial de tu nombre.",
+      "save": "Guardar",
+      "saved": "Cambios guardados"
+    }
   },
   "calendarFeed": {
     "name": "DMuster: mis partidas",

@@ -80,6 +80,8 @@ export type StatContext = {
   answers: Map<string, StatAnswer>;
   /** Display names by user id. */
   names: Map<string, string>;
+  /** Avatar letters people chose, by user id (RW-32); display only. */
+  initials?: Map<string, string | null>;
 };
 
 // ---------- output types ----------

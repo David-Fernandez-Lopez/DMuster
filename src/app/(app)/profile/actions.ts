@@ -15,11 +15,12 @@ import {
   changePassword as changePasswordRequest,
   endAllSessions,
   updateUserColorVision,
+  updateUserIdentity,
   updateUserLocale,
   updateUserTheme,
 } from "@/lib/userService";
 import { firstFieldErrors } from "@/lib/validation/auth";
-import { changePasswordSchema, type ProfileActionState } from "@/lib/validation/profile";
+import { changePasswordSchema, profileIdentitySchema, type ProfileActionState } from "@/lib/validation/profile";
 
 /**
  * Persists the current user's preferred locale. Writes it to `User.locale`
@@ -244,4 +245,32 @@ export async function regenerateCalendarFeed(): Promise<CalendarFeedActionResult
     console.error("[PROFILE/CALENDAR-FEED] Failed to regenerate the feed link:", error);
     return { error: "profile.calendarFeed.errors.failed" };
   }
+}
+
+/**
+ * Changes the current user's display name and avatar initials (RW-32). Validates with Zod, writes through the service (which
+ * leaves the audit line) and revalidates the whole layout, so the navigation, the lists and the avatars re-read the new values
+ * in the same roundtrip.
+ *
+ * @param {unknown} input - `{ name, initials }` from the client.
+ * @returns {Promise<ProfileActionState>} Field errors or an error key on failure, or empty on success.
+ */
+export async function updateIdentity(input: unknown): Promise<ProfileActionState> {
+  const session = await auth();
+  if (!session?.user) {
+    redirect("/login");
+  }
+
+  const parsed = profileIdentitySchema.safeParse(input);
+  if (!parsed.success) {
+    return { fieldErrors: firstFieldErrors(z.flattenError(parsed.error).fieldErrors) };
+  }
+
+  const result = await updateUserIdentity(session.user.id, parsed.data);
+  if (!result.ok) {
+    return { error: result.error };
+  }
+
+  revalidatePath("/", "layout");
+  return {};
 }
