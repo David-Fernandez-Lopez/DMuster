@@ -30,7 +30,7 @@ const VISION: Partial<Record<ColorVision, Vision>> = {
 };
 
 /**
- * Reads the twelve `--campaign-N: light-dark(a, b)` variables of a type's block.
+ * Reads the `--campaign-N: light-dark(a, b)` variables of a type's block.
  *
  * @param {string} mode - The `data-color-vision` value.
  * @returns {Record<Theme, string>[]} Light and dark colour of each slot, in slot order.
@@ -95,6 +95,11 @@ describe.each(Object.keys(VISION) as ColorVision[])("campaign palette %s", (mode
 
     it.each([6, 10, 12])("keeps the first %i slots apart under normal vision too", (count) => {
       expect(minDistance(colours, count, "normal")).toBeGreaterThanOrEqual(0.08);
+    });
+
+    it.each([14, 16, 18])("keeps the first %i slots apart for that vision and under normal vision (extension floor)", (count) => {
+      expect(minDistance(colours, count, VISION[mode]!)).toBeGreaterThanOrEqual(0.05);
+      expect(minDistance(colours, count, "normal")).toBeGreaterThanOrEqual(0.05);
     });
 
     it("keeps every colour at least 3:1 against the card background (WCAG 1.4.11)", () => {

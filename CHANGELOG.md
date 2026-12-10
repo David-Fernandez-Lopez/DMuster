@@ -7,6 +7,22 @@ versions follow [SemVer](https://semver.org/).
 > intermediate commits (the merge of RW-01 and the one of CR-07) and never had a matching `package.json` or deployment.
 > After 0.5.0, the next published version is 0.8.0.
 
+## [0.11.0] - 2026-12-10
+
+The **backend row** of the rework (RW-30 to RW-34 and RW-36): where a session is played, named holidays, editable profile, invitations
+from the campaign and branded emails. Includes database migrations (holiday name and group, user initials, invitations): back up
+first (`scripts/ops/backup-db.sh`) and run `migrate deploy`.
+
+### Added
+
+- **Session mode and place** (in person / online / mixed, plus a one-line place), set when confirming or in «Editar partida», shown in the
+  day panel, Próximas partidas, the campaign summary and the calendar feed.
+- **Named holidays and ranges**: add a day or up to 31 at once with an optional name, shown in the calendar and «Mi disponibilidad»; a range is one row you can remove together.
+- **Edit your name and avatar initials** from the profile.
+- **Invitations from the campaign**: create, resend and cancel them from its Jugadores tab, with who joined; the link is shown once.
+- **Branded emails**: one template for password reset and invitations (tables and inline styles, so Gmail and Outlook render it), with the logo attached inline; invitations are also emailed when SMTP is configured.
+- **Eighteen campaign colours** (was twelve), also in the three colour-blind tables. The first twelve do not change.
+
 ## [0.10.0] - 2026-12-09
 
 The **campaign detail and every screen** of the rework (RW-15 to RW-29): the whole app now speaks the same visual language.

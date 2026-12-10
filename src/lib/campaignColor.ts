@@ -4,20 +4,24 @@
  * variants, so the palette follows the theme and nothing free-form needs
  * validating. Slots are unique across campaigns (enforced by the services).
  *
- * Slots 0–11 come from `PALETTE`, a table chosen by an optimiser rather than by
+ * Slots 0–17 come from `PALETTE`, a table chosen by an optimiser rather than by
  * eye: it maximises the smallest distance (OKLab ΔE) between any two colours
  * under normal vision and under protanopia, deuteranopia and tritanopia
  * (Machado 2009, full severity), with every colour at least 3:1 against the card
  * background (WCAG 1.4.11). Each theme has its own table, ordered so that any
  * prefix is already well separated: a new campaign takes the first free slot.
  * `campaignColor.test.ts` recomputes those guarantees, so the table cannot be
- * edited into something worse without a test failing. Slots from 12 up (13+
- * campaigns, or a slot picked by hand) fall back to a golden-angle formula that
- * never runs out but carries no colour-blindness guarantee.
+ * edited into something worse without a test failing. Slots 0–11 are the original
+ * twelve and **never change** (campaigns keep their colour); 12–17 (RW-36) were
+ * searched as an extension with `scripts/design/searchCampaignPalette.ts`, as far
+ * as possible from the twelve and from each other, so their floor is lower
+ * (ΔE ≥ 0.05, still clearly distinguishable). Slots from 18 up (19+ campaigns, or
+ * a slot picked by hand) fall back to a golden-angle formula that never runs out
+ * but carries no colour-blindness guarantee.
  *
  * Colour-blind modes: the table above is the compromise that holds up under all
  * three visions. A person who has picked their type in the profile gets a table
- * tuned for it instead, declared in `globals.css` as `--campaign-0 … --campaign-11`
+ * tuned for it instead, declared in `globals.css` as `--campaign-0 … --campaign-17`
  * inside the `[data-color-vision]` block of each type (protan, deutan, tritan).
  * `campaignColor` reads that variable and falls back to the table here, so without a
  * mode (or with `all`) nothing is declared and the table applies. Those per-type
@@ -29,7 +33,7 @@
 /** One palette entry: the same slot's colour in each theme. */
 type PaletteEntry = { light: string; dark: string };
 
-/** The validated colours, slots 0–11. See the file header for what they guarantee. */
+/** The validated colours, slots 0–17. See the file header for what they guarantee. */
 export const PALETTE: readonly PaletteEntry[] = [
   { light: "oklch(0.63 0.173 261.6)", dark: "oklch(0.62 0.19 292.2)" },
   { light: "oklch(0.4 0.077 64.3)", dark: "oklch(0.883 0.19 197.6)" },
@@ -43,6 +47,12 @@ export const PALETTE: readonly PaletteEntry[] = [
   { light: "oklch(0.4 0.171 345)", dark: "oklch(0.802 0.11 182.2)" },
   { light: "oklch(0.4 0.125 280.3)", dark: "oklch(0.9 0.095 145.6)" },
   { light: "oklch(0.556 0.172 191.8)", dark: "oklch(0.66 0.108 253.5)" },
+  { light: "oklch(0.45 0.2 296)", dark: "oklch(0.55 0.15 248)" },
+  { light: "oklch(0.65 0.2 352)", dark: "oklch(0.55 0.05 84)" },
+  { light: "oklch(0.55 0.2 32)", dark: "oklch(0.725 0.1 196)" },
+  { light: "oklch(0.55 0.2 280)", dark: "oklch(0.825 0.15 276)" },
+  { light: "oklch(0.65 0.1 40)", dark: "oklch(0.7 0.175 288)" },
+  { light: "oklch(0.45 0.2 16)", dark: "oklch(0.575 0.175 336)" },
 ];
 
 /** Number of slots in `PALETTE`, the ones the colour picker offers. */

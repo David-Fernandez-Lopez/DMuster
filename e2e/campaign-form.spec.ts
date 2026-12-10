@@ -47,6 +47,9 @@ test("create, invite, edit, lock, leave and delete", async ({ page }) => {
   // Another campaign's colour is disabled and names its holder; one of the free ones comes chosen.
   await expect(page.getByRole("radio", { name: "En uso por AC" })).toBeDisabled();
   await expect(page.getByRole("radio", { checked: true })).toBeEnabled();
+  // RW-36: eighteen colours are on offer, and the new ones (13–18) are free to pick.
+  await expect(page.getByRole("radio")).toHaveCount(18);
+  await expect(page.getByRole("radio", { name: /^Color 18/ })).toBeEnabled();
 
   await create.click();
   await expect(page.getByText("Elige un sistema, o «Sin sistema».")).toBeVisible();
