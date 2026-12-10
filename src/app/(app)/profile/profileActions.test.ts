@@ -3,11 +3,12 @@ import {
   closeAllSessions,
   createCalendarFeed,
   regenerateCalendarFeed,
+  updateIdentity,
 } from "@/app/(app)/profile/actions";
 import { auth, signOut } from "@/lib/auth";
 import { ensureFeedToken, regenerateFeedToken } from "@/lib/calendarFeedService";
 import { SECURE_SESSION_COOKIE, SESSION_COOKIE } from "@/lib/sessionCookie";
-import { changePassword as changePasswordRequest, endAllSessions } from "@/lib/userService";
+import { changePassword as changePasswordRequest, endAllSessions, updateUserIdentity } from "@/lib/userService";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -20,6 +21,7 @@ jest.mock("@/lib/calendarFeedService", () => ({
 jest.mock("@/lib/userService", () => ({
   changePassword: jest.fn(),
   endAllSessions: jest.fn(),
+  updateUserIdentity: jest.fn(),
   updateUserLocale: jest.fn(),
   updateUserTheme: jest.fn(),
 }));
@@ -195,5 +197,49 @@ describe("calendar feed actions", () => {
     await expect(createCalendarFeed()).resolves.toEqual({
       error: "profile.calendarFeed.errors.failed",
     });
+  });
+});
+
+describe("updateIdentity (RW-32)", () => {
+  const save = updateUserIdentity as jest.Mock;
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    session.mockResolvedValue({ user: { id: "user-1" } });
+    save.mockResolvedValue({ ok: true });
+  });
+
+  it("sends an anonymous visitor to the login", async () => {
+    session.mockResolvedValue(null);
+    await expect(updateIdentity({ name: "Ana", initials: "" })).rejects.toThrow("NEXT_REDIRECT");
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("saves the validated values: trimmed name, initials uppercased, blank initials as null", async () => {
+    await expect(updateIdentity({ name: "  Ana B. ", initials: "ab" })).resolves.toEqual({});
+    expect(save).toHaveBeenCalledWith("user-1", { name: "Ana B.", initials: "AB" });
+    await updateIdentity({ name: "Ana", initials: "  " });
+    expect(save).toHaveBeenLastCalledWith("user-1", { name: "Ana", initials: null });
+  });
+
+  it("answers with the field's error key and saves nothing", async () => {
+    await expect(updateIdentity({ name: "", initials: "" })).resolves.toEqual({
+      fieldErrors: { name: "auth.errors.nameRequired" },
+    });
+    await expect(updateIdentity({ name: "Ana", initials: "ABC" })).resolves.toEqual({
+      fieldErrors: { initials: "profile.errors.initialsInvalid" },
+    });
+    await expect(updateIdentity({ name: "Ana", initials: "A1" })).resolves.toEqual({
+      fieldErrors: { initials: "profile.errors.initialsInvalid" },
+    });
+    await expect(updateIdentity({ name: "<b>Ana</b>", initials: "" })).resolves.toEqual({
+      fieldErrors: { name: "auth.errors.nameInvalidCharacters" },
+    });
+    expect(save).not.toHaveBeenCalled();
+  });
+
+  it("passes on the service's error", async () => {
+    save.mockResolvedValue({ ok: false, error: "profile.errors.unknown" });
+    await expect(updateIdentity({ name: "Ana", initials: "" })).resolves.toEqual({ error: "profile.errors.unknown" });
   });
 });

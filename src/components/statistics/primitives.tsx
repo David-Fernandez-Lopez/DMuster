@@ -88,13 +88,13 @@ export function SectionTitle({ children }: { children: ReactNode }) {
 /**
  * Chip with a person's initial and a count ("Adri · 1").
  *
- * @param {{ name: string; count: number }} props - The person and the count.
+ * @param {{ name: string; initials?: string | null; count: number }} props - The person, their avatar letters and the count.
  * @returns {JSX.Element}
  */
-export function PersonChip({ name, count }: { name: string; count: number }) {
+export function PersonChip({ name, initials = null, count }: { name: string; initials?: string | null; count: number }) {
   return (
     <span className="flex items-center gap-1.5 rounded-full border border-border bg-bg py-[3px] pl-[3px] pr-[10px] text-help font-semibold">
-      <Avatar name={name} size="xs" />
+      <Avatar name={name} initials={initials} size="xs" />
       {name} · {count}
     </span>
   );

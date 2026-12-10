@@ -167,6 +167,49 @@ export async function updateUserColorVision(
   }
 }
 
+export type UpdateIdentityResult = { ok: true } | { ok: false; error: string };
+
+/**
+ * Changes the user's display name and avatar initials (RW-32) and leaves one audit line saying what changed. Nothing is
+ * written or logged when nothing changed. Failures are logged and returned as an i18n key, not thrown.
+ *
+ * @param {string} userId - Id of the user editing their own profile.
+ * @param {{ name: string; initials: string | null }} identity - The validated new values (`null` initials = automatic).
+ * @returns {Promise<UpdateIdentityResult>} Success, or `profile.errors.unknown`.
+ */
+export async function updateUserIdentity(
+  userId: string,
+  identity: { name: string; initials: string | null },
+): Promise<UpdateIdentityResult> {
+  try {
+    const before = await prisma.user.findUnique({ where: { id: userId }, select: { name: true, initials: true } });
+    if (!before) {
+      return { ok: false, error: "profile.errors.unknown" };
+    }
+    const nameChanged = before.name !== identity.name;
+    const initialsChanged = before.initials !== identity.initials;
+    if (!nameChanged && !initialsChanged) {
+      return { ok: true };
+    }
+
+    await prisma.user.update({
+      where: { id: userId },
+      data: { name: identity.name, initials: identity.initials },
+      select: { id: true },
+    });
+
+    const changes = [
+      nameChanged ? `name "${before.name}" -> "${identity.name}"` : null,
+      initialsChanged ? `initials ${before.initials ?? "auto"} -> ${identity.initials ?? "auto"}` : null,
+    ].filter(Boolean);
+    console.info(`[PROFILE/IDENTITY] user ${userId}: ${changes.join(", ")} at ${new Date().toISOString()}`);
+    return { ok: true };
+  } catch (error) {
+    console.error("[PROFILE/IDENTITY] Failed to update identity:", error);
+    return { ok: false, error: "profile.errors.unknown" };
+  }
+}
+
 /**
  * Reads how many months the user's "Mi disponibilidad" list covers. A missing
  * user or a stored value outside the supported options falls back to the

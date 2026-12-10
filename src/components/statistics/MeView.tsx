@@ -33,6 +33,8 @@ interface MeViewProps {
   stats: MeStats;
   directory: StatisticsDirectory;
   name: string;
+  /** The viewer's chosen avatar letters (RW-32). */
+  initials?: string | null;
   t: TFunction;
   locale: string;
   periodLabel: string;
@@ -52,6 +54,7 @@ export default function MeView({
   stats,
   directory,
   name,
+  initials,
   t,
   locale,
   periodLabel,
@@ -65,7 +68,7 @@ export default function MeView({
   return (
     <div className="flex flex-col gap-[22px]">
       <div className="flex items-center gap-3">
-        <Avatar name={name} size="md" />
+        <Avatar name={name} initials={initials} size="md" />
         <div>
           <div className="text-body font-bold">{name}</div>
           <div className="text-help text-ink-muted">
@@ -193,7 +196,7 @@ export default function MeView({
                       <span className="w-[22px] font-bold text-ink-muted">
                         {ordinal(row.position, locale)}
                       </span>
-                      <Avatar name={userName(row.items[0].key)} size="sm" />
+                      <Avatar name={userName(row.items[0].key)} initials={directory.initials[row.items[0].key]} size="sm" />
                       <span className="flex-1 font-semibold">
                         {joinNames(row.items.map((item) => userName(item.key)), t, locale)}
                       </span>

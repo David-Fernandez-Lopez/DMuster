@@ -121,7 +121,7 @@ export default function SessionCard({ session, viewerId, now }: SessionCardProps
                 key={member.userId}
                 className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-full border border-border bg-bg py-1 pr-3 pl-1 text-help text-ink"
               >
-                <Avatar name={member.name} size="xs" />
+                <Avatar name={member.name} initials={member.initials} size="xs" />
                 <span className="font-semibold">{member.name}</span>
                 {member.isDm ? (
                   <span className="font-bold text-brand">· {t("sessions.dmMark")}</span>

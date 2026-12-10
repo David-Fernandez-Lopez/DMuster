@@ -47,6 +47,8 @@ model User {
   image              String?
   password           String
   locale             Locale    @default(es)
+  // The one or two letters the avatar shows (RW-32). Null = the first letter of the name.
+  initials           String?   @db.VarChar(2)
   // Manual light/dark override. null = follow the OS preference
   // (prefers-color-scheme). Mirrors `locale` for cross-device persistence.
   theme              Theme?

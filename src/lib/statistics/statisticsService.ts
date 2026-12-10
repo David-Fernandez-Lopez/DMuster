@@ -49,6 +49,8 @@ export type StatisticsDirectory = {
     { tag: string; name: string; colorSlot: number; archived: boolean }
   >;
   users: Record<string, string>;
+  /** The avatar letters people chose, by id (RW-32); absent or `null` = the name's first letter. */
+  initials: Record<string, string | null>;
 };
 
 /** A view-model together with the directory needed to render its ids. */
@@ -86,7 +88,7 @@ export async function loadStatisticsData(): Promise<StatisticsData> {
             userId: true,
             role: true,
             createdAt: true,
-            user: { select: { name: true } },
+            user: { select: { name: true, initials: true } },
           },
         },
       },
@@ -115,10 +117,12 @@ export async function loadStatisticsData(): Promise<StatisticsData> {
 
   const memberIds = new Set<string>();
   const names = new Map<string, string>();
+  const initials = new Map<string, string | null>();
   for (const campaign of campaigns) {
     for (const player of campaign.players) {
       memberIds.add(player.userId);
       names.set(player.userId, player.user.name);
+      initials.set(player.userId, player.user.initials);
     }
   }
 
@@ -196,7 +200,7 @@ export async function loadStatisticsData(): Promise<StatisticsData> {
   return {
     sessions: statSessions,
     firstDate,
-    context: { today, holidays, campaigns: statCampaigns, answers, names },
+    context: { today, holidays, campaigns: statCampaigns, answers, names, initials },
   };
 }
 
@@ -220,6 +224,7 @@ function directoryOf(context: StatContext): StatisticsDirectory {
       ]),
     ),
     users: Object.fromEntries(context.names),
+    initials: Object.fromEntries(context.initials ?? []),
   };
 }
 

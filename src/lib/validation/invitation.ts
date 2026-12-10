@@ -44,24 +44,26 @@ export const createInvitationSchema = z
 export type CreateInvitationInput = z.infer<typeof createInvitationSchema>;
 
 /**
+ * A person's display name: trimmed, 1 to `NAME_MAX_LENGTH` characters, from a safe character set. It travels into the
+ * description of a calendar event in every campaign-mate's calendar feed, and Google Calendar renders a subset of HTML there,
+ * so a name shaped like a tag or an anchor would show interpreted rather than literal. Restricting the character set where a
+ * name is set (accepting an invitation, editing the profile) is the fix that holds for the whole application;
+ * `buildSessionEvent` escapes as well.
+ */
+export const displayNameField = z
+  .string()
+  .trim()
+  .min(1, { error: "auth.errors.nameRequired" })
+  .max(NAME_MAX_LENGTH, { error: "auth.errors.nameTooLong" })
+  .regex(SAFE_NAME_PATTERN, { error: "auth.errors.nameInvalidCharacters" });
+
+/**
  * Payload for accepting an invitation: name and password only — the email is
  * fixed by the invitation itself and is never submitted by the form.
  */
 export const acceptInvitationSchema = z
   .object({
-    name: z
-      .string()
-      .trim()
-      .min(1, { error: "auth.errors.nameRequired" })
-      .max(NAME_MAX_LENGTH, { error: "auth.errors.nameTooLong" })
-      // The name is fixed here once and for all — there is no way to change it
-      // afterwards — and it travels into the description of a calendar event in
-      // every campaign-mate's calendar feed. Google Calendar renders a subset of
-      // HTML in that field, so a name shaped like a tag or an anchor would show
-      // interpreted rather than literal in someone else's calendar. Restricting
-      // the character set at the only point a name is set is the fix that holds
-      // for the whole application; `buildSessionEvent` escapes as well.
-      .regex(SAFE_NAME_PATTERN, { error: "auth.errors.nameInvalidCharacters" }),
+    name: displayNameField,
     password: z
       .string()
       .min(PASSWORD_MIN_LENGTH, { error: "auth.errors.passwordTooShort" })
