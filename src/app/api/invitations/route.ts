@@ -4,8 +4,8 @@ import { z } from "zod";
 import { CampaignRole } from "@/generated/prisma/enums";
 import { auth } from "@/lib/auth";
 import { isDmOfAnyCampaign } from "@/lib/authz";
-import { env } from "@/lib/env";
 import { createInvitation } from "@/lib/invitationService";
+import { invitationUrl } from "@/lib/invitationUrl";
 import { firstFieldErrors } from "@/lib/validation/auth";
 import { createInvitationSchema } from "@/lib/validation/invitation";
 
@@ -88,8 +88,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
 
-  const origin = env.AUTH_URL ?? new URL(request.url).origin;
-  const url = new URL(`/invite/${result.token}`, origin).toString();
+  const url = invitationUrl(result.token, request.url);
 
   return NextResponse.json(
     { data: { invitation: result.invitation, url } },

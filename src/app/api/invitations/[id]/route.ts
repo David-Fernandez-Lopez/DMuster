@@ -29,7 +29,7 @@ function revokeErrorStatus(error: string): number {
 
 /**
  * DELETE /api/invitations/[id] — revokes an invitation. Restricted to the
- * user who created it. Ladder: 401 → 404 (missing) → 403 (not the inviter) →
+ * user who created it or a DM of its campaign (RW-33). Ladder: 401 → 404 (missing) → 403 (neither) →
  * 400 (already accepted).
  *
  * @param {Request} _request - The incoming request (unused).

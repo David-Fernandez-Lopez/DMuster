@@ -24,6 +24,10 @@ export type InvitationDto = {
   campaign: { id: string; name: string; tag: string; colorSlot: number } | null;
   role: CampaignRole | null;
   status: InvitationStatus;
+  /** Who sent it. */
+  invitedByName: string;
+  /** Who the account became, once accepted (RW-33); `null` until then. */
+  acceptedByName: string | null;
   /** ISO instant the invitation stops being acceptable. */
   expiresAt: string;
   /** Whole days left before `expiresAt`, floored at 0 (meaningful for `"pending"`). */
@@ -40,6 +44,8 @@ type InvitationRow = {
   acceptedAt: Date | null;
   revokedAt: Date | null;
   createdAt: Date;
+  invitedBy: { name: string };
+  acceptedBy: { name: string } | null;
   campaign: { id: string; name: string; tag: string; colorSlot: number } | null;
 };
 
@@ -59,6 +65,8 @@ function toInvitationDto(row: InvitationRow, now: Date): InvitationDto {
     campaign: row.campaign,
     role: row.role,
     status: invitationStatus(row, now),
+    invitedByName: row.invitedBy.name,
+    acceptedByName: row.acceptedBy?.name ?? null,
     expiresAt: row.expiresAt.toISOString(),
     daysLeft: Math.max(0, Math.ceil((row.expiresAt.getTime() - now.getTime()) / DAY_MS)),
     createdAt: row.createdAt.toISOString(),
@@ -74,8 +82,38 @@ const INVITATION_ROW_SELECT = {
   acceptedAt: true,
   revokedAt: true,
   createdAt: true,
+  invitedBy: { select: { name: true } },
+  acceptedBy: { select: { name: true } },
   campaign: { select: { id: true, name: true, tag: true, colorSlot: true } },
 } as const;
+
+/**
+ * Whether a campaign is archived: an archived table takes no new people (RW-33).
+ *
+ * @param {string} campaignId - Id of the campaign.
+ * @returns {Promise<boolean>}
+ */
+async function isCampaignArchived(campaignId: string): Promise<boolean> {
+  const campaign = await prisma.campaign.findUnique({ where: { id: campaignId }, select: { archivedAt: true } });
+  return campaign?.archivedAt != null;
+}
+
+/**
+ * Whether a user may cancel or resend an invitation (RW-33): the one who sent it, or a DM of the campaign it is for (so another
+ * master of the table can handle what a colleague sent). An invitation without a campaign stays with its sender.
+ *
+ * @param {string} userId - Id of the user trying.
+ * @param {{ invitedById: string; campaignId: string | null }} invitation - Who sent it and for which campaign.
+ * @returns {Promise<boolean>}
+ */
+export async function canManageInvitation(
+  userId: string,
+  invitation: { invitedById: string; campaignId: string | null },
+): Promise<boolean> {
+  if (invitation.invitedById === userId) return true;
+  if (!invitation.campaignId) return false;
+  return (await getCampaignRole(userId, invitation.campaignId)) === CampaignRole.DM;
+}
 
 /** Result of creating an invitation. `error` holds an i18n key on failure. */
 export type CreateInvitationResult =
@@ -126,6 +164,9 @@ export async function createInvitation(input: {
     const role = await getCampaignRole(input.invitedById, input.campaignId);
     if (role !== CampaignRole.DM) {
       return { ok: false, error: "invitations.errors.forbidden" };
+    }
+    if (await isCampaignArchived(input.campaignId)) {
+      return { ok: false, error: "invitations.errors.archived" };
     }
   }
 
@@ -181,7 +222,7 @@ export type InvitationMutationResult =
   | { ok: false; error: string };
 
 /**
- * Revokes an invitation. Only its inviter may revoke it; an already-accepted
+ * Revokes an invitation. Only its inviter or a DM of its campaign may revoke it (`canManageInvitation`); an already-accepted
  * invitation cannot be revoked. Idempotent: revoking an already-revoked
  * invitation succeeds again rather than erroring.
  *
@@ -197,12 +238,12 @@ export async function revokeInvitation(
   try {
     const invitation = await prisma.invitation.findUnique({
       where: { id },
-      select: { invitedById: true },
+      select: { invitedById: true, campaignId: true },
     });
     if (!invitation) {
       return { ok: false, error: "invitations.errors.notFound" };
     }
-    if (invitation.invitedById !== userId) {
+    if (!(await canManageInvitation(userId, invitation))) {
       return { ok: false, error: "invitations.errors.forbidden" };
     }
 
@@ -217,6 +258,96 @@ export async function revokeInvitation(
     return { ok: true, id };
   } catch (error) {
     console.error("[INVITATIONS/REVOKE] Failed to revoke invitation:", error);
+    return { ok: false, error: "invitations.errors.unknown" };
+  }
+}
+
+/**
+ * Lists a campaign's invitations for its masters (RW-33), newest first, with the derived status and, for accepted ones, who
+ * joined. Only a DM of that campaign may read them.
+ *
+ * @param {string} campaignId - Id of the campaign.
+ * @param {string} userId - Id of the user asking.
+ * @returns {Promise<{ ok: true; invitations: InvitationDto[] } | { ok: false; error: string }>} The list, or
+ *   `invitations.errors.forbidden` for anyone who is not a DM of the campaign.
+ */
+export async function listCampaignInvitations(
+  campaignId: string,
+  userId: string,
+): Promise<{ ok: true; invitations: InvitationDto[] } | { ok: false; error: string }> {
+  if ((await getCampaignRole(userId, campaignId)) !== CampaignRole.DM) {
+    return { ok: false, error: "invitations.errors.forbidden" };
+  }
+  const now = new Date();
+  const rows = await prisma.invitation.findMany({
+    where: { campaignId },
+    select: INVITATION_ROW_SELECT,
+    orderBy: { createdAt: "desc" },
+  });
+  return { ok: true, invitations: rows.map((row) => toInvitationDto(row, now)) };
+}
+
+/** Result of resending an invitation: the fresh invitation and its raw token, shown once. */
+export type RegenerateInvitationResult =
+  | { ok: true; invitation: InvitationDto; token: string }
+  | { ok: false; error: string };
+
+/**
+ * Resends an invitation as a fresh link (RW-33): in one transaction the pending one is revoked and a new one is created for the
+ * same email, campaign and role, sent by the actor and with a new expiry. Only its inviter or a DM of its campaign may do it; an
+ * accepted one cannot be resent. The raw token is returned only here.
+ *
+ * @param {string} id - Id of the invitation to resend.
+ * @param {string} userId - Id of the user resending it.
+ * @returns {Promise<RegenerateInvitationResult>} The new invitation and token, or an error key
+ *   (`invitations.errors.notFound` / `forbidden` / `alreadyAccepted` / `archived` / `emailTaken` / `unknown`).
+ */
+export async function regenerateInvitation(id: string, userId: string): Promise<RegenerateInvitationResult> {
+  try {
+    const old = await prisma.invitation.findUnique({
+      where: { id },
+      select: { invitedById: true, campaignId: true, email: true, role: true },
+    });
+    if (!old) {
+      return { ok: false, error: "invitations.errors.notFound" };
+    }
+    if (!(await canManageInvitation(userId, old))) {
+      return { ok: false, error: "invitations.errors.forbidden" };
+    }
+    if (old.campaignId && (await isCampaignArchived(old.campaignId))) {
+      return { ok: false, error: "invitations.errors.archived" };
+    }
+
+    const now = new Date();
+    const token = generateInvitationToken();
+    const outcome = await prisma.$transaction(async (tx) => {
+      if (await tx.user.findUnique({ where: { email: old.email }, select: { id: true } })) {
+        return { created: null, error: "invitations.errors.emailTaken" } as const;
+      }
+      const revoked = await tx.invitation.updateMany({ where: { id, acceptedAt: null }, data: { revokedAt: now } });
+      if (revoked.count === 0) {
+        return { created: null, error: "invitations.errors.alreadyAccepted" } as const;
+      }
+      const created = await tx.invitation.create({
+        data: {
+          email: old.email,
+          tokenHash: hashInvitationToken(token),
+          campaignId: old.campaignId,
+          role: old.role,
+          invitedById: userId,
+          expiresAt: invitationExpiresAt(now),
+        },
+        select: INVITATION_ROW_SELECT,
+      });
+      return { created, error: null } as const;
+    });
+
+    if (!outcome.created) {
+      return { ok: false, error: outcome.error };
+    }
+    return { ok: true, invitation: toInvitationDto(outcome.created, now), token };
+  } catch (error) {
+    console.error("[INVITATIONS/REGENERATE] Failed to resend invitation:", error);
     return { ok: false, error: "invitations.errors.unknown" };
   }
 }

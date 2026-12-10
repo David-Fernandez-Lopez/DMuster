@@ -217,7 +217,10 @@
         "OPTIONAL_ONCE": "Opcional esta vez",
         "ALWAYS_OPTIONAL": "Siempre opcional",
         "REQUIRED_ONCE": "Imprescindible esta vez"
-      }
+      },
+      "inviteExisting": "Ya tienen cuenta",
+      "inviteByLink": "Invitar con un enlace",
+      "inviteByLinkHelp": "Para quien aún no está en DMuster: copia el enlace y envíaselo. Caduca en 7 días."
     },
     "requirements": {
       "hint": "Los opcionales no bloquean el día; solo suman al mínimo.",
@@ -624,7 +627,7 @@
     "status": {
       "pending": "Pendiente",
       "accepted": "Aceptada",
-      "revoked": "Revocada",
+      "revoked": "Cancelada",
       "expired": "Caducada"
     },
     "accept": {
@@ -659,14 +662,20 @@
       "expired": "Este enlace de invitación ha caducado.",
       "revoked": "Este enlace de invitación ha sido revocado.",
       "issuerNoLongerDm": "Quien te invitó ya no es máster de esa campaña. Pide un enlace nuevo a un máster actual.",
-      "unknown": "Algo ha ido mal. Inténtalo de nuevo."
+      "unknown": "Algo ha ido mal. Inténtalo de nuevo.",
+      "archived": "Una campaña archivada no admite invitaciones."
     },
     "withoutCampaign": "Sin campaña",
     "pending": "Pendientes",
     "acceptedGroup": "Aceptadas",
-    "closed": "Caducadas y revocadas",
+    "closed": "Caducadas y canceladas",
     "expiresToday": "Caduca hoy",
-    "expiresTomorrow": "Caduca mañana"
+    "expiresTomorrow": "Caduca mañana",
+    "profileHelp": "Aquí ves todo lo que has enviado e invitas a quien aún no tiene mesa. Para invitar a una campaña, hazlo desde su pestaña Jugadores.",
+    "linkLabel": "Enlace de invitación",
+    "acceptedBy": "Aceptada · {{name}}",
+    "invitedBy": "Enviada por {{name}}",
+    "newLinkTitle": "Enlace nuevo"
   },
   "passwordReset": {
     "backToLogin": "Volver a iniciar sesión",
@@ -1415,14 +1424,14 @@
       "action": "Quitar festivo"
     },
     "revokeInvitation": {
-      "title": "¿Revocar la invitación a {{email}}?",
+      "title": "¿Cancelar la invitación a {{email}}?",
       "impact": "El enlace deja de funcionar.",
-      "action": "Revocar invitación"
+      "action": "Cancelar invitación"
     },
     "regenerateInvitation": {
-      "title": "¿Generar un enlace nuevo para {{email}}?",
-      "impact": "El anterior deja de funcionar.",
-      "action": "Generar enlace nuevo"
+      "title": "¿Reenviar la invitación a {{email}}?",
+      "impact": "Se crea un enlace nuevo y el anterior deja de funcionar.",
+      "action": "Reenviar"
     },
     "cancelSession": {
       "title": "¿Cancelar la partida del {{date}}?",
