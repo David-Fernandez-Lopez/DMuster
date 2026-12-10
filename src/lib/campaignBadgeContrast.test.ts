@@ -50,7 +50,7 @@ function tagContrast(colour: string, theme: Theme): number {
 }
 
 /**
- * The twelve `--campaign-N` colours of one colour-blind block of the stylesheet.
+ * The `--campaign-N` colours of one colour-blind block of the stylesheet.
  *
  * @param {string} mode - The `data-color-vision` value.
  * @returns {Record<Theme, string>[]} Light and dark colour per slot.
@@ -75,7 +75,7 @@ describe("the circle badge's tag", () => {
 
     it.each(["protan", "deutan", "tritan"])("reads at 4.5:1 on every slot of the %s table", (mode) => {
       const palette = readPalette(mode);
-      expect(palette).toHaveLength(12);
+      expect(palette).toHaveLength(PALETTE.length);
       const low = palette.map((entry, slot) => ({ slot, ratio: tagContrast(entry[theme], theme) })).filter(({ ratio }) => ratio < 4.5);
       expect(low).toEqual([]);
     });

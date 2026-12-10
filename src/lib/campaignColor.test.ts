@@ -32,8 +32,8 @@ function minDistance(theme: "light" | "dark", count: number, vision: Vision): nu
 }
 
 describe("PALETTE quality", () => {
-  it("has twelve colours the picker offers", () => {
-    expect(PALETTE_SIZE).toBe(12);
+  it("has eighteen colours the picker offers", () => {
+    expect(PALETTE_SIZE).toBe(18);
     expect(PICKER_SLOT_COUNT).toBe(PALETTE_SIZE);
   });
 
@@ -46,6 +46,12 @@ describe("PALETTE quality", () => {
       }
     });
 
+    it.each([14, 16, 18])("keeps the first %i slots apart under every vision (extension floor)", (count) => {
+      for (const vision of VISIONS) {
+        expect(minDistance(theme, count, vision)).toBeGreaterThanOrEqual(0.05);
+      }
+    });
+
     it("keeps every colour at least 3:1 against the card background (WCAG 1.4.11)", () => {
       for (const entry of PALETTE) {
         expect(contrastRatio(entry[theme], BACKGROUND[theme])).toBeGreaterThanOrEqual(3);
@@ -54,16 +60,35 @@ describe("PALETTE quality", () => {
   });
 });
 
+describe("the original twelve slots", () => {
+  it("keep their colour, so existing campaigns look the same (RW-36)", () => {
+    expect(PALETTE.slice(0, 12).map((entry) => `${entry.light} | ${entry.dark}`)).toEqual([
+      "oklch(0.63 0.173 261.6) | oklch(0.62 0.19 292.2)",
+      "oklch(0.4 0.077 64.3) | oklch(0.883 0.19 197.6)",
+      "oklch(0.63 0.128 98.5) | oklch(0.86 0.177 102.1)",
+      "oklch(0.464 0.153 237.4) | oklch(0.703 0.126 27.9)",
+      "oklch(0.563 0.099 24.1) | oklch(0.763 0.143 274.2)",
+      "oklch(0.55 0.176 309.4) | oklch(0.62 0.121 71.7)",
+      "oklch(0.63 0.071 281.3) | oklch(0.809 0.17 40.2)",
+      "oklch(0.476 0.115 358.2) | oklch(0.62 0.18 0.6)",
+      "oklch(0.504 0.154 116.2) | oklch(0.749 0.165 112)",
+      "oklch(0.4 0.171 345) | oklch(0.802 0.11 182.2)",
+      "oklch(0.4 0.125 280.3) | oklch(0.9 0.095 145.6)",
+      "oklch(0.556 0.172 191.8) | oklch(0.66 0.108 253.5)",
+    ]);
+  });
+});
+
 describe("campaignColor / campaignTint", () => {
-  it("reads a per-vision variable, falling back to the table, for slots 0–11", () => {
+  it("reads a per-vision variable, falling back to the table, for slots 0–17", () => {
     expect(campaignColor(3)).toBe(
       `var(--campaign-3, light-dark(${PALETTE[3].light}, ${PALETTE[3].dark}))`,
     );
   });
 
-  it("falls back to a generated colour from slot 12 on", () => {
-    expect(campaignColor(12)).toMatch(/^light-dark\(oklch\(.+\), oklch\(.+\)\)$/);
-    expect(campaignColor(12)).not.toContain("var(");
+  it("falls back to a generated colour from slot 18 on", () => {
+    expect(campaignColor(18)).toMatch(/^light-dark\(oklch\(.+\), oklch\(.+\)\)$/);
+    expect(campaignColor(18)).not.toContain("var(");
   });
 
   it("differs from slot to slot, fallback included", () => {

@@ -143,15 +143,17 @@ A player may have a **character** (`Character`) in each campaign they play, and 
 ### Campaign colour
 
 Each campaign has its own colour, stored as a **palette slot** (`Campaign.colorSlot`, an integer; the
-slot maps to an OKLCH colour with light and dark variants in `src/lib/campaignColor.ts`). Slots 0–11 come from
+slot maps to an OKLCH colour with light and dark variants in `src/lib/campaignColor.ts`). Slots 0–17 come from
 a palette chosen by an optimiser, not by eye: the smallest distance between any two colours stays well
 above the distinguishable threshold under normal vision **and** under protanopia, deuteranopia and
 tritanopia (one player is colour-blind), and every colour keeps 3:1 contrast against the card background;
 `campaignColor.test.ts` recomputes those guarantees. A person with a colour-blind mode set (`protan`,
-`deutan` or `tritan`) gets a twelve-colour table tuned for that vision instead: `globals.css` declares
-`--campaign-0…11` in each type's `[data-color-vision]` block, `campaignColor()` reads the variable
+`deutan` or `tritan`) gets an eighteen-colour table tuned for that vision instead: `globals.css` declares
+`--campaign-0…17` in each type's `[data-color-vision]` block, `campaignColor()` reads the variable
 (falling back to the shared table, which `all` and no mode keep), and `campaignColorVision.test.ts`
-re-checks distances and contrast from the stylesheet. Slots from 12 up fall back to a generated colour
+re-checks distances and contrast from the stylesheet. Slots 0–11 are the original twelve and never change (campaigns keep their colour, a test pins them); 12–17 (RW-36) were
+searched as an extension (`scripts/design/searchCampaignPalette.ts`, review sheet `campaignPaletteSheet.ts`), so their floor is lower
+(ΔE ≥ 0.05, still clearly distinguishable; 0.06–0.09 for the first twelve) and the tag or name always travels with the colour. Slots from 18 up fall back to a generated colour
 without that guarantee. A new
 campaign comes with the smallest slot no other campaign uses preselected; its creator, or later a DM in Ajustes, may pick
 another, but never one another campaign holds (`campaigns.errors.colorTaken`; uniqueness is enforced by the
