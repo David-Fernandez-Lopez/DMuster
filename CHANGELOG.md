@@ -7,6 +7,24 @@ versions follow [SemVer](https://semver.org/).
 > intermediate commits (the merge of RW-01 and the one of CR-07) and never had a matching `package.json` or deployment.
 > After 0.5.0, the next published version is 0.8.0.
 
+## [1.0.0] - 2026-12-10
+
+The **final pass** of the rework (RW-35). No database migration. 1.0.0 is published once its criteria are met (the 0.11.0 migrations
+applied in production with a backup, and the colour-blind players' validation).
+
+### Added
+
+- **Fade under the navigation bar**: what scrolls up melts into the page ground before it passes the bar, at every width and in both
+  themes; anchors and keyboard focus stop below it.
+- Checks that keep the final pass honest: contrast in every colour-blind mode, text on the bare ground (never muted or brand ink), axe on
+  every screen, and the fade's geometry.
+
+### Changed
+
+- Statistics text that sat straight on the Pergamino ground now uses the ground ink.
+- Names next to a No are said kindly («Paola no puede», «Ana aún no ha respondido»), and several helps are shorter and one line.
+- «Editar campaña» became «Ajustes» in the texts that still named it.
+
 ## [0.11.0] - 2026-12-10
 
 The **backend row** of the rework (RW-30 to RW-34 and RW-36): where a session is played, named holidays, editable profile, invitations

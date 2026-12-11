@@ -71,7 +71,7 @@ export default function MeView({
         <Avatar name={name} initials={initials} size="md" />
         <div>
           <div className="text-body font-bold">{name}</div>
-          <div className="text-help text-ink-muted">
+          <div className="text-help text-ground-ink">
             {t("statistics.me.line", {
               count: stats.campaignCount,
               role: stats.isDm ? t("statistics.me.roleBoth") : t("statistics.me.rolePlayer"),
@@ -107,7 +107,7 @@ export default function MeView({
               />
             </p>
             {stats.streak ? (
-              <p className="text-ui text-ink-muted">
+              <p className="text-ui text-ground-ink">
                 <RichText
                   text={t("statistics.me.streak", {
                     weeks: t("statistics.units.week", { count: stats.streak.weeks }),

@@ -47,7 +47,8 @@
     position: relative;
   }
 
-  .papyrus-bg::before {
+  .papyrus-bg::before,
+  .dm-nav-fade {
     content: "";
     position: fixed;
     inset: 0;
@@ -74,5 +75,20 @@
       radial-gradient(circle calc(var(--papyrus-stain-scale) * 360px) at 57% 55%, var(--papyrus-stain-light) 0%, var(--papyrus-stain-light) 35%, var(--papyrus-stain-light-soft) 65%, transparent 88%),
       radial-gradient(circle calc(var(--papyrus-stain-scale) * 400px) at 48% 50%, var(--papyrus-stain-dark) 0%, var(--papyrus-stain-dark) 35%, var(--papyrus-stain-dark-soft) 65%, transparent 88%),
       radial-gradient(circle calc(var(--papyrus-stain-scale) * 320px) at 52% 52%, var(--papyrus-stain-light) 0%, var(--papyrus-stain-light) 35%, var(--papyrus-stain-light-soft) 65%, transparent 88%);
+  }
+
+  /*
+   * The fade under the navigation bar (RW-35): a second, fixed copy of the ground above, painted over the content and under the
+   * bar (the Panel is z-5, the bar z-10, toasts z-20) and masked so it is fully opaque down to the bar's bottom edge and clears
+   * over the next `--nav-fade`. What scrolls up therefore melts into the ground as it nears the bar and is gone before it passes
+   * it, in both themes: being the same gradients at the same fixed origin, the stains and the grain line up with the real ground
+   * and the layer is invisible wherever nothing is under it. It is composited once and never repaints on scroll. `--nav-bottom`
+   * and `--nav-fade` live in globals.css; the page's own top padding (24 px at least, `py-6`) is never under the gradient at rest.
+   */
+  .dm-nav-fade {
+    z-index: 4;
+    background-color: var(--color-bg);
+    -webkit-mask-image: linear-gradient(to bottom, #000 var(--nav-bottom), transparent calc(var(--nav-bottom) + var(--nav-fade)));
+    mask-image: linear-gradient(to bottom, #000 var(--nav-bottom), transparent calc(var(--nav-bottom) + var(--nav-fade)));
   }
 }

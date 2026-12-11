@@ -15,7 +15,7 @@ async function expectAccessible(page: Page, name: string): Promise<void> {
 }
 
 /** Creates an invitation as Paola and returns its path. */
-async function invite(browser: Browser, email: string, withCampaign: boolean): Promise<string> {
+async function invite(browser: Browser, email: string, withCampaign: boolean): Promise<{ path: string; id: string }> {
   const context = await browser.newContext({ storageState: storageStatePath("paola") });
   try {
     const page = await context.newPage();
@@ -25,7 +25,18 @@ async function invite(browser: Browser, email: string, withCampaign: boolean): P
       data: withCampaign ? { email, campaignId: href!.split("/").pop(), role: "PLAYER" } : { email },
     });
     expect(response.ok()).toBe(true);
-    return new URL((await response.json()).data.url).pathname;
+    const { url, invitation } = (await response.json()).data;
+    return { path: new URL(url).pathname, id: invitation.id };
+  } finally {
+    await context.close();
+  }
+}
+
+/** Cancels an invitation again, so a screenshot test leaves Academia's list as it found it (campaign-invitations counts its pending ones). */
+async function revoke(browser: Browser, id: string): Promise<void> {
+  const context = await browser.newContext({ storageState: storageStatePath("paola") });
+  try {
+    expect((await context.request.delete(`/api/invitations/${id}`)).ok()).toBe(true);
   } finally {
     await context.close();
   }
@@ -49,7 +60,7 @@ test("a wrong sign-in says so, marks the password and keeps the email", async ({
 for (const colorScheme of ["dark", "light"] as const) {
   test(`${colorScheme}: login, a dead link and an invitation fit and pass axe`, async ({ page, browser }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-    const path = await invite(browser, `shot-${colorScheme}@e2e.test`, true);
+    const { path, id } = await invite(browser, `shot-${colorScheme}@e2e.test`, true);
     for (const [name, url, heading] of [
       ["login", "/login", "DMuster"],
       ["dead", "/invite/not-a-token", "DMuster"],
@@ -62,11 +73,12 @@ for (const colorScheme of ["dark", "light"] as const) {
     }
     await page.setViewportSize({ width: 320, height: 700 });
     await expectAccessible(page, "invite-320");
+    await revoke(browser, id);
   });
 }
 
 test("accepting names the table, flags the wrong field and signs in", async ({ page, browser }) => {
-  const path = await invite(browser, "irene@e2e.test", true);
+  const { path } = await invite(browser, "irene@e2e.test", true);
   await page.goto(path);
   await expect(page.getByText("Paola te invita a su mesa")).toBeVisible({ timeout: 90_000 });
   await expect(page.getByText("Pathfinder 2e Remaster · 4 jugadores ya en la mesa")).toBeVisible();
@@ -97,7 +109,9 @@ test("accepting names the table, flags the wrong field and signs in", async ({ p
 });
 
 test("an invitation without a campaign invites to the app", async ({ page, browser }) => {
-  await page.goto(await invite(browser, "solo@e2e.test", false));
+  const { path, id } = await invite(browser, "solo@e2e.test", false);
+  await page.goto(path);
   await expect(page.getByText("Paola te invita a DMuster")).toBeVisible({ timeout: 90_000 });
   await expect(page.getByRole("button", { name: "Crear cuenta" })).toBeVisible();
+  await revoke(browser, id);
 });

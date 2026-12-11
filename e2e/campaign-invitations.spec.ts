@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { test, expect, type Browser, type Page } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
 import { storageStatePath } from "./env";
 
@@ -108,7 +108,7 @@ test("an accepted invitation shows who joined, and the profile only makes invita
     await page.goto("/profile");
     await expect(page.getByRole("heading", { name: "Invitaciones" })).toBeVisible({ timeout: 90_000 });
     await expect(page.getByLabel("Campaña")).toHaveCount(0);
-    await expect(page.getByText("hazlo desde su pestaña Jugadores")).toBeVisible();
+    await expect(page.getByText("usa su pestaña Jugadores")).toBeVisible();
   } finally {
     // She leaves the table again: other specs count Academia's players.
     if (joinedId) await page.request.delete(`/api${base}/players`, { data: { userId: joinedId } });

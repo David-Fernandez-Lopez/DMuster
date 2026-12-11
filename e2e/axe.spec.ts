@@ -2,7 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Page } from "@playwright/test";
 
 import { type E2eUser, storageStatePath } from "./env";
-import { APP_ROUTES, PUBLIC_ROUTES } from "./routes";
+import { campaignPath } from "./campaigns";
+import { APP_ROUTES, CAMPAIGN_TABS, EXTRA_APP_ROUTES, PUBLIC_ROUTES } from "./routes";
 
 /**
  * Violations that exist today, recorded when the suite was added (RW-02) so the
@@ -54,6 +55,27 @@ for (const colorScheme of ["dark", "light"] as const) {
           expect(await newBlockingViolations(page, route, colorScheme)).toEqual([]);
         });
       }
+
+      // RW-35 · the screens outside the main navigation: holidays, new campaign, one campaign's sheet and tabs, and its statistics.
+      test("the other screens have no serious or critical violations", async ({ page }) => {
+        test.setTimeout(300_000);
+        const base = await campaignPath(page, "Academia");
+        const id = base.split("/").pop();
+        const routes = [
+          ...EXTRA_APP_ROUTES,
+          ...CAMPAIGN_TABS.map((tab) => `${base}${tab}`),
+          `/statistics/campaigns/${id}`,
+        ];
+        const found: string[] = [];
+        for (const route of routes) {
+          const response = await page.goto(route);
+          // A screen that is not for this person (settings for a player) answers 404: nothing to check there.
+          if (response && response.status() === 404) continue;
+          await page.waitForLoadState("networkidle");
+          for (const line of await newBlockingViolations(page, route, colorScheme)) found.push(`${route}: ${line}`);
+        }
+        expect(found).toEqual([]);
+      });
     });
   }
 }

@@ -6,8 +6,8 @@ interface ProfileCardProps {
 }
 
 /**
- * One of the four cards of the profile (RW-26): a heading and its body. `scroll-mt` keeps the heading clear of the sticky
- * navigation bar when the index jumps to it.
+ * One of the four cards of the profile (RW-26): a heading and its body. The index's jump stops clear of the sticky
+ * navigation bar and its fade through the page's `scroll-padding-top` (globals.css, RW-35).
  *
  * @param {ProfileCardProps} props
  * @returns {JSX.Element}
@@ -17,7 +17,7 @@ export default function ProfileCard({ id, title, children }: ProfileCardProps) {
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="flex scroll-mt-24 flex-col gap-3 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4"
+      className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4"
     >
       <h2 id={`${id}-title`} className="font-display text-section font-semibold text-ink">
         {title}
