@@ -70,7 +70,7 @@ export function sessionRange(
 }
 
 /**
- * Who is coming to the next session and who is missing: «Juegan 5 · Sergio dijo que no · Marcos no ha respondido».
+ * Who is coming to the next session and who is missing: «Juegan 5 · Sergio no puede · Marcos aún no ha respondido».
  *
  * @param {{ name: string; status: PlayerStatusValue; isAttending: boolean }[]} members - Every member of the campaign.
  * @param {Translate} t - The translator.

@@ -122,11 +122,16 @@ database is never touched. `npm run e2e:db:down` removes the container.
 - `E2E_SKIP_DB=1 npx playwright test` reuses the current e2e database (faster while iterating).
 - The axe test fails on any `serious` or `critical` violation. Violations that already existed
   when it was added are listed, per theme and route, in `KNOWN_VIOLATIONS` (`e2e/axe.spec.ts`),
-  each with the ticket that fixes it; remove an entry as soon as that ticket lands.
+  each with the ticket that fixes it; remove an entry as soon as that ticket lands (the list is empty since
+  RW-35). `axe-color-vision.spec.ts` re-checks contrast in each colour-blind mode and `ground-text.spec.ts` that
+  no `ink-muted` or `brand` text sits on the bare ground.
 - `npm run shots -- <route> [--as paola|ana|none]` writes 7 full-page captures to
   `artifacts/shots/<route>/`: 390 and 1280 px in Bosque (dark) and Pergamino (light), plus 390 px
   Bosque under protanopia, deuteranopia and tritanopia simulations (Machado 2009, the same
   matrices as the palette tests). It starts the e2e database and server if they are not running.
+  `--all` captures every route (into `artifacts/shots/rw35/`, no route needed), `--modes` adds the four
+  colour-blind palettes in Pergamino and `--scrolled` a viewport scrolled 300 px (where the fade under the
+  navigation bar shows).
 
 ## Environment
 

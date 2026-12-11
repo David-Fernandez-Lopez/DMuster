@@ -24,7 +24,7 @@ export default function RichText({ text }: { text: string }) {
     }
     nodes.push(
       match[1] === "big" ? (
-        <b key={`b${index}`} className="font-display text-figure text-brand">
+        <b key={`b${index}`} className="font-display text-figure text-ground-ink">
           {match[2]}
         </b>
       ) : match[1] === "approx" ? (

@@ -398,6 +398,26 @@
   }
 }
 
+/*
+ * The navigation bar's bottom edge and the width of the fade under it (RW-35, `.dm-nav-fade` in papyrus.css): the bar is 60 px high
+ * and, from `xl`, sits 12 px below the top. `e2e/nav-fade.spec.ts` checks the first against the real bar. Anchors and keyboard focus
+ * stop below the fade, so a target is never left under it.
+ */
+:root {
+  --nav-bottom: 60px;
+  --nav-fade: 24px;
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --nav-bottom: 72px;
+  }
+}
+
+:root:has([data-nav-fade]) {
+  scroll-padding-top: calc(var(--nav-bottom) + var(--nav-fade) + 8px);
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-ink);

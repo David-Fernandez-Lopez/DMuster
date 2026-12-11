@@ -85,7 +85,7 @@ export default async function CampaignPlayersPage({
         One list card on a phone; from `lg` each person gets their own card, two to a row and all the same height. A DM's
         stands out (brand tint and, as a card, a thicker brand edge) on top of the word «Máster».
       */}
-      <ul className="-mt-2 rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4 lg:grid lg:auto-rows-fr lg:grid-cols-2 lg:gap-3 lg:border-0 lg:bg-transparent lg:px-0 [&>li[data-highlight]]:-mx-4 [&>li[data-highlight]]:bg-brand-soft [&>li[data-highlight]]:px-4 lg:[&>li]:flex lg:[&>li]:flex-col lg:[&>li]:justify-center lg:[&>li]:rounded-[var(--radius-card)] lg:[&>li]:border lg:[&>li]:border-border lg:[&>li]:px-4 lg:[&>li:not([data-highlight])]:bg-bg-elevated lg:[&>li:last-child]:border-b-[1px] lg:[&>li[data-highlight]]:mx-0 lg:[&>li[data-highlight]]:border-2 lg:[&>li[data-highlight]]:border-brand">
+      <ul data-table-list className="-mt-2 rounded-[var(--radius-card)] border border-border bg-bg-elevated px-4 lg:grid lg:auto-rows-fr lg:grid-cols-2 lg:gap-3 lg:border-0 lg:bg-transparent lg:px-0 [&>li[data-highlight]]:-mx-4 [&>li[data-highlight]]:bg-brand-soft [&>li[data-highlight]]:px-4 lg:[&>li]:flex lg:[&>li]:flex-col lg:[&>li]:justify-center lg:[&>li]:rounded-[var(--radius-card)] lg:[&>li]:border lg:[&>li]:border-border lg:[&>li]:px-4 lg:[&>li:not([data-highlight])]:bg-bg-elevated lg:[&>li:last-child]:border-b-[1px] lg:[&>li[data-highlight]]:mx-0 lg:[&>li[data-highlight]]:border-2 lg:[&>li[data-highlight]]:border-brand">
         {/* DMs first, then by name (the list already comes by name). */}
         {[...members]
           .sort((a, b) => Number(b.role === CampaignRole.DM) - Number(a.role === CampaignRole.DM))

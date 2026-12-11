@@ -11,6 +11,14 @@
  * (scripts/e2e-db.sh) and the dev server on port 3100 if they are not already
  * up, and stops whatever it started. Signs in as Paola (DM) unless --as says
  * otherwise; `--as none` captures signed out (for /login).
+ *
+ * RW-35 adds three flags:
+ *   - `--all` captures every route of the app (the main screens, the extras, Academia's tabs and its statistics sheet, and the
+ *     signed-out ones) into artifacts/shots/rw35/<route-slug>/ instead of one route; no route argument is needed.
+ *   - `--modes` adds four 390 px captures in Pergamino with `data-color-vision` set to protan, deutan, tritan and all, each
+ *     under its own simulation (`all` has none).
+ *   - `--scrolled` adds a viewport capture of the page scrolled by 300 px, at 390 and 1280 in both themes, which is where the
+ *     fade under the navigation bar shows.
  */
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync } from "node:fs";
@@ -34,21 +42,34 @@ const SIMULATIONS = [
   { vision: "tritanopia", label: "tritan" },
 ] as const;
 
+/** What the command line asked for. */
+interface Args {
+  routes: string[] | "all";
+  user: E2eUser | null;
+  modes: boolean;
+  scrolled: boolean;
+}
+
 /**
- * Parses `<route> [--as paola|ana|none]` from the command line.
+ * Parses `<route> [--as paola|ana|none] [--all] [--modes] [--scrolled]` from the command line.
  *
  * @param {string[]} args - process.argv without node and the script.
- * @returns {{ route: string, user: E2eUser | null }} Route to capture and who signs in.
+ * @returns {Args} Routes to capture, who signs in and the extra captures.
  * @throws {Error} On a missing route or an unknown user.
  */
-function parseArgs(args: string[]): { route: string; user: E2eUser | null } {
+function parseArgs(args: string[]): Args {
+  const all = args.includes("--all");
   const route = args.find((a) => a.startsWith("/"));
-  if (!route) throw new Error("Usage: npm run shots -- <route> [--as paola|ana|none]");
+  if (!route && !all) throw new Error("Usage: npm run shots -- <route> [--as paola|ana|none] [--all] [--modes] [--scrolled]");
   const asIndex = args.indexOf("--as");
   const who = asIndex >= 0 ? args[asIndex + 1] : "paola";
-  if (who === "none") return { route, user: null };
-  if (!(who in E2E_USERS)) throw new Error(`Unknown user "${who}" (paola, ana or none).`);
-  return { route, user: who as E2eUser };
+  if (who !== "none" && !(who in E2E_USERS)) throw new Error(`Unknown user "${who}" (paola, ana or none).`);
+  return {
+    routes: all ? "all" : [route!],
+    user: who === "none" ? null : (who as E2eUser),
+    modes: args.includes("--modes"),
+    scrolled: args.includes("--scrolled"),
+  };
 }
 
 /**
@@ -134,16 +155,38 @@ async function openContext(
   return context;
 }
 
+/** The colour-blind palettes the `--modes` captures show, with the simulation each one is seen through (`all` has none). */
+const MODES = [
+  { mode: "protan", vision: "protanopia" },
+  { mode: "deutan", vision: "deuteranopia" },
+  { mode: "tritan", vision: "tritanopia" },
+  { mode: "all", vision: undefined },
+] as const;
+
+/** Screens the signed-in `--all` run visits besides Academia's own. */
+const ALL_ROUTES = [
+  "/",
+  "/availability",
+  "/sessions",
+  "/campaigns",
+  "/campaigns/new",
+  "/holidays",
+  "/profile",
+  "/statistics/group",
+  "/statistics/me",
+  "/statistics/campaigns",
+];
+
+/** Screens that need no session. */
+const PUBLIC_ROUTES = ["/login", "/forgot-password", "/invite/not-a-token"];
+
 /**
- * Entry point: captures the 4 theme/width shots and the 3 simulations.
+ * Entry point: captures the 4 theme/width shots and the 3 simulations of each route, plus the RW-35 extras on request.
  *
  * @throws {Error} On bad arguments or when the stack cannot start.
  */
 async function main(): Promise<void> {
-  const { route, user } = parseArgs(process.argv.slice(2));
-  const slug = route === "/" ? "home" : route.replace(/^\//, "").replace(/[^a-zA-Z0-9]+/g, "-");
-  const outDir = path.join("artifacts", "shots", slug);
-  mkdirSync(outDir, { recursive: true });
+  const { routes, user, modes, scrolled } = parseArgs(process.argv.slice(2));
 
   const server = await ensureStack();
   const browser = await chromium.launch();
@@ -157,10 +200,14 @@ async function main(): Promise<void> {
       await context.close();
     }
 
-    const capture = async (width: number, theme: string, file: string, vision?: keyof typeof MACHADO) => {
-      const context = await openContext(browser, width, theme, state);
+    const slugOf = (route: string) => (route === "/" ? "home" : route.replace(/^\//, "").replace(/[^a-zA-Z0-9]+/g, "-"));
+
+    /** Opens a page of the route in a fresh context and settles it. */
+    const open = async (route: string, width: number, theme: string, signedIn: boolean, vision?: keyof typeof MACHADO, mode?: string) => {
+      const context = await openContext(browser, width, theme, signedIn ? state : undefined);
       const page = await context.newPage();
       await page.goto(`${E2E_BASE_URL}${route}`, { waitUntil: "networkidle" });
+      if (mode) await page.evaluate((value) => document.documentElement.setAttribute("data-color-vision", value), mode);
       if (vision) {
         await page.evaluate((markup) => {
           document.body.insertAdjacentHTML("beforeend", markup);
@@ -171,22 +218,73 @@ async function main(): Promise<void> {
       await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
       // Lets fonts and the theme settle before capturing.
       await page.evaluate(() => document.fonts.ready);
-      // Grows the viewport to the whole page instead of `fullPage`, which would
-      // leave the fixed background only one viewport tall.
-      const height = await page.evaluate(() => document.documentElement.scrollHeight);
-      await page.setViewportSize({ width, height });
+      return { context, page };
+    };
+
+    const capture = async (
+      outDir: string,
+      route: string,
+      signedIn: boolean,
+      width: number,
+      theme: string,
+      file: string,
+      options: { vision?: keyof typeof MACHADO; mode?: string; scrollBy?: number } = {},
+    ) => {
+      const { context, page } = await open(route, width, theme, signedIn, options.vision, options.mode);
+      if (options.scrollBy) {
+        // The viewport as it is: scrolled, to show what the fade under the bar does with the content.
+        await page.evaluate((y) => window.scrollTo(0, y), options.scrollBy);
+        await page.waitForTimeout(300);
+      } else {
+        // Grows the viewport to the whole page instead of `fullPage`, which would
+        // leave the fixed background only one viewport tall.
+        const height = await page.evaluate(() => document.documentElement.scrollHeight);
+        await page.setViewportSize({ width, height });
+      }
       await page.screenshot({ path: path.join(outDir, file) });
       await context.close();
       console.log(`[SHOTS] ${path.join(outDir, file)}`);
     };
 
-    for (const width of WIDTHS) {
-      for (const { theme, label } of THEMES) {
-        await capture(width, theme, `${width}-${label}.png`);
+    /** Every capture of one route. */
+    const captureRoute = async (outDir: string, route: string, signedIn: boolean) => {
+      mkdirSync(outDir, { recursive: true });
+      for (const width of WIDTHS) {
+        for (const { theme, label } of THEMES) {
+          await capture(outDir, route, signedIn, width, theme, `${width}-${label}.png`);
+        }
       }
-    }
-    for (const { vision, label } of SIMULATIONS) {
-      await capture(390, "dark", `390-bosque-${label}.png`, vision);
+      for (const { vision, label } of SIMULATIONS) {
+        await capture(outDir, route, signedIn, 390, "dark", `390-bosque-${label}.png`, { vision });
+      }
+      if (modes) {
+        for (const { mode, vision } of MODES) {
+          await capture(outDir, route, signedIn, 390, "light", `390-pergamino-modo-${mode}.png`, { mode, vision });
+        }
+      }
+      if (scrolled && signedIn) {
+        for (const width of WIDTHS) {
+          for (const { theme, label } of THEMES) {
+            await capture(outDir, route, signedIn, width, theme, `${width}-${label}-scrolled.png`, { scrollBy: 300 });
+          }
+        }
+      }
+    };
+
+    if (routes === "all") {
+      if (!user) throw new Error("--all needs a signed-in user (the default, paola).");
+      const base = path.join("artifacts", "shots", "rw35");
+      // Academia's address, read from its card in «Mis campañas».
+      const { context, page } = await open("/campaigns", 1280, "dark", true);
+      const href = await page.locator("main a").filter({ hasText: /^Academia$/ }).first().getAttribute("href");
+      await context.close();
+      if (!href) throw new Error("Academia is not in «Mis campañas»: is the e2e database seeded?");
+      const academia = [href, `${href}/players`, `${href}/rolls`, `${href}/settings`, `/statistics/campaigns/${href.split("/").pop()}`];
+      for (const route of [...ALL_ROUTES, ...academia]) await captureRoute(path.join(base, slugOf(route)), route, true);
+      for (const route of PUBLIC_ROUTES) await captureRoute(path.join(base, slugOf(route)), route, false);
+    } else {
+      const route = routes[0];
+      await captureRoute(path.join("artifacts", "shots", slugOf(route)), route, user !== null);
     }
   } finally {
     await browser.close();

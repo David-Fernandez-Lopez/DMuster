@@ -30,7 +30,7 @@ export default async function NewCampaignPage() {
     <main className="mx-auto w-full max-w-form flex-1 px-6 py-8">
       <Link
         href="/campaigns"
-        className="inline-flex items-center gap-1 text-ui font-semibold text-brand hover:underline"
+        className="inline-flex items-center gap-1 text-ui font-semibold text-ground-ink hover:underline"
       >
         <Icon name="arrow-left" />
         {t("campaigns.title")}

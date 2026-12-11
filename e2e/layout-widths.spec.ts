@@ -53,9 +53,9 @@ test.describe("page widths", () => {
 
     await page.goto(players);
     expect(await mainWidth(page)).toBe(WIDTHS.wide);
-    expect(await columns("[data-tab-content] ul > li")).toBe(2);
+    expect(await columns("[data-tab-content] [data-table-list] > li")).toBe(2);
     // Every person's card is the same height, the DM's included, and each one closes its bottom edge.
-    const cards = await page.locator("[data-tab-content] ul > li").evaluateAll((nodes) =>
+    const cards = await page.locator("[data-tab-content] [data-table-list] > li").evaluateAll((nodes) =>
       nodes.map((node) => ({
         height: Math.round(node.getBoundingClientRect().height),
         bottom: getComputedStyle(node).borderBottomWidth,

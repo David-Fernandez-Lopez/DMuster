@@ -124,11 +124,11 @@ export default function CampaignView({
           <CampaignBadge labelled tag={campaign?.tag ?? ""} colorSlot={campaign?.colorSlot ?? 0} size="md" />
           <h2 className="font-display text-section font-semibold">{campaign?.name}</h2>
         </div>
-        <div className="text-help text-ink-muted">
+        <div className="text-help text-ground-ink">
           {t("statistics.campaign.meta", { dms: dmNames, count: stats.members.length })}
         </div>
         {stats.archived ? (
-          <p className="text-ui italic leading-[1.6] text-ink-muted">
+          <p className="text-ui italic leading-[1.6] text-ground-ink">
             {t("statistics.campaign.archivedNote")}
           </p>
         ) : null}
@@ -347,7 +347,7 @@ export default function CampaignView({
                 {STATES.map((state) => (
                   <span
                     key={state}
-                    className="flex items-center gap-1 text-label font-bold text-ink-muted"
+                    className="flex items-center gap-1 text-label font-bold text-ground-ink"
                   >
                     <span
                       aria-hidden="true"
@@ -359,7 +359,7 @@ export default function CampaignView({
                 ))}
               </div>
             </div>
-            <p className="mb-[10px] text-help leading-normal text-ink-muted">
+            <p className="mb-[10px] text-help leading-normal text-ground-ink">
               {t("statistics.campaign.reliabilityBlurb")}
             </p>
             <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,160px),1fr))] gap-2">
@@ -400,7 +400,7 @@ export default function CampaignView({
                 );
               })}
             </div>
-            <div className="mt-2 text-label text-ink-muted">{t("statistics.campaign.approx")}</div>
+            <div className="mt-2 text-label text-ground-ink">{t("statistics.campaign.approx")}</div>
           </section>
         </>
       )}
