@@ -4,8 +4,9 @@ import { redirect } from "next/navigation";
 import CalendarFeedSection from "@/components/profile/CalendarFeedSection";
 import ChangePasswordForm from "@/components/profile/ChangePasswordForm";
 import CloseAllSessionsButton from "@/components/profile/CloseAllSessionsButton";
-import EditIdentityButton from "@/components/profile/EditIdentityButton";
 import ColorVisionSelector from "@/components/profile/ColorVisionSelector";
+import EditIdentityButton from "@/components/profile/EditIdentityButton";
+import FairySwitch from "@/components/profile/FairySwitch";
 import InvitationsSection from "@/components/profile/InvitationsSection";
 import LocaleSelector from "@/components/profile/LocaleSelector";
 import ProfileCard from "@/components/profile/ProfileCard";
@@ -92,6 +93,7 @@ export default async function ProfilePage() {
           <LocaleSelector />
           <ThemeSelector initialTheme={initialTheme} />
           <ColorVisionSelector initialValue={session.user.colorVision} />
+          <FairySwitch initialValue={session.user.fairyEnabled} />
         </ProfileCard>
 
         <ProfileCard id="calendario" title={t("profile.calendarFeed.title")}>

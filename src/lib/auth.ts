@@ -92,6 +92,7 @@ const {
           locale: user.locale,
           theme: user.theme,
           colorVision: user.colorVision,
+          fairyEnabled: user.fairyEnabled,
         };
       },
     }),
@@ -112,7 +113,7 @@ const {
      * the *raw* session row spread with the full user record (including the
      * password hash and the opaque session token) and returns whatever this
      * callback yields verbatim — so a clean object is built here to avoid
-     * leaking those fields. Exposes only id, name, email, image, initials, locale and theme.
+     * leaking those fields. Exposes only id, name, email, image, initials, locale, theme, colour vision and the fairy switch.
      */
     async session({ session, user }) {
       return {
@@ -126,6 +127,7 @@ const {
           locale: user.locale,
           theme: user.theme,
           colorVision: user.colorVision,
+          fairyEnabled: user.fairyEnabled,
         },
       };
     },

@@ -234,6 +234,8 @@ export default function CalendarBoard({
     <>
       <WoodFrame
         className="!p-2 md:!p-5"
+        fairyPerch="calendar-frame"
+        fairyPerchSide="top-right"
         header={
           <>
             {children}

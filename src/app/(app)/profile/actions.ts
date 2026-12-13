@@ -15,6 +15,7 @@ import {
   changePassword as changePasswordRequest,
   endAllSessions,
   updateUserColorVision,
+  updateUserFairy,
   updateUserIdentity,
   updateUserLocale,
   updateUserTheme,
@@ -118,6 +119,32 @@ export async function updateColorVision(value: unknown): Promise<ProfileActionSt
   }
 
   const result = await updateUserColorVision(session.user.id, value);
+  if (!result.ok) {
+    return { error: result.error };
+  }
+
+  revalidatePath("/", "layout");
+  return {};
+}
+
+/**
+ * Turns the companion fairy (FA-01) on or off for the current user (`User.fairyEnabled`). The layout reads it from the
+ * session, so it is revalidated: the next navigation must not bring back the cached fairy.
+ *
+ * @param {unknown} value - Candidate value from the client: a boolean.
+ * @returns {Promise<ProfileActionState>} An error key on failure, or empty on success.
+ */
+export async function updateFairy(value: unknown): Promise<ProfileActionState> {
+  const session = await auth();
+  if (!session?.user) {
+    redirect("/login");
+  }
+
+  if (typeof value !== "boolean") {
+    return { error: "profile.errors.updateFailed" };
+  }
+
+  const result = await updateUserFairy(session.user.id, value);
   if (!result.ok) {
     return { error: result.error };
   }

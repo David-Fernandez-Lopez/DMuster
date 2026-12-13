@@ -509,6 +509,10 @@
       "tritan": "Tritanopía",
       "all": "No lo sé"
     },
+    "fairy": {
+      "label": "Hada acompañante",
+      "hint": "Revolotea por la pantalla y se posa aquí y allá. Púlsala para espantarla un rato."
+    },
     "theme": {
       "label": "Tema",
       "light": "Pergamino",

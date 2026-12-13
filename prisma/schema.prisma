@@ -65,6 +65,10 @@ model User {
   // its X (2026 → hidden for good, on every device). Null = never closed. A later
   // year's chronicle is a different number, so it would show its own banner.
   cronicaDismissedYear Int?
+  // The companion fairy (FA-01) that flies around the authenticated screens and perches on
+  // landmarks. On by default; the «Hada acompañante» switch in /profile turns it off. Under
+  // prefers-reduced-motion it stays still by the logo whatever this says.
+  fairyEnabled       Boolean   @default(true)
   // Secret in the user's personal iCalendar subscription URL
   // (`/api/calendar/<token>.ics`). Null until they generate one from /profile.
   // Stored raw, unlike one-shot tokens (invitations, password resets), because

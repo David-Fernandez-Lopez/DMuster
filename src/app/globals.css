@@ -81,6 +81,16 @@
   --color-wood-ink: light-dark(#f3e6cf, #c9c3ad);
   --color-wood-muted: light-dark(#e9dcc6, #a49c84);
   --color-wood-rune: light-dark(#2e1f12, #0b0906);
+
+  /* The companion fairy (FA-01): a warm light, the same in every colour-blind mode (she carries no meaning, only charm).
+     The dark outline keeps her visible on Pergamino's pale cards; in Bosque the light does the work on the dark ground.
+     sprite.test.ts checks both. */
+  --color-fairy-light: light-dark(#ffffff, #ffffff);
+  --color-fairy-core: light-dark(#fff1c2, #fff3cf);
+  --color-fairy-rim: light-dark(#e8a838, #f2bd4f);
+  --color-fairy-wing: light-dark(#fffaf0, #f6f2e4);
+  --color-fairy-line: light-dark(#7a4a0c, #5a3a0a);
+  --color-fairy-halo: light-dark(#f3a51c, #ffd36b);
 }
 
 /*
@@ -829,5 +839,155 @@ body {
   to {
     grid-template-rows: 0fr;
     opacity: 0;
+  }
+}
+
+/*
+ * The companion fairy (FA-01, components/fairy/). One fixed element at z-index 15: over the navigation bar (10) so she
+ * can sit on the wordmark, under the ☰ menu and the toasts (20) and the top layer of ConfirmDialog. `fairyEngine.ts` moves
+ * it with `translate3d` (centred on the point by the negative margins) and sets `data-mode` and `data-heading`; nothing
+ * else of the page is touched. Only her body takes the pointer (a press shoos her), so she never blocks a page she
+ * flies over. The wings flap through four frames shown one at a time (`--frame`, a quarter of `--fairy-flap` each): slow
+ * at rest, fast in flight. Under reduced motion nothing moves: the level pose, no glow, no bob, and the engine never flies.
+ */
+.dm-fairy {
+  --fairy-size: 48px;
+  --fairy-flap: 900ms;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 15;
+  width: var(--fairy-size);
+  height: var(--fairy-size);
+  margin: calc(var(--fairy-size) / -2) 0 0 calc(var(--fairy-size) / -2);
+  pointer-events: none;
+  will-change: transform;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 300ms ease-out,
+    visibility 0s linear 0s;
+}
+.dm-fairy[data-small] {
+  --fairy-size: 32px;
+}
+.dm-fairy[data-mode="flying"],
+.dm-fairy[data-mode="following"],
+.dm-fairy[data-mode="wandering"],
+.dm-fairy[data-mode="hovering"],
+.dm-fairy[data-mode="leaving"] {
+  --fairy-flap: 320ms;
+}
+.dm-fairy[data-mode="hidden"],
+.dm-fairy[data-mode="away"] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms ease-out,
+    visibility 0s linear 300ms;
+}
+.dm-fairy-body {
+  position: absolute;
+  inset: 22%;
+  border-radius: 9999px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.dm-fairy[data-mode="hidden"] .dm-fairy-body,
+.dm-fairy[data-mode="away"] .dm-fairy-body,
+.dm-fairy[data-mode="leaving"] .dm-fairy-body {
+  pointer-events: none;
+}
+.dm-fairy-flip {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 160ms ease-out;
+}
+.dm-fairy[data-heading="-1"] .dm-fairy-flip {
+  transform: scaleX(-1);
+}
+.dm-fairy-frame {
+  opacity: 0;
+}
+.dm-fairy-frame[data-rest] {
+  opacity: 1;
+}
+.dm-fairy-px-light {
+  fill: var(--color-fairy-light);
+}
+.dm-fairy-px-core {
+  fill: var(--color-fairy-core);
+}
+.dm-fairy-px-rim {
+  fill: var(--color-fairy-rim);
+}
+.dm-fairy-px-wing {
+  fill: var(--color-fairy-wing);
+  fill-opacity: 0.9;
+}
+.dm-fairy-px-line {
+  fill: var(--color-fairy-line);
+}
+.dm-fairy-halo-stop {
+  stop-color: var(--color-fairy-halo);
+}
+.dm-fairy-halo {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dm-fairy-frame {
+    animation: dm-fairy-flap var(--fairy-flap, 900ms) linear infinite;
+    animation-delay: calc(var(--fairy-flap, 900ms) * var(--frame) / -4);
+  }
+  .dm-fairy-halo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dm-fairy-glow 2.4s ease-in-out infinite alternate;
+  }
+  .dm-fairy[data-mode="perched"] .dm-fairy-flip,
+  .dm-fairy[data-mode="hovering"] .dm-fairy-flip {
+    animation: dm-fairy-bob 1.8s ease-in-out infinite alternate;
+  }
+  .dm-fairy[data-heading="-1"][data-mode="perched"] .dm-fairy-flip,
+  .dm-fairy[data-heading="-1"][data-mode="hovering"] .dm-fairy-flip {
+    animation-name: dm-fairy-bob-flipped;
+  }
+}
+@keyframes dm-fairy-flap {
+  0%,
+  24.9% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes dm-fairy-glow {
+  from {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+@keyframes dm-fairy-bob {
+  from {
+    transform: translateY(-1.5px);
+  }
+  to {
+    transform: translateY(1.5px);
+  }
+}
+@keyframes dm-fairy-bob-flipped {
+  from {
+    transform: scaleX(-1) translateY(-1.5px);
+  }
+  to {
+    transform: scaleX(-1) translateY(1.5px);
   }
 }

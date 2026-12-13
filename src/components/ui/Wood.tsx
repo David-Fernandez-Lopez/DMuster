@@ -1,5 +1,7 @@
 import type { ElementType, ReactNode, Ref } from "react";
 
+import type { PerchSide } from "@/lib/fairy/perches";
+
 interface WoodProps {
   /** The element to render: a landmark such as `header` or `section`, or a plain `div`. */
   as?: ElementType;
@@ -11,6 +13,9 @@ interface WoodProps {
   id?: string;
   /** A ref to the element (React 19 passes it as a prop). */
   ref?: Ref<HTMLElement>;
+  /** Makes the piece a perch of the companion fairy (FA-01): its name, and where on its top edge she sits. */
+  fairyPerch?: string;
+  fairyPerchSide?: PerchSide;
 }
 
 /**
@@ -21,9 +26,24 @@ interface WoodProps {
  * @param {WoodProps} props
  * @returns {JSX.Element}
  */
-export default function Wood({ as: Tag = "div", groove = true, className = "", children, id, ref }: WoodProps) {
+export default function Wood({
+  as: Tag = "div",
+  groove = true,
+  className = "",
+  children,
+  id,
+  ref,
+  fairyPerch,
+  fairyPerchSide,
+}: WoodProps) {
   return (
-    <Tag id={id} ref={ref} className={`dm-wood ${groove ? "dm-groove" : ""} ${className}`}>
+    <Tag
+      id={id}
+      ref={ref}
+      className={`dm-wood ${groove ? "dm-groove" : ""} ${className}`}
+      data-fairy-perch={fairyPerch}
+      data-fairy-perch-side={fairyPerch ? fairyPerchSide : undefined}
+    >
       {children}
     </Tag>
   );

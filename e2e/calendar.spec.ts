@@ -57,7 +57,7 @@ test("the controls stay inside the wooden frame, however narrow", async ({ page 
     expect(button!.x + button!.width).toBeLessThanOrEqual(frame!.x + frame!.width - 4);
     expect(await overflow(page)).toBe(0);
     // «Hoy» and «Filtros» share a line; Lista / Mes has the next one.
-    const today = await page.getByRole("link", { name: "Hoy" }).filter({ visible: true }).boundingBox();
+    const today = await page.getByRole("link", { name: "Hoy", exact: true }).filter({ visible: true }).boundingBox();
     const views = await page.getByRole("group", { name: "Vista del calendario" }).boundingBox();
     expect(today!.y).toBe(button!.y);
     expect(Math.abs(today!.width - button!.width)).toBeLessThanOrEqual(1);

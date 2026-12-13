@@ -153,7 +153,9 @@ async function main(): Promise<void> {
     await prisma.$transaction(async (tx) => {
       const users = {} as Record<Person, string>;
       for (const [handle, name] of Object.entries(PEOPLE) as [Person, string][]) {
-        const user = await tx.user.create({ data: { name, email: `${handle}@e2e.test`, password } });
+        // The companion fairy (FA-01) flies at random: off for every seeded account, so the other specs and the screenshots stay
+        // deterministic. e2e/fairy.spec.ts switches it on for David, whom no other spec signs in as.
+        const user = await tx.user.create({ data: { name, email: `${handle}@e2e.test`, password, fairyEnabled: false } });
         users[handle] = user.id;
       }
 

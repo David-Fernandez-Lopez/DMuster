@@ -167,6 +167,31 @@ export async function updateUserColorVision(
   }
 }
 
+export type UpdateFairyResult = { ok: true } | { ok: false; error: string };
+
+/**
+ * Persists whether the companion fairy (FA-01) flies on this person's screens. Failures are logged server-side and
+ * returned as a friendly i18n error key rather than thrown.
+ *
+ * @param {string} userId - Id of the user whose preference is being updated.
+ * @param {boolean} fairyEnabled - True to show the fairy, false to hide it.
+ * @returns {Promise<UpdateFairyResult>} Success, or an error key (`profile.errors.updateFailed`).
+ */
+export async function updateUserFairy(userId: string, fairyEnabled: boolean): Promise<UpdateFairyResult> {
+  try {
+    await prisma.user.update({
+      where: { id: userId },
+      data: { fairyEnabled },
+      select: { id: true },
+    });
+
+    return { ok: true };
+  } catch (error) {
+    console.error("[PROFILE/UPDATE_FAIRY] Failed to update the fairy preference:", error);
+    return { ok: false, error: "profile.errors.updateFailed" };
+  }
+}
+
 export type UpdateIdentityResult = { ok: true } | { ok: false; error: string };
 
 /**

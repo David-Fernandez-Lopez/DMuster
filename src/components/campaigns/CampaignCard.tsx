@@ -35,6 +35,7 @@ export default function CampaignCard({ campaign, viewerId, today, locale, t }: C
   return (
     <li
       data-campaign={campaign.id}
+      data-fairy-perch={`campaign-${campaign.id}`}
       className={`relative flex items-start gap-3 rounded-[var(--radius-card)] border border-border p-4 focus-within:border-brand hover:border-brand ${
         archived ? "border-dashed" : "bg-bg-elevated"
       }`}
