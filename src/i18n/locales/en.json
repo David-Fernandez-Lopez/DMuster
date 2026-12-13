@@ -1174,7 +1174,9 @@
         "tiePa": "A tie at the top: ",
         "tiePc": ".",
         "barAria_one": "{{name}} ({{tag}}): {{count}} game",
-        "barAria_other": "{{name}} ({{tag}}): {{count}} games"
+        "barAria_other": "{{name}} ({{tag}}): {{count}} games",
+        "more_one": "and {{count}} more campaign",
+        "more_other": "and {{count}} more campaigns"
       },
       "streak": {
         "word_one": "week in a row",

@@ -321,7 +321,7 @@ and `/forgot-password` / `/reset-password/*` return 404). The same SMTP also **e
   in line from `md`) and are cleared by choosing «Todos»: no chips, except for the retired or fallen character one, which has no select. There is **no «Anotar» button**: each card's counts are «+» buttons that open the form with that player and kind, and that is how a roll is logged. The form asks who → what → skill (the player's most used first), its button
   naming the roll («Anotar crítico de Shallan»); date and time stay automatic. Arcs are managed in Ajustes (deleting one confirms). **Colour never travels alone**: `DiceKindPill` uses the `crit` / `fumble` tokens, with a star and a
   solid edge for a critical and a bolt, a dashed edge and hatching for a fumble.
-- **Crónica 2026** (`/cronica/2026`, opens 28-12): a yearly chronicle per player (handoff in `docs/cronica/`, local).
+- **Crónica 2026** (`/cronica/2026`, opens 29-12): a yearly chronicle per player (handoff in `docs/cronica/`, local).
   Pure screen logic in `src/lib/cronica/` (ported from the handoff, tested against its reference output); the year is
   built by `buildCronicaYear` (`year.ts`, pure) from `loadStatisticsData` + `loadStatRolls`, through
   `cronicaService.buildYear` (the only database access) and served at `GET /api/cronica/2026` (own data only).
@@ -331,7 +331,7 @@ and `/forgot-password` / `/reset-password/*` return 404). The same SMTP also **e
   Nothing that points at someone reaches it (No answers, cancellation causes, forced sessions). Its own fonts,
   palette and CSS Module live under `src/app/cronica/` and `src/components/cronica/`; it follows neither the app
   theme nor the colour-blind modes. **Opening by date** (`opening.ts`, pure rules in `phase.ts`): closed (404 in routes,
-  API and images) until `CRONICA_2026_OPENS_AT` (28-12-2026 Madrid); the **entry period** until
+  API and images) until `CRONICA_2026_OPENS_AT` (29-12-2026 Madrid); the **entry period** until
   `CRONICA_2026_CLOSES_AT` (1-02-2027) shows a banner on `/` and `/statistics` plus a "Crónica 2026" link beside the
   statistics title (`entryService.getCronicaEntry`: only people with a chronicle; the banner's X stores
   `User.cronicaDismissedYear`, so it stays closed on every device); afterwards the chronicle stays reachable by URL.
