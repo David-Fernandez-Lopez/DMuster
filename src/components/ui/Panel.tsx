@@ -75,7 +75,13 @@ export default function Panel({ title, subtitle, onClose, children }: PanelProps
           titleId={titleId}
           subtitle={subtitle}
           className="shrink-0 rounded-none"
-          actions={<Button variant="icon" icon="x" label={t("common.close")} onClick={onClose} className="shrink-0" />}
+          actions={
+            // A perch of the fairy (FA-03): she sits on the wood left of the ✕ while the panel is open; `.dm-fairy-seat`
+            // makes room for her only when she is on the page (globals.css).
+            <span className="dm-fairy-seat flex shrink-0" data-fairy-perch="panel" data-fairy-perch-side="start">
+              <Button variant="icon" icon="x" label={t("common.close")} onClick={onClose} className="shrink-0" />
+            </span>
+          }
         />
         <div className="min-h-0 flex-1 overflow-y-auto p-5">{children}</div>
       </div>

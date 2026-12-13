@@ -1041,6 +1041,13 @@ body {
     animation: dm-fade-in 150ms ease-out;
   }
 }
+/* A remark (FA-03) fades away on its own when its time is up. */
+.dm-fairy-quip {
+  transition: opacity 200ms ease-in;
+}
+.dm-fairy-quip[data-leaving] {
+  opacity: 0;
+}
 @keyframes dm-fairy-alert-bob {
   from {
     transform: translateY(0);
@@ -1057,5 +1064,90 @@ body {
   to {
     opacity: 1;
     transform: scale(1.25);
+  }
+}
+
+/*
+ * Nat on a panel (FA-03): she sits on its wooden header, left of the close button (`data-fairy-perch="panel"`). The room
+ * is made only while she is on the page, so the title is not cut short for whoever has her switched off.
+ */
+:root:has([data-fairy]) .dm-fairy-seat {
+  margin-inline-start: 3rem;
+}
+
+/*
+ * What she does while a remark says she does it (FA-03, `data-act`). «glow»: her whole body flares with golden light,
+ * pulsing, and her halo swells. «bow»: a minute of silence: she sinks, bows her head, her light goes out and her colours
+ * fade, wings beating slowly. The lap of honour is flown by the engine. Under reduced motion the glow is a steady flare and
+ * the bow only fades her, without movement.
+ */
+.dm-fairy[data-act="glow"] .dm-fairy-flip {
+  filter: drop-shadow(0 0 4px var(--color-fairy-halo)) drop-shadow(0 0 12px var(--color-fairy-halo)) brightness(1.15);
+}
+.dm-fairy[data-act="glow"] .dm-fairy-halo {
+  opacity: 1;
+}
+.dm-fairy[data-act="bow"] {
+  --fairy-flap: 3000ms;
+}
+.dm-fairy[data-act="bow"] .dm-fairy-halo {
+  opacity: 0;
+}
+.dm-fairy[data-act="bow"] .dm-fairy-flip {
+  filter: grayscale(0.7) brightness(0.7);
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dm-fairy-flip {
+    transition:
+      filter 500ms ease-in-out,
+      opacity 500ms ease-in-out;
+  }
+  .dm-fairy[data-act="glow"] .dm-fairy-flip {
+    animation: dm-fairy-flare 500ms ease-in-out infinite alternate;
+  }
+  /* Beats the flipped resting bob (same weight, later), which would otherwise replace the flare. */
+  .dm-fairy[data-act="glow"][data-heading="-1"] .dm-fairy-flip {
+    animation-name: dm-fairy-flare;
+  }
+  .dm-fairy[data-act="glow"] .dm-fairy-halo {
+    animation: dm-fairy-shine 500ms ease-in-out infinite alternate;
+  }
+  .dm-fairy[data-act="bow"] .dm-fairy-halo {
+    animation: none;
+  }
+  .dm-fairy[data-act="bow"] .dm-fairy-flip {
+    animation: dm-fairy-bow 900ms ease-out forwards;
+  }
+  .dm-fairy[data-act="bow"][data-heading="-1"] .dm-fairy-flip {
+    animation-name: dm-fairy-bow-flipped;
+  }
+}
+@keyframes dm-fairy-flare {
+  from {
+    filter: drop-shadow(0 0 3px var(--color-fairy-halo)) drop-shadow(0 0 8px var(--color-fairy-halo)) brightness(1.05);
+  }
+  to {
+    filter: drop-shadow(0 0 6px var(--color-fairy-halo)) drop-shadow(0 0 20px var(--color-fairy-halo)) brightness(1.3);
+  }
+}
+@keyframes dm-fairy-shine {
+  from {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.9);
+  }
+}
+@keyframes dm-fairy-bow {
+  to {
+    transform: translateY(8px) rotate(20deg);
+  }
+}
+@keyframes dm-fairy-bow-flipped {
+  to {
+    transform: scaleX(-1) translateY(8px) rotate(20deg);
   }
 }

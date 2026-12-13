@@ -460,6 +460,15 @@ and `/forgot-password` / `/reset-password/*` return 404). The same SMTP also **e
   otherwise) and **waits**: no wandering or chasing (`nextIntent` with `news`). Her body becomes a real `<button>` («Nat tiene una novedad», reachable with Tab) that opens `FairyBubble`
   (a `popover="manual"` non-modal dialog placed by hand like `Menu`, pixel tail, «1 de 4» beside the title when she brought several: its place in the list the page loaded): «Ver» and «Entendido» mark it read (`readAnnouncement` action, optimistic, error toast), «Ahora no» / ✕ /
   Escape put it off for the browser session (`sessionStorage`). **To announce something**: add an entry at the end of the catalogue and its texts in both locale files (a test checks them).
+- **Nat's voice**: before writing **any** of Nat's texts (announcements, remarks, anything new she says), read `src/lib/fairy/NAT.md`: who she is, her voice, and the rules
+  (no gender for anyone but her, fumbles blame the dice, never point at someone, no emojis, 140 characters a remark, es and en together).
+- **Nat's remarks (FA-03)** (`src/lib/fairy/quips.ts`, `FairyQuip.tsx`): while a `Panel` is open she sits on its wooden header, left of the ✕ (perch `panel`, room made by
+  `.dm-fairy-seat` only while she is on the page; an overlay perch only has to clear the bar, not its fade). When an action succeeds its component calls `natSays(event, params)`
+  (a window event; with her off nobody listens) and she says one of its 3–4 lines (`fairy.quips.<event>.<n>`, `QUIP_LINE_COUNTS`) at random, **every time but never the one she
+  said last**, in a small `aria-hidden`, pointer-transparent bubble for 3.5–8 s while she is held still. A line that says she does something does it (`QUIP_LINE_ACTIONS`:
+  `lap` = a loop flown by `engine.lap()`, `glow` / `bow` = CSS on `data-act`; nothing moves under reduced motion; NAT.md rule 10). Events: session confirmed / forced / cancelled, critical / fumble logged,
+  character created / retired / fallen (edits say nothing). Not while her news bubble is open or she is away. To add one: the event in `QUIP_EVENTS` and `QUIP_LINE_COUNTS`, its
+  lines in both locale files (`quips.test.ts` checks counts, length, parameters, no emoji), and `natSays` where the action succeeds. `/dev/fairy` has a button per event.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

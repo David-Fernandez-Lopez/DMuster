@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Button from "@/components/ui/Button";
 import SessionTimeFields, { type SessionTimesValue } from "./SessionTimeFields";
+import { natSays } from "@/lib/fairy/quips";
 import { durationBetween, endTimeOf } from "@/lib/sessionTimes";
 import SessionPlaceFields, { type SessionPlaceValue } from "./SessionPlaceFields";
 import type { SessionMode } from "@/generated/prisma/enums";
@@ -123,6 +124,7 @@ export default function ConfirmSessionForm({
 
       setExpanded(false);
       router.refresh();
+      if (!isEditMode) natSays("sessionConfirmed");
     } catch {
       setErrorKey("sessions.errors.unknown");
     } finally {

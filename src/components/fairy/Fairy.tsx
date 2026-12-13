@@ -7,8 +7,21 @@ import { useTranslation } from "react-i18next";
 import { readAnnouncement } from "@/app/(app)/fairy-actions";
 import { useToast } from "@/components/ui/toast/ToastProvider";
 import { isOnRoute, type AnnouncementView } from "@/lib/fairy/announcements";
+import {
+  pickQuip,
+  quipAction,
+  quipDurationMs,
+  quipKey,
+  QUIP_EVENT_NAME,
+  QUIP_EVENTS,
+  QUIP_LINE_COUNTS,
+  type QuipAction,
+  type QuipDetail,
+  type QuipEvent,
+} from "@/lib/fairy/quips";
 
 import FairyBubble from "./FairyBubble";
+import FairyQuip from "./FairyQuip";
 import FairySprite from "./FairySprite";
 import { createFairyEngine, type FairyEngine } from "./fairyEngine";
 
@@ -93,6 +106,11 @@ function snooze(key: string): void {
  * mark it read (optimistically: on failure it comes back with an error toast); «Ahora no» puts it off until the next
  * session. Without news she is purely decorative: `aria-hidden`, never focusable.
  *
+ * She also comments on what people do (FA-03): an action announced with `natSays` (`src/lib/fairy/quips.ts`) gets one of
+ * its lines in a small `FairyQuip` beside her, while she keeps still; the remark is `aria-hidden` flavour. A line that
+ * says she does something comes with it (`quipAction`): a lap of honour (`engine.lap`), a brighter shine or a bow of the
+ * head (`data-act`, globals.css).
+ *
  * @param {{ announcements?: AnnouncementView[]; onEngine?: (engine: FairyEngine | null) => void; firstDelayMs?: number }} props
  *   `announcements` from the server; `onEngine` hands the running engine to a caller that drives her (the development page);
  *   `firstDelayMs` overrides the delay of her first visit.
@@ -117,6 +135,14 @@ export default function Fairy({
   const perchAfterNavigation = useRef<string | null>(null);
   const [hidden, setHidden] = useState<ReadonlySet<string>>(() => new Set());
   const [open, setOpen] = useState(false);
+  const openRef = useRef(open);
+  const [quip, setQuip] = useState<{ id: string; text: string; leaving: boolean; act: QuipAction | null } | null>(null);
+  const quipTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const lastQuip = useRef<Partial<Record<QuipEvent, number>>>({});
+
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
 
   const snoozedRaw = useSyncExternalStore(subscribeSnoozed, getSnoozedSnapshot, getServerSnoozedSnapshot);
   const snoozed = useMemo(() => new Set(parseSnoozed(snoozedRaw)), [snoozedRaw]);
@@ -157,6 +183,51 @@ export default function Fairy({
   }, [pathname]);
 
   const anchor = useCallback(() => elementRef.current?.getBoundingClientRect() ?? null, []);
+
+  /**
+   * Takes the current remark away at once.
+   *
+   * @param {boolean} release - Lets her move again (false when the news bubble takes over and keeps her still).
+   */
+  const endQuip = useCallback((release: boolean) => {
+    quipTimers.current.forEach(clearTimeout);
+    quipTimers.current = [];
+    setQuip(null);
+    if (release) engineRef.current?.hold(false);
+  }, []);
+
+  // Her remarks (FA-03): an action announced with `natSays` gets one of its lines, never the last one said, while she
+  // keeps still beside it. Not while her news bubble is open, nor when she is away or not yet on the screen.
+  useEffect(() => {
+    const onQuip = (event: Event) => {
+      const detail = (event as CustomEvent<QuipDetail>).detail;
+      if (!detail || !QUIP_EVENTS.includes(detail.event)) return;
+      const mode = elementRef.current?.dataset.mode;
+      if (openRef.current || mode === "away" || mode === "hidden") return;
+      const index = pickQuip(QUIP_LINE_COUNTS[detail.event], lastQuip.current[detail.event] ?? null, Math.random());
+      lastQuip.current[detail.event] = index;
+      const text = t(quipKey(detail.event, index), { ...detail.params });
+      const duration = quipDurationMs(text);
+
+      const act = quipAction(detail.event, index);
+
+      quipTimers.current.forEach(clearTimeout);
+      engineRef.current?.hold(true);
+      // A line that says she does something comes with it: the lap is flown by the engine, the rest is CSS (`data-act`).
+      if (act === "lap") engineRef.current?.lap();
+      setQuip({ id: `${detail.event}-${Date.now()}`, text, leaving: false, act });
+      quipTimers.current = [
+        setTimeout(() => setQuip((current) => (current ? { ...current, leaving: true } : current)), duration),
+        setTimeout(() => endQuip(true), duration + 200),
+      ];
+    };
+    window.addEventListener(QUIP_EVENT_NAME, onQuip);
+    return () => {
+      window.removeEventListener(QUIP_EVENT_NAME, onQuip);
+      quipTimers.current.forEach(clearTimeout);
+      quipTimers.current = [];
+    };
+  }, [t, endQuip]);
 
   /**
    * Closes the bubble and lets her go; focus goes back to her when she still has news.
@@ -200,6 +271,7 @@ export default function Fairy({
         data-fairy=""
         data-mode="hidden"
         data-news={hasNews ? "" : undefined}
+        data-act={quip && !quip.leaving && quip.act !== "lap" ? quip.act : undefined}
         aria-hidden={hasNews ? undefined : "true"}
       >
         {hasNews ? (
@@ -211,6 +283,7 @@ export default function Fairy({
             aria-haspopup="dialog"
             aria-expanded={open}
             onClick={() => {
+              endQuip(false);
               setOpen(true);
               engineRef.current?.hold(true);
             }}
@@ -220,6 +293,7 @@ export default function Fairy({
         )}
         <FairySprite />
       </div>
+      {quip ? <FairyQuip id={quip.id} text={quip.text} leaving={quip.leaving} anchor={anchor} /> : null}
       {open && current ? (
         <FairyBubble
           announcement={current}

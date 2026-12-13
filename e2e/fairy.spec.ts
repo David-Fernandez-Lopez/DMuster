@@ -1,7 +1,11 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, type Page } from "@playwright/test";
 
 import { ANNOUNCEMENT_KEYS } from "../src/lib/fairy/announcements";
+import { campaignPath } from "./campaigns";
 import { e2eExecute } from "./db";
 import { E2E_PASSWORD } from "./env";
 import { signIn } from "./signIn";
@@ -10,11 +14,20 @@ import { signIn } from "./signIn";
 // when pressed, still on the logo under reduced motion, and gone again when switched off.
 // FA-02 · Nat's announcements: a «!» and a button she can be reached by with the keyboard, a bubble that Escape puts off,
 // «Entendido» that marks it read for good, and «Ver» that takes you to its screen, where she sits on its perch.
+// FA-03 · her remarks: she sits on an open panel, and logging a critical gets one of its lines while she keeps still.
 // Signs in as David, whom no other spec uses, so turning her on never reaches another test. The seed creates him on the day
 // it runs, after FA-02 shipped, so he is a newcomer: he gets the introduction and then the basics.
 test.setTimeout(240_000); // pages compile on first visit in the dev server
 
 const FAIRY = "[data-fairy]";
+
+/** Her lines for a logged critical, in Spanish, as patterns (`{{name}}` and `{{skill}}` stand for anything). */
+const CRITICAL_LINES: RegExp[] = Object.values(
+  JSON.parse(readFileSync(join(__dirname, "../src/i18n/locales/es.json"), "utf8")).fairy.quips.rollCritical as Record<string, string>,
+).map((line) => {
+  const escaped = line.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{\\\{\w+\\\}\\\}/g, ".+");
+  return new RegExp(`^${escaped}$`);
+});
 const DAVID = "david@e2e.test";
 
 /**
@@ -177,6 +190,52 @@ test.describe("the companion fairy", () => {
     } finally {
       await setFairy(page, false);
       setRead("all");
+    }
+  });
+
+  test("sits on an open panel and comments on a logged critical, keeping still while she talks", async ({ page }) => {
+    setRead("all");
+    await signIn(page, DAVID, E2E_PASSWORD);
+
+    try {
+      await setFairy(page, true);
+      // CyberPunk: David plays it and no other spec reads its rolls; the roll is undone at the end.
+      await page.goto(`${await campaignPath(page, "CyberPunk")}/rolls`);
+      const fairy = page.locator(FAIRY);
+      await expect(fairy).toHaveAttribute("data-mode", "perched", { timeout: 60_000 });
+
+      await page.getByRole("button", { name: /^Anotar crítico de / }).first().click();
+      const panel = page.getByRole("dialog");
+      await expect(fairy).toHaveAttribute("data-perch", "panel", { timeout: 30_000 });
+      await expect(fairy).toHaveAttribute("data-mode", "perched", { timeout: 30_000 });
+      expect(await blockingViolations(page, [FAIRY])).toEqual([]);
+
+      await panel.getByRole("combobox", { name: "Habilidad o condición" }).fill("Personalizado");
+      await panel.locator('[role="option"]').filter({ hasText: "Personalizado" }).first().click();
+      await panel.getByRole("textbox").last().fill("Nat e2e");
+      await panel.getByRole("button", { name: /^Anotar crítico de / }).click();
+      await expect(panel).toBeHidden({ timeout: 90_000 });
+
+      // One of the critical's lines, beside her, hidden from screen readers.
+      const quip = page.locator(".dm-fairy-quip");
+      await expect(quip).toBeVisible();
+      await expect(quip).toHaveAttribute("aria-hidden", "true");
+      const said = (await quip.textContent())?.trim() ?? "";
+      expect(CRITICAL_LINES.some((line) => line.test(said))).toBe(true);
+
+      // She keeps still while she talks, although the panel she sat on is gone.
+      const before = await fairy.evaluate((node) => (node as HTMLElement).style.transform);
+      await page.waitForTimeout(1000);
+      expect(await fairy.evaluate((node) => (node as HTMLElement).style.transform)).toBe(before);
+
+      // The remark goes away on its own.
+      await expect(quip).toHaveCount(0, { timeout: 10_000 });
+    } finally {
+      // Take the roll back (the toast may already be gone: then delete it here).
+      const undo = page.getByRole("button", { name: "Deshacer" });
+      if (await undo.isVisible().catch(() => false)) await undo.click();
+      e2eExecute("DELETE FROM dice_events WHERE detail = 'Nat e2e';");
+      await setFairy(page, false);
     }
   });
 });

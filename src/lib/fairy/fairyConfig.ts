@@ -79,3 +79,7 @@ export const WOBBLE_WAVES_PER_100PX = 0.2;
 
 /** How far the control points of a flight's curve may stray from the straight line (fraction of its length). */
 export const CURVE_SPREAD = 0.45;
+
+/** Her lap of honour (FA-03): a loop of this radius, in this long. */
+export const LAP_RADIUS_PX = 34;
+export const LAP_MS = 1400;

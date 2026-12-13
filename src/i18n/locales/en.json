@@ -1570,6 +1570,51 @@
         "body": "Your Crónica 2026 is ready: your year at the table, with your crits and your fumbles.",
         "cta": "Read my Crónica"
       }
+    },
+    "quips": {
+      "sessionConfirmed": {
+        "1": "Game on! I'll start polishing the dice.",
+        "2": "Done. I can almost hear the table ordering pizza...",
+        "3": "A date on the calendar: the hardest part of any campaign, and it's done.",
+        "4": "To the table! May the dice be kind this time."
+      },
+      "sessionForced": {
+        "1": "Forced, huh? I like your style: sometimes destiny needs a little shove.",
+        "2": "A forced game. I didn't see a thing... but I'll bring spare dice.",
+        "3": "When the calendar won't help, you bring the nerve. Good luck."
+      },
+      "sessionCancelled": {
+        "1": "Oh well... I'll tuck the dice back in their pouch until next time.",
+        "2": "Cancelled. Even the best plans fumble sometimes.",
+        "3": "Shame. But the story will wait: the villains aren't going anywhere."
+      },
+      "rollCritical": {
+        "1": "A crit! That was me, just so you know.",
+        "2": "That die shines almost as bright as I do!",
+        "3": "A crit for {{name}}! Let the chronicler write it in gold.",
+        "4": "Now that's a roll! Time for my lap of honour."
+      },
+      "rollFumble": {
+        "1": "Ouch... That die is going straight to the naughty corner.",
+        "2": "A fumble. Relax: blame the die, not {{name}}.",
+        "3": "Such ungrateful dice. Wasn't me, okay?",
+        "4": "The best thing about fumbles: they make the best stories later."
+      },
+      "characterCreated": {
+        "1": "A new face at the table! Lovely to meet you, {{name}}.",
+        "2": "{{name}} enters the scene. I can't wait to see those crits.",
+        "3": "New sheet, new story. May the dice smile on you, {{name}}."
+      },
+      "characterRetired": {
+        "1": "{{name}} hangs up their gear. A well-earned rest.",
+        "2": "Knowing when to stop is a victory too. Farewell, {{name}}.",
+        "3": "Goodbye, {{name}}; hello, {{newName}}. The table keeps turning."
+      },
+      "characterFallen": {
+        "1": "May {{name}} rest easy. Their memory rides on every roll.",
+        "2": "{{name}} fell as they lived: epically. Well, more or less.",
+        "3": "A moment of silence for {{name}}... And now, step forward, {{newName}}!"
+      }
     }
   }
 }

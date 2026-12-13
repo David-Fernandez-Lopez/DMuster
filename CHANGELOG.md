@@ -22,6 +22,9 @@ versions follow [SemVer](https://semver.org/).
   and the bubble says which one it is («1 de 4»).
 - First announcements: her introduction (everyone), the Crónica 2026 (from 29 December, for people with a chronicle) and,
   for new accounts, the basics: the calendar, Mi disponibilidad and joining a game.
+- **Nat's remarks** (FA-03): while a panel is open she sits on its header, and when you confirm, force or cancel a game,
+  log a critical or a fumble, or create, retire or lose a character, she says something about it (one of three or four
+  lines, never the same twice in a row). Her voice and rules are written down in `src/lib/fairy/NAT.md`.
 
 ## [1.1.0] - 2026-12-13
 

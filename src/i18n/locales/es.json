@@ -1570,6 +1570,51 @@
         "body": "Ya puedes leer tu Crónica 2026: tu año en la mesa, con tus críticos y tus pifias.",
         "cta": "Leer mi Crónica"
       }
+    },
+    "quips": {
+      "sessionConfirmed": {
+        "1": "¡Partida confirmada! Voy sacando brillo a los dados.",
+        "2": "Hecho. Ya casi puedo oír a la mesa pidiendo pizza...",
+        "3": "Una fecha en el calendario: lo más difícil de toda campaña, y ya está.",
+        "4": "¡A la mesa! Que los dados sean generosos esta vez."
+      },
+      "sessionForced": {
+        "1": "Forzada, ¿eh? Me gusta tu estilo: a veces hay que empujar al destino.",
+        "2": "Partida a la fuerza. Yo no he visto nada... pero llevaré dados de repuesto.",
+        "3": "Cuando el calendario no ayuda, se le echa valor. Que salga bien."
+      },
+      "sessionCancelled": {
+        "1": "Vaya... Guardo los dados en su bolsita hasta la próxima.",
+        "2": "Cancelada. Hasta los mejores planes pifian a veces.",
+        "3": "Una pena. Pero la historia espera: los villanos no se van a ninguna parte."
+      },
+      "rollCritical": {
+        "1": "¡Un crítico! Eso lo he hecho yo, que conste.",
+        "2": "¡Ese dado brilla casi tanto como yo!",
+        "3": "¡Crítico de {{name}}! Que el cronista lo apunte con letras de oro.",
+        "4": "¡Así se tira! Voy a dar una vuelta de honor."
+      },
+      "rollFumble": {
+        "1": "Ay... Ese dado se va directo al rincón de pensar.",
+        "2": "Una pifia. Tranquilidad: el dado tiene la culpa, no {{name}}.",
+        "3": "Qué dados más desagradecidos. Yo no he sido, ¿eh?",
+        "4": "Lo bueno de las pifias: luego dan las mejores historias."
+      },
+      "characterCreated": {
+        "1": "¡Una cara nueva en la mesa! Encantada, {{name}}.",
+        "2": "{{name}} entra en escena. Ya tengo ganas de ver sus críticos.",
+        "3": "Ficha nueva, historia nueva. Que los dados le sonrían, {{name}}."
+      },
+      "characterRetired": {
+        "1": "{{name}} cuelga las armas. Se ha ganado un buen descanso.",
+        "2": "Retirarse a tiempo también es una victoria. Hasta siempre, {{name}}.",
+        "3": "Adiós, {{name}}; hola, {{newName}}. La mesa sigue girando."
+      },
+      "characterFallen": {
+        "1": "Que la tierra le sea leve a {{name}}. Su recuerdo seguirá en cada tirada.",
+        "2": "{{name}} cayó como vivió: con épica. Bueno, más o menos.",
+        "3": "Un minuto de silencio por {{name}}... Y ahora, ¡que pase {{newName}}!"
+      }
     }
   }
 }

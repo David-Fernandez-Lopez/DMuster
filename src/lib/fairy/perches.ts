@@ -18,6 +18,9 @@ export const PERCH_AT_ATTRIBUTE = "data-fairy-perch-at";
 /** The wordmark of the navigation bar: always on screen, so it is where she goes when nothing else will do. */
 export const LOGO_PERCH = "logo";
 
+/** A Panel's wooden header (FA-03): while a panel is open she sits there, beside its close button. */
+export const PANEL_PERCH = "panel";
+
 export const PERCH_SIDES = ["top", "top-left", "top-right", "start", "end"] as const;
 export type PerchSide = (typeof PERCH_SIDES)[number];
 
@@ -38,6 +41,11 @@ export interface PerchCandidate {
   box: Box;
   /** Inside the navigation bar, which never scrolls away and may be perched on although it is above `navBottom`. */
   inNav: boolean;
+  /**
+   * Inside a Panel's overlay, which covers the fade under the bar: such a perch only has to clear the bar itself
+   * (`barBottom`), not the fade.
+   */
+  inOverlay?: boolean;
 }
 
 /** How far beside an element she sits on `start` / `end`: her centre this fraction of her size out from its edge. */
@@ -112,11 +120,13 @@ export function perchPoint(
 /**
  * Whether a perch is somewhere she can actually sit: it has a size (not `display: none`), and her seat is on screen and,
  * unless it belongs to the navigation bar, clear of the bar and its fade (`navBottom`), so she is never half hidden behind it.
+ * A perch inside a Panel's overlay only has to clear the bar (`barBottom`): the overlay sits above the fade.
  *
  * @param {PerchCandidate} perch
  * @param {number} size - Her sprite's size in px.
  * @param {{ width: number; height: number }} viewport
  * @param {number} navBottom - The bar's bottom edge plus its fade, in px from the top.
+ * @param {number} [barBottom] - The bar's bottom edge alone (defaults to `navBottom`).
  * @returns {boolean}
  */
 export function isPerchUsable(
@@ -124,6 +134,7 @@ export function isPerchUsable(
   size: number,
   viewport: { width: number; height: number },
   navBottom: number,
+  barBottom: number = navBottom,
 ): boolean {
   const { box } = perch;
   if (box.width <= 0 || box.height <= 0) {
@@ -136,7 +147,8 @@ export function isPerchUsable(
   if (perch.inNav) {
     return true;
   }
-  return seat.y - size / 2 >= navBottom && seat.y + size / 2 <= viewport.height;
+  const top = perch.inOverlay ? barBottom : navBottom;
+  return seat.y - size / 2 >= top && seat.y + size / 2 <= viewport.height;
 }
 
 /**
