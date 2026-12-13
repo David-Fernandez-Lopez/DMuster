@@ -61,7 +61,11 @@ export default function DayCell({ iso, eligible, holiday, holidayName = null, to
           {Number(iso.slice(8))}
         </span>
         {eligible ? (
-          <span className={`ml-auto flex min-w-0 flex-wrap justify-end gap-1 ${PHONE_ROOM[MAX_PHONE_PILLS]}`}>
+          <span
+            className={`ml-auto flex min-w-0 flex-wrap justify-end gap-1 ${PHONE_ROOM[MAX_PHONE_PILLS]}`}
+            data-fairy-perch={seals > 0 ? `seals-${iso}` : undefined}
+            data-fairy-perch-side={seals > 0 ? "top" : undefined}
+          >
             <DayContent day={{ sessions: day.sessions, chips: [] }} foreign={foreign} />
           </span>
         ) : null}

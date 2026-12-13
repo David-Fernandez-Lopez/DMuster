@@ -13,6 +13,7 @@ declare module "next-auth" {
       initials: string | null;
       theme: Theme | null;
       colorVision: ColorVision | null;
+      fairyEnabled: boolean;
     } & DefaultSession["user"];
   }
 
@@ -21,6 +22,7 @@ declare module "next-auth" {
     locale?: Locale;
     theme?: Theme | null;
     colorVision?: ColorVision | null;
+    fairyEnabled?: boolean;
   }
 }
 
@@ -31,6 +33,7 @@ declare module "@auth/core/adapters" {
     initials: string | null;
     theme: Theme | null;
     colorVision: ColorVision | null;
+    fairyEnabled: boolean;
   }
 }
 

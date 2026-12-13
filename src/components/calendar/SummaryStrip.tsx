@@ -40,7 +40,13 @@ export default async function SummaryStrip({ next, pending, cronica, today }: Su
       {next || pending > 0 ? (
         <div className="flex flex-col gap-2 md:flex-row">
           {next ? (
-            <Link href="/sessions" className={`${card} border-border bg-bg-elevated`}>
+            <Link
+              href="/sessions"
+              className={`${card} border-border bg-bg-elevated`}
+              data-fairy-perch="summary-next"
+              data-fairy-perch-side="top"
+              data-fairy-perch-at="0.8"
+            >
               <Icon name="seal" className="h-5 w-5 shrink-0 text-brand" />
               <span className="min-w-0 flex-1">
                 <span className="block">
@@ -54,7 +60,13 @@ export default async function SummaryStrip({ next, pending, cronica, today }: Su
             </Link>
           ) : null}
           {pending > 0 ? (
-            <Link href="/availability" className={`${card} border-[color:var(--color-t)] bg-t-soft font-bold`}>
+            <Link
+              href="/availability"
+              className={`${card} border-[color:var(--color-t)] bg-t-soft font-bold`}
+              data-fairy-perch="summary-pending"
+              data-fairy-perch-side="top"
+              data-fairy-perch-at="0.6"
+            >
               <StatusIcon kind="T" className="h-5 w-5 shrink-0 text-t" />
               <span className="min-w-0 flex-1">{t("nav.pendingDays", { count: pending })}</span>
               <Icon name="arrow-right" className="shrink-0 text-t" />

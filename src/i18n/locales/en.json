@@ -509,6 +509,10 @@
       "tritan": "Tritanopia",
       "all": "I don't know"
     },
+    "fairy": {
+      "label": "Companion fairy",
+      "hint": "Flutters around the screen and perches here and there. Tap her to shoo her away for a while."
+    },
     "theme": {
       "label": "Theme",
       "light": "Parchment",

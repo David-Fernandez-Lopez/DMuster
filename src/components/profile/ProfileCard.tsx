@@ -16,6 +16,7 @@ export default function ProfileCard({ id, title, children }: ProfileCardProps) {
   return (
     <section
       id={id}
+      data-fairy-perch={`profile-${id}`}
       aria-labelledby={`${id}-title`}
       className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-border bg-bg-elevated p-4"
     >

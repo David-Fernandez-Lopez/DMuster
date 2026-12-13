@@ -1,23 +1,29 @@
+import Fairy from "@/components/fairy/Fairy";
 import NavBar from "@/components/nav/NavBar";
 import { ToastProvider } from "@/components/ui/toast/ToastProvider";
+import { auth } from "@/lib/auth";
 
 /**
  * Layout for the authenticated app shell. Renders the shared top navigation bar
  * above every page in the `(app)` route group (with the fade under it, `.dm-nav-fade`, RW-35), inside the `ToastProvider` that hosts the Undo notice (RW-12). Authentication is enforced
  * per-page (each page calls `auth()` and redirects anonymous users), consistent
- * with the rest of the app and the cookie check in `src/proxy.ts`.
+ * with the rest of the app and the cookie check in `src/proxy.ts`. The companion fairy (FA-01) flies over every page of
+ * the group for whoever has her switched on (`User.fairyEnabled`); the layout persists across navigations, so she does too.
  *
  * @param {{ children: React.ReactNode }} props
- * @returns {JSX.Element}
+ * @returns {Promise<JSX.Element>}
  */
-export default function AppLayout({
+export default async function AppLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const session = await auth();
+
   return (
     <ToastProvider>
       <div aria-hidden="true" className="dm-nav-fade" data-nav-fade />
       <NavBar />
       {children}
+      {session?.user?.fairyEnabled ? <Fairy /> : null}
     </ToastProvider>
   );
 }

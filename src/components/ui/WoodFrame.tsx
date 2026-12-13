@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import type { PerchSide } from "@/lib/fairy/perches";
+
 import Wood from "./Wood";
 
 interface WoodFrameProps {
@@ -11,6 +13,9 @@ interface WoodFrameProps {
   label?: string;
   className?: string;
   children: ReactNode;
+  /** Makes the frame a perch of the companion fairy (FA-01), and where on its top edge she sits. */
+  fairyPerch?: string;
+  fairyPerchSide?: PerchSide;
 }
 
 /**
@@ -20,9 +25,17 @@ interface WoodFrameProps {
  * @param {WoodFrameProps} props
  * @returns {JSX.Element}
  */
-export default function WoodFrame({ header, footer, label, className = "", children }: WoodFrameProps) {
+export default function WoodFrame({
+  header,
+  footer,
+  label,
+  className = "",
+  children,
+  fairyPerch,
+  fairyPerchSide,
+}: WoodFrameProps) {
   return (
-    <Wood as="section" className={`p-5 ${className}`}>
+    <Wood as="section" className={`p-5 ${className}`} fairyPerch={fairyPerch} fairyPerchSide={fairyPerchSide}>
       {label ? <h2 className="sr-only">{label}</h2> : null}
       {header ? <div className="mb-3 flex flex-wrap items-center gap-3">{header}</div> : null}
       {children}

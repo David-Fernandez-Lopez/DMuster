@@ -46,7 +46,7 @@ export default async function NavBar() {
   ];
 
   return (
-    <div className="sticky top-0 z-10 xl:px-4 xl:pt-3">
+    <div className="sticky top-0 z-10 xl:px-4 xl:pt-3" data-fairy-nav>
       <WoodBar className="mx-auto max-w-wide rounded-t-none px-4 py-2 xl:rounded-t-[var(--radius-card)] xl:px-5">
         <Link
           href="/"
@@ -54,11 +54,18 @@ export default async function NavBar() {
         >
           <Logo tone="wood" className="h-7 w-7 xl:hidden" />
           <BrandMark className="hidden h-7 w-7 xl:block" />
-          <span className="dm-wood-text font-display text-name font-semibold tracking-wide">{t("common.appName")}</span>
+          <span
+            className="dm-wood-text font-display text-name font-semibold tracking-wide"
+            data-fairy-perch="logo"
+            data-fairy-perch-side="end"
+            data-fairy-perch-at="0.2"
+          >
+            {t("common.appName")}
+          </span>
         </Link>
 
-        {/* Desktop (xl+): the main destinations in a row. */}
-        <div className="ml-4 hidden items-center xl:flex">
+        {/* Desktop (xl+): the main destinations in a row, with room after the wordmark for the fairy to sit beside it. */}
+        <div className="ml-10 hidden items-center xl:flex">
           <NavLinks items={primaryItems} label={t("nav.primary")} />
         </div>
 

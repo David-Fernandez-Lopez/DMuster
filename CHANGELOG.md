@@ -7,6 +7,23 @@ versions follow [SemVer](https://semver.org/).
 > intermediate commits (the merge of RW-01 and the one of CR-07) and never had a matching `package.json` or deployment.
 > After 0.5.0, the next published version is 0.8.0.
 
+## [1.1.0] - 2026-12-13
+
+The **companion fairy** (FA-01). Includes a database migration (`User.fairyEnabled`): back up first
+(`scripts/ops/backup-db.sh`) and run `migrate deploy`.
+
+### Added
+
+- **Companion fairy**: a small pixel-art light (an original will-o'-the-wisp with a flame's tail and two pairs of
+  wings) that lives on the authenticated screens. She flies from perch to perch, always beside or above them and never
+  over their text (next to the DMuster wordmark, the calendar frame, the seals of a calendar day, the cards of the summary
+  strip, the page headers beside their rune, and the session, campaign and profile cards), now and then wanders freely
+  over the screen on slow random curves, sometimes follows the mouse, and a press sends her away for
+  a few minutes. On a phone she is smaller and never follows. While a panel or dialog is open she waits on the logo.
+  Under reduced motion she sits still on the logo and never flies.
+- «Hada acompañante» switch in Perfil → Preferencias, on by default and saved on the account.
+- `/dev/fairy` (development only): her poses large and buttons that force each behaviour.
+
 ## [1.0.0] - 2026-12-10
 
 The **final pass** of the rework (RW-35). No database migration. 1.0.0 is published once its criteria are met (the 0.11.0 migrations

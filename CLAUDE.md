@@ -21,7 +21,7 @@ Replaces a manual Google Sheets workflow. Players respond to proposed session da
 
 | Entity | Key fields |
 |---|---|
-| `User` | id, name, email, password (hashed), **initials?** (VarChar 2), locale, availabilityHorizonMonths, timestamps |
+| `User` | id, name, email, password (hashed), **initials?** (VarChar 2), locale, availabilityHorizonMonths, **fairyEnabled** (default true), timestamps |
 | `Campaign` | id, name, tag (2-letter chip label), description, createdById, minPlayers, requirementsSetAt, archivedAt, colorSlot, systemId?, showDmRolls, timestamps |
 | `CampaignPlayer` | campaignId, userId, role (DM/PLAYER), optional, alwaysOptional *(M:N join table)* |
 | `Holiday` | id, date (unique), **name?** (VarChar 60), **groupId?** (shared by the days of one range), createdById, createdAt |
@@ -437,6 +437,19 @@ and `/forgot-password` / `/reset-password/*` return 404). The same SMTP also **e
   `{ userId, role }`.
 - **Installable (RW-29)**: `src/app/manifest.ts` makes it a PWA (`standalone`, start `/`, walnut `#2c2519` as theme and background, icons 192 / 512 / maskable 512 and the iOS
   touch icon from `public/icons/`); `viewport.themeColor` follows the theme. `proxy.ts` leaves `/manifest.webmanifest` public. There is **no service worker**: no offline mode, no notifications.
+- **Companion fairy (FA-01)** (`src/components/fairy/`, rules in `src/lib/fairy/`): an original pixel-art will-o'-the-wisp (16 × 16 art in `sprite.ts`, drawn as merged `<rect>`
+  runs with an outline traced automatically; three wing poses flapped by CSS, slow at rest and fast in flight; colours `--color-fairy-*`, the same in every colour-blind mode, checked
+  on both grounds by `sprite.test.ts`) that lives on every `(app)` screen for whoever has `User.fairyEnabled` (the «Hada acompañante» switch in Preferencias, on by default). She
+  flies between **perches**, elements marked `data-fairy-perch="<name>"` (+ optional `data-fairy-perch-side`: `top`, `top-left`, `top-right` on the top edge, or `start` / `end`
+  beside it, level with it; and `data-fairy-perch-at`, 0–1 along that edge): beside the wordmark (`logo`, `end`, inside `[data-fairy-nav]`; the desktop links keep `ml-10` for her),
+  the calendar's `WoodFrame` (`fairyPerch`), above the seals of a calendar day with sessions, the two cards of the summary strip, every screen's `h1` `WoodHeader` (`page-header`: on the
+  wood left of its rune, above its top-left corner without one) and the session, campaign and profile cards. She always sits **outside** the element, never over its text, and only on
+  perches clear of the bar and its fade. The decisions are pure (`fairyBrain.ts` `nextIntent`: never the same perch twice
+  in a row; a fine pointer is sometimes followed, never on touch; sometimes she **wanders** freely for 6–14 s, chasing a point that drifts on slow random sines (`makeWander`),
+  so not every flight is A to B; a Panel or dialog sends her to the logo; reduced motion seats her on the logo without flying) and `fairyEngine.ts`
+  only measures, animates (`translate3d`, one rAF loop only while moving) and listens. A press on her body (the only part that takes the pointer) shoos her for 2–4 minutes. She is
+  `aria-hidden` at `z-index: 15` (over the bar, under the ☰ menu and toasts). `e2e/seed.ts` turns her off for every account; `e2e/fairy.spec.ts` turns her on for David. `/dev/fairy`
+  (development only) shows the poses and forces each behaviour. FA-02 will make her announce new features.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

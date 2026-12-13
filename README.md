@@ -56,6 +56,9 @@ never expires.
   invitee to one of their campaigns with a role; the recipient sets their name and password on
   the link to create the account
 - Mobile-first responsive design
+- A companion fairy: a small pixel-art light that flies around the screens, perches on the logo, the
+  calendar frame and the page headers, sometimes follows the mouse, and leaves for a while when pressed
+  (switch in `/profile`; still by the logo under reduced motion)
 - Available in Spanish and English (i18n)
 
 ## Tech Stack
@@ -132,6 +135,9 @@ database is never touched. `npm run e2e:db:down` removes the container.
   `--all` captures every route (into `artifacts/shots/rw35/`, no route needed), `--modes` adds the four
   colour-blind palettes in Pergamino and `--scrolled` a viewport scrolled 300 px (where the fade under the
   navigation bar shows).
+- The companion fairy flies at random, so `e2e/seed.ts` switches her off for every seeded account and only
+  `e2e/fairy.spec.ts` turns her on (for David). In development, `/dev/fairy` shows her poses large and has buttons
+  that force each behaviour.
 
 ## Environment
 

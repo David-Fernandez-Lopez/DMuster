@@ -75,6 +75,7 @@ export default function SessionCard({ session, viewerId, now }: SessionCardProps
   return (
     <li
       data-session={session.id}
+      data-fairy-perch={`session-${session.id}`}
       className={`flex flex-col gap-3 rounded-[var(--radius-card)] border bg-bg-elevated p-4 ${running ? "border-brand" : "border-border"}`}
     >
       <div className="flex items-center justify-between gap-2">
