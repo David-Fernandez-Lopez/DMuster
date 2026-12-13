@@ -2,6 +2,7 @@ import { AWAY_MAX_MS, AWAY_MIN_MS, PERCH_MAX_MS, PERCH_MIN_MS } from "./fairyCon
 import { awayMs, nextIntent, perchRestMs, type FairyContext } from "./fairyBrain";
 import {
   LOGO_PERCH,
+  PANEL_PERCH,
   isPerchUsable,
   parsePerchAt,
   parsePerchSide,
@@ -59,6 +60,15 @@ describe("nextIntent", () => {
     expect(nextIntent(ctx({ reducedMotion: true, perches: [FRAME] }), Math.random)).toEqual({ kind: "hide" });
   });
 
+  it("sits on the open panel's header while there is one (FA-03), then stays", () => {
+    const panel = perch(PANEL_PERCH, { side: "start", inOverlay: true, box: { left: 900, top: 100, width: 44, height: 44 } });
+    const perches = [LOGO, FRAME, HEADER, panel];
+    expect(nextIntent(ctx({ modalOpen: true, perches, lastPerch: LOGO_PERCH }), () => 0)).toEqual({ kind: "fly", perch: panel });
+    expect(nextIntent(ctx({ modalOpen: true, perches, lastPerch: PANEL_PERCH }), () => 0).kind).toBe("stay");
+    // Reduced motion: still on the logo, nothing flies.
+    expect(nextIntent(ctx({ modalOpen: true, perches, reducedMotion: true }), () => 0)).toEqual({ kind: "settle", perch: LOGO });
+  });
+
   it("goes to the logo while a modal is open, then stays", () => {
     expect(nextIntent(ctx({ modalOpen: true, lastPerch: "calendar-frame" }), () => 0)).toEqual({ kind: "fly", perch: LOGO });
     expect(nextIntent(ctx({ modalOpen: true, lastPerch: LOGO_PERCH }), () => 0).kind).toBe("stay");
@@ -102,6 +112,33 @@ describe("nextIntent", () => {
     expect(perchRestMs(0.999)).toBeLessThan(PERCH_MAX_MS);
     expect(awayMs(0)).toBe(AWAY_MIN_MS);
     expect(awayMs(0.999)).toBeLessThan(AWAY_MAX_MS);
+  });
+});
+
+describe("with news (FA-02)", () => {
+  const JOIN = perch("join");
+
+  it("goes to the news perch when it is on this screen, then waits there", () => {
+    const withJoin = ctx({ perches: [LOGO, FRAME, JOIN], news: { perch: "join" } });
+    expect(nextIntent(withJoin, () => 0)).toEqual({ kind: "fly", perch: JOIN });
+    expect(nextIntent({ ...withJoin, lastPerch: "join" }, () => 0).kind).toBe("stay");
+  });
+
+  it("goes to the logo when the news perch is not on this screen", () => {
+    expect(nextIntent(ctx({ news: { perch: "join" } }), () => 0)).toEqual({ kind: "fly", perch: LOGO });
+    expect(nextIntent(ctx({ news: { perch: null }, lastPerch: LOGO_PERCH }), () => 0).kind).toBe("stay");
+  });
+
+  it("never wanders nor chases the cursor while she has news", () => {
+    for (let i = 0; i < 100; i += 1) {
+      const kind = nextIntent(ctx({ news: { perch: null }, lastPerch: LOGO_PERCH }), Math.random).kind;
+      expect(kind).toBe("stay");
+    }
+  });
+
+  it("sits still on the news perch under reduced motion", () => {
+    const withJoin = ctx({ perches: [LOGO, JOIN], news: { perch: "join" }, reducedMotion: true });
+    expect(nextIntent(withJoin, () => 0)).toEqual({ kind: "settle", perch: JOIN });
   });
 });
 
@@ -172,6 +209,18 @@ describe("perches", () => {
     expect(isPerchUsable(perch("b", { box: { left: 100, top: 790, width: 400, height: 200 } }), SIZE, VIEWPORT, navBottom)).toBe(false);
     expect(isPerchUsable(perch("c", { box: { left: 0, top: 0, width: 0, height: 0 } }), SIZE, VIEWPORT, navBottom)).toBe(false);
     expect(isPerchUsable(perch("d", { box: { left: 1400, top: 300, width: 10, height: 10 } }), SIZE, VIEWPORT, navBottom)).toBe(false);
+  });
+
+  it("lets a panel's perch sit under the bar's fade, never under the bar (FA-03)", () => {
+    const navBottom = 96;
+    const barBottom = 72;
+    const box = { left: 900, top: 90, width: 44, height: 44 };
+    const inPanel = perch(PANEL_PERCH, { side: "start", inOverlay: true, box });
+    // Her seat spans 88–136: inside the fade, clear of the bar. A page perch there is refused; the panel's is not.
+    expect(isPerchUsable(inPanel, SIZE, VIEWPORT, navBottom, barBottom)).toBe(true);
+    expect(isPerchUsable(perch("page", { side: "start", box }), SIZE, VIEWPORT, navBottom, barBottom)).toBe(false);
+    const underBar = perch(PANEL_PERCH, { side: "start", inOverlay: true, box: { ...box, top: 40 } });
+    expect(isPerchUsable(underBar, SIZE, VIEWPORT, navBottom, barBottom)).toBe(false);
   });
 
   it("refuses a seat beside the element that falls off the screen", () => {

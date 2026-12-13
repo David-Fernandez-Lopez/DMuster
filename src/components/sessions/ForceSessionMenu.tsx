@@ -15,6 +15,7 @@ import Icon from "@/components/ui/Icon";
 import Menu from "@/components/ui/Menu";
 import type { PlayerDayStatus } from "@/lib/calendarService";
 import { toUtcDate } from "@/lib/date";
+import { natSays } from "@/lib/fairy/quips";
 import { isAvailableResponse, type Viability } from "@/lib/viability";
 
 interface ForceSessionMenuProps {
@@ -167,6 +168,7 @@ export default function ForceSessionMenu({
 
       setOpen(false);
       router.refresh();
+      natSays("sessionForced");
     } catch {
       setErrorKey("sessions.errors.unknown");
     } finally {

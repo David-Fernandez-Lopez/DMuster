@@ -2,6 +2,8 @@ import { awayMs, nextIntent, perchRestMs, type FairyIntent } from "@/lib/fairy/f
 import {
   FIRST_FLIGHT_DELAY_MS,
   FLIGHT_SPEED_PX_S,
+  LAP_MS,
+  LAP_RADIUS_PX,
   SHOO_SPEED_PX_S,
   SPRITE_PX_DESKTOP,
   SPRITE_PX_PHONE,
@@ -61,6 +63,18 @@ export interface FairyEngine {
   follow(durationMs?: number): void;
   /** Makes her wander freely for a while (development page). */
   wander(durationMs?: number): void;
+  /**
+   * Tells her she has an announcement (FA-02), and the perch to explain it on when it is on this screen (null: the logo),
+   * or that she has none. She reconsiders at once.
+   */
+  setNews(news: { perch: string | null } | null): void;
+  /** Freezes her where she is (her bubble is open, or she is talking), or lets her go again. */
+  hold(on: boolean): void;
+  /**
+   * A lap of honour (FA-03, a remark that announces it): a loop in the air from where she is and back, even while held.
+   * Nothing under reduced motion.
+   */
+  lap(): void;
   /** Brings her back at once after a shoo (development page). */
   comeBack(): void;
   /** Stops everything and removes every listener. */
@@ -72,7 +86,7 @@ export interface FairyEngine {
  * this only measures the page, animates and listens. She moves with `transform` only, from one `requestAnimationFrame`
  * loop that runs while she flies or follows and stops when she sits. While perched she follows her perch on scroll,
  * resize and DOM changes (throttled to one frame), and takes off when it goes away. A Panel or dialog that opens sends her
- * to the logo; reduced motion (watched live) seats her there without a flight. Nothing she does changes the page.
+ * to the panel's header (FA-03), or the logo; reduced motion (watched live) seats her there without a flight. Nothing she does changes the page.
  *
  * @param {HTMLElement} element - Her `.dm-fairy` element.
  * @param {{ random?: () => number; firstDelayMs?: number }} options - A random source and the delay of her first visit.
@@ -98,6 +112,8 @@ export function createFairyEngine(
   let pendingCheck: number | null = null;
   let modalWasOpen = false;
   let destroyed = false;
+  let news: { perch: string | null } | null = null;
+  let held = false;
 
   const size = () => (wide.matches ? SPRITE_PX_DESKTOP : SPRITE_PX_PHONE);
   const viewport = () => ({
@@ -133,15 +149,37 @@ export function createFairyEngine(
   }
 
   /**
-   * The bottom of the navigation bar and its fade, below which page perches must sit; zero on a page without the bar.
+   * The bottom of the navigation bar, alone and with its fade; zero on a page without the bar. Page perches must sit
+   * below the fade, a Panel's below the bar alone (its overlay covers the fade).
+   *
+   * @returns {{ bar: number; fade: number }} In px from the top.
+   */
+  function navEdges(): { bar: number; fade: number } {
+    if (!document.querySelector(FAIRY_NAV_SELECTOR)) return { bar: 0, fade: 0 };
+    const styles = getComputedStyle(document.documentElement);
+    const px = (name: string) => Number.parseFloat(styles.getPropertyValue(name)) || 0;
+    const bar = px("--nav-bottom");
+    return { bar, fade: bar + px("--nav-fade") };
+  }
+
+  /**
+   * The bottom of the navigation bar and its fade, below which page perches must sit.
    *
    * @returns {number} In px from the top.
    */
   function navBottom(): number {
-    if (!document.querySelector(FAIRY_NAV_SELECTOR)) return 0;
-    const styles = getComputedStyle(document.documentElement);
-    const px = (name: string) => Number.parseFloat(styles.getPropertyValue(name)) || 0;
-    return px("--nav-bottom") + px("--nav-fade");
+    return navEdges().fade;
+  }
+
+  /**
+   * Whether she can sit on a measured perch now.
+   *
+   * @param {PerchCandidate} candidate
+   * @returns {boolean}
+   */
+  function usable(candidate: PerchCandidate): boolean {
+    const edges = navEdges();
+    return isPerchUsable(candidate, size(), viewport(), edges.fade, edges.bar);
   }
 
   /**
@@ -158,6 +196,7 @@ export function createFairyEngine(
       at: parsePerchAt(perch.getAttribute(PERCH_AT_ATTRIBUTE)),
       box: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
       inNav: perch.closest(FAIRY_NAV_SELECTOR) !== null,
+      inOverlay: perch.closest(".dm-panel-overlay") !== null,
     };
   }
 
@@ -170,7 +209,7 @@ export function createFairyEngine(
   function seatOn(perch: Element): Point | null {
     if (!perch.isConnected) return null;
     const candidate = measure(perch);
-    if (!isPerchUsable(candidate, size(), viewport(), navBottom())) return null;
+    if (!usable(candidate)) return null;
     return perchPoint(candidate, size(), viewport());
   }
 
@@ -180,11 +219,9 @@ export function createFairyEngine(
    * @returns {{ candidate: PerchCandidate; perch: Element }[]}
    */
   function usablePerches(): { candidate: PerchCandidate; perch: Element }[] {
-    const vp = viewport();
-    const bottom = navBottom();
     return [...document.querySelectorAll(`[${PERCH_ATTRIBUTE}]`)]
       .map((perch) => ({ perch, candidate: measure(perch) }))
-      .filter(({ candidate }) => isPerchUsable(candidate, size(), vp, bottom));
+      .filter(({ candidate }) => usable(candidate));
   }
 
   /**
@@ -397,7 +434,7 @@ export function createFairyEngine(
 
   /** Lets her choose what to do now; with the tab hidden she waits until it shows again. */
   function decide(): void {
-    if (destroyed) return;
+    if (destroyed || held) return;
     stop();
     if (document.visibilityState !== "visible") {
       timer = setTimeout(decide, HIDDEN_RETRY_MS);
@@ -414,6 +451,7 @@ export function createFairyEngine(
         reducedMotion: reduced.matches,
         modalOpen: modalWasOpen,
         viewport: viewport(),
+        news,
       },
       random,
     );
@@ -529,6 +567,52 @@ export function createFairyEngine(
     },
     wander(durationMs = 12000) {
       startWandering(durationMs);
+    },
+    setNews(next) {
+      const same = next === null ? news === null : news !== null && news.perch === next.perch;
+      news = next;
+      if (same || mode === "away" || mode === "hidden" || mode === "leaving") return;
+      decide();
+    },
+    hold(on) {
+      held = on;
+      if (on) {
+        stop();
+        // Caught mid-air, she hovers in place while she talks.
+        if (mode === "flying" || mode === "following" || mode === "wandering") setMode("hovering");
+        return;
+      }
+      decide();
+    },
+    lap() {
+      if (reduced.matches || mode === "away" || mode === "hidden" || mode === "leaving") return;
+      if (frame !== null) cancelAnimationFrame(frame);
+      const start = pos;
+      const before = mode;
+      const vp = viewport();
+      // Up and over when there is room above her, otherwise down and under (on the logo, the bar is above her).
+      const up = start.y - 2 * LAP_RADIUS_PX - size() / 2 > navBottom();
+      const turn = heading;
+      const began = performance.now();
+      setMode("flying");
+      const step = (now: number) => {
+        const t = Math.min(1, (now - began) / LAP_MS);
+        const angle = 2 * Math.PI * easeInOut(t);
+        const x = start.x + turn * LAP_RADIUS_PX * Math.sin(angle);
+        const y = start.y + (up ? -1 : 1) * LAP_RADIUS_PX * (1 - Math.cos(angle));
+        heading = Math.cos(angle) >= 0 ? turn : -turn;
+        pos = { x: Math.min(vp.width, Math.max(0, x)), y: Math.min(vp.height, Math.max(0, y)) };
+        if (t < 1) {
+          render();
+          frame = requestAnimationFrame(step);
+          return;
+        }
+        frame = null;
+        pos = start;
+        heading = turn;
+        setMode(before === "flying" || before === "following" || before === "wandering" ? "hovering" : before);
+      };
+      frame = requestAnimationFrame(step);
     },
     comeBack: enter,
     destroy() {

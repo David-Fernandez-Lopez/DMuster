@@ -31,6 +31,7 @@ Replaces a manual Google Sheets workflow. Players respond to proposed session da
 | `Character` | id, campaignId, userId, name, concept?, status (ACTIVE/RETIRED/FALLEN), epitaph?, startedAt, endedAt?, createdById — a player's character in a campaign |
 | `ConfirmedSession` | id, campaignId, date, activeDate, startTime?, durationMinutes?, forced, **mode?** (IN_PERSON/ONLINE/MIXED), **location?** (VarChar 120), confirmedById, cancelledAt?… — a campaign's session on a day |
 | `RoleSystem` | id, key, name, active — a tabletop system (Pathfinder 2e, Vampire…) |
+| `AnnouncementSeen` | userId, key (VarChar 64), seenAt — PK (userId, key): one of Nat's announcements (FA-02) a person has read |
 | `SystemSkill` | id, systemId, key, category (SKILL/ATTRIBUTE/CONDITION), nameEs, nameEn, allowsDetail, requiresDetail, sortOrder, active — one closed-list entry of a system |
 
 Role is **per campaign**, stored on `CampaignPlayer.role`: the same user can be DM in one
@@ -449,7 +450,25 @@ and `/forgot-password` / `/reset-password/*` return 404). The same SMTP also **e
   so not every flight is A to B; a Panel or dialog sends her to the logo; reduced motion seats her on the logo without flying) and `fairyEngine.ts`
   only measures, animates (`translate3d`, one rAF loop only while moving) and listens. A press on her body (the only part that takes the pointer) shoos her for 2–4 minutes. She is
   `aria-hidden` at `z-index: 15` (over the bar, under the ☰ menu and toasts). `e2e/seed.ts` turns her off for every account; `e2e/fairy.spec.ts` turns her on for David. `/dev/fairy`
-  (development only) shows the poses and forces each behaviour. FA-02 will make her announce new features.
+  (development only) shows the poses and forces each behaviour.
+- **Nat's announcements (FA-02)**: the fairy is **Nat** (Nathaira Veinnatura, Primera de su Nombre…; `fairy.name` / `fairy.fullName`, never repeated in texts: they nest `$t(fairy.name)`;
+  the name comes from the natural 20, her gold is the crit colour, and she arrives in DMuster's first year). She announces new features **one bubble at a time**. The catalogue is **code**:
+  `src/lib/fairy/announcements.ts` (`key`, `publishedAt`, `audience` `all` = people already here when it shipped / `newcomers` = accounts created on or after it, `ignoresJoinDate`,
+  `route` + `perch` where she explains it, `href` for «Ver», `condition` checked by the server, today `cronica2026` = `getCronicaEntry().link`), texts in `fairy.news.<key>.{title,body,cta}` (a blank line in `body` starts a paragraph);
+  `pendingAnnouncements` (pure) decides, `announcementService.getPendingAnnouncements` loads (`User.createdAt`, `AnnouncementSeen`), the `(app)` layout passes the keys to `<Fairy>`
+  (none when she is switched off: there is no other way to see them, a known limitation). With news she shows a pixel «!», goes to the news perch when its screen is open (the logo
+  otherwise) and **waits**: no wandering or chasing (`nextIntent` with `news`). Her body becomes a real `<button>` («Nat tiene una novedad», reachable with Tab) that opens `FairyBubble`
+  (a `popover="manual"` non-modal dialog placed by hand like `Menu`, pixel tail, «1 de 4» beside the title when she brought several: its place in the list the page loaded): «Ver» and «Entendido» mark it read (`readAnnouncement` action, optimistic, error toast), «Ahora no» / ✕ /
+  Escape put it off for the browser session (`sessionStorage`). **To announce something**: add an entry at the end of the catalogue and its texts in both locale files (a test checks them).
+- **Nat's voice**: before writing **any** of Nat's texts (announcements, remarks, anything new she says), read `src/lib/fairy/NAT.md`: who she is, her voice, and the rules
+  (no gender for anyone but her, fumbles blame the dice, never point at someone, no emojis, 140 characters a remark, es and en together).
+- **Nat's remarks (FA-03)** (`src/lib/fairy/quips.ts`, `FairyQuip.tsx`): while a `Panel` is open she sits on its wooden header, left of the ✕ (perch `panel`, room made by
+  `.dm-fairy-seat` only while she is on the page; an overlay perch only has to clear the bar, not its fade). When an action succeeds its component calls `natSays(event, params)`
+  (a window event; with her off nobody listens) and she says one of its 3–4 lines (`fairy.quips.<event>.<n>`, `QUIP_LINE_COUNTS`) at random, **every time but never the one she
+  said last**, in a small `aria-hidden`, pointer-transparent bubble for 3.5–8 s while she is held still. A line that says she does something does it (`QUIP_LINE_ACTIONS`:
+  `lap` = a loop flown by `engine.lap()`, `glow` / `bow` = CSS on `data-act`; nothing moves under reduced motion; NAT.md rule 10). Events: session confirmed / forced / cancelled, critical / fumble logged,
+  character created / retired / fallen (edits say nothing). Not while her news bubble is open or she is away. To add one: the event in `QUIP_EVENTS` and `QUIP_LINE_COUNTS`, its
+  lines in both locale files (`quips.test.ts` checks counts, length, parameters, no emoji), and `natSays` where the action succeeds. `/dev/fairy` has a button per event.
 - **Design reference**: the authoritative visual spec lives in `design/README.md` and `design/screenshots/` (local, gitignored — a Claude design handoff). Follow it for layout, tokens, and flows
 
 ## 6. Conventions

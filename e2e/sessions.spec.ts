@@ -57,12 +57,11 @@ test.describe("a player", () => {
   });
 });
 
-/** The seeded session's day: the first Friday, Saturday or Sunday ahead. */
+/** The seeded session's day: the first Friday, Saturday or Sunday from today on (today included, like the seed). */
 async function seededDay(page: Page): Promise<string> {
   return page.evaluate(() => {
     const date = new Date();
-    do date.setUTCDate(date.getUTCDate() + 1);
-    while (![5, 6, 0].includes(date.getUTCDay()));
+    while (![5, 6, 0].includes(date.getUTCDay())) date.setUTCDate(date.getUTCDate() + 1);
     return date.toISOString().slice(0, 10);
   });
 }

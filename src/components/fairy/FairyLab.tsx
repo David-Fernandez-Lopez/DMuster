@@ -3,10 +3,20 @@
 import { useCallback, useState } from "react";
 
 import Button from "@/components/ui/Button";
+import { natSays, QUIP_EVENTS, type QuipEvent } from "@/lib/fairy/quips";
 
 import Fairy from "./Fairy";
 import FairySprite from "./FairySprite";
 import type { FairyEngine } from "./fairyEngine";
+
+/** Sample names for the remarks, so each line can be read as it will look. */
+const LAB_QUIP_PARAMS: Partial<Record<QuipEvent, { name?: string; skill?: string; newName?: string }>> = {
+  rollCritical: { name: "Shallan", skill: "Percepción" },
+  rollFumble: { name: "Shallan", skill: "Sigilo" },
+  characterCreated: { name: "Lift" },
+  characterRetired: { name: "Teft", newName: "Lift" },
+  characterFallen: { name: "Teft", newName: "Lift" },
+};
 
 /** The perches of the development page: one per side, so each seat can be looked at. */
 const LAB_PERCHES = [
@@ -84,6 +94,17 @@ export default function FairyLab() {
             >
               {perch.side}
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3" aria-label="Comentarios">
+        <h2 className="font-display text-section text-ground-ink">Comentarios (FA-03)</h2>
+        <div className="flex flex-wrap gap-2">
+          {QUIP_EVENTS.map((event) => (
+            <Button key={event} variant="secondary" onClick={() => natSays(event, LAB_QUIP_PARAMS[event])}>
+              {event}
+            </Button>
           ))}
         </div>
       </section>

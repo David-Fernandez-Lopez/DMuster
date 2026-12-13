@@ -17,6 +17,7 @@ import Icon from "@/components/ui/Icon";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { useToast } from "@/components/ui/toast/ToastProvider";
 import { skillLabel } from "@/lib/diceSkillLabel";
+import { natSays } from "@/lib/fairy/quips";
 
 /** The editable fields of an entry, as the form holds them. */
 export type DiceEventFormValues = {
@@ -161,6 +162,10 @@ export default function DiceEventFormModal({
                 router.refresh();
               }
             : undefined,
+        });
+        natSays(kind === "CRITICAL" ? "rollCritical" : "rollFumble", {
+          name: rollerName,
+          skill: chosen ? skillLabel(chosen, chosen.allowsDetail ? detail : null, i18n.language) : "",
         });
       }
       onClose();

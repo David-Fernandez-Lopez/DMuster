@@ -24,7 +24,15 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   title: "DMuster",
   description: "Manage player availability across your tabletop RPG campaigns.",
-  icons: { apple: "/icons/apple-touch-icon.png" },
+  // Declaring `icons` replaces the link Next would add for `app/icon.svg`, so the tab icon is listed here too: the SVG
+  // first, a PNG for browsers that do not take SVG favicons, and the touch icon for iOS.
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
+  },
   appleWebApp: { capable: true, title: "DMuster", statusBarStyle: "black" },
 };
 

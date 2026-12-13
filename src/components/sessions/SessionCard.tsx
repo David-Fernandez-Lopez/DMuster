@@ -166,7 +166,10 @@ export default function SessionCard({ session, viewerId, now }: SessionCardProps
             canRejoin={isAvailableResponse(viewer.status)}
           />
         ) : session.viewerCanSelfJoin ? (
-          <SelfJoinButton sessionId={session.id} viewerId={viewerId} variant="secondary" />
+          // A perch of the fairy: where Nat shows a newcomer how to join (FA-02, `basics-join`).
+          <div data-fairy-perch="join" data-fairy-perch-side="top-right">
+            <SelfJoinButton sessionId={session.id} viewerId={viewerId} variant="secondary" />
+          </div>
         ) : session.viewerSelfJoinBlockedBy ? (
           <p className="flex items-start gap-1.5 text-help text-ink">
             <StatusIcon kind="B" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-b" />

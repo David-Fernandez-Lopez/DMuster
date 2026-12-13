@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import Panel from "@/components/ui/Panel";
 import DiceKindPill from "@/components/dice/DiceKindPill";
 import type { UnassignedEntryCount } from "@/lib/characterService";
+import { natSays } from "@/lib/fairy/quips";
 import {
   CHARACTER_CONCEPT_MAX_LENGTH,
   CHARACTER_EPITAPH_MAX_LENGTH,
@@ -140,6 +141,14 @@ export default function CharacterFormModal({
       }
 
       router.refresh();
+      if (mode === "create") {
+        natSays("characterCreated", { name: name.trim() });
+      } else if (mode === "change" && character) {
+        natSays(ending === "FALLEN" ? "characterFallen" : "characterRetired", {
+          name: character.name,
+          newName: name.trim(),
+        });
+      }
       onClose();
     } catch {
       setErrorKey("characters.errors.unknown");

@@ -43,7 +43,8 @@ describe("animations", () => {
   const css = readFileSync(join(SRC, "app/globals.css"), "utf8");
 
   it("keeps every panel and toast animation within 150–250 ms", () => {
-    const durations = [...css.matchAll(/animation:\s*dm-[\w-]+\s+(\d+)ms/g)].map((m) => Number(m[1]));
+    // Entrances only: the fairy's own loops (`dm-fairy-*`: flap, glow, the «!» of FA-02) are ambient, not entrances.
+    const durations = [...css.matchAll(/animation:\s*dm-(?!fairy-)[\w-]+\s+(\d+)ms/g)].map((m) => Number(m[1]));
     expect(durations.length).toBeGreaterThanOrEqual(4);
     for (const ms of durations) {
       expect(ms).toBeGreaterThanOrEqual(150);

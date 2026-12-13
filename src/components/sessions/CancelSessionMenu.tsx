@@ -7,6 +7,7 @@ import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import Menu, { type MenuItem } from "@/components/ui/Menu";
 import { useConfirmAction } from "@/components/ui/useConfirmAction";
 import { toUtcDate } from "@/lib/date";
+import { natSays } from "@/lib/fairy/quips";
 
 interface CancelSessionMenuProps {
   sessionId: string;
@@ -75,6 +76,7 @@ export default function CancelSessionMenu({
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ causeUserId: causeUserId || null }),
             }),
+            () => natSays("sessionCancelled"),
           )
         }
         onCancel={action.close}

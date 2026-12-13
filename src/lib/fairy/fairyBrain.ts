@@ -13,7 +13,7 @@ import {
   WANDER_MIN_MS,
 } from "./fairyConfig";
 import type { Point } from "./fairyPath";
-import { LOGO_PERCH, pickPerch, type PerchCandidate } from "./perches";
+import { LOGO_PERCH, PANEL_PERCH, pickPerch, type PerchCandidate } from "./perches";
 
 /**
  * The fairy's mind (FA-01): what she does each time she is free to choose (a rest has ended, she has landed, the page
@@ -33,9 +33,14 @@ export interface FairyContext {
   cursor: Point | null;
   /** `prefers-reduced-motion: reduce`: she never flies. */
   reducedMotion: boolean;
-  /** A Panel or a dialog is open: she goes to the logo and keeps still, out of the way. */
+  /** A Panel or a dialog is open: she goes to the panel's header (FA-03), or the logo, and keeps still there. */
   modalOpen: boolean;
   viewport: { width: number; height: number };
+  /**
+   * She has an announcement to give (FA-02), and the perch she explains it on when that is on this screen (null: the
+   * logo). With news she does not wander or chase: she goes there and waits to be pressed.
+   */
+  news?: { perch: string | null } | null;
 }
 
 /** What she decides to do. */
@@ -44,7 +49,7 @@ export type FairyIntent =
   | { kind: "fly"; perch: PerchCandidate }
   /** Appear on a perch without flying (reduced motion). */
   | { kind: "settle"; perch: PerchCandidate }
-  /** Stay where she is for a while (already on the logo while a modal is open). */
+  /** Stay where she is for a while (already on the logo while a modal is open, or waiting with news). */
   | { kind: "stay"; durationMs: number }
   /** Follow the cursor for a while. */
   | { kind: "follow"; durationMs: number }
@@ -91,7 +96,9 @@ export function awayMs(random: number): number {
  * Decides what she does next.
  *
  * - With reduced motion she only ever sits on the logo, appearing there without a flight.
- * - While a modal is open she flies to the logo (or stays, if she is on it) and leaves the page alone.
+ * - While a modal is open she flies to the panel's header (`PANEL_PERCH`, FA-03: she comments on what is done there), or
+ *   to the logo when there is none (a dialog alone), and stays; she leaves the page behind alone.
+ * - With news she goes to the news perch (or the logo, when it is not on this screen) and waits there.
  * - With a fine pointer that has moved, she sometimes (`FOLLOW_CHANCE`) follows the cursor for a while; never on touch.
  * - Sometimes (`WANDER_CHANCE`) she wanders freely for a while, so not every flight goes straight from one perch to the next.
  * - Otherwise she flies to another perch (`pickPerch`: never the same twice in a row), or, with none in sight, hovers in
@@ -103,14 +110,25 @@ export function awayMs(random: number): number {
  */
 export function nextIntent(ctx: FairyContext, random: () => number): FairyIntent {
   const logo = ctx.perches.find((perch) => perch.name === LOGO_PERCH) ?? null;
+  const newsPerch = ctx.news?.perch ? (ctx.perches.find((perch) => perch.name === ctx.news?.perch) ?? null) : null;
 
   if (ctx.reducedMotion) {
-    return logo ? { kind: "settle", perch: logo } : { kind: "hide" };
+    const seat = newsPerch ?? logo;
+    return seat ? { kind: "settle", perch: seat } : { kind: "hide" };
   }
 
   if (ctx.modalOpen) {
-    if (logo && ctx.lastPerch !== LOGO_PERCH) {
-      return { kind: "fly", perch: logo };
+    const seat = ctx.perches.find((perch) => perch.name === PANEL_PERCH) ?? logo;
+    if (seat && ctx.lastPerch !== seat.name) {
+      return { kind: "fly", perch: seat };
+    }
+    return { kind: "stay", durationMs: perchRestMs(random()) };
+  }
+
+  if (ctx.news) {
+    const seat = newsPerch ?? logo;
+    if (seat && ctx.lastPerch !== seat.name) {
+      return { kind: "fly", perch: seat };
     }
     return { kind: "stay", durationMs: perchRestMs(random()) };
   }
