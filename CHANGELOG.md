@@ -26,6 +26,11 @@ versions follow [SemVer](https://semver.org/).
   log a critical or a fumble, or create, retire or lose a character, she says something about it (one of three or four
   lines, never the same twice in a row). Her voice and rules are written down in `src/lib/fairy/NAT.md`.
 
+### Fixed
+
+- The browser tab showed no icon on desktop: declaring the iOS touch icon in the metadata had hidden the link to
+  `app/icon.svg`. Both are declared now, with a PNG for browsers that do not take SVG favicons.
+
 ## [1.1.0] - 2026-12-13
 
 The **companion fairy** (FA-01). Includes a database migration (`User.fairyEnabled`): back up first

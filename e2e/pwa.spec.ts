@@ -16,6 +16,10 @@ test("the manifest and its icons are served without signing in", async ({ page, 
   await page.goto("/login");
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/manifest.webmanifest");
   await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href", /apple-touch-icon\.png/);
+  // The browser tab's icon: declaring `metadata.icons` hides the one Next adds for `app/icon.svg`, so it must be listed.
+  const tabIcon = page.locator('link[rel="icon"][type="image/svg+xml"]');
+  await expect(tabIcon).toHaveAttribute("href", /^\/icon\.svg/);
+  expect((await request.get((await tabIcon.getAttribute("href"))!)).status()).toBe(200);
   await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute("content", /^#[0-9a-f]{6}$/i);
 });
 
