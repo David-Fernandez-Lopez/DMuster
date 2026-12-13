@@ -58,7 +58,8 @@ never expires.
 - Mobile-first responsive design
 - A companion fairy: a small pixel-art light that flies around the screens, perches on the logo, the
   calendar frame and the page headers, sometimes follows the mouse, and leaves for a while when pressed
-  (switch in `/profile`; still by the logo under reduced motion)
+  (switch in `/profile`; still by the logo under reduced motion). She is Nat, and she tells each person about new
+  features, one speech bubble at a time
 - Available in Spanish and English (i18n)
 
 ## Tech Stack

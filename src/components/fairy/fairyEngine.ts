@@ -61,6 +61,13 @@ export interface FairyEngine {
   follow(durationMs?: number): void;
   /** Makes her wander freely for a while (development page). */
   wander(durationMs?: number): void;
+  /**
+   * Tells her she has an announcement (FA-02), and the perch to explain it on when it is on this screen (null: the logo),
+   * or that she has none. She reconsiders at once.
+   */
+  setNews(news: { perch: string | null } | null): void;
+  /** Freezes her where she is (her bubble is open), or lets her go again. */
+  hold(on: boolean): void;
   /** Brings her back at once after a shoo (development page). */
   comeBack(): void;
   /** Stops everything and removes every listener. */
@@ -98,6 +105,8 @@ export function createFairyEngine(
   let pendingCheck: number | null = null;
   let modalWasOpen = false;
   let destroyed = false;
+  let news: { perch: string | null } | null = null;
+  let held = false;
 
   const size = () => (wide.matches ? SPRITE_PX_DESKTOP : SPRITE_PX_PHONE);
   const viewport = () => ({
@@ -397,7 +406,7 @@ export function createFairyEngine(
 
   /** Lets her choose what to do now; with the tab hidden she waits until it shows again. */
   function decide(): void {
-    if (destroyed) return;
+    if (destroyed || held) return;
     stop();
     if (document.visibilityState !== "visible") {
       timer = setTimeout(decide, HIDDEN_RETRY_MS);
@@ -414,6 +423,7 @@ export function createFairyEngine(
         reducedMotion: reduced.matches,
         modalOpen: modalWasOpen,
         viewport: viewport(),
+        news,
       },
       random,
     );
@@ -529,6 +539,22 @@ export function createFairyEngine(
     },
     wander(durationMs = 12000) {
       startWandering(durationMs);
+    },
+    setNews(next) {
+      const same = next === null ? news === null : news !== null && news.perch === next.perch;
+      news = next;
+      if (same || mode === "away" || mode === "hidden" || mode === "leaving") return;
+      decide();
+    },
+    hold(on) {
+      held = on;
+      if (on) {
+        stop();
+        // Caught mid-air, she hovers in place while she talks.
+        if (mode === "flying" || mode === "following" || mode === "wandering") setMode("hovering");
+        return;
+      }
+      decide();
     },
     comeBack: enter,
     destroy() {

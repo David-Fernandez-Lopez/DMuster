@@ -33,6 +33,14 @@ export default function FairySprite({ className = "", pose }: { className?: stri
         </radialGradient>
       </defs>
       <circle className="dm-fairy-halo" cx="8" cy="8" r="9" fill={`url(#${haloId})`} shapeRendering="auto" />
+      {/* FA-02: a pixel «!» beside her head (not over it: on the logo that would be off the screen), shown only while she
+          has news (`[data-news]`, globals.css). */}
+      <g className="dm-fairy-alert">
+        <rect x="16" y="0" width="4" height="5" className="dm-fairy-px-line" />
+        <rect x="16" y="4" width="4" height="3" className="dm-fairy-px-line" />
+        <rect x="17" y="1" width="2" height="3" className="dm-fairy-px-rim" />
+        <rect x="17" y="5" width="2" height="1" className="dm-fairy-px-rim" />
+      </g>
       {pose ? (
         <g>{pixels(pose)}</g>
       ) : (

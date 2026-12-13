@@ -7,6 +7,22 @@ versions follow [SemVer](https://semver.org/).
 > intermediate commits (the merge of RW-01 and the one of CR-07) and never had a matching `package.json` or deployment.
 > After 0.5.0, the next published version is 0.8.0.
 
+## [1.2.0] - 2026-12-13
+
+**Nat's announcements** (FA-02). Includes a database migration (`announcements_seen`): back up first
+(`scripts/ops/backup-db.sh`) and run `migrate deploy`.
+
+### Added
+
+- The fairy has a name: **Nat** (Nathaira Veinnatura, Primera de su Nombre, Pregonera de Novedades, Dama de los Críticos y
+  Perdición de las Pifias).
+- **Announcements**: when Nat has news she shows a «!», goes to the part of the screen it is about and waits. Pressing her
+  (or reaching her with the keyboard) opens a speech bubble with «Ver» and «Entendido»; «Ahora no» puts it off until the
+  next session. What you have read is remembered on your account. With several, they come one at a time,
+  and the bubble says which one it is («1 de 4»).
+- First announcements: her introduction (everyone), the Crónica 2026 (from 29 December, for people with a chronicle) and,
+  for new accounts, the basics: the calendar, Mi disponibilidad and joining a game.
+
 ## [1.1.0] - 2026-12-13
 
 The **companion fairy** (FA-01). Includes a database migration (`User.fairyEnabled`): back up first

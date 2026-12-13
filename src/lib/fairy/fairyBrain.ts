@@ -36,6 +36,11 @@ export interface FairyContext {
   /** A Panel or a dialog is open: she goes to the logo and keeps still, out of the way. */
   modalOpen: boolean;
   viewport: { width: number; height: number };
+  /**
+   * She has an announcement to give (FA-02), and the perch she explains it on when that is on this screen (null: the
+   * logo). With news she does not wander or chase: she goes there and waits to be pressed.
+   */
+  news?: { perch: string | null } | null;
 }
 
 /** What she decides to do. */
@@ -44,7 +49,7 @@ export type FairyIntent =
   | { kind: "fly"; perch: PerchCandidate }
   /** Appear on a perch without flying (reduced motion). */
   | { kind: "settle"; perch: PerchCandidate }
-  /** Stay where she is for a while (already on the logo while a modal is open). */
+  /** Stay where she is for a while (already on the logo while a modal is open, or waiting with news). */
   | { kind: "stay"; durationMs: number }
   /** Follow the cursor for a while. */
   | { kind: "follow"; durationMs: number }
@@ -92,6 +97,7 @@ export function awayMs(random: number): number {
  *
  * - With reduced motion she only ever sits on the logo, appearing there without a flight.
  * - While a modal is open she flies to the logo (or stays, if she is on it) and leaves the page alone.
+ * - With news she goes to the news perch (or the logo, when it is not on this screen) and waits there.
  * - With a fine pointer that has moved, she sometimes (`FOLLOW_CHANCE`) follows the cursor for a while; never on touch.
  * - Sometimes (`WANDER_CHANCE`) she wanders freely for a while, so not every flight goes straight from one perch to the next.
  * - Otherwise she flies to another perch (`pickPerch`: never the same twice in a row), or, with none in sight, hovers in
@@ -103,14 +109,24 @@ export function awayMs(random: number): number {
  */
 export function nextIntent(ctx: FairyContext, random: () => number): FairyIntent {
   const logo = ctx.perches.find((perch) => perch.name === LOGO_PERCH) ?? null;
+  const newsPerch = ctx.news?.perch ? (ctx.perches.find((perch) => perch.name === ctx.news?.perch) ?? null) : null;
 
   if (ctx.reducedMotion) {
-    return logo ? { kind: "settle", perch: logo } : { kind: "hide" };
+    const seat = newsPerch ?? logo;
+    return seat ? { kind: "settle", perch: seat } : { kind: "hide" };
   }
 
   if (ctx.modalOpen) {
     if (logo && ctx.lastPerch !== LOGO_PERCH) {
       return { kind: "fly", perch: logo };
+    }
+    return { kind: "stay", durationMs: perchRestMs(random()) };
+  }
+
+  if (ctx.news) {
+    const seat = newsPerch ?? logo;
+    if (seat && ctx.lastPerch !== seat.name) {
+      return { kind: "fly", perch: seat };
     }
     return { kind: "stay", durationMs: perchRestMs(random()) };
   }

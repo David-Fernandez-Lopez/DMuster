@@ -105,6 +105,33 @@ describe("nextIntent", () => {
   });
 });
 
+describe("with news (FA-02)", () => {
+  const JOIN = perch("join");
+
+  it("goes to the news perch when it is on this screen, then waits there", () => {
+    const withJoin = ctx({ perches: [LOGO, FRAME, JOIN], news: { perch: "join" } });
+    expect(nextIntent(withJoin, () => 0)).toEqual({ kind: "fly", perch: JOIN });
+    expect(nextIntent({ ...withJoin, lastPerch: "join" }, () => 0).kind).toBe("stay");
+  });
+
+  it("goes to the logo when the news perch is not on this screen", () => {
+    expect(nextIntent(ctx({ news: { perch: "join" } }), () => 0)).toEqual({ kind: "fly", perch: LOGO });
+    expect(nextIntent(ctx({ news: { perch: null }, lastPerch: LOGO_PERCH }), () => 0).kind).toBe("stay");
+  });
+
+  it("never wanders nor chases the cursor while she has news", () => {
+    for (let i = 0; i < 100; i += 1) {
+      const kind = nextIntent(ctx({ news: { perch: null }, lastPerch: LOGO_PERCH }), Math.random).kind;
+      expect(kind).toBe("stay");
+    }
+  });
+
+  it("sits still on the news perch under reduced motion", () => {
+    const withJoin = ctx({ perches: [LOGO, JOIN], news: { perch: "join" }, reducedMotion: true });
+    expect(nextIntent(withJoin, () => 0)).toEqual({ kind: "settle", perch: JOIN });
+  });
+});
+
 describe("pickPerch", () => {
   it("never picks the perch she is leaving, unless it is the only one", () => {
     for (let i = 0; i < 200; i += 1) {

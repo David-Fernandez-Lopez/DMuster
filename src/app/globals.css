@@ -991,3 +991,71 @@ body {
     transform: scaleX(-1) translateY(1.5px);
   }
 }
+
+/*
+ * Nat's news (FA-02): a pixel «!» over her head and a stronger glow while she has an announcement (`data-news`, set by
+ * Fairy.tsx), her body then a real button with a focus ring, and her speech bubble (FairyBubble.tsx): a card in the top
+ * layer with a pixel-art tail that points at her (`--tail-x`, `data-side`). Under reduced motion the «!» stays still and
+ * the bubble only fades in.
+ */
+.dm-fairy-alert {
+  display: none;
+}
+.dm-fairy[data-news] .dm-fairy-alert {
+  display: inline;
+}
+.dm-fairy[data-news] .dm-fairy-halo {
+  opacity: 0.9;
+}
+.dm-fairy-bubble {
+  animation: dm-panel-in 180ms ease-out;
+}
+.dm-fairy-bubble-tail {
+  position: absolute;
+  left: calc(var(--tail-x, 50%) - 10px);
+  bottom: -10px;
+  width: 20px;
+  height: 10px;
+}
+.dm-fairy-bubble[data-side="below"] .dm-fairy-bubble-tail {
+  top: -10px;
+  bottom: auto;
+  transform: scaleY(-1);
+}
+.dm-fairy-bubble-tail-edge {
+  fill: var(--color-border);
+}
+.dm-fairy-bubble-tail-fill {
+  fill: var(--color-bg-elevated);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dm-fairy[data-news] .dm-fairy-alert {
+    animation: dm-fairy-alert-bob 900ms steps(1, end) infinite alternate;
+  }
+  .dm-fairy[data-news] .dm-fairy-halo {
+    animation-name: dm-fairy-glow-news;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-fairy-bubble {
+    animation: dm-fade-in 150ms ease-out;
+  }
+}
+@keyframes dm-fairy-alert-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1px);
+  }
+}
+@keyframes dm-fairy-glow-news {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}

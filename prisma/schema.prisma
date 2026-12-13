@@ -108,7 +108,24 @@ model User {
   characters        Character[] @relation("CharacterPlayer")
   createdCharacters Character[] @relation("CharacterCreatedBy")
 
+  // The fairy's announcements (FA-02) this person has already read.
+  seenAnnouncements AnnouncementSeen[]
+
   @@map("users")
+}
+
+// One announcement of the companion fairy (FA-02) that a person has read ("Entendido" or "Ver"). The announcements
+// themselves live in code (src/lib/fairy/announcements.ts); only the fact of having read one is stored, by its key, so a
+// read announcement never comes back on any device.
+model AnnouncementSeen {
+  userId String
+  key    String   @db.VarChar(64)
+  seenAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, key])
+  @@map("announcements_seen")
 }
 
 model Campaign {
