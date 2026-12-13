@@ -115,7 +115,7 @@ export const envSchema = z
     // 2026. ISO instants with an offset, so they can be moved in local and e2e.
     CRONICA_2026_OPENS_AT: z.preprocess(
       emptyToUndefined,
-      z.iso.datetime({ offset: true }).default("2026-12-28T00:00:00+01:00"),
+      z.iso.datetime({ offset: true }).default("2026-12-29T00:00:00+01:00"),
     ),
     CRONICA_2026_CLOSES_AT: z.preprocess(
       emptyToUndefined,

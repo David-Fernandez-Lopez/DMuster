@@ -2,19 +2,19 @@ import { envSchema } from "@/lib/envSchema";
 
 import { cronicaPhase } from "./phase";
 
-const OPENS = "2026-12-28T00:00:00+01:00";
+const OPENS = "2026-12-29T00:00:00+01:00";
 const CLOSES = "2027-02-01T00:00:00+01:00";
 const phase = (iso: string) => cronicaPhase(new Date(iso), OPENS, CLOSES);
 
 describe("cronicaPhase", () => {
   it("is closed before the opening, up to its last second", () => {
     expect(phase("2026-11-30T12:00:00+01:00")).toBe("closed");
-    expect(phase("2026-12-27T23:59:59+01:00")).toBe("closed");
+    expect(phase("2026-12-28T23:59:59+01:00")).toBe("closed");
   });
 
-  it("opens on 28-12 at midnight in Madrid", () => {
-    expect(phase("2026-12-28T00:00:00+01:00")).toBe("entry");
-    expect(phase("2026-12-27T23:00:00Z")).toBe("entry"); // the same instant in UTC
+  it("opens on 29-12 at midnight in Madrid", () => {
+    expect(phase("2026-12-29T00:00:00+01:00")).toBe("entry");
+    expect(phase("2026-12-28T23:00:00Z")).toBe("entry"); // the same instant in UTC
   });
 
   it("keeps the entry period through the whole of 31-01", () => {
@@ -43,7 +43,7 @@ describe("the dates in the environment", () => {
   };
   const parse = (extra: Record<string, string>) => envSchema.safeParse({ ...base, ...extra });
 
-  it("defaults to 28-12-2026 and 1-02-2027", () => {
+  it("defaults to 29-12-2026 and 1-02-2027", () => {
     const result = parse({});
     expect(result.success && [result.data.CRONICA_2026_OPENS_AT, result.data.CRONICA_2026_CLOSES_AT]).toEqual([OPENS, CLOSES]);
   });

@@ -30,8 +30,8 @@ export type CronicaYear = {
   holidays: string[];
 };
 
-/** Last day the chronicle covers: it opens on 28 December. */
-const LAST_DAY = "12-27";
+/** Last day the chronicle covers (28 December), a snapshot taken before it opens on 29 December. */
+const LAST_DAY = "12-28";
 /** A second streak is told only from this length. */
 const SECOND_STREAK_MIN_WEEKS = 3;
 
@@ -119,7 +119,7 @@ function weekRunsOf(days: string[]): { weeks: number; from: string; to: string }
  * Builds one player's chronicle from loaded data (pure). Definitions follow the
  * handoff and the decisions taken for DMuster:
  * - the year runs from the month of the group's first game (DMuster was born in
- *   August) to 27 December or today; only someone who joined a campaign after
+ *   August) to 28 December or today; only someone who joined a campaign after
  *   that month "arrived mid-year";
  * - a game played is an active session in that span, up to today, that the
  *   player attended or ran as a DM of that campaign;

@@ -78,6 +78,9 @@ export type StatScreen = {
   aria: string;
 };
 
+/** How many campaign bars the games screen draws; more would not fit the card. */
+export const MAX_CAMPAIGN_BARS = 6;
+
 /**
  * Content of a figure screen (`2`, `3`, `6`, `7`, `9`, `11`, `12`): the big
  * number, its word, the phrase with its bold middle, and the kicker, note,
@@ -137,7 +140,8 @@ export function statScreen(
       pc = t("cronica.stat.campaign.pc");
     }
     const maxN = Math.max(...p.camps.map((c) => c.games));
-    bars = p.camps.map((c) => ({
+    // Six bars fit the card; the rest are counted in the foot instead of being cut off (the group has nine campaigns).
+    bars = p.camps.slice(0, MAX_CAMPAIGN_BARS).map((c) => ({
       tag: c.tag,
       name: name(c.tag),
       n: c.games,
@@ -145,6 +149,9 @@ export function statScreen(
       pct: (c.games / maxN) * 100,
       aria: t("cronica.stat.campaign.barAria", { name: name(c.tag), tag: c.tag, count: c.games }),
     }));
+    if (p.camps.length > MAX_CAMPAIGN_BARS) {
+      foot = t("cronica.stat.campaign.more", { count: p.camps.length - MAX_CAMPAIGN_BARS });
+    }
   }
   if (card === "6") {
     hero = p.streak;

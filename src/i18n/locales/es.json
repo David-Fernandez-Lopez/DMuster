@@ -1174,7 +1174,9 @@
         "tiePa": "Empate en lo más alto: ",
         "tiePc": ".",
         "barAria_one": "{{name}} ({{tag}}): {{count}} partida",
-        "barAria_other": "{{name}} ({{tag}}): {{count}} partidas"
+        "barAria_other": "{{name}} ({{tag}}): {{count}} partidas",
+        "more_one": "y {{count}} campaña más",
+        "more_other": "y {{count}} campañas más"
       },
       "streak": {
         "word_one": "semana seguida",

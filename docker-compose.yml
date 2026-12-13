@@ -31,6 +31,9 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-}
+      # Crónica 2026 opening dates; blank = the defaults (see .env.example).
+      CRONICA_2026_OPENS_AT: ${CRONICA_2026_OPENS_AT:-}
+      CRONICA_2026_CLOSES_AT: ${CRONICA_2026_CLOSES_AT:-}
     depends_on:
       db:
         condition: service_healthy

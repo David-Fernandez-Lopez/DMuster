@@ -153,6 +153,8 @@ for (const colorScheme of ["dark", "light"] as const) {
       await page.getByRole("button", { name: "Invitar a la mesa" }).click();
       await expect(page.getByRole("dialog", { name: "Invitar a la mesa" })).toBeVisible({ timeout: 1000 });
     }).toPass();
+    // The panel fades in (150 ms even with reduced motion): axe must not measure it half transparent.
+    await page.waitForTimeout(500);
     const panel = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).include('[role="dialog"]').analyze();
     expect(panel.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
   });
