@@ -223,7 +223,9 @@ test.describe("the companion fairy", () => {
       const said = (await quip.textContent())?.trim() ?? "";
       expect(CRITICAL_LINES.some((line) => line.test(said))).toBe(true);
 
-      // She keeps still while she talks, although the panel she sat on is gone.
+      // She keeps still while she talks, although the panel she sat on is gone (after her lap of honour, if the line was
+      // that one: the loop ends where it began).
+      await expect(fairy).not.toHaveAttribute("data-mode", "flying", { timeout: 5_000 });
       const before = await fairy.evaluate((node) => (node as HTMLElement).style.transform);
       await page.waitForTimeout(1000);
       expect(await fairy.evaluate((node) => (node as HTMLElement).style.transform)).toBe(before);

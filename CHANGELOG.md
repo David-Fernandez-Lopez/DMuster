@@ -7,6 +7,21 @@ versions follow [SemVer](https://semver.org/).
 > intermediate commits (the merge of RW-01 and the one of CR-07) and never had a matching `package.json` or deployment.
 > After 0.5.0, the next published version is 0.8.0.
 
+## [1.2.1] - 2026-12-16
+
+Security release. No database migration.
+
+### Security
+
+- Upgraded Next.js (and `eslint-config-next`) from 16.4.6 to **16.5.2**, which fixes the eight advisories Vercel
+  published on 15 December 2026 for 16.0.0–16.5.1: image optimiser exhaustion with remote PNGs and crafted TIFFs
+  (GHSA-7v27-pfr2-q832, GHSA-8887-pcm3-cj28), streaming Route Handler `HEAD` exhaustion (GHSA-88fg-wmqf-r2vf),
+  Turbopack trusting an intercepted `next/font/google` fetch (GHSA-ccxq-p9j9-rxm5), build output exposed through a
+  custom `distDir` (GHSA-rq6j-fh97-5944), a middleware authorisation bypass with duplicate query values
+  (GHSA-v3w4-h9c5-whmh), cross-origin `Link` prefetch XSS (GHSA-v7pf-f7p7-pj9g) and a Server Action redirect leaking
+  platform credentials (GHSA-4f2j-f7g9-g3gf). DMuster keeps the default `.next` directory and is not hosted on
+  Vercel, so the last two did not apply, but the upgrade covers them all.
+
 ## [1.2.0] - 2026-12-13
 
 **Nat's announcements** (FA-02). Includes a database migration (`announcements_seen`): back up first
